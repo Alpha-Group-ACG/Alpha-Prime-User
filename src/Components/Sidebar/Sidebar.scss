@@ -1,0 +1,120 @@
+.sidebar-main-2 {
+  background-color: #0e0a00 !important;
+  display: flex;
+  width: 220px;
+  height: 100%;
+  min-height: 1024px !important;
+  padding: 50px 0px;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-right: 1px solid #2f2820;
+
+  &.collapsed {
+    background-color: #0e0a00 !important;
+    width: 80px;
+    border-right: 1px solid var(--Stroke, #2f2820);
+  }
+
+  .sidebar-item {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 10px 15px;
+    width: 100%;
+    gap: 10px;
+    transition: padding 0.3s ease;
+    cursor: pointer;
+
+    &.active {
+      border-radius: 6px;
+      background: var(--Nav-selection, #8a6202);
+
+      .items-list {
+        color: white;
+      }
+    }
+
+    &:hover .items-list {
+      color: white;
+    }
+
+    .items-list {
+      color: var(--White, #fff);
+      font-family: Manrope;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: color 0.3s;
+    }
+  }
+
+  .sidebar-item2 {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 10px 15px;
+    width: 188.84px;
+    gap: 10px;
+    transition: padding 0.3s ease;
+    cursor: pointer;
+
+    &.collapsed {
+      width: 54px;
+    }
+
+    &.active {
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.05);
+
+      .items-list2 {
+        color: #01e1ff;
+      }
+    }
+
+    &:hover .items-list2 {
+      color: #01e1ff;
+    }
+
+    .items-list2 {
+      color: var(--White, #fff);
+      font-family: Manrope;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: color 0.3s;
+    }
+  }
+
+  .sidebar-item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .logo {
+      margin-bottom: 50px;
+      text-align: center;
+    }
+  }
+
+  @media screen and (max-width: 800px) {
+    display: none;
+  }
+
+  @media screen and (max-height: 678px) {
+    min-height: none !important;
+  }
+}
+
+a {
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+.ant-layout-header {
+  padding: 0px;
+  height: 80px;
+}

@@ -1,0 +1,57 @@
+.status-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  .dropdown-icon {
+    cursor: pointer;
+    flex-shrink: 0;
+    width: 16px;
+    height: auto;
+  }
+}
+
+.ant-dropdown-menu {
+  border-radius: var(--Box-1-corner-Radius, 16px) !important;
+  background: var(--Box-Bg, #171717) !important;
+  padding: 10px !important;
+
+  .ant-dropdown-menu-item {
+    color: var(--Paragraph-text-colour, #a6a6a6) !important;
+    font-family: Manrope;
+    font-size: 14px !important;
+    font-style: normal;
+    font-weight: 500 !important;
+    line-height: normal;
+    padding: 10px;
+    display: flex !important;
+    justify-content: center !important;
+    margin-bottom: 2px !important;
+    transition: background 0.2s ease;
+
+    &.ant-dropdown-menu-item-selected {
+      border-radius: var(--Box-2-corner-Radius, 43px);
+      background: var(
+        --Brand-Gradient,
+        linear-gradient(66deg, #0273ff 23.05%, #01e1ff 56.88%)
+      );
+      color: var(--text, #141414) !important;
+    }
+
+    &:not(.ant-dropdown-menu-item-selected):hover {
+      color: #0273ff !important;
+    }
+  }
+}
+
+/* Optional: Styling for StatusButton inside */
+.status-dropdown button {
+  white-space: nowrap; // prevent multiline text
+  overflow: hidden;
+  text-overflow: ellipsis; // cut off overflow text with "..."
+  // max-width: 100%;
+}
+
+.status-dropdown-btn {
+  width: 92px !important;
+}

@@ -1,0 +1,169 @@
+.page-layout {
+  .page-layout__sider {
+    transition: width 0.3s ease !important;
+  }
+  .page-layout__content {
+    background-color: #0e0a00 !important;
+    gap: 20px;
+    display: flex;
+    flex-direction: column;
+
+    @media only screen and (max-width: 800px) {
+      // padding: 40px 20px;
+    }
+  }
+  .ant-layout-sider-trigger {
+    display: flex;
+    width: 84px !important;
+    align-items: center;
+    justify-content: center;
+    background-color: #171717 !important;
+    transition: width 0.3s ease;
+
+    &.collapsed {
+      width: 80px !important;
+    }
+
+    &.expanded {
+      width: 220px !important;
+    }
+  }
+
+  .page-layout__sider {
+    background-color: #171717 !important;
+
+    @media only screen and (max-width: 800px) {
+      display: none;
+    }
+  }
+
+  .ant-layout-sider-children {
+    background-color: #171717 !important;
+  }
+
+  &.collapsed {
+    .sidebar-logo-img {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    .ant-layout-sider-children {
+      opacity: 0.5;
+    }
+  }
+
+  &.expanded {
+    .sidebar-logo-img {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .ant-layout-sider-children {
+      opacity: 1;
+    }
+  }
+  .sidebar-logo-img {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .ant-layout-sider-children {
+    transition: opacity 0.3s ease;
+  }
+
+  .ant-card-body {
+    padding: 0px !important;
+  }
+  // .wrapper_layoutMain {
+  //   // padding: 20px;
+  //   display: flex;
+  //   // gap: 40px;
+  //   background: var(--Canvas-Bg, #030504);
+  //   .wrapper_layout {
+  //     background: #000 !important;
+  //   }
+  //   .slider_main {
+  //     border-radius: 20px;
+  //     border: 1px solid #eaecf6;
+  //     background: #000;
+  //     .ant-layout-sider-children {
+  //       background: transparent;
+  //       max-height: 600px;
+  //       display: flex;
+  //       flex-direction: column;
+  //       gap: 42px;
+  //       padding: 10px;
+  //       .menu_list {
+  //         border: 0px;
+  //         background: transparent;
+  //         display: flex;
+  //         flex-direction: column;
+  //         gap: 22px;
+  //         .ant-menu-item {
+  //           padding-left: 0px !important;
+  //         }
+  //         svg {
+  //           min-width: 40px;
+  //           min-height: 40px;
+  //         }
+  //         .ant-menu-title-content {
+  //           margin: 0px;
+  //           margin-left: 10px;
+  //           display: flex;
+  //         }
+  //       }
+  //     }
+  //     .ant-layout-sider-trigger {
+  //       background: transparent;
+  //       margin-bottom: 80px;
+  //       filter: invert(1);
+  //     }
+  //     .sidebar-logo-img {
+  //       max-width: 100%;
+  //       max-height: 40px;
+  //       object-fit: contain;
+  //       transition: opacity 0.3s ease, transform 0.3s ease;
+  //       opacity: 1;
+  //     }
+  //   }
+  //   .headermain {
+  //     border-radius: 20px;
+  //     border: 1px solid #eaecf6;
+  //     background: #fff;
+  //     display: flex;
+  //     align-items: center;
+  //     justify-content: space-between;
+  //     .ant-flex {
+  //       margin-right: 20px;
+  //     }
+  //     .title {
+  //       display: flex;
+  //       color: #212330;
+  //       text-align: right;
+  //       font-family: Gilroy;
+  //       font-size: 22px;
+  //       font-style: normal;
+  //       font-weight: 700;
+  //       line-height: normal;
+  //     }
+  //   }
+  //   .content_main {
+  //     margin: 0px !important;
+  //     margin-top: 20px !important;
+  //   }
+  //   .contentWrapper {
+  //     background: transparent;
+  //   }
+  // }
+}
+
+.page-layout {
+  &.col {
+    .ant-layout-sider-trigger {
+      width: 80px !important;
+    }
+  }
+  &.exp {
+    .ant-layout-sider-trigger {
+      width: 220px !important;
+    }
+  }
+}
