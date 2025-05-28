@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./Navbar.scss";
 import { Link, useLocation } from "react-router-dom";
 import AccountMetrics from "../../Assets/Icons/Account-Matrix.svg";
@@ -8,9 +8,12 @@ import Journaling from "../../Assets/Icons/Journaling.svg";
 import TradingObjective from "../../Assets/Icons/Trading-Objective.svg";
 import TradingHistory from "../../Assets/Icons/Trading-History.svg";
 import PayoutRequest from "../../Assets/Icons/Payout-Request.svg";
-import Trademate from "../../Assets/Icons/Trademate.svg"
-import AccountTracker from "../../Assets/Icons/Account-Tracker.svg"
-
+import Trademate from "../../Assets/Icons/Trademate.svg";
+import AccountTracker from "../../Assets/Icons/Account-Tracker.svg";
+import lightThemeIcon from "../../Assets/Icons/LightModeIcon.svg";
+import darkThemeIcon from "../../Assets/Icons/DarkModeIcon.svg";
+import lightThemeSearchIcon from "../../Assets/Icons/LightModeSearchIcon.svg"
+import darkThemeSearchIcon from "../../Assets/Icons/DarkModeSearchIcon.svg"
 
 import { Card, Flex, Typography } from "antd";
 import { Avatar } from "antd";
@@ -50,31 +53,31 @@ const Navbar = ({ headerName }) => {
       icon: Journaling,
       activeIcon: Journaling,
     },
-     {
+    {
       to: "/trading-objective",
       label: "Trading Objective",
       icon: TradingObjective,
       activeIcon: TradingObjective,
     },
-     {
+    {
       to: "/trading-history",
       label: "Trading History",
       icon: TradingHistory,
       activeIcon: TradingHistory,
     },
-     {
+    {
       to: "/payout-request",
       label: "Payout Request",
       icon: PayoutRequest,
       activeIcon: PayoutRequest,
     },
-     {
+    {
       to: "/trademate",
       label: "Trademate",
       icon: Trademate,
       activeIcon: Trademate,
     },
-     {
+    {
       to: "/account-tracker",
       label: "Account Tracker",
       icon: AccountTracker,
@@ -82,27 +85,65 @@ const Navbar = ({ headerName }) => {
     },
   ];
 
+  const [darkMode, setDarkMode] = useState("dark-mode");
+  useEffect(() => {
+    document.body.classList.remove("dark-mode", "light-mode");
+    document.body.classList.add(darkMode);
+  }, [darkMode]);
+
   return (
     <>
       <Flex className="navbar-container">
         <Title level={1} className="navbar-headername">
-          {" "}
           {headerName}
         </Title>
+        <div className="rightCorner">
+          <Flex className="search-icon">
+            <img
+              src={darkMode === "light-mode" ? lightThemeSearchIcon : darkThemeSearchIcon}
+              alt="Toggle theme"
+              style={{ width: 24, height: 24 }}
+            />
+          </Flex>
+          <Flex className="modes" align="center">
+            <button
+              onClick={() =>
+                setDarkMode(
+                  darkMode === "light-mode" ? "dark-mode" : "light-mode"
+                )
+              }
+              className="theme-toggle-btn"
+              style={{
+                backgroundColor:
+                  darkMode === "light-mode" ? "#fdfbee" : "#120e04 ",
+              }}
+              aria-label="Toggle dark/light mode"
+            >
+              <img
+                src={darkMode === "light-mode" ? lightThemeIcon : darkThemeIcon}
+                alt="Toggle theme"
+                style={{ width: 24, height: 24 }}
+              />
+            </button>
+          </Flex>
 
-        <Flex className="user-account">
-          <Avatar size="large" src="https://i.pravatar.cc/300" />
-          <Text className="username">Esther Howard</Text>
-        </Flex>
+          <Flex className="user-account">
+            <Avatar size="large" src="https://i.pravatar.cc/300" />
+            <Text className="username">Esther Howard</Text>
+          </Flex>
 
-        {/* ----------------------------     hamburger----------------------------------------- */}
-        {/* <Card className="mobile-header-hamburger">
-          <button className="hamburger-btn" onClick={() => setIsOpen(!isOpen)}>
-            <span className="bar"></span>
-            <span className="bar"></span>
-            <span className="bar"></span>
-          </button>
-        </Card> */}
+          {/* ----------------------------     hamburger----------------------------------------- */}
+          <Card className="mobile-header-hamburger">
+            <button
+              className="hamburger-btn"
+              onClick={() => setIsOpen(!isOpen)}
+            >
+              <span className="bar"></span>
+              <span className="bar"></span>
+              <span className="bar"></span>
+            </button>
+          </Card>
+        </div>
       </Flex>
       {/* <InputField /> */}
       <div className={`mobile-sidebar ${isOpen ? "open" : ""}`}>
@@ -120,8 +161,8 @@ const Navbar = ({ headerName }) => {
                     : ""
                 }`}
               >
-                {/* <img src={item.icon} alt={item.label} /> */}
-                <img
+                <img src={item.icon} alt={item.label} />
+                {/* <img
                   src={
                     location.pathname === item.to ||
                     (item.to === "/revenue-overview" &&
@@ -130,7 +171,7 @@ const Navbar = ({ headerName }) => {
                       : item.defaultIcon
                   }
                   alt={item.label}
-                />
+                /> */}
                 <Text className="navbar-item-label">{item.label}</Text>
               </div>
             </Link>

@@ -13,9 +13,21 @@
     padding: 0px 30px;
     height: 80px;
   }
+  .rightCorner {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+  }
+  .modes {
+    p {
+      color: red !important;
+      cursor: pointer;
+    }
+  }
   .navbar-headername {
     color: var(--Text, #fff);
-    font-family: "TT Norms Pro";
+    font-family: "TT Norms Pro Regular";
     font-size: 24px;
     font-style: normal;
     font-weight: 700;
@@ -49,7 +61,13 @@
     display: flex;
     align-items: center;
     gap: 8px;
-
+    width: 55px !important;
+    height: 55px !important;
+    border: 0px;
+    background-color: #0e0a00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     @media (min-width: 768px) {
       gap: 16px;
     }
@@ -70,14 +88,22 @@
       background: none;
 
       .bar {
-        color: #01e1ff;
+        color: #b38a2b;
         height: 3px;
         width: 100%;
-        background-color: #01e1ff;
+        background-color: #b38a2b;
         border-radius: 2px;
         transition: all 0.3s ease;
       }
     }
+  }
+  .search-icon{
+    border-radius: 50%;
+    border: 1px solid #2f2820;
+    padding: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 
@@ -115,7 +141,7 @@
   .nav-sidebar {
     padding: 2rem 1.5rem;
     flex-direction: column;
-    gap: 10px !important;
+    gap: 25px !important;
     margin-top: 30px;
     overflow: auto;
     height: 90vh;
@@ -130,11 +156,11 @@
       &:hover {
         border-radius: 32px;
         background: rgba(255, 255, 255, 0.05);
-        color: #01e1ff;
+        color: #b38a2b;
         padding: 10px 15px;
 
         .navbar-item-label {
-          color: #01e1ff;
+          color: #b38a2b;
         }
       }
 
@@ -154,7 +180,7 @@
 
         &.active,
         &:hover {
-          color: #01e1ff;
+          color: #b38a2b;
         }
       }
     }
@@ -163,4 +189,40 @@
 
 .ant-typography {
   margin-bottom: 0px;
+}
+.theme-toggle-btn{
+  border-radius: 50% !important;
+  padding: 7px;
+  background-color: #120e04;
+  border: 1px solid #2f2820;
+  cursor: "pointer";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.light-mode {
+  .navbar-container {
+    background-color: #fff !important;
+    border-bottom: 1px solid var(--Stroke, #CFD0CB) !important;
+    .navbar-headername {
+      color: black;
+    }
+    .user-account {
+      .username {
+        color: black;
+      }
+    }
+  }
+  .mobile-header-hamburger{
+    background-color: #fff;
+  }
+  .theme-toggle-btn{
+    border: 1px solid #cfd0cb !important;
+  }
+  .search-icon{
+    border: 1px solid #cfd0cb !important;
+    background-color: #fdfbee;
+  }
 }

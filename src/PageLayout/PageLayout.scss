@@ -167,3 +167,17 @@
     }
   }
 }
+.light-mode {
+  .ant-layout-sider-trigger {
+    background-color: #CFD0CB !important;
+    .anticon {
+      svg {
+        filter: brightness(0.5) !important;
+      }
+    }
+  }
+  .page-layout__content{
+    background-color: white !important;
+
+  }
+}

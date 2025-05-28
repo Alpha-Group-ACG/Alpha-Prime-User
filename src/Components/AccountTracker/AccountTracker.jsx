@@ -4,7 +4,7 @@ import "./AccountTracker.scss"
 const AccountTracker = () => {
   return (
     <div>
-      
+      account traker
     </div>
   )
 }

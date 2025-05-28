@@ -69,14 +69,6 @@
     &.active {
       border-radius: 32px;
       background: rgba(255, 255, 255, 0.05);
-
-      .items-list2 {
-        color: #01e1ff;
-      }
-    }
-
-    &:hover .items-list2 {
-      color: #01e1ff;
     }
 
     .items-list2 {
@@ -117,4 +109,22 @@ a {
 .ant-layout-header {
   padding: 0px;
   height: 80px;
+}
+.light-mode {
+  .sidebar-item-list {
+    .active {
+      img {
+        filter: none !important;
+      }
+    }
+  }
+  .sidebar-item {
+    img {
+      filter: brightness(0.5) !important;
+    }
+  }
+  .sidebar-main-2 {
+    background-color: #fff !important;
+    border-right: 1px solid #cfd0cb;
+  }
 }
