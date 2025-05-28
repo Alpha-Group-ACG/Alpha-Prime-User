@@ -1,6 +1,8 @@
 import React from "react";
 import "./AccountMetrics.scss";
 import CustomTable from "../../ReusableComponents/CustomTable/CustomTable";
+import { Flex } from "antd";
+import NormalButton from "../../ReusableComponents/Button/NormalButton/NormalButton";
 
 const AccountMetrics = () => {
   const data = Array.from({ length: 50 }, (_, i) => ({
@@ -56,7 +58,7 @@ const AccountMetrics = () => {
   ];
 
   return (
-    <div className="account-metrics">
+    <Flex className="account-metrics">
       <CustomTable
         columns={columns}
         data={data}
@@ -67,7 +69,11 @@ const AccountMetrics = () => {
         rowId="key"
         triggerChange={() => {}}
       />
-    </div>
+
+      <NormalButton enableLoader={true} className="viewlogs-btn">
+        View Logs
+      </NormalButton>
+    </Flex>
   );
 };
 
