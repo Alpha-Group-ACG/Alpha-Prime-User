@@ -10,65 +10,65 @@ import Journaling from "../../Assets/Icons/Journaling.svg";
 import TradingObjective from "../../Assets/Icons/Trading-Objective.svg";
 import TradingHistory from "../../Assets/Icons/Trading-History.svg";
 import PayoutRequest from "../../Assets/Icons/Payout-Request.svg";
-import Trademate from "../../Assets/Icons/Trademate.svg"
-import AccountTracker from "../../Assets/Icons/Account-Tracker.svg"
-import logout from "../../Assets/Icons/LogoutIcon.svg"
+import Trademate from "../../Assets/Icons/Trademate.svg";
+import AccountTracker from "../../Assets/Icons/Account-Tracker.svg";
+import logout from "../../Assets/Icons/LogoutIcon.svg";
 
 const sidebarItems = [
- {
-      to: "/account-metrics",
-      label: "Account Metrics",
-      icon: AccountMetrics,
-      activeIcon: AccountMetrics,
-    },
-    {
-      to: "/account-analysis",
-      label: "Account Analysis",
-      icon: AccountAnalysis,
-      activeIcon: AccountAnalysis,
-    },
-    {
-      to: "/trading-view-chart",
-      label: "Trading View Chart",
-      icon: TradingViewChart,
-      activeIcon: TradingViewChart,
-    },
-    {
-      to: "/journaling",
-      label: "Journaling",
-      icon: Journaling,
-      activeIcon: Journaling,
-    },
-     {
-      to: "/trading-objective",
-      label: "Trading Objective",
-      icon: TradingObjective,
-      activeIcon: TradingObjective,
-    },
-     {
-      to: "/trading-history",
-      label: "Trading History",
-      icon: TradingHistory,
-      activeIcon: TradingHistory,
-    },
-     {
-      to: "/payout-request",
-      label: "Payout Request",
-      icon: PayoutRequest,
-      activeIcon: PayoutRequest,
-    },
-     {
-      to: "/trademate",
-      label: "Trademate",
-      icon: Trademate,
-      activeIcon: Trademate,
-    },
-     {
-      to: "/account-tracker",
-      label: "Account Tracker",
-      icon: AccountTracker,
-      activeIcon: AccountTracker,
-    },
+  {
+    to: "/account-metrics",
+    label: "Account Metrics",
+    icon: AccountMetrics,
+    activeIcon: AccountMetrics,
+  },
+  {
+    to: "/account-analysis",
+    label: "Account Analysis",
+    icon: AccountAnalysis,
+    activeIcon: AccountAnalysis,
+  },
+  {
+    to: "/trading-view-chart",
+    label: "Trading View Chart",
+    icon: TradingViewChart,
+    activeIcon: TradingViewChart,
+  },
+  {
+    to: "/journaling",
+    label: "Journaling",
+    icon: Journaling,
+    activeIcon: Journaling,
+  },
+  {
+    to: "/trading-objective",
+    label: "Trading Objective",
+    icon: TradingObjective,
+    activeIcon: TradingObjective,
+  },
+  {
+    to: "/trading-history",
+    label: "Trading History",
+    icon: TradingHistory,
+    activeIcon: TradingHistory,
+  },
+  {
+    to: "/payout-request",
+    label: "Payout Request",
+    icon: PayoutRequest,
+    activeIcon: PayoutRequest,
+  },
+  {
+    to: "/trademate",
+    label: "Trademate",
+    icon: Trademate,
+    activeIcon: Trademate,
+  },
+  {
+    to: "/account-tracker",
+    label: "Account Tracker",
+    icon: AccountTracker,
+    activeIcon: AccountTracker,
+  },
 ];
 
 function Sidebar({ isCollapsed }) {
@@ -77,7 +77,7 @@ function Sidebar({ isCollapsed }) {
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
   const isActive = (path) => {
-    if (location.pathname === "/" && path === "/revenue-overview") return true;
+    if (location.pathname === "/" && path === "/account-metrics") return true;
     return (
       location.pathname === path || location.pathname.startsWith(`${path}/`)
     );

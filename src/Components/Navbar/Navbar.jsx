@@ -12,8 +12,8 @@ import Trademate from "../../Assets/Icons/Trademate.svg";
 import AccountTracker from "../../Assets/Icons/Account-Tracker.svg";
 import lightThemeIcon from "../../Assets/Icons/LightModeIcon.svg";
 import darkThemeIcon from "../../Assets/Icons/DarkModeIcon.svg";
-import lightThemeSearchIcon from "../../Assets/Icons/LightModeSearchIcon.svg"
-import darkThemeSearchIcon from "../../Assets/Icons/DarkModeSearchIcon.svg"
+import lightThemeSearchIcon from "../../Assets/Icons/LightModeSearchIcon.svg";
+import darkThemeSearchIcon from "../../Assets/Icons/DarkModeSearchIcon.svg";
 
 import { Card, Flex, Typography } from "antd";
 import { Avatar } from "antd";
@@ -100,7 +100,11 @@ const Navbar = ({ headerName }) => {
         <div className="rightCorner">
           <Flex className="search-icon">
             <img
-              src={darkMode === "light-mode" ? lightThemeSearchIcon : darkThemeSearchIcon}
+              src={
+                darkMode === "light-mode"
+                  ? lightThemeSearchIcon
+                  : darkThemeSearchIcon
+              }
               alt="Toggle theme"
               style={{ width: 24, height: 24 }}
             />
@@ -156,7 +160,7 @@ const Navbar = ({ headerName }) => {
               <div
                 className={`sidebar-item ${
                   location.pathname === item.to ||
-                  (item.to === "/revenue-overview" && location.pathname === "/")
+                  (item.to === "/account-metrics" && location.pathname === "/")
                     ? "active"
                     : ""
                 }`}
