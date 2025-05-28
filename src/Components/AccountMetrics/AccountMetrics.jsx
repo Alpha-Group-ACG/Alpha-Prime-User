@@ -1,10 +1,74 @@
-import React from 'react'
-import "./AccountMetrics.scss"
+import React from "react";
+import "./AccountMetrics.scss";
+import CustomTable from "../../ReusableComponents/CustomTable/CustomTable";
 
 const AccountMetrics = () => {
-  return (
-    <div className='account-metrics'>AccountMetrics</div>
-  )
-}
+  const data = Array.from({ length: 50 }, (_, i) => ({
+    key: i + 1,
+    account_size: "100K",
+    start_balance: "$100000",
+    total_passed: "1121",
+    pass_rate: "78%",
+    total_failed: "312",
+    failed_rate: "56%",
+    ratio: "6.25%",
+    total: "$224525",
+    account_action: "1423",
+  }));
 
-export default AccountMetrics
+  const columns = [
+    {
+      title: "Account Size",
+      dataIndex: "account_size",
+      key: "account_size",
+      width: 224.666,
+    },
+    {
+      title: "Total Payouts Approved",
+      dataIndex: "start_balance",
+      key: "start_balance",
+      width: 224.666,
+    },
+    {
+      title: "Payout Request",
+      dataIndex: "total_passed",
+      key: "total_passed",
+      width: 224.666,
+    },
+    {
+      title: "New customers",
+      dataIndex: "pass_rate",
+      key: "pass_rate",
+      width: 224.666,
+    },
+    {
+      title: "Total Breached",
+      dataIndex: "total_failed",
+      key: "total_failed",
+      width: 224.666,
+    },
+    {
+      title: "Total Passed",
+      dataIndex: "failed_rate",
+      key: "failed_rate",
+      width: 224.666,
+    },
+  ];
+
+  return (
+    <div className="account-metrics">
+      <CustomTable
+        columns={columns}
+        data={data}
+        totalItems={data.length}
+        pageSize={10}
+        setPageSize={() => {}}
+        CurrentPageNo={1}
+        rowId="key"
+        triggerChange={() => {}}
+      />
+    </div>
+  );
+};
+
+export default AccountMetrics;

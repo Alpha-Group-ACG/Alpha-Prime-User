@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { ConfigProvider, Table, Flex, Pagination, Select } from "antd";
 import "./CustomTable.scss";
-import prev from "../../assets/icons/previous-arrow.svg";
-import next from "../../assets/icons/next arrow.svg";
-import { ReactComponent as Down } from "../../assets/icons/Expand-downerrow.svg";
-import { ReactComponent as Up } from "../../assets/icons/Expand-Uperrow.svg";
+import prev from "../../Assets/Icons/previous-arrow.svg";
+import next from "../../Assets/Icons/next arrow.svg";
+import { ReactComponent as Down } from "../../Assets/Icons/Expand-downerrow.svg";
+import { ReactComponent as Up } from "../../Assets/Icons/Expand-Uperrow.svg";
 
 const CustomTable = ({
   serverSide = false,
