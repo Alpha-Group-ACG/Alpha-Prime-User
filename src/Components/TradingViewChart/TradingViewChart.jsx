@@ -1,4 +1,5 @@
 import React from 'react'
+import "./TradingViewChart.scss"
 
 const TradingViewChart = () => {
   return (

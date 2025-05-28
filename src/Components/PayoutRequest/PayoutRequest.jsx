@@ -1,4 +1,5 @@
 import React from 'react'
+import "./PayoutRequest.scss"
 
 const PayoutRequest = () => {
   return (

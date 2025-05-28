@@ -1,4 +1,5 @@
 import React from 'react'
+import "./Trademate.scss"
 
 const Trademate = () => {
   return (

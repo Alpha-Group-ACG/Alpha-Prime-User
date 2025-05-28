@@ -1,8 +1,9 @@
 import React from 'react'
+import "./AccountMetrics.scss"
 
 const AccountMetrics = () => {
   return (
-    <div>AccountMetrics</div>
+    <div className='account-metrics'>AccountMetrics</div>
   )
 }
 

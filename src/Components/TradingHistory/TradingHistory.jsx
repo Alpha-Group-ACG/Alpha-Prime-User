@@ -1,4 +1,5 @@
 import React from 'react'
+import "./TradingHistory.scss"
 
 const TradingHistory = () => {
   return (
