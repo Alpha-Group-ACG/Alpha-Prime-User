@@ -52,3 +52,13 @@
   align-items: center;
   justify-content: center;
 }
+
+.light-mode {
+  .ant-breadcrumb a {
+    color: var(--Text, #1b1b1b) !important;
+  }
+
+  .code-page {
+    color: var(--Paragraph-text, #5c5a55) !important;
+  }
+}

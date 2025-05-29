@@ -72,6 +72,7 @@ const NormalButton = ({
           loading={enableLoader ? loadings[loadingIndex] : false}
           {...restProps}
           style={{ width: width }}
+          className="normal-btn-container"
         >
           {isLoading ? (
             <Spinner />
