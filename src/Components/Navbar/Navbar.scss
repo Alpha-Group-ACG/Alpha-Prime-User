@@ -232,4 +232,14 @@
     border: 1px solid #cfd0cb !important;
     background-color: #fdfbee;
   }
+  .mobile-sidebar{
+    background-color: #fff !important;
+    .navbar-item-label{
+      color: #1B1B1B !important;
+    }
+    .sidebar-item{
+      .active{
+        background: #6E4E02 !important;
+      }
+  }}
 }

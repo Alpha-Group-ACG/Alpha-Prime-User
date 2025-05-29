@@ -137,11 +137,18 @@
   }
   .ant-segmented-item-selected {
     background-color: #6e4e02 !important;
+    
   }
-  .ant-segmented-item:hover {
-    color: black !important;
-    background-color: none !important;
-  }
+  .ant-segmented-item-selected :hover{
+      color: #fff !important;
+    }
+  .ant-segmented-item{
+    :hover {
+    color: #1B1B1B !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }}
+
   .Mob-selector {
     .ant-select-selector {
       border: 1px solid var(--Brand, #6E4E02) !important;

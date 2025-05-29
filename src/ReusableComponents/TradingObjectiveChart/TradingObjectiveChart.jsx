@@ -234,7 +234,7 @@ const TradingObjectiveChart = () => {
         options={selectedSegment === "Profit" ? balanceOptions : profitOptions}
         series={selectedSegment === "Profit" ? balanceSeries : profitSeries}
         type={selectedSegment === "Profit" ? "area" : "bar"}
-        height={350}
+        height={260}
       />
     </div>
   );
