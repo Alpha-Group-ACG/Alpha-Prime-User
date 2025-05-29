@@ -1,0 +1,28 @@
+.border-button {
+  .ant-btn {
+    display: flex;
+    // height: px !important;
+    width: fit-content !important;
+    padding: 15px 25px !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  .button-border {
+    border: 1px solid var(--Brand-Gradient, #b38a2b) !important;
+    color: var(--White, #fff);
+    font-family: "TT Norms Pro Regular";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 119%; /* 21.42px */
+    display: flex;
+    align-items: center !important;
+    box-shadow: none;
+
+    &:hover {
+      color: white !important;
+      border: 1px solid var(--Brand-Gradient, #b38a2b) !important;
+    }
+  }
+}

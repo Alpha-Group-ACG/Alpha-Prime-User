@@ -127,4 +127,14 @@ a {
     background-color: #fff !important;
     border-right: 1px solid #cfd0cb;
   }
+  .items-list{
+    color: #000 !important;
+  }
+  .sidebar-item{
+    &.active{
+      .items-list{
+        color: #fff !important;
+      }
+    }
+  }
 }

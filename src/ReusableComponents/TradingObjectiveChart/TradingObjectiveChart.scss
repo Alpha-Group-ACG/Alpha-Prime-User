@@ -1,0 +1,79 @@
+.trading-objective-chart {
+  padding: 20px;
+  border-radius: 10px;
+  background: transparent;
+  .legend-and-segmented {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .heading {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: flex-start;
+    .head-line {
+      color: var(--Text, #fff);
+      font-family: "FK Grotesk Neue Trial";
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 119%; /* 19.04px */
+    }
+  }
+
+  .custom-legend {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    // margin-top: 10px;
+    .line {
+      height: 30px; /* Adjust height as needed */
+      width: 1px; /* Adjust width for visibility */
+      background-color: #2f2820;
+      display: inline-block; /* Ensure it behaves like a visible box */
+      // margin-right: 8px;         /* Optional spacing */
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+
+      .legend-color {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .balance {
+        background-color: #6c5ce7;
+      }
+
+      .equity {
+        background-color: #e17055;
+      }
+
+      .legend-label {
+        font-size: 14px;
+        color: #ccc;
+      }
+    }
+  }
+
+  // Optional: Light mode override
+  body.light-mode & {
+    .custom-legend .legend-label {
+      color: #1b1b1b;
+    }
+  }
+}
+.light-mode {
+  .line {
+    background-color: #cfd0cb !important;
+  }
+}

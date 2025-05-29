@@ -1,3 +1,4 @@
+@import url(https://db.onlinewebfonts.com/c/49bf5d043a27b890a040cf393277e2b2?family=TT+Norms+Pro+Regular);
 /* @import url(https://db.onlinewebfonts.com/c/49bf5d043a27b890a040cf393277e2b2?family=TT+Norms+Pro+Regular); */
 
 /* @font-face {
@@ -19,7 +20,10 @@
 html {
   scroll-behavior: smooth;
   background-color: #0e0a00 !important;
+  
 }
+
+
 * {
   box-sizing: border-box;
 
@@ -90,4 +94,12 @@ button {
 
 .green-txt {
   color: var(--Green, #39912f) !important;
+}
+.apexcharts-text,
+.apexcharts-legend-text {
+  fill: #ccc !important;
+}
+body.light-mode .apexcharts-text,
+body.light-mode .apexcharts-legend-text {
+  fill: #1B1B1B !important;
 }
