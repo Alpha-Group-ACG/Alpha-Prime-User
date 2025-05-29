@@ -1,21 +1,24 @@
-.ant-btn {
-  color: #fff;
-  font-family: "TT Norms Pro Regular";
-  font-size: 16px;
-  width: 124px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: 119%; /* 19.04px */
-
+.normal-btn-container {
+  .ant-btn {
+    color: #fff;
+    font-family: "TT Norms Pro";
+    font-size: 16px;
+    width: 124px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 119%; /* 19.04px */
+  }
   .button-content {
-    display: flex;
+    display: flex !important;
     gap: 10px !important;
     align-items: center !important  ;
   }
 }
 
 .light-mode {
-  .ant-btn {
-    background: var(--Brand, #6e4e02) !important;
+  .normal-btn-container {
+    .ant-btn {
+      background: var(--Brand, #6e4e02) !important;
+    }
   }
 }

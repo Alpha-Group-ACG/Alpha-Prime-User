@@ -8,6 +8,7 @@ import CurveGraphExample from "../../ReusableComponents/Graph/CurveGraph/CurveGr
 import CandleGraph from "../../ReusableComponents/Graph/CandleGraph/CandleGraph";
 import { Link } from "react-router-dom";
 import CustomBreadcrumb from "../../ReusableComponents/CustomBreadcrumb/CustomBreadcrumb";
+import WhiteBorderButton from "../../ReusableComponents/Button/WhiteBorderButton/WhiteBorderButton";
 
 const AccountMetrics = () => {
   const data = Array.from({ length: 50 }, (_, i) => ({
@@ -92,6 +93,15 @@ const AccountMetrics = () => {
       <NormalButton text="Share" prefixIcon={<ShareAltOutlined />} width={140}>
         View Logs
       </NormalButton>
+
+      <WhiteBorderButton
+        text="Share"
+        prefixIcon={<ShareAltOutlined />}
+        width={140}
+        height={30}
+      >
+        View Logs
+      </WhiteBorderButton>
 
       <CandleGraph
         data={dummyData}
