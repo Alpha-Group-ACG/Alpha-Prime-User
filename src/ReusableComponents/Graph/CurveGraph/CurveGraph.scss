@@ -1,0 +1,14 @@
+/* CurveGraph.scss */
+.curve-graph-container {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 16px;
+
+  body.light-mode & {
+    border-color: #e0e0e0 !important; // light border
+  }
+
+  body.dark-mode & {
+    border-color: #444 !important; // dark border or no border if you prefer
+  }
+}

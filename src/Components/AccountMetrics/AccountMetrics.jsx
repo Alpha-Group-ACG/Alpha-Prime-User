@@ -4,6 +4,8 @@ import CustomTable from "../../ReusableComponents/CustomTable/CustomTable";
 import { Flex } from "antd";
 import NormalButton from "../../ReusableComponents/Button/NormalButton/NormalButton";
 import { ShareAltOutlined } from "@ant-design/icons";
+import CurveGraphExample from "../../ReusableComponents/Graph/CurveGraph/CurveGraphExample";
+import CandleGraph from "../../ReusableComponents/Graph/CandleGraph/CandleGraph";
 
 const AccountMetrics = () => {
   const data = Array.from({ length: 50 }, (_, i) => ({
@@ -58,6 +60,11 @@ const AccountMetrics = () => {
     },
   ];
 
+  const dummyData = {
+    time: ["Mon", "Tue", "Wed", "Thur", "Fri"],
+    data: [1500, -6200, 1800, -900, 5300],
+  };
+
   return (
     <Flex className="account-metrics">
       <CustomTable
@@ -76,6 +83,14 @@ const AccountMetrics = () => {
       </NormalButton>
 
       <NormalButton text="Share" enableLoader={true} />
+
+      <CurveGraphExample />
+      <CandleGraph
+        data={dummyData}
+        graphType="Monthly Performance"
+        dataSymbol="amount" // or "percentage" or any other custom string
+        // title="Monthly Stats"
+      />
     </Flex>
   );
 };

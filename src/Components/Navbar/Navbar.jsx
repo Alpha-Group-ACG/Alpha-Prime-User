@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import "./Navbar.scss";
 import { Link, useLocation } from "react-router-dom";
+
 import AccountMetrics from "../../Assets/Icons/Account-Matrix.svg";
 import AccountAnalysis from "../../Assets/Icons/Account-Analysis.svg";
 import TradingViewChart from "../../Assets/Icons/Trading-View-Chart.svg";
@@ -10,23 +11,21 @@ import TradingHistory from "../../Assets/Icons/Trading-History.svg";
 import PayoutRequest from "../../Assets/Icons/Payout-Request.svg";
 import Trademate from "../../Assets/Icons/Trademate.svg";
 import AccountTracker from "../../Assets/Icons/Account-Tracker.svg";
+
 import lightThemeIcon from "../../Assets/Icons/LightModeIcon.svg";
 import darkThemeIcon from "../../Assets/Icons/DarkModeIcon.svg";
 import lightThemeSearchIcon from "../../Assets/Icons/LightModeSearchIcon.svg";
 import darkThemeSearchIcon from "../../Assets/Icons/DarkModeSearchIcon.svg";
 
-import { Card, Flex, Typography } from "antd";
-import { Avatar } from "antd";
+import { Card, Flex, Typography, Avatar } from "antd";
+import { useTheme } from "../../Context/ThemeContext"; // ✅ Import useTheme
 
 const { Text, Title } = Typography;
-// import InputField from "../../ReusableComponents/InputField/InputFiled";
 
 const Navbar = ({ headerName }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation(); // 👈 To get current route
-
-  const closeSidebar = () => setIsOpen(false);
-  //   const { currentUser } = useSelector((state) => state.auth);
+  const location = useLocation();
+  const { darkMode, toggleTheme } = useTheme(); // ✅ Use global theme
 
   const navItems = [
     {
@@ -85,11 +84,7 @@ const Navbar = ({ headerName }) => {
     },
   ];
 
-  const [darkMode, setDarkMode] = useState("dark-mode");
-  useEffect(() => {
-    document.body.classList.remove("dark-mode", "light-mode");
-    document.body.classList.add(darkMode);
-  }, [darkMode]);
+  const closeSidebar = () => setIsOpen(false);
 
   return (
     <>
@@ -105,21 +100,18 @@ const Navbar = ({ headerName }) => {
                   ? lightThemeSearchIcon
                   : darkThemeSearchIcon
               }
-              alt="Toggle theme"
+              alt="Search"
               style={{ width: 24, height: 24 }}
             />
           </Flex>
+
           <Flex className="modes" align="center">
             <button
-              onClick={() =>
-                setDarkMode(
-                  darkMode === "light-mode" ? "dark-mode" : "light-mode"
-                )
-              }
+              onClick={toggleTheme}
               className="theme-toggle-btn"
               style={{
                 backgroundColor:
-                  darkMode === "light-mode" ? "#fdfbee" : "#120e04 ",
+                  darkMode === "light-mode" ? "#fdfbee" : "#120e04",
               }}
               aria-label="Toggle dark/light mode"
             >
@@ -136,7 +128,7 @@ const Navbar = ({ headerName }) => {
             <Text className="username">Esther Howard</Text>
           </Flex>
 
-          {/* ----------------------------     hamburger----------------------------------------- */}
+          {/* Mobile hamburger menu */}
           <Card className="mobile-header-hamburger">
             <button
               className="hamburger-btn"
@@ -149,7 +141,8 @@ const Navbar = ({ headerName }) => {
           </Card>
         </div>
       </Flex>
-      {/* <InputField /> */}
+
+      {/* Mobile sidebar */}
       <div className={`mobile-sidebar ${isOpen ? "open" : ""}`}>
         <button className="close-btn" onClick={closeSidebar}>
           &times;
@@ -166,16 +159,6 @@ const Navbar = ({ headerName }) => {
                 }`}
               >
                 <img src={item.icon} alt={item.label} />
-                {/* <img
-                  src={
-                    location.pathname === item.to ||
-                    (item.to === "/revenue-overview" &&
-                      location.pathname === "/")
-                      ? item.activeIcon
-                      : item.defaultIcon
-                  }
-                  alt={item.label}
-                /> */}
                 <Text className="navbar-item-label">{item.label}</Text>
               </div>
             </Link>
