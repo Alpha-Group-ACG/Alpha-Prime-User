@@ -6,6 +6,8 @@ import NormalButton from "../../ReusableComponents/Button/NormalButton/NormalBut
 import { ShareAltOutlined } from "@ant-design/icons";
 import CurveGraphExample from "../../ReusableComponents/Graph/CurveGraph/CurveGraphExample";
 import CandleGraph from "../../ReusableComponents/Graph/CandleGraph/CandleGraph";
+import { Link } from "react-router-dom";
+import CustomBreadcrumb from "../../ReusableComponents/CustomBreadcrumb/CustomBreadcrumb";
 
 const AccountMetrics = () => {
   const data = Array.from({ length: 50 }, (_, i) => ({
@@ -60,6 +62,15 @@ const AccountMetrics = () => {
     },
   ];
 
+  const items = [
+    {
+      title: <Link to="/advance-stats">Daily Stats</Link>,
+    },
+    {
+      title: <span className="code-page">Export History</span>,
+    },
+  ];
+
   const dummyData = {
     time: ["Mon", "Tue", "Wed", "Thur", "Fri"],
     data: [1500, -6200, 1800, -900, 5300],
@@ -82,15 +93,18 @@ const AccountMetrics = () => {
         View Logs
       </NormalButton>
 
-      <NormalButton text="Share" enableLoader={true} />
-
-      <CurveGraphExample />
       <CandleGraph
         data={dummyData}
         graphType="Monthly Performance"
         dataSymbol="amount" // or "percentage" or any other custom string
         // title="Monthly Stats"
       />
+
+      <NormalButton text="Share" enableLoader={true} />
+
+      <CurveGraphExample />
+
+      <CustomBreadcrumb items={items} />
     </Flex>
   );
 };

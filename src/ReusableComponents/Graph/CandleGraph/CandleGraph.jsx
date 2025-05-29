@@ -1,20 +1,17 @@
 import ReactApexCharts from "react-apexcharts";
 import { Empty } from "antd";
-import { FormatUSD } from "../../../utils/helpers/string";
+import { useTheme } from "../../../Context/ThemeContext"; // Remove if you don't have this context
 
 function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
+  const { darkMode } = useTheme();
+  const isDark = darkMode === "dark-mode";
+
   const defaultData = { data: [], time: [] };
   const chartData = data && data.data && data.time ? data : defaultData;
 
   const seriesData = Array.isArray(chartData.data) ? chartData.data : [];
 
   const options = {
-    series: [
-      {
-        name: graphType,
-        data: seriesData,
-      },
-    ],
     chart: {
       type: "bar",
       height: 350,
@@ -26,38 +23,48 @@ function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
         speed: 800,
       },
     },
+    series: [
+      {
+        name: graphType,
+        data: seriesData,
+      },
+    ],
     tooltip: {
       enabled: true,
       style: {
         fontSize: "13px",
         fontFamily: "Nunito Sans",
       },
-      //   theme: "dark", // Required to override with dark background
       custom: function ({ series, seriesIndex, dataPointIndex, w }) {
         const value = series[seriesIndex][dataPointIndex];
         const label = w.globals.labels[dataPointIndex];
 
         return `
-            <div style="
-              padding: 8px 12px;
-              border-radius: 4px;
-              background: var(--Brand, #B38A2B);
-              color: white;
-              font-family: Nunito Sans;
-              font-size: 13px;
-            ">
-              <div><strong>${label}</strong></div>
-              <div>Value: ${value}</div>
-            </div>
-          `;
+          <div style="
+            padding: 8px 12px;
+            border-radius: 4px;
+            background: var(--Brand, #B38A2B);
+            color: white;
+            font-family: Nunito Sans;
+            font-size: 13px;
+          ">
+            <div><strong>${label}</strong></div>
+            <div>Value: ${value}</div>
+          </div>
+        `;
       },
     },
     grid: {
       show: true,
-      borderColor: "#cfd0cb",
+      borderColor: isDark ? "#262626" : "#B2B2B2",
       xaxis: { lines: { show: false } },
-      yaxis: { lines: { show: true } },
+      yaxis: {
+        lines: {
+          show: true, // ✅ Keep all horizontal lines
+        },
+      },
     },
+
     plotOptions: {
       bar: {
         columnWidth: "30%",
@@ -99,45 +106,31 @@ function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
           const value = y.toFixed(0);
           if (dataSymbol === "percentage") return value + "%";
           if (dataSymbol === "count") return value + " Count";
-          return value; // 👈 No $ for "amount"
+          return value; // No $ for "amount"
         },
-
         style: {
-          colors: "#9E9A90",
+          colors: isDark ? "#9E9A90" : "#5C5A55",
           fontFamily: "Nunito Sans",
           fontSize: "14px",
           fontWeight: 400,
         },
       },
-      //   title: {
-      //     // text: "Amount ($)",
-      //     style: {
-      //       color: "#b0b0b0",
-      //       fontFamily: "Manrope, sans-serif",
-      //       fontSize: "14px",
-      //       fontWeight: 400,
-      //     },
-      //   },
     },
     xaxis: {
       axisBorder: {
-        show: true, // Must be true to show the line
-        color: "var(--Stroke, #2F2820)", // <-- ✅ Your desired color
-        height: 1, // <-- ✅ Thickness of the line
-        width: "100%",
-        offsetX: 0,
-        offsetY: 0,
+        show: true,
+        color: isDark ? "#262626" : "#B2B2B2",
+        height: 1,
       },
-      categories: Array.isArray(chartData.time) ? chartData.time : [],
       axisTicks: {
-        show: false, // ❌ Removes the small vertical ticks
+        show: false,
       },
       type: "category",
       categories: Array.isArray(chartData.time) ? chartData.time : [],
       labels: {
         rotate: -45,
         style: {
-          colors: "#9E9A90",
+          colors: isDark ? "#9E9A90" : "#5C5A55",
           fontFamily: "Nunito Sans",
           fontSize: "14px",
           fontWeight: 400,
@@ -146,7 +139,7 @@ function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
       title: {
         text: title,
         style: {
-          color: "#9E9A90",
+          color: isDark ? "#9E9A90" : "#5C5A55",
           fontFamily: "Manrope, sans-serif",
           fontSize: "14px",
           fontWeight: 400,
@@ -157,12 +150,8 @@ function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
       yaxis: [
         {
           y: 0,
-          borderColor: "",
-          borderWidth: 0.6,
-          label: {
-            borderColor: "#0e0a00",
-            style: { color: "#9E9A90", background: "transparent     " },
-          },
+          borderWidth: 0,
+          label: { show: false },
         },
       ],
     },
@@ -176,11 +165,12 @@ function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
     >
       {seriesData.length > 0 ? (
         <ReactApexCharts
+          key={darkMode}
           options={options}
           series={options.series}
           type="bar"
           height="100%"
-          width="100%" // ✅ Add this line
+          width="100%"
         />
       ) : (
         <div
@@ -192,12 +182,14 @@ function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
             alignItems: "center",
             justifyContent: "center",
             fontSize: "18px",
-            color: "#fff",
+            color: isDark ? "#fff" : "#000",
           }}
         >
           <Empty
             description={
-              <span style={{ color: "#fff" }}>No Data Available</span>
+              <span style={{ color: isDark ? "#fff" : "#000" }}>
+                No Data Available
+              </span>
             }
           />
         </div>

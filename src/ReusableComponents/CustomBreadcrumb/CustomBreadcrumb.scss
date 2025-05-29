@@ -1,0 +1,54 @@
+.code-page {
+  color: var(--Paragraph-text, #9e9a90);
+  font-family: "TT Norms Pro Regular";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.ant-breadcrumb-link {
+  color: var(--Text-white, #fff);
+  font-family: Manrope;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: normal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ant-breadcrumb-separator {
+  margin-inline: 0px !important;
+}
+
+.ant-breadcrumb ol {
+  gap: 10px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sep-image {
+  width: 6px;
+  height: 12px;
+}
+
+.ant-breadcrumb a {
+  color: var(--Text, #fff);
+  font-family: "TT Norms Pro Regular";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ant-breadcrumb-separator img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
