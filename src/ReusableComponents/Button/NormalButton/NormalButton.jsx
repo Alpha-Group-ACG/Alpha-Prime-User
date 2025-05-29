@@ -9,9 +9,11 @@ const NormalButton = ({
   className = "",
   type = "default",
   onClick,
+  width = "100px",
   enableLoader = false,
   loadingIndex = 0,
   isLoading = false,
+  prefixIcon = null, // ✅ Optional left icon
   ...restProps
 }) => {
   const [loadings, setLoadings] = useState([]);
@@ -30,8 +32,7 @@ const NormalButton = ({
         return newLoadings;
       });
 
-      // Callback triggered after simulated loading
-      if (onClick) onClick();
+      if (onClick) onClick(); // Callback after simulated loading
     }, 1000);
   };
 
@@ -58,8 +59,8 @@ const NormalButton = ({
               defaultBorderColor: "none",
               dangerShadow: "none",
               controlHeight: 44,
-              colorBgContainerDisabled: "#B38A2B", // Keeps the same background when disabled
-              colorTextDisabled: "#fff", // Keeps the same text color when disabled
+              colorBgContainerDisabled: "#B38A2B",
+              colorTextDisabled: "#fff",
               borderColorDisabled: "#B38A2B",
             },
           },
@@ -70,8 +71,16 @@ const NormalButton = ({
           onClick={handleClick}
           loading={enableLoader ? loadings[loadingIndex] : false}
           {...restProps}
+          style={{ width: width }}
         >
-          {isLoading ? <Spinner /> : children || text}
+          {isLoading ? (
+            <Spinner />
+          ) : (
+            <span className="button-content">
+              {prefixIcon && <span className="prefix-icon">{prefixIcon}</span>}
+              {children || text}
+            </span>
+          )}
         </Button>
       </ConfigProvider>
     </Flex>

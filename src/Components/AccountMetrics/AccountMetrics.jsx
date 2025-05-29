@@ -3,6 +3,7 @@ import "./AccountMetrics.scss";
 import CustomTable from "../../ReusableComponents/CustomTable/CustomTable";
 import { Flex } from "antd";
 import NormalButton from "../../ReusableComponents/Button/NormalButton/NormalButton";
+import { ShareAltOutlined } from "@ant-design/icons";
 
 const AccountMetrics = () => {
   const data = Array.from({ length: 50 }, (_, i) => ({
@@ -70,9 +71,11 @@ const AccountMetrics = () => {
         triggerChange={() => {}}
       />
 
-      <NormalButton enableLoader={true} className="viewlogs-btn">
+      <NormalButton text="Share" prefixIcon={<ShareAltOutlined />} width={140}>
         View Logs
       </NormalButton>
+
+      <NormalButton text="Share" enableLoader={true} />
     </Flex>
   );
 };

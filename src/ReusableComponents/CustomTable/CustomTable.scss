@@ -108,7 +108,7 @@
   }
 
   .ant-table-tbody > tr:hover > td {
-    background-color: black !important;
+    background-color: transparent !important;
   }
 
   .ant-table {
@@ -451,6 +451,7 @@
 .light-mode {
   .ant-table-tbody > tr > td {
     color: #1b1b1b !important;
+    border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;
   }
 
   .ant-table-thead > tr > th {
