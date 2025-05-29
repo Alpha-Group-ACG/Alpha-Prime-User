@@ -1,6 +1,28 @@
 .allTablesContainer {
   width: 100%;
 
+  .ant-select-dropdown {
+    background-color: #0d0f0e !important;
+    color: white !important;
+    border: 1px solid #333 !important;
+    // display: flex;
+    // justify-content: center;
+
+    .ant-select-item {
+      color: white !important;
+
+      &:hover {
+        width: 100%;
+        background-color: #1a1a1a !important;
+      }
+    }
+
+    .ant-select-item-option-selected {
+      background-color: #222 !important;
+      color: #1782df !important;
+    }
+  }
+
   .custom-page-size-select {
     display: flex;
     width: 140px;
@@ -8,12 +30,12 @@
     justify-content: space-between;
     align-items: center;
     border-radius: 8px;
-    background: #0d0f0e;
+    background: transparent !important;
   }
   .custom-page-size-select {
     border: 1px solid #2f2820 !important;
     // border-radius: 6px !important;
-    background: #0d0f0e !important;
+    background: transparent !important;
     height: 34px !important;
     @media screen and (max-width: 748px) {
       margin-bottom: 20px;
@@ -80,7 +102,7 @@
   }
 
   .ant-table-tbody > tr > td {
-    background-color: #0e0a00 !important;
+    background-color: transparent !important;
     color: #fff;
     border-radius: none !important;
   }
@@ -266,28 +288,7 @@
 
   .ant-table-thead > tr > th {
     border-bottom: none !important;
-  }
-
-  .ant-select-dropdown {
-    background-color: #0d0f0e !important;
-    color: white !important;
-    border: 1px solid #333 !important;
-    // display: flex;
-    // justify-content: center;
-
-    .ant-select-item {
-      color: white !important;
-
-      &:hover {
-        width: 100%;
-        background-color: #1a1a1a !important;
-      }
-    }
-
-    .ant-select-item-option-selected {
-      background-color: #222 !important;
-      color: #1782df !important;
-    }
+    background-color: transparent !important;
   }
 
   .ant-table-thead {
@@ -330,7 +331,7 @@
 }
 
 .allTablesContainer .ant-table .ant-table-tbody > tr:hover > td {
-  background-color: #0e0a00 !important;
+  background-color: transparent !important;
 }
 
 .ant-table-wrapper .ant-table-tbody > tr > td {
@@ -439,9 +440,109 @@
 }
 
 .ant-select-selection-item {
+  background-color: #0e0a00 !important;
   color: white !important;
 }
 
 .blacklisted-row td {
   background: rgba(203, 47, 46, 0.05) !important;
+}
+
+.light-mode {
+  .ant-table-tbody > tr > td {
+    color: #1b1b1b !important;
+  }
+
+  .ant-table-thead > tr > th {
+    color: #1b1b1b !important;
+  }
+
+  .custom-pagination-wrapper {
+    color: var(--Text, #1b1b1b) !important;
+    font-family: "TT Norms Pro";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500 !important;
+    line-height: normal;
+  }
+
+  .ant-pagination {
+    color: var(--Text, #1b1b1b) !important;
+  }
+
+  .ant-table {
+    scrollbar-color: #6e4e02 #d7d4bd !important;
+  }
+
+  .ant-select-selection-item {
+    background-color: white !important;
+    color: var(--Text, #1b1b1b) !important;
+    border: none !important;
+    outline: none !important;
+  }
+
+  .ant-pagination .ant-pagination-item {
+    color: var(--Text, #1b1b1b) !important;
+  }
+
+  .ant-pagination .ant-pagination-item-active a {
+    background: var(--Brand, #6e4e02) !important;
+    border-radius: 5px !important;
+  }
+}
+
+.light-mode .ant-select-dropdown {
+  padding: 10px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--Stroke, #cfd0cb) !important;
+  background: var(--Header-Bg, #fdfbee) !important;
+  box-shadow: 1px 4px 8.8px 0px rgba(17, 12, 0, 0.29) !important;
+
+  .ant-select-item {
+    color: var(--Text, #1b1b1b) !important;
+    margin-top: 5px !important;
+
+    &:hover {
+      color: #6e4e02 !important;
+    }
+  }
+
+  .ant-select-item-option-selected {
+    border-radius: 5px !important;
+    background: var(--Brand, #6e4e02) !important;
+    color: white !important;
+
+    &:hover {
+      background: var(--Brand, #6e4e02) !important;
+      color: white !important;
+    }
+  }
+}
+
+.dark-mode .ant-select-dropdown {
+  border-radius: 10px !important;
+  border: 1px solid var(--Stroke, #2f2820) !important;
+  background: var(--Header-Bg, #120e04) !important;
+  box-shadow: 1px 4px 8.8px 0px rgba(17, 12, 0, 0.29) !important;
+
+  .ant-select-item {
+    color: white !important;
+    margin-top: 5px !important;
+
+    &:hover {
+      width: 100%;
+      background-color: #1a1a1a !important;
+    }
+  }
+
+  .ant-select-item-option-selected {
+    border-radius: 5px !important;
+    background: var(--Brand, #b38a2b) !important;
+    color: white !important;
+
+    &:hover {
+      background: var(--Brand, #b38a2b) !important;
+      color: white !important;
+    }
+  }
 }
