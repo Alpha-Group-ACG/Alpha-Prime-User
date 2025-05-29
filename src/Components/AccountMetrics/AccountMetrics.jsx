@@ -82,15 +82,16 @@ const AccountMetrics = () => {
         View Logs
       </NormalButton>
 
-      <NormalButton text="Share" enableLoader={true} />
-
-      <CurveGraphExample />
       <CandleGraph
         data={dummyData}
         graphType="Monthly Performance"
         dataSymbol="amount" // or "percentage" or any other custom string
         // title="Monthly Stats"
       />
+
+      <NormalButton text="Share" enableLoader={true} />
+
+      <CurveGraphExample />
     </Flex>
   );
 };

@@ -65,8 +65,8 @@ const CurveGraph = ({ series, categories, graphType, barType = "area" }) => {
     colors: ["#B38A2B"],
     grid: {
       show: true,
-      borderColor: isDark ? "red" : "#E0E0E0",
-      padding: { top: 10, bottom: 10, left: 10, right: 10 },
+      borderColor: isDark ? "#262626" : "#B2B2B2",
+      padding: { top: 10, bottom: 10, left: 30, right: 10 },
     },
     xaxis: {
       categories: categories || [],
@@ -77,7 +77,7 @@ const CurveGraph = ({ series, categories, graphType, barType = "area" }) => {
       axisTicks: { show: false },
       labels: {
         style: {
-          colors: isDark ? "#8F8F8F" : "#4a4a4a",
+          colors: isDark ? "#9E9A90" : "#5C5A55",
           fontFamily: "TT Norms Pro Regular",
           fontSize: "14px",
           fontWeight: 500,
@@ -91,7 +91,7 @@ const CurveGraph = ({ series, categories, graphType, barType = "area" }) => {
         formatter: (val) =>
           series[0]?.name === "Balance" ? Math.round(val) : val,
         style: {
-          colors: isDark ? "#8F8F8F" : "#4a4a4a",
+          colors: isDark ? "#9E9A90" : "#5C5A55",
           fontFamily: "TT Norms Pro Regular",
           fontSize: "14px",
           fontWeight: 500,
