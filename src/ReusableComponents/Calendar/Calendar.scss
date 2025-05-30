@@ -1,66 +1,291 @@
-.calendar-container {
-  max-width: 400px;
+// NewCalender.scss
+
+// Variables for theming
+$primary-color: #3b82f6; // Blue for selected day and active button
+$background-color: #ffffff; // White background
+$text-color: #1f2937; // Dark gray for text
+$muted-text-color: #9ca3af; // Light gray for disabled/non-current month
+$hover-bg: #f3f4f6; // Light gray for hover
+$border-color: #e5e7eb; // Light border
+$shadow: 0 4px 8px rgba(0, 0, 0, 0.1); // Subtle shadow
+$font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+// Main calendar container
+.calendar {
+  width: 100%;
+  //   max-width: 600px;
   margin: 0 auto;
   padding: 16px;
-  background: #fff;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background: transparent;
+  box-shadow: $shadow;
   border-radius: 8px;
+  font-family: $font-family;
+
+  // Header (navigation and view toggle)
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    &_left {
+      display: flex;
+      height: 30px;
+      padding: 10px 15px;
+      align-items: center;
+      gap: 5px;
+      border-radius: 6px;
+      border: 1px solid var(--Stroke, #2f2820);
+      background: transparent;
+
+      span {
+        color: var(--Text, #fff);
+        font-family: "TT Norms Pro";
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 119%; /* 14.28px */
+      }
+
+      button {
+        padding: 8px;
+        border: none;
+        background: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+
+        svg {
+          width: 20px;
+          height: 20px;
+          fill: $text-color;
+          transition: fill 0.2s ease;
+        }
+
+        &:hover {
+          background: $hover-bg;
+          border-radius: 4px;
+
+          svg {
+            fill: $primary-color;
+          }
+        }
+      }
+    }
+
+    &_right {
+      display: flex;
+      gap: 8px;
+
+      button {
+        display: flex;
+        height: 30px;
+        padding: 10px 15px;
+        align-items: center;
+        gap: 10px;
+        border-radius: 6px;
+        border: 1px solid var(--Stroke, #2f2820);
+        background: transparent;
+        color: var(--Text, #fff);
+        font-family: "TT Norms Pro";
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 119%; /* 14.28px */
+
+        &.active {
+          background: #b38a2b;
+          border-radius: 6px;
+          color: $background-color;
+          border: none !important;
+        }
+
+        &:hover {
+          background: #b38a2b;
+          border-radius: 6px;
+          color: $background-color;
+          border: none !important;
+        }
+      }
+    }
+  }
+
+  // Main calendar container
+  &__main_calendar_container {
+    &.auto {
+      display: block;
+    }
+
+    &_inner {
+      // Weekday headers
+      .days-row {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+        margin-bottom: 8px;
+
+        .day-name {
+          color: var(--Text, #fff);
+          font-family: "TT Norms Pro";
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 500;
+          line-height: 119%; /* 16.66px */
+        }
+      }
+
+      // Month view cells
+      .body {
+        .row {
+          display: grid;
+          grid-template-columns: repeat(7, 1fr);
+          gap: 4px;
+          margin-bottom: 4px;
+
+          .cell {
+            display: flex;
+            height: 151px;
+            padding: 16px 53.429px 109px 95px;
+            justify-content: flex-end;
+            align-items: center;
+            flex: 1 0 0;
+            border-radius: 10px;
+            border: 1px solid var(--Stroke, #2f2820);
+
+            &.disabled {
+              color: $muted-text-color;
+              cursor: default;
+            }
+
+            &.selected {
+              background: $primary-color;
+              color: $background-color;
+
+              .number {
+                color: $background-color;
+              }
+            }
+
+            .number {
+              color: var(--Text, #fff);
+              font-family: "TT Norms Pro";
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 500;
+              line-height: 119%; /* 16.66px */
+            }
+
+            &:hover:not(.disabled) {
+              background: $hover-bg;
+            }
+          }
+        }
+      }
+
+      // Year view
+      .year-view {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+
+        .month-cell {
+          padding: 12px;
+          text-align: center;
+          border: 1px solid $border-color;
+          border-radius: 4px;
+          cursor: pointer;
+          transition: background-color 0.2s ease;
+
+          span {
+            display: block;
+            font-size: 1rem;
+            font-weight: 500;
+            color: $text-color;
+          }
+
+          &:hover {
+            background: $hover-bg;
+          }
+        }
+      }
+    }
+  }
 }
 
-.day {
-  padding: 8px;
-  text-align: center;
+// Responsive design
+@media (max-width: 768px) {
+  .calendar {
+    max-width: 100%;
+    padding: 12px;
+
+    &__main_calendar_container_inner {
+      .year-view {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  }
 }
 
-.day:not(.current-month) {
-  color: #a0a0a0;
-}
+@media (max-width: 480px) {
+  .calendar {
+    &__header {
+      flex-direction: column;
+      gap: 12px;
 
-.day.today {
-  background-color: #3b82f6;
-  color: #fff;
-  border-radius: 50%;
-}
+      &_left {
+        span {
+          font-size: 1rem;
+        }
 
-.weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-  margin-bottom: 8px;
-}
+        button {
+          padding: 6px;
 
-.weekdays div {
-  text-align: center;
-  font-weight: 600;
-  color: #4b5563;
-}
+          svg {
+            width: 16px;
+            height: 16px;
+          }
+        }
+      }
 
-.days {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-}
+      &_right {
+        button {
+          padding: 6px 12px;
+          font-size: 0.85rem;
+        }
+      }
+    }
 
-.header {
+    &__main_calendar_container_inner {
+      .days-row .day-name {
+        font-size: 0.85rem;
+      }
+
+      .body .row .cell {
+        padding: 6px;
+
+        .number {
+          font-size: 0.85rem;
+        }
+      }
+
+      .year-view .month-cell {
+        padding: 8px;
+
+        span {
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+}
+.day-name {
   display: flex;
-  justify-content: space-between;
+  height: 40px;
+  justify-content: center;
   align-items: center;
-  margin-bottom: 16px;
-}
-
-.header button {
-  padding: 8px;
-  border: none;
-  background: none;
-  cursor: pointer;
-}
-
-.header button:hover {
-  background-color: #f3f4f6;
-  border-radius: 4px;
-}
-
-.header h2 {
-  font-size: 1.2rem;
-  font-weight: bold;
+  gap: 10px;
+  flex: 1 0 0;
+  border-radius: 10px;
+  border: 1px solid var(--Stroke, #2f2820);
+  color: #fff;
 }

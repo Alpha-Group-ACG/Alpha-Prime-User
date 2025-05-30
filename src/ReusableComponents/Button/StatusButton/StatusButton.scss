@@ -1,0 +1,33 @@
+.custom-status-button .ant-btn {
+  display: flex;
+  // height: fit-content !important;
+  // width: fit-content !important;
+  justify-content: center !important;
+  align-items: center !important;
+  // background-color: transparent !important;
+  display: flex;
+  padding: 6px 10px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  // width: 100% !important;
+  color: var(--White, #fff);
+  font-family: Manrope !important;
+  font-size: 14px !important;
+  font-style: normal;
+  font-weight: 600 !important;
+  line-height: normal;
+
+  // background-color: transparent !important;
+
+  //   &:hover {
+  //     color: white !important;
+  //   }
+
+  .button-text {
+    white-space: pre-line;
+    text-align: center;
+    display: inline-block;
+    line-height: 1.2;
+  }
+}

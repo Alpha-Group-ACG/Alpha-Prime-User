@@ -1,0 +1,59 @@
+.consistency-score-container {
+  background-color: #0d0d0d;
+  color: white;
+  //   padding: 20px;
+  //   border-radius: 8px;
+  max-width: 500px;
+  width: 100%;
+  font-family: Arial, sans-serif;
+  .progress-bar{
+    margin-bottom: 0px;
+  }
+  .consistency-score-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    //   margin-bottom: 10px;
+  }
+
+  .title {
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  .badge {
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid;
+  }
+
+  .badge.passed {
+    color: #2ecc71;
+    border-color: #2ecc71;
+  }
+
+  .badge.failed {
+    color: #e74c3c;
+    border-color: #e74c3c;
+  }
+
+  .progress-bar {
+    height: 8px;
+    background-color: white;
+    //   border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background-color: #2ecc71;
+    border-radius: 4px 0 0 4px;
+  }
+}

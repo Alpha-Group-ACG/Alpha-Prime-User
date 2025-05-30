@@ -1,35 +1,49 @@
+import { useState } from "react";
 import { Flex } from "antd";
 import NormalButton from "../../ReusableComponents/Button/NormalButton/NormalButton";
 import CustomTabs from "../../ReusableComponents/CustomTabs/CustomTabs";
-import {ReactComponent as ShareIcon} from "../../Assets/Icons/ShareIcon.svg";
+import { ReactComponent as ShareIcon } from "../../Assets/Icons/ShareIcon.svg";
 import "./AccountMetrics.scss";
-import Calendar from "../../ReusableComponents/Calendar/Calendar";
-import TradingObjectiveChart from "../../ReusableComponents/TradingObjectiveChart/TradingObjectiveChart";
+import ProgramObjectives from "./ProgramObjectives/ProgramObjectives";
+import AccountInfo from "./AccountInfo/AccountInfo";
+import AdvancedInsights from "./AdvancedInsights/AdvancedInsights";
+
 
 const AccountMetrics = () => {
+  const [activeTab, setActiveTab] = useState("Program Objectives");
+
   const tabItems = [
     { label: "Program Objectives", key: "Program Objectives" },
     { label: "Advanced Insights", key: "Advanced Insights" },
     { label: "Account Info", key: "Account Info" },
   ];
 
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case "Program Objectives":
+        return <ProgramObjectives />;
+      case "Advanced Insights":
+        return <AdvancedInsights />;
+      case "Account Info":
+        return <AccountInfo />;
+      default:
+        return null;
+    }
+  };
+
   return (
-    <Flex className="account-metrics">
-      <Flex className="first-container">
+    <Flex className="account-metrics" vertical >
+      <Flex className="header-container">
         <CustomTabs
           items={tabItems}
           breakpoint={1050}
-          // activeKey={activeTab}
-          // onChange={(key) => setActiveTab(key)}
+          activeKey={activeTab}
+          onChange={(key) => setActiveTab(key)}
         />
-        <NormalButton text="Share" prefixIcon={<ShareIcon/>} width="119px" />
+        <NormalButton text="Share" prefixIcon={<ShareIcon />} width="119px" />
       </Flex>
 
-      <Flex className="second-container">
-        <TradingObjectiveChart/>
-      </Flex>
-      <Flex className="third-container"></Flex>
-      <Calendar/>
+      <Flex className="tab-content">{renderTabContent()}</Flex>
     </Flex>
   );
 };
