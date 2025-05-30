@@ -1,0 +1,191 @@
+import CustomTable from "../../../ReusableComponents/CustomTable/CustomTable";
+import "./TradingHistoryTable.scss";
+import { Flex } from "antd";
+import { useTheme } from "../../../Context/ThemeContext";
+
+const TradingHistoryTable = () => {
+  const actions = ["Buy", "Sell"];
+  const symbols = ["EUR/USD", "USD/JPY", "GBP/USD"];
+
+  const { darkMode } = useTheme();
+  const isDark = darkMode === "dark-mode";
+
+  const data = Array.from({ length: 50 }, (_, i) => {
+    const action = actions[Math.floor(Math.random() * actions.length)];
+    const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+    const openTime = "02/07/2024 04:07:43";
+    const closeTime = "02/07/2024 04:07:43";
+    const lots = "0.16";
+    const sl = "1.24";
+    const tp = "1.18";
+    const openPrice = "1.862.08";
+    const closePrice = `${Math.floor(Math.random() * 10)}/${Math.floor(
+      Math.random() * 10
+    )}/${Math.floor(Math.random() * 30)}`;
+    const pips = "-3.651";
+    const profit = "-3.651";
+    const duration = `${Math.floor(Math.random() * 3) + 1}D`;
+    const gain = "-0.10%";
+
+    return {
+      key: i + 1,
+      id: 67592488 + i,
+      openTime,
+      closeTime,
+      symbol,
+      action,
+      lots,
+      sl,
+      tp,
+      openPrice,
+      closePrice,
+      pips,
+      profit,
+      duration,
+      gain,
+    };
+  });
+
+  const columns = [
+    {
+      title: "Id",
+      dataIndex: "id",
+      key: "id",
+      width: 125,
+      render: (id, row) => {
+        return (
+          <Flex className="id-trade-history" vertical>
+            <p
+            //   style={{ textDecoration: "underline", cursor: "pointer" }}
+            //   onClick={() => {
+            //     setSelectedTradeData(null); // Reset first to allow re-click
+            //     setTimeout(() => {
+            //       setSelectedTradeData(row);
+            //       setGraphModalOpen(true);
+            //     }, 0);
+            //   }}
+            >
+              {id}
+            </p>
+          </Flex>
+        );
+      },
+    },
+    {
+      title: "Open Time",
+      dataIndex: "openTime",
+      key: "openTime",
+      width: 110,
+      render: (openTime) => {
+        const [open, time] = openTime.split(" ");
+        return (
+          <div>
+            <p>{open}</p>
+            <p>{time}</p>
+          </div>
+        );
+      },
+    },
+    {
+      title: "Close Time",
+      dataIndex: "closeTime",
+      key: "closeTime",
+      width: 110,
+      render: (closeTime) => {
+        const [close, time] = closeTime.split(" ");
+        return (
+          <div>
+            <p>{close}</p>
+            <p>{time}</p>
+          </div>
+        );
+      },
+    },
+    { title: "Symbol", dataIndex: "symbol", key: "symbol", width: 110 },
+    {
+      title: "Action",
+      dataIndex: "action",
+      key: "action",
+      width: 110,
+      render: (action) => (
+        <span style={{ color: action === "Buy" ? "#39912F" : "#CB2F2E" }}>
+          {action}
+        </span>
+      ),
+    },
+    { title: "Lots", dataIndex: "lots", key: "lots", width: 110 },
+    { title: "SL(pips)", dataIndex: "sl", key: "sl", width: 110 },
+    { title: "TP(pips)", dataIndex: "tp", key: "tp", width: 110 },
+    {
+      title: "Open Price",
+      dataIndex: "openPrice",
+      key: "openPrice",
+      width: 110,
+    },
+    {
+      title: "Close Price",
+      dataIndex: "closePrice",
+      key: "closePrice",
+      width: 110,
+    },
+    {
+      title: "Pips",
+      dataIndex: "pips",
+      key: "pips",
+      width: 110,
+      render: (pips) => (
+        <span style={{ color: parseFloat(pips) < 0 ? "#CB2F2E" : "#39912F" }}>
+          {pips}
+        </span>
+      ),
+    },
+    {
+      title: "Profit",
+      dataIndex: "profit",
+      key: "profit",
+      width: 110,
+      render: (profit) => (
+        <span style={{ color: parseFloat(profit) < 0 ? "#CB2F2E" : "#39912F" }}>
+          {profit}
+        </span>
+      ),
+    },
+    {
+      title: "Duration",
+      dataIndex: "duration",
+      key: "duration",
+      width: 110,
+    },
+    {
+      title: "Gain",
+      dataIndex: "gain",
+      key: "gain",
+      width: 110,
+      render: (gain) => (
+        <span style={{ color: parseFloat(gain) < 0 ? "#CB2F2E" : "#39912F" }}>
+          {gain}
+        </span>
+      ),
+    },
+    { title: "Graph", dataIndex: "graph", key: "graph", width: 112 },
+  ];
+
+  return (
+    <Flex className="tradinghistory-table-container">
+      <CustomTable
+        columns={columns}
+        data={data}
+        totalItems={data.length}
+        serverSide={false}
+        pageSize={10}
+        CurrentPageNo={1}
+        setPageSize={() => {}}
+        triggerChange={() => {}}
+        rowId="key"
+        showTotalRow={false}
+      />
+    </Flex>
+  );
+};
+
+export default TradingHistoryTable;

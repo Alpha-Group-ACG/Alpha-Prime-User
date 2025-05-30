@@ -268,7 +268,7 @@ const JournalingTable = () => {
         <p className="header-txt">Trading Activity</p>
         <Flex className="header-btn">
           <BorderButton
-            text="Add Table"
+            text="Add Trade"
             controlHeight={44}
             leftIcon={isDark ? <WhiteIcon /> : <AddIcon />}
           />

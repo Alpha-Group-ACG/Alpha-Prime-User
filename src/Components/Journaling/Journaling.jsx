@@ -12,9 +12,9 @@ const Journaling = () => {
 
   return (
     <Flex className="journaling-main-container">
-      <Flex className="journaling-table">
-        <JournalingTable />
-      </Flex>
+      {/* <Flex className="journaling-table"> */}
+      <JournalingTable />
+      {/* </Flex> */}
     </Flex>
   );
 };
