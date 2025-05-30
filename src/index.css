@@ -20,9 +20,7 @@
 html {
   scroll-behavior: smooth;
   background-color: #0e0a00 !important;
-  
 }
-
 
 * {
   box-sizing: border-box;
@@ -70,6 +68,15 @@ button {
   color: #b38a2b !important;
 }
 
+.header-txt {
+  color: var(--Text, #fff);
+  font-family: "TT Norms Pro";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+}
+
 .redirect-header {
   color: var(--Text, #fff);
   font-family: "TT Norms Pro";
@@ -101,5 +108,11 @@ button {
 }
 body.light-mode .apexcharts-text,
 body.light-mode .apexcharts-legend-text {
-  fill: #1B1B1B !important;
+  fill: #1b1b1b !important;
+}
+
+body.light-mode .header-txt,
+.redirect-header,
+.redirect-subheader {
+  color: var(--Text, #1b1b1b) !important;
 }

@@ -1,10 +1,14 @@
-import React from 'react'
-import "./TradingHistory.scss"
+import React from "react";
+import "./TradingHistory.scss";
+import TradingHistoryTable from "./TradingHistoryTable/TradingHistoryTable";
+import { Flex } from "antd";
 
 const TradingHistory = () => {
   return (
-    <div>TradingHistory</div>
-  )
-}
+    <Flex className="trading-history-container">
+      <TradingHistoryTable />
+    </Flex>
+  );
+};
 
-export default TradingHistory
+export default TradingHistory;

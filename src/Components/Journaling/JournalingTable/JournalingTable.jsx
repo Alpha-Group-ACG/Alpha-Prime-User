@@ -1,0 +1,297 @@
+import BorderButton from "../../../ReusableComponents/Button/BorderButton/BorderButton";
+import WhiteBorderButton from "../../../ReusableComponents/Button/WhiteBorderButton/WhiteBorderButton";
+import CustomTable from "../../../ReusableComponents/CustomTable/CustomTable";
+import "./JournalingTable.scss";
+import { Flex } from "antd";
+import { useTheme } from "../../../Context/ThemeContext";
+import { ReactComponent as AddIcon } from "../../../Assets/Icons/AddIcon.svg";
+import { ReactComponent as WhiteIcon } from "../../../Assets/Icons/whiteAddIcon.svg";
+import FilterButton from "../JournalingFilterButton/JournalingFilterButton";
+import JournalingFilterButton from "../JournalingFilterButton/JournalingFilterButton";
+
+const JournalingTable = () => {
+  const actions = ["Buy", "Sell"];
+  const symbols = ["EUR/USD", "USD/JPY", "GBP/USD"];
+
+  const { darkMode } = useTheme();
+  const isDark = darkMode === "dark-mode";
+
+  const data = Array.from({ length: 50 }, (_, i) => {
+    const action = actions[Math.floor(Math.random() * actions.length)];
+    const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+    const openTime = "02/07/2024 04:07:43";
+    const closeTime = "02/07/2024 04:07:43";
+    const lots = "0.16";
+    const sl = "1.24";
+    const tp = "1.18";
+    const openPrice = "1.862.08";
+    const closePrice = `${Math.floor(Math.random() * 10)}/${Math.floor(
+      Math.random() * 10
+    )}/${Math.floor(Math.random() * 30)}`;
+    const pips = "-3.651";
+    const profit = "-3.651";
+    const duration = `${Math.floor(Math.random() * 3) + 1}D`;
+    const gain = "-0.10%";
+
+    return {
+      key: i + 1,
+      id: 67592488 + i,
+      openTime,
+      closeTime,
+      symbol,
+      action,
+      lots,
+      sl,
+      tp,
+      openPrice,
+      closePrice,
+      pips,
+      profit,
+      duration,
+      gain,
+    };
+  });
+
+  const columns = [
+    {
+      title: "Id",
+      dataIndex: "id",
+      key: "id",
+      width: 125,
+      render: (id, row) => {
+        return (
+          <Flex className="id-trade-history" vertical>
+            <p
+            //   style={{ textDecoration: "underline", cursor: "pointer" }}
+            //   onClick={() => {
+            //     setSelectedTradeData(null); // Reset first to allow re-click
+            //     setTimeout(() => {
+            //       setSelectedTradeData(row);
+            //       setGraphModalOpen(true);
+            //     }, 0);
+            //   }}
+            >
+              {id}
+            </p>
+          </Flex>
+        );
+      },
+    },
+    {
+      title: "Open Time",
+      dataIndex: "openTime",
+      key: "openTime",
+      width: 110,
+      render: (openTime) => {
+        const [open, time] = openTime.split(" ");
+        return (
+          <div>
+            <p>{open}</p>
+            <p>{time}</p>
+          </div>
+        );
+      },
+    },
+    {
+      title: "Close Time",
+      dataIndex: "closeTime",
+      key: "closeTime",
+      width: 110,
+      render: (closeTime) => {
+        const [close, time] = closeTime.split(" ");
+        return (
+          <div>
+            <p>{close}</p>
+            <p>{time}</p>
+          </div>
+        );
+      },
+    },
+    { title: "Symbol", dataIndex: "symbol", key: "symbol", width: 110 },
+    {
+      title: "Action",
+      dataIndex: "action",
+      key: "action",
+      width: 110,
+      render: (action) => (
+        <span style={{ color: action === "Buy" ? "#39912F" : "#CB2F2E" }}>
+          {action}
+        </span>
+      ),
+    },
+    { title: "Lots", dataIndex: "lots", key: "lots", width: 110 },
+    { title: "SL(pips)", dataIndex: "sl", key: "sl", width: 110 },
+    { title: "TP(pips)", dataIndex: "tp", key: "tp", width: 110 },
+    {
+      title: "Open Price",
+      dataIndex: "openPrice",
+      key: "openPrice",
+      width: 110,
+    },
+    {
+      title: "Close Price",
+      dataIndex: "closePrice",
+      key: "closePrice",
+      width: 110,
+    },
+    {
+      title: "Pips",
+      dataIndex: "pips",
+      key: "pips",
+      width: 110,
+      render: (pips) => (
+        <span style={{ color: parseFloat(pips) < 0 ? "#CB2F2E" : "#39912F" }}>
+          {pips}
+        </span>
+      ),
+    },
+    {
+      title: "Profit",
+      dataIndex: "profit",
+      key: "profit",
+      width: 110,
+      render: (profit) => (
+        <span style={{ color: parseFloat(profit) < 0 ? "#CB2F2E" : "#39912F" }}>
+          {profit}
+        </span>
+      ),
+    },
+    {
+      title: "Duration",
+      dataIndex: "duration",
+      key: "duration",
+      width: 110,
+    },
+    {
+      title: "Gain",
+      dataIndex: "gain",
+      key: "gain",
+      width: 110,
+      render: (gain) => (
+        <span style={{ color: parseFloat(gain) < 0 ? "#CB2F2E" : "#39912F" }}>
+          {gain}
+        </span>
+      ),
+    },
+    { title: "Graph", dataIndex: "graph", key: "graph", width: 112 },
+  ];
+
+  const myExpandedRowRender = () => (
+    <Flex className="main-expandDropdown">
+      <Flex className="row1-table-description">
+        <Flex className="row1-all-items">
+          <h3>Is this a counter trend trade?</h3>
+          <p>No</p>
+        </Flex>
+        <Flex className="row1-all-items">
+          <h3>Trigger</h3>
+          <p>-</p>
+        </Flex>
+        <Flex className="row1-all-items">
+          <h3>Supporting Evidence</h3>
+          <p>-</p>
+        </Flex>
+        <Flex className="row1-all-items">
+          <h3>Opposing Evidence</h3>
+          <p>-</p>
+        </Flex>
+        <Flex className="row1-all-items">
+          <h3>Heads up</h3>
+          <p>-</p>
+        </Flex>
+      </Flex>
+      <Flex className="row2-main-container">
+        <Flex className="row2-table-description">
+          <Flex className="row2-header">
+            <h3>EntryPlans</h3>
+          </Flex>
+
+          <Flex className="row2-table-content">
+            <Flex className="row2-all-items">
+              <h3>Entry Oder Price</h3>
+              <p>No</p>
+            </Flex>
+            <Flex className="row2-all-items">
+              <h3>Max stop price</h3>
+              <p>-</p>
+            </Flex>
+            <Flex className="row2-all-items">
+              <h3>Size</h3>
+              <p>-</p>
+            </Flex>
+            <Flex className="row2-all-items">
+              <h3>Max $ Loss</h3>
+              <p>-</p>
+            </Flex>
+          </Flex>
+        </Flex>
+
+        <Flex className="row2-table-description">
+          <Flex className="row2-header">
+            <h3>Exit Plans</h3>
+          </Flex>
+
+          <Flex className="row2-table-content">
+            <Flex className="row2-all-items">
+              <h3>Technical Stop</h3>
+              <p>No</p>
+            </Flex>
+            <Flex className="row2-all-items">
+              <h3>Exit target/Trigger</h3>
+              <p>-</p>
+            </Flex>
+            <Flex className="row2-all-items">
+              <h3>Time Stop</h3>
+              <p>-</p>
+            </Flex>
+            <Flex className="row2-all-items">
+              <h3>Est. Risk/Reward</h3>
+              <p>-</p>
+            </Flex>
+          </Flex>
+        </Flex>
+      </Flex>
+
+      <Flex className="row3-table-description">
+        <h3>Notes/Insights/Results</h3>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+          eiusmod tempor incididunt.
+        </p>
+      </Flex>
+    </Flex>
+  );
+
+  return (
+    <Flex className="journaling-table-container">
+      <Flex className="journaling-header-container">
+        <p className="header-txt">Trading Activity</p>
+        <Flex className="header-btn">
+          <BorderButton
+            text="Add Trade"
+            controlHeight={44}
+            leftIcon={isDark ? <WhiteIcon /> : <AddIcon />}
+          />
+
+          <JournalingFilterButton />
+        </Flex>
+      </Flex>
+
+      <CustomTable
+        columns={columns}
+        expandedRowRender={myExpandedRowRender}
+        data={data}
+        totalItems={data.length}
+        serverSide={false}
+        pageSize={10}
+        CurrentPageNo={1}
+        setPageSize={() => {}}
+        triggerChange={() => {}}
+        rowId="key"
+        showTotalRow={false}
+      />
+    </Flex>
+  );
+};
+
+export default JournalingTable;

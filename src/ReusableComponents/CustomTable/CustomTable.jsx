@@ -3,8 +3,11 @@ import { ConfigProvider, Table, Flex, Pagination, Select } from "antd";
 import "./CustomTable.scss";
 import prev from "../../Assets/Icons/previous-arrow.svg";
 import next from "../../Assets/Icons/next arrow.svg";
-import { ReactComponent as Down } from "../../Assets/Icons/Expand-downerrow.svg";
-import { ReactComponent as Up } from "../../Assets/Icons/Expand-Uperrow.svg";
+import { ReactComponent as Down } from "../../Assets/Icons/Expand-downarrow.svg";
+import { ReactComponent as Up } from "../../Assets/Icons/Expand-Uparrow.svg";
+import { ReactComponent as DownBlack } from "../../Assets/Icons/blackExpandDown.svg";
+import { ReactComponent as UpBlack } from "../../Assets/Icons/blackExpandUp.svg";
+import { useTheme } from "../../Context/ThemeContext";
 
 const CustomTable = ({
   serverSide = false,
@@ -33,6 +36,9 @@ const CustomTable = ({
   });
 
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
+
+  const { darkMode } = useTheme();
+  const isDark = darkMode === "dark-mode";
 
   useEffect(() => {
     if (serverSide) {
@@ -112,7 +118,17 @@ const CustomTable = ({
                   onClick={(e) => onExpand(record, e)}
                   className={`custom-expand-icon ${expanded ? "expanded" : ""}`}
                 >
-                  {expanded ? <Up /> : <Down />}
+                  {expanded ? (
+                    isDark ? (
+                      <Up />
+                    ) : (
+                      <UpBlack />
+                    )
+                  ) : isDark ? (
+                    <Down />
+                  ) : (
+                    <DownBlack />
+                  )}
                 </span>
               ),
             },
