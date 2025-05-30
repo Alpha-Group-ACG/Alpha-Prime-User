@@ -1,0 +1,179 @@
+.filter-dropdown-card-v2 {
+  background: #0e0a00 !important;
+  border: 1px solid #a37729 !important;
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 180px;
+
+  .checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    span {
+      color: #fff;
+      font-size: 14px;
+    }
+
+    &:hover {
+      background: #2a2a2a;
+    }
+
+    &.selected {
+      background: #b38a2b;
+
+      span {
+        color: #fff;
+        font-weight: 600;
+      }
+    }
+
+    .ant-checkbox {
+      .ant-checkbox-inner {
+        background-color: transparent !important;
+        border-color: #fff !important;
+        box-shadow: none !important;
+        transition: none !important;
+
+        &::after {
+          border-color: #fff !important;
+        }
+      }
+
+      &:hover .ant-checkbox-inner {
+        background-color: transparent !important;
+        border-color: #fff !important;
+      }
+
+      &.ant-checkbox-checked .ant-checkbox-inner {
+        background-color: transparent !important;
+        border-color: #fff !important;
+
+        &::after {
+          border-color: #fff !important;
+        }
+      }
+
+      &.ant-checkbox-checked:hover .ant-checkbox-inner {
+        background-color: transparent !important;
+        border-color: #fff !important;
+      }
+
+      &.ant-checkbox-checked:focus .ant-checkbox-inner {
+        box-shadow: none !important;
+      }
+
+      .ant-checkbox-input:focus + .ant-checkbox-inner {
+        box-shadow: none !important;
+      }
+    }
+  }
+}
+
+.filter-panel-btn {
+  display: flex;
+  padding: 10px 20px;
+  align-items: center;
+  gap: 6px;
+  align-self: stretch;
+  height: 44px;
+  border-radius: 6px !important;
+  border: 1px solid var(--Brand, #b38a2b) !important;
+  background: var(--Box-bg, #221907) !important;
+  color: #fff !important;
+  align-items: center !important;
+
+  .filter-txt {
+    color: var(--Text, #fff);
+    leading-trim: both;
+    text-edge: cap;
+    font-family: "TT Norms Pro";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 119%; /* 16.66px */
+  }
+
+  &.active {
+    border-color: #a37729;
+    background-color: #1c1600;
+  }
+}
+
+.light-mode {
+  .filter-panel-btn {
+    border-radius: 6px;
+    border: 1px solid var(--Brand, #6e4e02) !important;
+    background: rgba(138, 98, 2, 0.1) !important;
+  }
+
+  .filter-txt {
+    color: #1b1b1b;
+  }
+
+  .filter-dropdown-card-v2 {
+    border: 1px solid var(--Stroke, #cfd0cb) !important;
+    background: var(--Header-Bg, #fdfbee) !important;
+    box-shadow: 1px 4px 8.8px 0px rgba(17, 12, 0, 0.29) !important;
+
+    .checkbox-option {
+      span {
+        color: #1b1b1b;
+        font-size: 14px;
+      }
+
+      &:hover {
+        background-color: #cfd0cb;
+      }
+
+      &.selected {
+        background: var(--Brand, #6e4e02);
+
+        span {
+          color: #fff;
+          font-weight: 600;
+        }
+      }
+
+      .ant-checkbox {
+        .ant-checkbox-inner {
+          background-color: transparent !important;
+          border-color: #000 !important;
+          box-shadow: none !important;
+
+          &::after {
+            border-color: #000 !important;
+          }
+        }
+
+        &.ant-checkbox-checked .ant-checkbox-inner {
+          background-color: transparent !important;
+          border-color: #fff !important;
+
+          &::after {
+            border-color: #fff !important;
+          }
+        }
+
+        &.ant-checkbox-checked:hover .ant-checkbox-inner {
+          background-color: transparent !important;
+          border-color: #fff !important;
+        }
+
+        &:hover .ant-checkbox-inner {
+          background-color: transparent !important;
+          border-color: #1b1b1b !important;
+        }
+
+        .ant-checkbox-input:focus + .ant-checkbox-inner {
+          box-shadow: none !important;
+        }
+      }
+    }
+  }
+}

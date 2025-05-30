@@ -1,0 +1,71 @@
+import { Dropdown, Card, Checkbox, Button } from "antd";
+import { useState } from "react";
+import "./FilterButton.scss"; // Reuse existing styles
+
+const FilterButton = ({
+  options = [],
+  selectedValues = [],
+  onChange = () => {},
+  buttonText = "Filter",
+  leftIcon = null,
+  dropdownWidth = 180,
+  className = "",
+  darkMode = false,
+}) => {
+  const [visible, setVisible] = useState(false);
+
+  const handleVisibleChange = (flag) => {
+    setVisible(flag);
+  };
+
+  const toggleOption = (value) => {
+    const newSelection = selectedValues.includes(value)
+      ? selectedValues.filter((opt) => opt !== value)
+      : [...selectedValues, value];
+    onChange(newSelection);
+  };
+
+  const filterContent = (
+    <Card
+      bordered
+      className="filter-dropdown-card-v2"
+      style={{ minWidth: dropdownWidth }}
+    >
+      {options.map((option) => {
+        const isSelected = selectedValues.includes(option.value);
+        return (
+          <div
+            key={option.value}
+            className={`checkbox-option ${isSelected ? "selected" : ""}`}
+          >
+            <Checkbox
+              checked={isSelected}
+              onChange={() => toggleOption(option.value)}
+            >
+              {option.label}
+            </Checkbox>
+          </div>
+        );
+      })}
+    </Card>
+  );
+
+  return (
+    <Dropdown
+      dropdownRender={() => filterContent}
+      trigger={["click"]}
+      onOpenChange={handleVisibleChange}
+      open={visible}
+      placement="bottomRight"
+    >
+      <Button
+        className={`filter-panel-btn ${visible ? "active" : ""} ${className}`}
+      >
+        {leftIcon && <span style={{ marginRight: 6 }}>{leftIcon}</span>}
+        <p className="filter-txt">{buttonText}</p>
+      </Button>
+    </Dropdown>
+  );
+};
+
+export default FilterButton;

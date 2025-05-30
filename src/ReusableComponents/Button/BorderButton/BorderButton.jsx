@@ -51,7 +51,7 @@ const BorderButton = ({
               {typeof leftIcon === "function" ? <leftIcon /> : leftIcon}
             </span>
           )}
-          {text}
+          <p> {text} </p>
           {RightIcon && (
             <span className="icon">
               {typeof RightIcon === "function" ? <RightIcon /> : RightIcon}

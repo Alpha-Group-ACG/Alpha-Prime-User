@@ -1,0 +1,198 @@
+.journaling-table-container {
+  width: 100%;
+  flex-direction: column;
+
+  .journaling-header-container {
+    // border: 1px solid red;
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+    display: flex;
+    padding: 20px 30px;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+
+    .header-btn {
+      gap: 10px;
+      align-items: center;
+    }
+  }
+
+  .main-expandDropdown {
+    width: 100%;
+    flex-direction: column;
+    background: #232018;
+    .table-description {
+      display: flex !important;
+      padding: 15px 30px !important;
+      align-items: flex-start !important;
+      gap: 50px !important;
+      align-self: stretch !important;
+      justify-content: flex-start !important;
+    }
+    .row1-table-description {
+      display: flex;
+      padding: 15px 30px 10px 30px;
+      align-items: flex-start;
+      gap: 50px;
+
+      align-self: stretch;
+
+      border-bottom: 1px solid var(--Stroke, #2f2820);
+      .row1-all-items {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0px;
+        .border-button .ant-btn {
+          padding: 10px 15px !important;
+          width: 100% !important;
+          height: 30px !important;
+          background: var(--Header-Bg, #120e04) !important;
+        }
+        h3 {
+          color: var(--Text, #f6f6f6);
+          font-family: "TT Norms Pro Regular";
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 500;
+          line-height: normal;
+        }
+        p {
+          color: var(--Text, #f6f6f6);
+          font-family: "TT Norms Pro Regular";
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: normal;
+        }
+        .comment {
+          gap: 10px;
+        }
+      }
+    }
+
+    .row2-main-container {
+      display: flex !important;
+      width: 100%;
+      padding: 0 10px;
+      border-bottom: 1px solid var(--Stroke, #2f2820);
+      .row2-table-description {
+        max-width: 638px;
+        width: 50%;
+        flex-direction: column;
+        gap: 5px;
+        border-right: 1px solid var(--Stroke, #2f2820);
+        .row2-header {
+          padding: 15px 20px 0px 20px;
+          h3 {
+            color: var(--Text, #fff);
+            font-family: "TT Norms Pro";
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: normal;
+          }
+        }
+
+        .row2-table-content {
+          display: flex;
+          padding: 15px 20px;
+          align-items: flex-start;
+          gap: 50px;
+          align-self: stretch;
+
+          .row2-all-items {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            flex: 1 0 0;
+
+            h3 {
+              color: var(--Text, #f6f6f6);
+              font-family: "TT Norms Pro Regular";
+              font-size: 16px;
+              font-style: normal;
+              font-weight: 500;
+              line-height: normal;
+            }
+            p {
+              color: var(--Text, #f6f6f6);
+              font-family: "TT Norms Pro Regular";
+              font-size: 16px;
+              font-style: normal;
+              font-weight: 700;
+              line-height: normal;
+            }
+          }
+        }
+      }
+    }
+
+    .row3-table-description {
+      display: flex;
+      padding: 15px 30px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      align-self: stretch;
+
+      h3 {
+        color: var(--Text, #fff);
+        font-family: "TT Norms Pro";
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+      }
+      p {
+        color: var(--Text, #fff);
+        font-family: "TT Norms Pro";
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+      }
+    }
+  }
+  .ant-table-expanded-row {
+    .ant-table-cell {
+      padding: 0 !important;
+    }
+  }
+}
+
+.light-mode {
+  .main-expandDropdown {
+    background: var(--Nav-menu-selector, #f4f0e6) !important;
+  }
+  .row1-table-description {
+    border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;
+  }
+
+  .row1-all-items h3,
+  .row1-all-items p {
+    color: #1b1b1b !important;
+  }
+  .row2-all-items h3,
+  .row2-all-items p {
+    color: #1b1b1b !important;
+  }
+
+  .row2-header h3 {
+    color: #1b1b1b !important;
+  }
+
+  .row3-table-description h3,
+  .row3-table-description p {
+    color: #1b1b1b !important;
+  }
+
+  .row2-table-description {
+    border-right: 1px solid var(--Stroke, #cfd0cb) !important;
+  }
+
+  .row2-main-container {
+    border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;
+  }
+}
