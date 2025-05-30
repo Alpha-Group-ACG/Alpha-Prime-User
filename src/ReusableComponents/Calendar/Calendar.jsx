@@ -15,8 +15,8 @@ import {
   startOfYear,
 } from "date-fns";
 import "./Calendar.scss";
-// import { ReactComponent as LeftIcon } from '../../../assets/icons/NewIcons/LeftIcon.svg';
-// import { ReactComponent as RightIcon } from '../../../assets/icons/NewIcons/RightIcon.svg';
+import { ReactComponent as LeftIcon } from '../../Assets/Icons/LeftArrow.svg';
+import { ReactComponent as RightIcon } from '../../Assets/Icons/RightArrow.svg';
 
 const Calendar = () => {
   const [currentMonth, setCurrentMonth] = useState(new Date());
@@ -39,7 +39,7 @@ const Calendar = () => {
     <div className="calendar__header">
       <div className="calendar__header_left">
         <button onClick={month === "month" ? prevMonth : prevYear}>
-          {/* <LeftIcon /> */}
+          <LeftIcon />
         </button>
         <span>
           {month === "month"
@@ -47,7 +47,7 @@ const Calendar = () => {
             : format(currentMonth, "yyyy")}
         </span>
         <button onClick={month === "month" ? nextMonth : nextYear}>
-          {/* <RightIcon /> */}
+          <RightIcon />
         </button>
       </div>
       <div className="calendar__header_right">

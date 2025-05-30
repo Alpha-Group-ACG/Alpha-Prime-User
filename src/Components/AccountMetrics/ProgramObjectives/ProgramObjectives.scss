@@ -179,7 +179,40 @@
       }
     }
   }
+  .third-container {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 40px;
+    padding-top: 15px;
+    padding-bottom: 5px;
+//      min-height: 50px; // Add this temporarily for debugging
+//   background: red;  
+
+    .border-button {
+      .button-border {
+        border: 1px solid var(--Stroke, #2f2820) !important;
+        color: var(--Text, #fff);
+        font-family: "TT Norms Pro";
+        font-size: 12px !important;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 119%; /* 14.28px */
+      }
+      .ant-btn {
+        padding: 10px 15px !important;
+      }
+    }
+  }
+  .left-line,
+  .right-line {
+    height: 1px;
+    background: var(--Stroke, #2f2820);
+    flex: 1; // stretch to fill space
+    flex-shrink: 0;
+  }
 }
+
 .light-mode {
   .first-container {
     border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;

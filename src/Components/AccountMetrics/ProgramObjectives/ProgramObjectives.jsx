@@ -1,5 +1,5 @@
 import { Flex } from "antd";
-import React from "react";
+import React, { useState } from "react";
 import "./ProgramObjectives.scss";
 import Calendar from "../../../ReusableComponents/Calendar/Calendar";
 import TradingObjectiveChart from "../../../ReusableComponents/TradingObjectiveChart/TradingObjectiveChart";
@@ -7,8 +7,13 @@ import StatusButton from "../../../ReusableComponents/Button/StatusButton/Status
 import BorderButton from "../../../ReusableComponents/Button/BorderButton/BorderButton";
 import AccountProgress from "../../../ReusableComponents/AccountProgress/AccountProgress";
 import ConsistencyScore from "../../../ReusableComponents/ConsistencyScore/ConsistencyScore";
+import {ReactComponent as UpArrow} from "../../../Assets/Icons/UpArrow.svg";
+import {ReactComponent as DownArrow} from "../../../Assets/Icons/DownArrow.svg";
 
+ 
 const ProgramObjectives = () => {
+  const [showCalendar, setShowCalendar] = useState(true);
+
   return (
     <Flex className="program-objectives">
       <Flex className="first-container">
@@ -77,7 +82,7 @@ const ProgramObjectives = () => {
                 </Flex>
                 <StatusButton text="Passed" />
               </Flex>
-             <ConsistencyScore score={60} />
+              <ConsistencyScore score={60} />
             </Flex>
           </Flex>
         </Flex>
@@ -164,17 +169,27 @@ const ProgramObjectives = () => {
           </Flex>
           <Flex className="small-data-container">
             <Flex className="inner-data-container">
-                <p>Timezone:</p>
-                <p>GMT+0</p>
+              <p>Timezone:</p>
+              <p>GMT+0</p>
             </Flex>
             <Flex className="inner-data-container">
-                <p>Last Updated:</p>
-                <p className="gold-color">5 Jan 2022 00:20:12</p>
+              <p>Last Updated:</p>
+              <p className="gold-color">5 Jan 2022 00:20:12</p>
             </Flex>
           </Flex>
         </Flex>
       </Flex>
-      <Calendar />
+      <Flex className="third-container">
+        <div className="left-line"></div>
+        <BorderButton
+          text={showCalendar ? "Show Less" : "Show More"}
+          onClick={() => setShowCalendar(!showCalendar)}
+          controlHeight={30}
+          RightIcon={showCalendar ? <UpArrow/> : <DownArrow/>}
+        />
+        <div className="right-line"></div>
+      </Flex>
+      {showCalendar && <Calendar />}
     </Flex>
   );
 };
