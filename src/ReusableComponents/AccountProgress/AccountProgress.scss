@@ -65,3 +65,18 @@
   font-size: 18px;
   font-weight: bold;
 }
+.light-mode{
+    .progress-bar{
+        background: #C1BFB3;
+    }
+    .progress-thumb{
+        background-color: #DBAD25 !important ;
+        border: none !important;
+    }
+    .progress-thumb::before{
+        background-color: #fff !important   ;
+    }
+    .account-progress-container{
+        color: #1B1B1B;
+    }
+}

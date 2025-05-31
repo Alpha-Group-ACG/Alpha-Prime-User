@@ -1,9 +1,10 @@
 import React from 'react'
+import RiskPerTradeChart from '../../../ReusableComponents/RiskPerTradeChart/RiskPerTradeChart'
 
 const AccountInfo = () => {
   return (
-    <div>
-      
+    <div style={{width:"100%",}}>
+      <RiskPerTradeChart/>
     </div>
   )
 }

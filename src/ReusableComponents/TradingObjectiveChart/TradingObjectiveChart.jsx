@@ -33,14 +33,14 @@ const TradingObjectiveChart = () => {
       name: "Balance",
       data: [
         79000, 80000, 83000, 79000, 77000, 75000, 72000, 71000, 75000, 76000,
-        78000, 76000, 75000,79000,
+        78000, 76000, 75000, 79000,
       ],
     },
     {
       name: "Equity",
       data: [
         75000, 76000, 78000, 76000, 75000, 79000, 82000, 80000, 79000, 80000,
-        83000, 79000, 80000,82000,
+        83000, 79000, 80000, 82000,
       ],
     },
   ];
@@ -127,7 +127,7 @@ const TradingObjectiveChart = () => {
       name: "Profit",
       data: [
         79000, 73000, 78000, 72000, 76000, 83000, 74000, 79000, 77000, 72000,
-        78000, 80000,72000,76000
+        78000, 80000, 72000, 76000,
       ],
     },
   ];
@@ -182,15 +182,9 @@ const TradingObjectiveChart = () => {
       },
     },
     fill: {
-      type: "gradient",
-      gradient: {
-        shade: "dark",
-        type: "vertical",
-        gradientToColors: ["#9A721A"], // lighter gold top
-        stops: [0, 100],
-      },
+      type: "solid", // ✅ Solid fill only
     },
-    colors: ["#9A721A"], // base gold
+    colors: ["#9A721A"], // ✅ Solid gold color
     grid: {
       borderColor: isDark ? "#17150f" : "#a8a8a8",
     },

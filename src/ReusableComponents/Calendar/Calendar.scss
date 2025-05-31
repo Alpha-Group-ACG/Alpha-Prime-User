@@ -175,7 +175,14 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
               font-style: normal;
               font-weight: 500;
               line-height: 119%; /* 16.66px */
-            //   margin: auto;
+              border-radius: 4px;
+              //   background: var(--Green-2, #39912f);
+              height: 26px !important;
+              width: 27px !important;
+              align-items: center;
+              justify-content: center;
+              display: flex;
+              //   margin: auto;
             }
 
             &:hover:not(.disabled) {
@@ -194,7 +201,7 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         .month-cell {
           padding: 12px;
           text-align: center;
-          border: 1px solid $border-color;
+          border: 1px solid var(--Stroke, #2f2820);
           border-radius: 4px;
           cursor: pointer;
           transition: background-color 0.2s ease;
@@ -203,7 +210,7 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             display: block;
             font-size: 1rem;
             font-weight: 500;
-            color: $text-color;
+            color: #fff;
           }
 
           &:hover {
@@ -291,4 +298,49 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   border-radius: 10px;
   border: 1px solid var(--Stroke, #2f2820);
   color: #fff;
+}
+.light-mode {
+  .calendar {
+    &_left {
+      border: 1px solid var(--Stroke, #cfd0cb) !important;
+    }
+    span {
+      color: var(--Text, #1b1b1b) !important;
+    }
+  }
+  .cell {
+    border: 1px solid var(--Stroke, #cfd0cb) !important;
+  }
+  .day-name {
+    border: 1px solid var(--Stroke, #cfd0cb) !important;
+    color: var(--Text, #1b1b1b) !important;
+  }
+  .calendar__header_left {
+    border: 1px solid var(--Stroke, #cfd0cb) !important;
+    background: var(--Header-Bg, #fdfbee);
+    svg {
+      filter: brightness(0.5) !important;
+    }
+  }
+  .calendar__header_right {
+    button {
+      border: 1px solid var(--Stroke, #cfd0cb) !important;
+      background: var(--Header-Bg, #fdfbee) !important;
+      color: var(--Text, #1b1b1b) !important;
+
+      &.active {
+        background: var(--Brand, #6e4e02) !important;
+        color: #fff !important;
+      }
+      &:hover {
+        background: var(--Brand, #6e4e02) !important;
+        color: #fff !important;
+      }
+    }
+  }
+ .cell{
+     &:hover:not(.disabled){
+        background-color: #FDFBEE !important;
+     }
+ }
 }

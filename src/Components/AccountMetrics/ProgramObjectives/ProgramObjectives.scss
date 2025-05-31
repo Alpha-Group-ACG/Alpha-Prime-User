@@ -17,7 +17,7 @@
         align-self: stretch;
         border-bottom: 1px solid var(--Stroke, #2f2820);
         &:last-child {
-          border: none;
+          border-bottom: none !important;
         }
         .data {
           color: var(--Text, #fff);
@@ -143,6 +143,9 @@
               font-style: normal;
               font-weight: 400;
               line-height: 119%; /* 16.66px */
+              .gold-color {
+                color: var(--Brand, #b38a2b) !important;
+              }
             }
             h3 {
               color: var(--Text, #fff);
@@ -186,8 +189,8 @@
     gap: 40px;
     padding-top: 15px;
     padding-bottom: 5px;
-//      min-height: 50px; // Add this temporarily for debugging
-//   background: red;  
+    //      min-height: 50px; // Add this temporarily for debugging
+    //   background: red;
 
     .border-button {
       .button-border {
@@ -230,7 +233,58 @@
       border-left: 1px solid var(--Stroke, #cfd0cb);
     }
   }
-  .program-objectives {
-    color: #1b1b1b !important;
+  .second-container {
+    border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;
+    .headline {
+      color: var(--Text, #1b1b1b) !important;
+    }
+    .objective-description {
+      border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;
+    }
+    .description {
+      p {
+        color: var(--Text, #1b1b1b) !important;
+      }
+    }
+    .trading-data-container {
+      border-left: 1px solid var(--Stroke, #cfd0cb) !important;
+      .gold-color {
+        color: #6e4e02 !important;
+      }
+    }
+    .inner-container {
+      border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;
+    }
+    .date-container {
+      p {
+        color: var(--Text, #1b1b1b) !important;
+      }
+      h3 {
+        color: var(--Text, #1b1b1b) !important;
+      }
+    }
+    .small-data-container {
+      background: #fdfbee !important;
+      .inner-data-container {
+        p {
+          color: var(--Text, #1b1b1b) !important;
+        }
+      }
+    }
+  }
+  .third-container {
+    .border-button {
+      .button-border {
+        border: 1px solid var(--Stroke, #cfd0cb) !important;
+        svg{
+            filter: brightness(0.5) !important;
+        }
+      }
+    }
+    .left-line,
+    .right-line {
+        background: #cfd0cb ;
+
+    }
   }
 }
