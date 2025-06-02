@@ -1,0 +1,110 @@
+.inputfield-contaier {
+  width: 100%;
+  flex-direction: column;
+  gap: 10px;
+
+  .input-label {
+    color: var(--Text, #fff);
+    font-family: "TT Norms Pro Regular";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    text-align: start;
+  }
+  .input-error {
+    color: #ff4d4f;
+    font-size: 12px;
+    font-family: Manrope;
+    transition: all 0.3s ease;
+  }
+  .input-text {
+    color: white;
+    font-family: Manrope;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    display: flex;
+    height: 44px;
+    padding: 10px 20px;
+    align-items: center;
+    gap: 10px;
+    align-self: stretch;
+
+    &.hovering input:-webkit-autofill,
+    &.focused input:-webkit-autofill,
+    &.active input:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px black inset !important;
+      -webkit-text-fill-color: #fff !important;
+    }
+
+    &:hover,
+    &:focus {
+      border: 1px solid var(--Brand, #b38a2b);
+      background: var(--Header-Bg, #120e04);
+      color: white;
+    }
+  }
+
+  .input-text::placeholder {
+    color: var(--Paragraph-text-colour, #fff);
+  }
+}
+// Target autofill for email and password inputs
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px #171717 inset !important;
+  box-shadow: 0 0 0px 1000px #171717 inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  transition: background-color 5000s ease-in-out 0s;
+  caret-color: #ffffff;
+}
+
+.inputfield-container {
+  .input-error.input-text.hovering input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px black inset !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+}
+
+.inputfield-contaier {
+  .input-text {
+    &.hovering input:-webkit-autofill,
+    &.focused input:-webkit-autofill,
+    &.active input:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px black inset !important;
+      -webkit-text-fill-color: #fff !important;
+    }
+  }
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #000 inset !important;
+  -webkit-text-fill-color: #fff !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+  caret-color: white;
+  // border: 1px solid #01ffff !important;
+}
+
+.inputfield-contaier {
+  // Regular autofill (normal background)
+  &.hovering .input-text {
+    background-color: #120e04 !important;
+  }
+
+  input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #171717 inset !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+
+  // When hovering on the container, make autofill background black
+  &.hovering input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #000 inset !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+}

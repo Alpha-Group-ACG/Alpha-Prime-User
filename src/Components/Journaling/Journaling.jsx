@@ -7,8 +7,8 @@ import { ReactComponent as WhiteIcon } from "../../Assets/Icons/whiteAddIcon.svg
 import { useTheme } from "../../Context/ThemeContext";
 
 const Journaling = () => {
-  const { darkTheme } = useTheme(); // ✅ fix here
-  const isDark = darkTheme;
+  const { darkMode } = useTheme();
+  const isDark = darkMode === "dark-mode";
 
   return (
     <Flex className="journaling-main-container">

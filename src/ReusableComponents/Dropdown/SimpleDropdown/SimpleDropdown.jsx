@@ -1,0 +1,47 @@
+import React from "react";
+import { Flex, Typography, Select } from "antd";
+import "./SimpleDropdown.scss";
+import { ReactComponent as DropdownIcon } from "../../../Assets/Icons/Expand-downarrow.svg";
+
+const SimpleDropdown = ({
+  label,
+  placeholder = "Select...",
+  options = [],
+  value,
+  onChange,
+  onSearch,
+  className = "",
+  loading = false,
+  error,
+  multiple = false, // New prop to toggle multi-select
+  ...restProps
+}) => {
+  return (
+    <Flex className={`custom-simpledropdown ${className}`}>
+      {label && (
+        <Typography className="simpledropdown-headline">{label}</Typography>
+      )}
+      <Select
+        mode={multiple ? "multiple" : "single"} // Toggle between single and multiple modes
+        showSearch
+        placeholder={placeholder}
+        optionFilterProp="label"
+        value={multiple ? value || [] : value || undefined} // Handle array for multi-select
+        onChange={(value) => {
+          console.log("Select onChange:", value);
+          onChange(value);
+        }}
+        onSearch={onSearch}
+        options={options}
+        className="dropdown-selector"
+        suffixIcon={<DropdownIcon />}
+        loading={loading}
+        allowClear
+        {...restProps}
+      />
+      {error && <Typography className="input-error">{error}</Typography>}
+    </Flex>
+  );
+};
+
+export default SimpleDropdown;

@@ -1,0 +1,20 @@
+.payout-request-container {
+  flex-direction: column;
+  width: 100%;
+
+  .payout-header {
+    display: flex;
+    padding: 20px 30px;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+    align-self: stretch;
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+  }
+}
+
+.light-mode {
+  .payout-header {
+    border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;
+  }
+}

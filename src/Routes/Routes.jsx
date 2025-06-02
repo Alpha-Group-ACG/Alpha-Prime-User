@@ -1,15 +1,16 @@
-import React from 'react'
-import { Routes, Route } from 'react-router-dom'
-import PageLayout from '../PageLayout/PageLayout'
-import AccountMetrics from '../Pages/AccountMetricsPage/AccountMetricsPage'
-import AccountAnalysis from '../Pages/AccountAnalysisPage/AccountAnalysisPage'
-import TradingViewChart from '../Pages/TradingViewChartPage/TradingViewChartPage'
-import Journaling from '../Pages/JournalingPage/JournalingPage'
-import TradingObjective from '../Pages/TradingObjectivePage/TradingObjectivePage'
-import PayoutRequest from '../Pages/PayoutRequestPage/PayoutRequestPage'
-import Trademate from '../Pages/TradematePage/TradematePage'
-import AccountTracker from '../Pages/AccountTrackerPage/AccountTrackerPage'
-import TradingHistory from '../Pages/TradinghistoryPage/TradingHistoryPage'
+import React from "react";
+import { Routes, Route } from "react-router-dom";
+import PageLayout from "../PageLayout/PageLayout";
+import AccountMetrics from "../Pages/AccountMetricsPage/AccountMetricsPage";
+import AccountAnalysis from "../Pages/AccountAnalysisPage/AccountAnalysisPage";
+import TradingViewChart from "../Pages/TradingViewChartPage/TradingViewChartPage";
+import Journaling from "../Pages/JournalingPage/JournalingPage";
+import TradingObjective from "../Pages/TradingObjectivePage/TradingObjectivePage";
+import PayoutRequest from "../Pages/PayoutRequestPage/PayoutRequestPage";
+import Trademate from "../Pages/TradematePage/TradematePage";
+import AccountTracker from "../Pages/AccountTrackerPage/AccountTrackerPage";
+import TradingHistory from "../Pages/TradinghistoryPage/TradingHistoryPage";
+import NewPayout from "../Components/PayoutRequest/NewPayout/NewPayout";
 
 const AppRoutes = () => {
   return (
@@ -80,6 +81,14 @@ const AppRoutes = () => {
           }
         />
         <Route
+          path="/payout-request/new-payout"
+          element={
+            <PageLayout headerName="Payout Request">
+              <NewPayout />
+            </PageLayout>
+          }
+        />
+        <Route
           path="/trademate"
           element={
             <PageLayout headerName="Trademate">
@@ -97,7 +106,7 @@ const AppRoutes = () => {
         />
       </Routes>
     </div>
-  )
-}
+  );
+};
 
-export default AppRoutes
+export default AppRoutes;

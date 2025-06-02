@@ -1,10 +1,27 @@
-import React from 'react'
-import "./PayoutRequest.scss"
+import React from "react";
+import "./PayoutRequest.scss";
+import PayoutRequestTable from "./PayoutRequestTable/PayoutRequestTable";
+import { Flex } from "antd";
+import NormalButton from "../../ReusableComponents/Button/NormalButton/NormalButton";
+import { useNavigate } from "react-router-dom";
 
 const PayoutRequest = () => {
+  const navigate = useNavigate();
+  const goToRequestPayout = () => {
+    navigate("/payout-request/new-payout");
+  };
   return (
-    <div>PayoutRequest</div>
-  )
-}
+    <Flex className="payout-request-container">
+      <div className="payout-header">
+        <NormalButton
+          text="Request Payout"
+          width={166}
+          onClick={goToRequestPayout}
+        />
+      </div>
+      <PayoutRequestTable />
+    </Flex>
+  );
+};
 
-export default PayoutRequest
+export default PayoutRequest;

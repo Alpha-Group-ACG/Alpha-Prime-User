@@ -1,0 +1,115 @@
+.custom-simpledropdown {
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 12px;
+  @media only screen and (max-width: 800px) {
+  }
+  // min-width: 385px;
+  @media only screen and (max-width: 1200px) {
+    min-width: fit-content;
+  }
+  .input-error {
+    color: #ff4d4f;
+    font-size: 12px;
+    font-family: Manrope;
+    transition: all 0.3s ease;
+    margin-top: 12px;
+  }
+
+  .simpledropdown-headline {
+    color: var(--Text-white, #fff);
+    font-family: Manrope;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    text-align: start;
+  }
+
+  // .ant-select {
+  //   width: 100%;
+  // }
+
+  .ant-select-selector {
+    border-radius: 6px !important;
+    border: 1px solid var(--Stroke, #2f2820) !important;
+    background: var(--Header-Bg, #120e04) !important;
+    height: 44px !important;
+    padding: 10px 20px !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center !important;
+    box-shadow: none !important;
+    transition: border 0.3s ease;
+    gap: 20px;
+
+    &:focus-within,
+    &:hover {
+      border: 1px solid var(--Brand, #b38a2b) !important;
+      background: var(--Header-Bg, #120e04) !important;
+    }
+  }
+
+  .ant-select-open .ant-select-selection-item {
+    color: white !important; // Customize the color of the selected item
+  }
+
+  .ant-select-selection-placeholder {
+    color: var(--Text-white, #fff);
+    font-family: Manrope;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    text-align: start;
+  }
+
+  .ant-select-arrow {
+    color: #fff !important;
+    margin-top: 1px;
+    margin-right: 4px;
+  }
+
+  .ant-select-selection-item {
+    text-align: start;
+    color: white;
+    background-color: transparent;
+  }
+}
+
+.ant-select-dropdown {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important; // Add shadow
+  padding: 20px 20px 12px 20px !important; // Adjust padding for spacing
+  border-radius: var(--Number, 8px);
+  border: 1px solid var(--Stroke, #2f2820);
+  background: var(--Box-Bg, #120e04);
+}
+
+.ant-select-item {
+  height: 30px;
+  padding: 5px 10px !important;
+  margin-bottom: 8px;
+  color: #fff !important; // Text color
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  // transition: background 0.2s ease !important; // Transition for hover effect
+  border: 1px solid transparent;
+
+  &:hover,
+  &:focus {
+    border-radius: 6px !important;
+    border: 1px solid var(--Brand, #b38a2b) !important;
+    background: var(--Header-Bg, #120e04) !important;
+  }
+}
+
+.ant-select-item-option-selected {
+  border-radius: 6px !important;
+  border: 1px solid var(--Brand, #b38a2b) !important;
+  background: var(--Header-Bg, #000) !important;
+}
+
+.ant-select-clear {
+  display: none !important;
+}

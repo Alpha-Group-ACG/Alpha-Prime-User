@@ -1,0 +1,48 @@
+.new-payout-container {
+  width: 100%;
+  flex-direction: column;
+
+  .new-payout-header {
+    display: flex;
+    padding: 20px 30px;
+    // justify-content: flex-end;
+    align-items: center;
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+  }
+
+  .new-payout-form {
+    width: 100%;
+    display: flex;
+    padding: 20px 30px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    align-self: stretch;
+
+    .new-payout-form-wrapper {
+      display: flex;
+      gap: 20px;
+      width: 100%;
+
+      .simple-dropdown {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    .new-payout-form-wrapper2 {
+      width: 100%;
+      max-width: 612px;
+    }
+
+    .new-payout-btn {
+      paddingF-top: 15px;
+    }
+  }
+}
+
+.light-mode {
+  .new-payout-header {
+    border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;
+  }
+}
