@@ -77,7 +77,6 @@
 
 .filter-panel-btn {
   display: flex;
-  padding: 10px 20px;
   align-items: center;
   gap: 6px;
   align-self: stretch;
@@ -87,6 +86,9 @@
   background: var(--Box-bg, #221907) !important;
   color: #fff !important;
   align-items: center !important;
+  .ant-btn{
+    //  padding: 10px 20px !important;
+  }
 
   .filter-txt {
     color: var(--Text, #fff);

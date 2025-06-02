@@ -1,0 +1,378 @@
+.advanced-statistics-data-component {
+  flex-direction: column;
+  width: 100%;
+  .statistics-first-component {
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+    display: grid;
+    grid-template-columns: auto auto;
+    width: 100%;
+    .scroller-component {
+      display: flex;
+      padding: 20px 20px 20px 0px;
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1 0 0;
+      //   min-width: 674px ;
+      max-height: 588.22px !important ;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #b38a2b transparent;
+      &::-webkit-scrollbar {
+        width: 6px !important;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: #444;
+        border-radius: 3px;
+      }
+      .countries-container {
+        border-bottom: 1px solid var(--Stroke, #2f2820);
+        display: flex;
+        padding: 16px 15px 16px 30px;
+        justify-content: space-between;
+        align-items: flex-end;
+        // min-width: 674px;
+        width: 100%;
+        max-height: 519px !important ;
+
+        align-self: stretch;
+        .left-info {
+          color: var(--Text, #fff);
+          font-family: Outfit;
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: 119%; /* 16.66px */
+          flex-direction: column;
+          gap: 10px;
+          .countries-flag {
+            gap: 5px;
+            align-items: center;
+            // justify-content: center;
+            img {
+              border-radius: 50px;
+              width: 18px;
+              height: 18px;
+            }
+          }
+        }
+        .right-info {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 10px;
+          .price {
+            color: var(--Text, #fff);
+            font-family: "TT Norms Pro";
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 119%; /* 16.66px */
+          }
+          .change {
+            color: var(--Green, #39912f);
+            font-family: "TT Norms Pro";
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 119%; /* 16.66px */
+          }
+        }
+        .countries-flag {
+        }
+      }
+    }
+    .advanced-statistics {
+      flex-direction: column;
+      border-left: 1px solid var(--Stroke, #2f2820);
+      margin-left: 20px;
+      .headline {
+        color: var(--Primary-Text, #fff);
+        font-family: "TT Norms Pro";
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 119%; /* 28.56px */
+        padding: 10px 30px;
+      }
+      .statistics-details-box {
+        border-bottom: 1px solid var(--Stroke, #2f2820);
+        display: flex;
+        padding: 15px 30px;
+        justify-content: space-between;
+        align-items: center;
+        align-self: stretch;
+        &:last-child {
+          border-bottom: none !important;
+        }
+        .box-one {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 5px;
+          p {
+            color: var(--Text, #fff);
+            font-family: "TT Norms Pro";
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 119%; /* 19.04px */
+          }
+        }
+        .box-two {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 8px;
+          p {
+            color: var(--Text, #fff);
+            font-family: "TT Norms Pro";
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 119%; /* 19.04px */
+          }
+        }
+      }
+    }
+  }
+  .statistics-second-component {
+    padding: 20px 0px 20px 20px;
+    width: 100%;
+    gap: 20px;
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+
+    .statistics-calendar {
+      flex-direction: column;
+      gap: 24px;
+      .months {
+        border-radius: 6px;
+        border: 1px solid var(--Stroke, #2f2820);
+        background: var(--Header-Bg, #120e04);
+        display: flex;
+        width: 145px !important;
+        height: 30px;
+        padding: 10px 15px;
+        align-items: center;
+        gap: 5px;
+        p {
+          color: var(--Text, #fff);
+          font-family: "TT Norms Pro";
+          font-size: 12px;
+          font-style: normal;
+          font-weight: 500;
+          line-height: 119%; /* 14.28px */
+        }
+      }
+    }
+    .calendar-description {
+      gap: 30px;
+      flex-direction: column;
+      width: 100%;
+      align-items: flex-end;
+      justify-content: flex-end;
+      .month-with-year {
+        display: flex;
+        height: 30px;
+        padding: 10px 15px;
+        align-items: center;
+        gap: 10px;
+        border-radius: 6px;
+        border: 1px solid var(--Stroke, #2f2820);
+        background: var(--Header-Bg, #120e04);
+        width: 114px !important;
+        margin-right: 30px;
+        p {
+          color: var(--Text, #fff);
+          font-family: "TT Norms Pro";
+          font-size: 12px;
+          font-style: normal;
+          font-weight: 500;
+          line-height: 119%; /* 14.28px */
+        }
+      }
+      .date-and-description {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        // gap: 20px;
+        align-self: stretch;
+        .dates {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          align-self: stretch;
+          padding: 20px;
+          border-bottom: 1px solid var(--Stroke, #2f2820);
+          .date-box {
+            display: flex;
+            color: var(--Text, #fff);
+            height: 151px;
+            justify-content: flex-end;
+            max-width: 186px;
+            padding: 20px 40px 20px 20px;
+            flex: 1 0;
+            border-radius: 10px;
+            border: 1px solid var(--Stroke, #2f2820);
+          }
+        }
+        .description {
+          display: flex;
+          padding: 20px;
+          width: 100%;
+          justify-content: space-between;
+          align-items: flex-start;
+          flex-shrink: 0;
+          .inner-box {
+            display: flex;
+            // width: 82.411px;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            flex-shrink: 0;
+            p {
+              color: var(--Secondary-SB-250-White, #f6f6f6);
+              font-family: "TT Norms Pro";
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 400;
+              line-height: 119%; /* 16.66px */
+            }
+          }
+        }
+      }
+    }
+  }
+  .statistics-third-container {
+    flex-direction: column;
+    .header {
+      display: flex;
+      width: 100%;
+      padding: 0px 30px;
+      padding-top: 15px;
+      justify-content: space-between;
+      align-items: center;
+      h3 {
+        color: var(--Text, #fff);
+        font-family: "FK Grotesk Neue Trial";
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 119%; /* 19.04px */
+      }
+    }
+  }
+}
+
+.light-mode {
+  .advanced-statistics-data-component {
+    // background-color: #fdfbee !important;
+
+    .statistics-first-component {
+      border-bottom: 1px solid #cfd0cb !important;
+
+      .scroller-component {
+        scrollbar-color: #6E4E02 transparent !important;
+
+        &::-webkit-scrollbar-thumb {
+          background-color: #888 !important; // optional lighter thumb for light mode
+        }
+
+        .countries-container {
+          border-bottom: 1px solid #cfd0cb !important;
+
+          .left-info,
+          .right-info,
+          .right-info .price,
+          .right-info .change {
+            color: #1b1b1b !important;
+          }
+
+          .left-info .countries-flag {
+            color: #1b1b1b !important;
+          }
+        }
+      }
+
+      .advanced-statistics {
+        border-left: 1px solid #cfd0cb !important;
+
+        .headline {
+          color: #1b1b1b !important;
+        }
+
+        .statistics-details-box {
+          border-bottom: 1px solid #cfd0cb !important;
+          &:last-child{
+            border-bottom: none !important;
+          }
+
+          .box-one p,
+          .box-two p {
+            color: #1b1b1b !important;
+          }
+        }
+      }
+    }
+
+    .statistics-second-component {
+      border-bottom: 1px solid #cfd0cb !important;
+
+      .statistics-calendar {
+        .months {
+          background: #fdfbee  !important;
+          border: 1px solid #cfd0cb !important;
+          svg{
+            filter: brightness(0.5) !important;
+          }
+
+          p {
+            color: #1b1b1b !important;
+          }
+        }
+      }
+
+      .calendar-description {
+        .month-with-year {
+          background: #fdfbee !important;
+          border: 1px solid #cfd0cb !important;
+
+          p {
+            color: #1b1b1b !important;
+          }
+        }
+
+        .date-and-description {
+          .dates {
+            border-bottom: 1px solid #cfd0cb !important;
+
+            .date-box {
+              color: #1b1b1b;
+              border: 1px solid #cfd0cb !important;
+            //   background: #fdfbee !important;
+            }
+          }
+
+          .description {
+            .inner-box p {
+              color: #1b1b1b !important;
+            }
+          }
+        }
+      }
+    }
+
+    .statistics-third-container {
+      .header {
+        h3 {
+          color: #1b1b1b !important;
+        }
+      }
+    }
+  }
+}

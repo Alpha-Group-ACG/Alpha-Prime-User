@@ -1,11 +1,33 @@
-import React from 'react'
+import React, { useState } from "react";
+import LineChartWithLegend from "../../../ReusableComponents/LineChartWithLegend/LineChartWithLegend";
+import SegmentedControl from "../../../ReusableComponents/SegmentedControl/SegmentedControl";
+import AdvancedStatistics from "./AdvancedStatistics/AdvancedStatistics";
+import TradesbyLots from "./TradesbyLots/TradesbyLots";
+import "./AdvancedInsights.scss";
+import { Flex } from "antd";
 
 const AdvancedInsights = () => {
-  return (
-    <div>
-      
-    </div>
-  )
-}
+  const [selectedSegment, setSelectedSegment] = useState("Advanced Statistics");
 
-export default AdvancedInsights
+  return (
+    <Flex className="advanced-insights">
+      <Flex className="pages-segmenter">
+        <SegmentedControl
+          options={["Advanced Statistics", "Trades by Lots"]}
+          defaultValue="Profit"
+          innerWidth="1000px"
+          onChange={(val) => setSelectedSegment(val)}
+          borderRadiusSM={6}
+          newClassName="round"
+          className="lsb-segmented"
+        />
+      </Flex>
+      <Flex className="pages">
+        {selectedSegment === "Advanced Statistics" && <AdvancedStatistics />}
+        {selectedSegment === "Trades by Lots" && <TradesbyLots />}
+      </Flex>
+    </Flex>
+  );
+};
+
+export default AdvancedInsights;
