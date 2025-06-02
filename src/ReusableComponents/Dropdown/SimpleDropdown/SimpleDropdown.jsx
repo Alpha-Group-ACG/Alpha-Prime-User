@@ -2,6 +2,8 @@ import React from "react";
 import { Flex, Typography, Select } from "antd";
 import "./SimpleDropdown.scss";
 import { ReactComponent as DropdownIcon } from "../../../Assets/Icons/Expand-downarrow.svg";
+import { useTheme } from "../../../Context/ThemeContext";
+import { ReactComponent as BlackDropdownIcon } from "../../../Assets/Icons/lightModeDownArrow.svg";
 
 const SimpleDropdown = ({
   label,
@@ -16,6 +18,8 @@ const SimpleDropdown = ({
   multiple = false, // New prop to toggle multi-select
   ...restProps
 }) => {
+  const { darkMode } = useTheme();
+  const isDark = darkMode == "dark-mode";
   return (
     <Flex className={`custom-simpledropdown ${className}`}>
       {label && (
@@ -34,7 +38,7 @@ const SimpleDropdown = ({
         onSearch={onSearch}
         options={options}
         className="dropdown-selector"
-        suffixIcon={<DropdownIcon />}
+        suffixIcon={isDark ? <DropdownIcon /> : <BlackDropdownIcon />}
         loading={loading}
         allowClear
         {...restProps}

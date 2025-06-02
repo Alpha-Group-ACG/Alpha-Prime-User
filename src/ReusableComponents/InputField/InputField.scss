@@ -108,3 +108,63 @@ input:-webkit-autofill:active {
     -webkit-text-fill-color: #fff !important;
   }
 }
+
+.light-mode {
+  .input-label {
+    color: #1b1b1b !important;
+  }
+
+  .input-text {
+    color: #1b1b1b !important;
+  }
+
+  .inputfield-contaier {
+    // Regular autofill (normal background)
+    &.hovering .input-text {
+      border: 1px solid var(--Stroke, #cfd0cb) !important;
+      background: var(--Header-Bg, #fdfbee) !important;
+    }
+
+    input:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px #fdfbee inset !important;
+      -webkit-text-fill-color: #1b1b1b !important;
+    }
+
+    // When hovering on the container, make autofill background black
+    &.hovering input:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px #fdfbee inset !important;
+      -webkit-text-fill-color: #1b1b1b !important;
+    }
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #fdfbee inset !important;
+    -webkit-text-fill-color: #1b1b1b !important;
+    transition: background-color 5000s ease-in-out 0s !important;
+    caret-color: #1b1b1b !important;
+    // border: 1px solid #01ffff !important;
+  }
+
+  .input-text::placeholder {
+    color: var(--Paragraph-text-colour, #1b1b1b) !important;
+  }
+
+  .input-text {
+    &.hovering input:-webkit-autofill,
+    &.focused input:-webkit-autofill,
+    &.active input:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px #fdfbee inset !important;
+      -webkit-text-fill-color: #1b1b1b !important;
+    }
+
+    &:hover,
+    &:focus {
+      border: 1px solid var(--Brand, #cfd0cb) !important;
+      background: var(--Header-Bg, #fdfbee) !important;
+      color: #1b1b1b !important;
+    }
+  }
+}

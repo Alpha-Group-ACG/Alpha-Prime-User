@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import "./NewPayout.scss";
 import { Link } from "react-router-dom";
 import { Flex } from "antd";
@@ -8,6 +8,7 @@ import InputField from "../../../ReusableComponents/InputField/InputField";
 import NormalButton from "../../../ReusableComponents/Button/NormalButton/NormalButton";
 
 const NewPayout = () => {
+  const [action, setAction] = useState();
   const items = [
     {
       title: <Link to="/payout-request">Payout Request</Link>,
@@ -27,8 +28,8 @@ const NewPayout = () => {
           <SimpleDropdown
             label="Language"
             placeholder="Choose Language"
-            //   value={action}
-            //   onChange={(e) => setAction()}
+            value={action}
+            onChange={(e) => setAction()}
             options={[
               { value: "English", label: "English" },
               { value: "Marathi", label: "Marathi" },
@@ -40,8 +41,8 @@ const NewPayout = () => {
           <SimpleDropdown
             label="Language"
             placeholder="Choose Language"
-            //   value={action}
-            //   onChange={(e) => setAction()}
+            value={action}
+            onChange={(e) => setAction()}
             options={[
               { value: "English", label: "English" },
               { value: "Marathi", label: "Marathi" },

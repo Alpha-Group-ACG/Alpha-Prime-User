@@ -45,20 +45,20 @@ const InputField = ({
   const lightInputTheme = {
     components: {
       Input: {
-        colorBgContainer: "#ffffff",
-        colorBorder: "#d9d9d9",
-        hoverBorderColor: "#1890ff",
-        activeBorderColor: "#1890ff",
+        colorBgContainer: "#FDFBEE",
+        colorBorder: "#CFD0CB",
+        hoverBorderColor: "#CFD0CB",
+        activeBorderColor: "#CFD0CB",
         borderRadius: borderRadius,
-        colorText: "#000000",
-        colorTextPlaceholder: "#bfbfbf",
+        colorText: "#1B1B1B",
+        colorTextPlaceholder: "#1B1B1B",
         fontFamily: "TT Norms Pro Regular",
         fontSize: 14,
         fontWeightStrong: 400,
         paddingBlock: 10,
         paddingInline: 20,
         affixPaddingInline: 20,
-        addonBg: "#ffffff",
+        addonBg: "#FDFBEE",
       },
     },
   };

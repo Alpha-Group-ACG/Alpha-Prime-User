@@ -74,7 +74,7 @@
   .ant-select-selection-item {
     text-align: start;
     color: white;
-    background-color: transparent;
+    background-color: #120e04 !important;
   }
 }
 
@@ -101,15 +101,105 @@
     border-radius: 6px !important;
     border: 1px solid var(--Brand, #b38a2b) !important;
     background: var(--Header-Bg, #120e04) !important;
+    color: #fff !important;
   }
 }
 
 .ant-select-item-option-selected {
   border-radius: 6px !important;
   border: 1px solid var(--Brand, #b38a2b) !important;
-  background: var(--Header-Bg, #000) !important;
+  background: var(--Header-Bg, #120e04) !important;
 }
 
 .ant-select-clear {
   display: none !important;
+}
+
+.light-mode {
+  .custom-simpledropdown {
+    .simpledropdown-headline {
+      color: #1b1b1b !important;
+    }
+  }
+
+  .ant-select-selector {
+    border: 1px solid var(--Stroke, #cfd0cb) !important ;
+    background: var(--Header-Bg, #fdfbee) !important;
+    color: #1b1b1b !important;
+
+    &:focus-within,
+    &:hover {
+      border: 1px solid var(--Stroke, #cfd0cb) !important;
+      background: var(--Header-Bg, #fdfbee) !important;
+      color: #1b1b1b !important;
+    }
+  }
+
+  .ant-select-open .ant-select-selection-item {
+    color: #1b1b1b !important; // Customize the color of the selected item
+  }
+
+  .ant-select-selection-placeholder {
+    color: var(--Text-white, #1b1b1b) !important;
+    color: var(--Text, #1b1b1b) !important;
+    font-family: "TT Norms Pro";
+    font-size: 14px !important;
+    font-style: normal;
+    font-weight: 400 !important;
+    line-height: normal;
+  }
+
+  //     .ant-select-item {
+  //   height: 30px;
+  //   padding: 5px 10px !important;
+  //   margin-bottom: 8px;
+  //   color: #fff !important;
+  //   border: 1px solid red !important;
+
+  //   &:hover,
+  //   &:focus {
+  //     border-radius: 5px !important;
+  //     background: none !important;
+  //     color: #fff !important;
+  //     // border: !important;
+  //   }
+  // }
+
+  .ant-select-item {
+    height: 30px;
+    padding: 5px 10px !important;
+    margin-bottom: 8px;
+
+    &:hover,
+    &:focus {
+      border-radius: 5px !important;
+      background: none !important;
+
+      // .ant-select-item-option-content {
+      //   color: #1b1b1b !important;
+      // }
+    }
+  }
+
+  .ant-select-selection-search-input {
+    color: #1b1b1b !important;
+  }
+
+  .ant-select-show-search .ant-select-selector input {
+    // Your override styles here
+    cursor: pointer;
+    color: #1b1b1b !important;
+    // Or any theme color
+  }
+
+  .ant-select-selection-item {
+    background: #fdfbee !important;
+  }
+
+  .ant-select-item-option-selected {
+    border-radius: 5px !important;
+    background: var(--Brand, #6e4e02) !important;
+    border: 1px solid transparent !important;
+    color: #fff !important;
+  }
 }
