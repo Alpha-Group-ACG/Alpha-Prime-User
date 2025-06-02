@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Button, ConfigProvider, Flex } from "antd";
 import "./NormalButton.scss";
 import Spinner from "../../Spinner/Spinner";
+import { useTheme } from "../../../Context/ThemeContext";
 
 const NormalButton = ({
   text = "View Logs",
@@ -13,10 +14,12 @@ const NormalButton = ({
   enableLoader = false,
   loadingIndex = 0,
   isLoading = false,
-  prefixIcon = null, // ✅ Optional left icon
+  prefixIcon = null,
   ...restProps
 }) => {
   const [loadings, setLoadings] = useState([]);
+  const { darkMode } = useTheme();
+  const isDark = darkMode === "dark-mode";
 
   const enterLoading = (index) => {
     setLoadings((prev) => {
@@ -32,7 +35,7 @@ const NormalButton = ({
         return newLoadings;
       });
 
-      if (onClick) onClick(); // Callback after simulated loading
+      if (onClick) onClick();
     }, 1000);
   };
 
@@ -44,28 +47,43 @@ const NormalButton = ({
     }
   };
 
+  // 🟡 Theme definitions
+  const buttonTheme = isDark
+    ? {
+        Button: {
+          defaultBg: "#B38A2B",
+          defaultHoverBorderColor: "none",
+          colorBgContainer: "#B38A2B",
+          colorText: "#fff",
+          defaultHoverColor: "#fff",
+          colorPrimaryActive: "#fff",
+          defaultBorderColor: "none",
+          dangerShadow: "none",
+          controlHeight: 44,
+          colorBgContainerDisabled: "#B38A2B",
+          colorTextDisabled: "#fff",
+          borderColorDisabled: "#B38A2B",
+        },
+      }
+    : {
+        Button: {
+          defaultBg: "#6e4e02",
+          defaultHoverBorderColor: "#fff",
+          colorText: "#fff",
+          defaultHoverColor: "#fff",
+          colorPrimaryActive: "#fff",
+          // defaultBorderColor: "darkred",
+          dangerShadow: "none",
+          controlHeight: 44,
+          colorBgContainerDisabled: "#ffcccc",
+          colorTextDisabled: "#fff",
+          borderColorDisabled: "#ffcccc",
+        },
+      };
+
   return (
     <Flex className={`normal-button ${className}`}>
-      <ConfigProvider
-        theme={{
-          components: {
-            Button: {
-              defaultBg: "#B38A2B",
-              defaultHoverBorderColor: "none",
-              colorBgContainer: "#B38A2B",
-              colorText: "#fff",
-              defaultHoverColor: "#fff",
-              colorPrimaryActive: "#fff",
-              defaultBorderColor: "none",
-              dangerShadow: "none",
-              controlHeight: 44,
-              colorBgContainerDisabled: "#B38A2B",
-              colorTextDisabled: "#fff",
-              borderColorDisabled: "#B38A2B",
-            },
-          },
-        }}
-      >
+      <ConfigProvider theme={{ components: buttonTheme }}>
         <Button
           type={type}
           onClick={handleClick}
