@@ -3,6 +3,14 @@
   flex-direction: column;
   .upper-container {
     width: 100%;
+    @media screen and (max-width:1130px) {
+      display: grid;
+      grid-template-columns: auto auto;
+    }
+    @media screen and (max-width:560px) {
+      display: grid;
+      grid-template-columns: auto;
+    }
   }
   .lower-container {
     flex-direction: column;
@@ -12,6 +20,10 @@
       justify-content: space-between;
       align-items: center;
       align-self: stretch;
+      @media screen and (max-width: 1120px) {
+        flex-direction: column;
+        gap: 10px;
+      }
       .legend {
         display: flex;
         // width: 1;
@@ -19,6 +31,10 @@
         padding: 14px 0px;
         align-items: center;
         gap: 10px;
+        @media screen and (max-width: 1120px) {
+          width: 100%;
+          justify-content: flex-end;
+        }
         .legend-box {
           border-radius: 6.661px;
           background: var(--Box-bg, #221907);
@@ -27,6 +43,7 @@
           align-items: center !important;
           justify-content: center;
           padding: 15px 11px;
+          white-space: nowrap;
           //   flex-direction: column;
           align-items: flex-start;
           gap: 10px;

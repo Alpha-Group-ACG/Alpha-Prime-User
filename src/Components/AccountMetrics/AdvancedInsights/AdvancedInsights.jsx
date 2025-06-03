@@ -15,7 +15,7 @@ const AdvancedInsights = () => {
         <SegmentedControl
           options={["Advanced Statistics", "Trades by Lots"]}
           defaultValue="Profit"
-          innerWidth="1000px"
+          innerWidth={200}
           onChange={(val) => setSelectedSegment(val)}
           borderRadiusSM={6}
           newClassName="round"

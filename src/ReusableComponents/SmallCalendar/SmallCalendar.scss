@@ -10,13 +10,19 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 // Main calendar container
 .custom-calendar {
 //   width: 100%;
-  margin: 0 auto;
+  // margin: 0 auto;
   padding: 15px;
   background: transparent;
   box-shadow: $shadow;
   border-radius: 8px;
+  width: 300px !important;
   font-family: $font-family;
   border: 1px solid var(--Stroke, #2f2820);
+  @media screen and (max-width:1050px){
+    margin: none !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+  }
 
   &__header {
     display: flex;

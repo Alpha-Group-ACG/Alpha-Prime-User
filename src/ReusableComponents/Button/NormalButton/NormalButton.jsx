@@ -10,7 +10,7 @@ const NormalButton = ({
   className = "",
   type = "default",
   onClick,
-  width = "100px",
+  width = "100%",
   enableLoader = false,
   loadingIndex = 0,
   isLoading = false,

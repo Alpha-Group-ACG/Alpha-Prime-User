@@ -5,7 +5,12 @@
     border-bottom: 1px solid var(--Stroke, #2f2820);
     display: grid;
     grid-template-columns: auto auto;
-    width: 100%;
+    width: 100%;  
+    @media screen and (max-width:1050px) {
+      display: flex;
+      flex-direction: column;
+      
+    }
     .scroller-component {
       display: flex;
       padding: 20px 20px 20px 0px;
@@ -41,6 +46,10 @@
         max-height: 519px !important ;
 
         align-self: stretch;
+        @media screen and (max-width:525px) {
+          flex-direction: column;
+          gap: 10px;
+        }
         .left-info {
           color: var(--Text, #fff);
           font-family: Outfit;
@@ -50,6 +59,9 @@
           line-height: 119%; /* 16.66px */
           flex-direction: column;
           gap: 10px;
+          @media screen and (max-width:525px){
+            width: 100%;
+          }
           .countries-flag {
             gap: 5px;
             align-items: center;
@@ -74,6 +86,9 @@
           flex-direction: column;
           align-items: flex-end;
           gap: 10px;
+          @media screen and (max-width:525px){
+            width: 100%;
+          }
           .price {
             color: var(--Text, #fff);
             font-family: "TT Norms Pro";
@@ -99,6 +114,10 @@
       flex-direction: column;
       border-left: 1px solid var(--Stroke, #2f2820);
       margin-left: 20px;
+       @media screen and (max-width:1050px) {
+        margin: 0px !important;
+        border-left: none !important;
+       }
       .headline {
         color: var(--Primary-Text, #fff);
         font-family: "TT Norms Pro";
@@ -118,11 +137,18 @@
         &:last-child {
           border-bottom: none !important;
         }
+        @media screen and (max-width:525px) {
+          flex-direction: column;
+          gap: 10px;
+        }
         .box-one {
           display: flex;
           flex-direction: column;
           align-items: flex-start;
           gap: 5px;
+          @media screen and (max-width:525px){
+            width: 100%;
+          }
           p {
             color: var(--Text, #fff);
             font-family: "TT Norms Pro";
@@ -137,6 +163,9 @@
           flex-direction: column;
           align-items: flex-end;
           gap: 8px;
+          @media screen and (max-width:525px){
+            width: 100%;
+          }
           p {
             color: var(--Text, #fff);
             font-family: "TT Norms Pro";
@@ -154,10 +183,19 @@
     width: 100%;
     gap: 20px;
     border-bottom: 1px solid var(--Stroke, #2f2820);
+    @media screen and (max-width:1050px){
+      flex-direction: column;
+      padding: 0px;
+    }
+
 
     .statistics-calendar {
       flex-direction: column;
       gap: 24px;
+      @media screen and (max-width:1050px){
+        margin: 20px 0px 0px 20px;
+      }
+      
       .months {
         border-radius: 6px;
         border: 1px solid var(--Stroke, #2f2820);
@@ -215,8 +253,17 @@
           align-items: center;
           gap: 10px;
           align-self: stretch;
-          padding: 20px;
+          padding: 20px 0px 20px 20px;
           border-bottom: 1px solid var(--Stroke, #2f2820);
+          @media screen and (max-width:790px) {
+            display: grid;
+            grid-template-columns: auto auto auto;
+            padding-right: 20px !important;
+          }
+          @media screen  and (max-width:550px ){
+            display: grid;
+            grid-template-columns: auto auto ;
+          }
           .date-box {
             display: flex;
             color: var(--Text, #fff);
@@ -227,6 +274,9 @@
             flex: 1 0;
             border-radius: 10px;
             border: 1px solid var(--Stroke, #2f2820);
+            @media screen and (max-width:790px){
+              max-width: 100% !important;
+            }
           }
         }
         .description {
@@ -236,6 +286,11 @@
           justify-content: space-between;
           align-items: flex-start;
           flex-shrink: 0;
+          @media screen and (max-width:520px) {
+            display: grid;
+            grid-template-columns: auto auto auto;
+            gap: 20px;
+          }
           .inner-box {
             display: flex;
             // width: 82.411px;

@@ -36,7 +36,7 @@ const AccountMetrics = () => {
       <Flex className="header-container">
         <CustomTabs
           items={tabItems}
-          breakpoint={1050}
+          breakpoint={630}
           activeKey={activeTab}
           onChange={(key) => setActiveTab(key)}
         />

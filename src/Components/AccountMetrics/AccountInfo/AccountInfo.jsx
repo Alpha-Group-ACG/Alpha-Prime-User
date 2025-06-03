@@ -66,18 +66,22 @@ const AccountInfo = () => {
       <Flex className="linked-platforms">
         <Flex className="platforms">
           <h3 className="heading">Linked Platforms</h3>
-          <Flex className="platform-box box-one">
-            <AlphaTrader/>
-            <p>Alpha Trader</p>
-          </Flex><Flex className="platform-box">
-            <MT5/>
-            <p>MT5</p>
-          </Flex><Flex className="platform-box">
-            <CTrader/>
-            <p>C Trader</p>
+          <Flex className="inner-content">
+            <Flex className="platform-box box-one">
+              <AlphaTrader />
+              <p>Alpha Trader</p>
+            </Flex>
+            <Flex className="platform-box">
+              <MT5 />
+              <p>MT5</p>
+            </Flex>
+            <Flex className="platform-box">
+              <CTrader />
+              <p>C Trader</p>
+            </Flex>
           </Flex>
         </Flex>
-        <NormalButton text="Save Changes"/>
+        <NormalButton text="Save Changes" />
       </Flex>
     </Flex>
   );

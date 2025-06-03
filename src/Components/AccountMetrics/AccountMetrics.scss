@@ -8,6 +8,12 @@
     align-items: center;
     align-self: stretch;
     border-bottom: 1px solid var(--Stroke, #2f2820);
+    @media screen and (max-width:630px) {
+      flex-direction: column;
+      // gap: 10px;
+      padding-bottom: 10px;
+      align-items: flex-end;
+    }
   }
  
 }

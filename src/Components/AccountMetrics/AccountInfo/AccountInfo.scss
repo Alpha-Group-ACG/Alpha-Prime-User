@@ -49,8 +49,14 @@
     flex-direction: column;
     width: 100%;
     gap: 10px;
+    
     .inputs {
       gap: 39px;
+      @media screen and (max-width:880px) {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
     }
   }
   .linked-platforms {
@@ -59,11 +65,29 @@
     justify-content: space-between;
     align-items: center;
     align-self: stretch;
+    @media screen and (max-width:700px) {
+      flex-direction: column;
+      gap: 10px ;
+      align-items: flex-end;
+    }
     .platforms {
       gap: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
+      @media screen and (max-width:700px) {
+        justify-content: space-between;
+        width: 100%;
+      }
+      @media screen and (max-width:540px) {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+      .inner-content{
+        gap: 20px;
+        
+      }
       .heading {
         color: #fff;
         font-family: "TT Norms Pro";
