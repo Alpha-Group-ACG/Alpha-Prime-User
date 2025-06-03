@@ -1,57 +1,51 @@
-// NewCalender.scss
-
 // Variables for theming
-$primary-color: #3b82f6; // Blue for selected day and active button
-$background-color: #ffffff; // White background
-$text-color: #1f2937; // Dark gray for text
-$muted-text-color: #9ca3af; // Light gray for disabled/non-current month
-// $hover-bg: #f3f4f6; // Light gray for hover
-$border-color: #e5e7eb; // Light border
-$shadow: 0 4px 8px rgba(0, 0, 0, 0.1); // Subtle shadow
+$primary-color: #3b82f6;
+$background-color: #ffffff;
+$text-color: #1f2937;
+$muted-text-color: #9ca3af;
+$border-color: #e5e7eb;
+$shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-// Main calendar container
 .calendar {
   width: 100%;
-  //   max-width: 600px;
   margin: 0 auto;
   padding: 16px;
   background: transparent;
   box-shadow: $shadow;
   border-radius: 8px;
   font-family: $font-family;
+  box-sizing: border-box;
 
-  // Header (navigation and view toggle)
   &__header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
 
     &_left {
       display: flex;
-      height: 30px;
-      padding: 10px 15px;
       align-items: center;
-      gap: 5px;
-      border-radius: 6px;
+      gap: 10px;
       border: 1px solid var(--Stroke, #2f2820);
+      border-radius: 6px;
+      padding: 6px 10px;
       background: transparent;
 
       span {
         color: var(--Text, #fff);
         font-family: "TT Norms Pro";
-        font-size: 12px;
-        font-style: normal;
+        font-size: 14px;
         font-weight: 500;
-        line-height: 119%; /* 14.28px */
       }
 
       button {
-        padding: 8px;
-        border: none;
         background: none;
+        border: none;
         cursor: pointer;
+        padding: 4px;
         display: flex;
         align-items: center;
 
@@ -59,16 +53,10 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
           width: 20px;
           height: 20px;
           fill: $text-color;
-          transition: fill 0.2s ease;
         }
 
-        &:hover {
-          background: transparent;
-          border-radius: 4px;
-
-          svg {
-            fill: $primary-color;
-          }
+        &:hover svg {
+          fill: $primary-color;
         }
       }
     }
@@ -78,46 +66,31 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       gap: 8px;
 
       button {
-        display: flex;
-        height: 30px;
-        padding: 10px 15px;
-        align-items: center;
-        gap: 10px;
-        border-radius: 6px;
-        border: 1px solid var(--Stroke, #2f2820);
-        background: transparent;
-        color: var(--Text, #fff);
-        font-family: "TT Norms Pro";
+        padding: 6px 12px;
         font-size: 12px;
-        font-style: normal;
         font-weight: 500;
-        line-height: 119%; /* 14.28px */
+        font-family: "TT Norms Pro";
+        color: var(--Text, #fff);
+        background: transparent;
+        border: 1px solid var(--Stroke, #2f2820);
+        border-radius: 6px;
 
-        &.active {
-          background: #b38a2b;
-          border-radius: 6px;
-          color: $background-color;
-          border: none !important;
-        }
-
+        &.active,
         &:hover {
           background: #b38a2b;
-          border-radius: 6px;
           color: $background-color;
-          border: none !important;
+          border: none;
         }
       }
     }
   }
 
-  // Main calendar container
   &__main_calendar_container {
     &.auto {
       display: block;
     }
 
     &_inner {
-      // Weekday headers
       .days-row {
         display: grid;
         grid-template-columns: repeat(7, 1fr);
@@ -125,16 +98,30 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         margin-bottom: 10px;
 
         .day-name {
-          color: var(--Text, #fff);
-          font-family: "TT Norms Pro";
+          display: flex;
+          align-items: center;
+          justify-content: center;
           font-size: 14px;
-          font-style: normal;
           font-weight: 500;
-          line-height: 119%; /* 16.66px */
+          font-family: "TT Norms Pro";
+          color: var(--Text, #fff);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          border: 1px solid var(--Stroke, #2f2820);
+          border-radius: 10px;
+          height: 40px;
+          @media screen and (max-width:725px) {
+            font-size: 10px !important;
+            font-weight: 300 !important;
+          }
+          @media screen and (max-width:600px){
+             font-size: 5px !important;
+             height: 30px !important;
+          }
         }
       }
 
-      // Month view cells
       .body {
         .row {
           display: grid;
@@ -144,15 +131,15 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
           .cell {
             display: flex;
-            color: var(--Text, #fff);
-            height: 151px;
-            justify-content: flex-end;
-            max-width: 186px;
-            padding: 20px 40px 20px 20px;
-            // align-items: center;
-            flex: 1 0 0;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 12px;
+            min-height: 100px;
             border-radius: 10px;
             border: 1px solid var(--Stroke, #2f2820);
+            color: var(--Text, #fff);
+            word-break: break-word;
 
             &.disabled {
               color: #6a6761 !important;
@@ -168,31 +155,29 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
               }
             }
 
-            .number {
-              //   color: var(--Text, #fff);
-              font-family: "TT Norms Pro";
-              font-size: 14px;
-              font-style: normal;
-              font-weight: 500;
-              line-height: 119%; /* 16.66px */
-              border-radius: 4px;
-              //   background: var(--Green-2, #39912f);
-              height: 26px !important;
-              width: 27px !important;
-              align-items: center;
-              justify-content: center;
-              display: flex;
-              //   margin: auto;
+            &:not(.disabled) {
+              cursor: pointer;
+
+              &:hover {
+                background: #17150f;
+              }
             }
 
-            &:hover:not(.disabled) {
-              background: #17150f;
+            .number {
+              width: 28px;
+              height: 28px;
+              font-size: 0.875rem;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              border-radius: 4px;
+              font-family: "TT Norms Pro";
+              font-weight: 500;
             }
           }
         }
       }
 
-      // Year view
       .year-view {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -204,17 +189,15 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
           border: 1px solid var(--Stroke, #2f2820);
           border-radius: 4px;
           cursor: pointer;
-          transition: background-color 0.2s ease;
 
           span {
-            display: block;
             font-size: 1rem;
             font-weight: 500;
             color: #fff;
           }
 
           &:hover {
-            // background: red;
+            background: #17150f;
           }
         }
       }
@@ -222,125 +205,149 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 }
 
-// Responsive design
+// Responsive Adjustments
+@media (max-width: 1024px) {
+  .calendar__main_calendar_container_inner .body .row .cell {
+    padding: 10px;
+    min-height: 90px;
+
+    .number {
+      width: 24px;
+      height: 24px;
+      font-size: 0.85rem;
+    }
+  }
+}
+
 @media (max-width: 768px) {
   .calendar {
-    max-width: 100%;
     padding: 12px;
 
+    &__header {
+      flex-direction: column;
+      align-items: flex-start;
+
+      &_left{
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      
+      &_right {
+        width: 100%;
+        justify-content: flex-end;
+      }
+
+      span {
+        font-size: 1rem;
+      }
+
+      button svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
     &__main_calendar_container_inner {
+      .days-row {
+        gap: 6px;
+
+        .day-name {
+          font-size: 0.75rem;
+        }
+      }
+
+      .body .row {
+        gap: 6px;
+
+        .cell {
+          padding: 8px;
+          min-height: 80px;
+
+          .number {
+            width: 24px;
+            height: 24px;
+            font-size: 0.8rem;
+          }
+        }
+      }
+
       .year-view {
         grid-template-columns: repeat(2, 1fr);
+
+        .month-cell span {
+          font-size: 0.85rem;
+        }
       }
     }
   }
 }
 
 @media (max-width: 480px) {
-  .calendar {
-    &__header {
-      flex-direction: column;
-      gap: 12px;
+  .calendar__main_calendar_container_inner .body .row .cell {
+    padding: 6px;
+    min-height: 70px;
 
-      &_left {
-        span {
-          font-size: 1rem;
-        }
-
-        button {
-          padding: 6px;
-
-          svg {
-            width: 16px;
-            height: 16px;
-          }
-        }
-      }
-
-      &_right {
-        button {
-          padding: 6px 12px;
-          font-size: 0.85rem;
-        }
-      }
-    }
-
-    &__main_calendar_container_inner {
-      .days-row .day-name {
-        font-size: 0.85rem;
-      }
-
-      .body .row .cell {
-        padding: 6px;
-
-        .number {
-          font-size: 0.85rem;
-        }
-      }
-
-      .year-view .month-cell {
-        padding: 8px;
-
-        span {
-          font-size: 0.9rem;
-        }
-      }
+    .number {
+      width: 22px;
+      height: 22px;
+      font-size: 0.75rem;
     }
   }
+
+  .calendar__header_right button {
+    font-size: 0.75rem;
+    padding: 6px 10px;
+  }
+
+  .calendar__header_left span {
+    font-size: 0.85rem;
+  }
 }
-.day-name {
-  display: flex;
-  height: 40px;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  flex: 1 0 0;
-  border-radius: 10px;
-  border: 1px solid var(--Stroke, #2f2820);
-  color: #fff;
-}
+
+// Light mode overrides
 .light-mode {
   .calendar {
     &_left {
       border: 1px solid var(--Stroke, #cfd0cb) !important;
     }
+
     span {
       color: var(--Text, #1b1b1b) !important;
     }
-  }
-  .cell {
-    border: 1px solid var(--Stroke, #cfd0cb) !important;
-  }
-  .day-name {
-    border: 1px solid var(--Stroke, #cfd0cb) !important;
-    color: var(--Text, #1b1b1b) !important;
-  }
-  .calendar__header_left {
-    border: 1px solid var(--Stroke, #cfd0cb) !important;
-    background: var(--Header-Bg, #fdfbee);
-    svg {
-      filter: brightness(0.5) !important;
+
+    &__header_left {
+      border: 1px solid var(--Stroke, #cfd0cb) !important;
+      background: var(--Header-Bg, #fdfbee);
+
+      svg {
+        filter: brightness(0.5) !important;
+      }
     }
-  }
-  .calendar__header_right {
-    button {
+
+    &__header_right button {
       border: 1px solid var(--Stroke, #cfd0cb) !important;
       background: var(--Header-Bg, #fdfbee) !important;
       color: var(--Text, #1b1b1b) !important;
 
-      &.active {
-        background: var(--Brand, #6e4e02) !important;
-        color: #fff !important;
-      }
+      &.active,
       &:hover {
         background: var(--Brand, #6e4e02) !important;
         color: #fff !important;
       }
     }
   }
- .cell{
-     &:hover:not(.disabled){
-        background-color: #FDFBEE !important;
-     }
- }
+
+  .cell {
+    border: 1px solid var(--Stroke, #cfd0cb) !important;
+
+    &:hover:not(.disabled) {
+      background-color: #fdfbee !important;
+    }
+  }
+
+  .day-name {
+    border: 1px solid var(--Stroke, #cfd0cb) !important;
+    color: var(--Text, #1b1b1b) !important;
+  }
 }

@@ -4,17 +4,29 @@
   background: transparent;
   min-width: 970px;
   width: 100%;
+  @media screen and (max-width:1000px) {
+    min-width: 100% !important;
+  }
   .legend-and-segmented {
     display: flex;
     width: 100%;
     justify-content: space-between;
     align-items: center;
+    @media screen and (max-width:440px) {
+      flex-direction: column;
+      gap: 10px;
+    }
   }
   .heading {
     display: flex;
     width: 100%;
     justify-content: space-between;
     align-items: flex-start;
+    @media screen and (max-width:540px) {
+      padding-bottom: 10px;
+      flex-direction: column;
+      gap: 10px;
+    }
     .head-line {
       color: var(--Text, #fff);
       font-family: "FK Grotesk Neue Trial";
@@ -30,6 +42,11 @@
     gap: 10px;
     align-items: center;
     justify-content: center;
+     @media screen and (max-width:440px){
+      width: 100%;
+      // align-items: flex-end;
+      justify-content: flex-start;
+     }
     // margin-top: 10px;
     .line {
       height: 30px; /* Adjust height as needed */

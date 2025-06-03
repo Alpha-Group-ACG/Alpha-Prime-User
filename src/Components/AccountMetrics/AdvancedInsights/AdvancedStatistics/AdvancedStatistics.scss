@@ -49,6 +49,7 @@
         @media screen and (max-width:525px) {
           flex-direction: column;
           gap: 10px;
+          
         }
         .left-info {
           color: var(--Text, #fff);
@@ -88,6 +89,7 @@
           gap: 10px;
           @media screen and (max-width:525px){
             width: 100%;
+            align-items: flex-start;
           }
           .price {
             color: var(--Text, #fff);
@@ -140,6 +142,7 @@
         @media screen and (max-width:525px) {
           flex-direction: column;
           gap: 10px;
+        
         }
         .box-one {
           display: flex;
@@ -165,6 +168,7 @@
           gap: 8px;
           @media screen and (max-width:525px){
             width: 100%;
+            align-items: flex-start;
           }
           p {
             color: var(--Text, #fff);

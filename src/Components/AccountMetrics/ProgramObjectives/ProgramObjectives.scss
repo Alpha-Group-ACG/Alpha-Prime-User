@@ -4,6 +4,9 @@
   .first-container {
     width: 100%;
     border-bottom: 1px solid var(--Stroke, #2f2820);
+    @media screen and (max-width:1380px) {
+      flex-direction: column;
+    }
     .data-boxes {
       flex-direction: column;
       width: 100%;
@@ -41,6 +44,9 @@
   .second-container {
     width: 100%;
     border-bottom: 1px solid #2f2820;
+    @media screen and (max-width:1220px) {
+      flex-direction: column;
+    }
     .trading-objective {
       display: flex;
       width: 100%;
@@ -50,6 +56,9 @@
       align-items: flex-start;
       //   gap: 20px;
       align-self: stretch;
+      @media screen and (max-width:1220px){
+        max-width: 100%;
+      }
       .trading-objective-header {
         display: flex;
         padding: 0px 30px 20px;
@@ -120,6 +129,9 @@
         gap: 19px;
         flex: 1 0 0;
         align-self: stretch;
+        @media screen and (max-width:630px) {
+          gap: 5px;
+        }
         .inner-container {
           display: flex;
           padding: 20px 30px 20px 20px;
@@ -135,6 +147,9 @@
             align-items: center;
             gap: 15px;
             flex: 1 0 0;
+            @media screen and (max-width:614px){
+              gap: 10px;
+            }
             p {
               color: var(--Text, #fff);
               text-align: center;
@@ -143,6 +158,10 @@
               font-style: normal;
               font-weight: 400;
               line-height: 119%; /* 16.66px */
+              @media screen and (max-width:614px) {
+                font-size: 10px !important;
+                font-weight: 300;
+              }
               .gold-color {
                 color: var(--Brand, #b38a2b) !important;
               }
@@ -154,6 +173,13 @@
               font-style: normal;
               font-weight: 500;
               line-height: 119%; /* 23.8px */
+              @media screen and (max-width:614px) {
+                font-size: 15px !important;
+                font-weight: 300;
+              }
+              @media screen and (max-width:500px){
+                font-size: 10px !important;
+              } 
             }
           }
         }
@@ -170,6 +196,10 @@
           padding: 17px 20px;
           align-items: center;
           gap: 20px;
+          @media screen and (max-width: 520px) {
+            gap: 10px;
+            padding: 17px 0px;
+          }
           p {
             color: var(--Text, #fff);
             font-family: "FK Grotesk Neue Trial";
@@ -177,6 +207,10 @@
             font-style: normal;
             font-weight: 400;
             line-height: 119%; /* 16.66px */
+            @media screen and (max-width:470px) {
+              font-size: 10px;
+              font-weight: 300px;
+            }
           }
         }
       }
