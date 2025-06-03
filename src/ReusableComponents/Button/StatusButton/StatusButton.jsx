@@ -56,6 +56,10 @@ const STATUS_STYLE_MAP = {
     borderColor: "#39912F",
     backgroundColor: "rgba(57, 145, 47, 0.10)",
   },
+  Pass: {
+    borderColor: "#39912F",
+    backgroundColor: "rgba(57, 145, 47, 0.10)",
+  },
   Failed: {
     borderColor: "#CB2F2E",
     backgroundColor: "rgba(203, 47, 46, 0.10)",

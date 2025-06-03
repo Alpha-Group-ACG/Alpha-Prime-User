@@ -66,7 +66,7 @@ const CurveGraph = ({ series, categories, graphType, barType = "area" }) => {
     grid: {
       show: true,
       borderColor: isDark ? "#262626" : "#B2B2B2",
-      padding: { top: 10, bottom: 10, left: 30, right: 10 },
+      padding: { top: 0, bottom: 0, left: 30, right: 0 },
     },
     xaxis: {
       categories: categories || [],
@@ -86,6 +86,7 @@ const CurveGraph = ({ series, categories, graphType, barType = "area" }) => {
       },
     },
     yaxis: {
+      tickAmount: 5,
       axisBorder: { show: false },
       labels: {
         formatter: (val) =>
@@ -156,7 +157,7 @@ const CurveGraph = ({ series, categories, graphType, barType = "area" }) => {
           options={options}
           series={series}
           type={barType}
-          height={300}
+          height={250}
           width="100%"
         />
       ) : (

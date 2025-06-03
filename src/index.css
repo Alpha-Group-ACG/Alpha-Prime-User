@@ -95,6 +95,14 @@ button {
   line-height: normal;
 }
 
+.bb-generic {
+  border-bottom: 1px solid var(--Stroke, #2f2820);
+}
+
+body.light-mode .bb-generic {
+  border-bottom: 1px solid var(--Stroke, #cfd0cb);
+}
+
 .red-txt {
   color: var(--Red, #cb2f2e) !important;
 }
