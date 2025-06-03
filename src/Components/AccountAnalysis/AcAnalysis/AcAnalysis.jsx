@@ -3,79 +3,37 @@ import "./AcAnalysis.scss";
 import { useState } from "react";
 import SegmentedControl from "../../../ReusableComponents/SegmentedControl/SegmentedControl";
 import CurveGraph from "../../../ReusableComponents/Graph/CurveGraph/CurveGraph";
-
-const dummySeries = [
-  {
-    name: "Balance Curve",
-    data: [
-      0, // 0
-      -600, // sharp dip
-      -400,
-      -100,
-      200,
-      500,
-      700,
-      600, // small dip
-      800,
-      1000,
-      1100,
-      1200, // peak
-    ],
-  },
-];
-
-const dummyCategories = [
-  "0",
-  "3",
-  "6",
-  "9",
-  "12",
-  "15",
-  "18",
-  "21",
-  "24",
-  "27",
-  "30",
-  "33",
-];
-
-const dummySeries2 = [
-  {
-    name: "Average profit / Average loss",
-    data: [
-      300, // Day 0
-      400, // Small rise
-      350, // Small dip
-      370, // Slight recover
-      390, // Flat-ish
-      420,
-      450,
-      800, // Sharp rise around mid
-      850,
-      860,
-      855, // Flat top
-      850,
-    ],
-  },
-];
-
-const dummyCategories2 = [
-  "0",
-  "3",
-  "6",
-  "9",
-  "12",
-  "15",
-  "18",
-  "21",
-  "24",
-  "27",
-  "30",
-  "33",
-];
+import LongShortBalance from "./LongShortBalance/LongShortBalance";
+import ResultByDays from "./ResultByDays/ResultByDays";
+import LongShortComparison from "./LongShortComparison/LongShortComparison";
+import TradingDaysAnalysis from "./TradingDaysAnalysis/TradingDaysAnalysis";
+import ResultsByPositionSize from "./ResultsByPositionSize/ResultsByPositionSize";
+import ResultsByTradeDuration from "./ResultsByTradeDuration/ResultsByTradeDuration";
+import ResultsByOpenHour from "./ResultsByOpenHour/ResultsByOpenHour";
 
 const AcAnalysis = () => {
-  const [selectedSegment, setSelectedSegment] = useState("Long/Short Balance");
+  const [activeTab, setActiveTab] = useState("Long/Short Balance");
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case "Long/Short Balance":
+        return <LongShortBalance />;
+      case "Result by days":
+        return <ResultByDays />;
+      case "Long / Short Comparison":
+        return <LongShortComparison />;
+      case "Trading days Analysis":
+        return <TradingDaysAnalysis />;
+      case "Results by Position size":
+        return <ResultsByPositionSize />;
+      case "Results by Trade Duration":
+        return <ResultsByTradeDuration />;
+      case "Results by Open Hour":
+        return <ResultsByOpenHour />;
+      default:
+        return null;
+    }
+  };
+
   return (
     <Flex className="ac-analysis-container">
       <Flex className="ac-analysis-segmented bb-generic">
@@ -91,55 +49,16 @@ const AcAnalysis = () => {
           ]}
           defaultValue="Long/Short Balance"
           // innerWidth="1000px"
-          onChange={(val) => setSelectedSegment(val)}
+          onChange={(val) => setActiveTab(val)}
+          // innerWidth="1362px"
+          innerWidth={1362}
           borderRadiusSM={6}
           newClassName="round"
           className="ac-analysis-segmented bb-generic"
         />
       </Flex>
 
-      <Flex className="gs-table-container">
-        <Flex className="balance-table bb-generic">
-          <Flex className="balance-header">
-            <h1 className="gs-container-label">Long Balance</h1>
-            <SegmentedControl
-              options={["Balance", "No. of Trades"]}
-              defaultValue="Balance"
-              innerWidth="91"
-              // onChange={handleSegmentChange}
-              borderRadiusSM={6}
-              newClassName="round"
-              className="gs-segmented"
-            />
-          </Flex>
-          <CurveGraph
-            series={dummySeries}
-            categories={dummyCategories}
-            graphType="Balance"
-            barType="area"
-          />
-        </Flex>
-        <Flex className="balance-table bb-generic">
-          <Flex className="balance-header">
-            <h1 className="gs-container-label">Short Balance</h1>
-            <SegmentedControl
-              options={["Balance", "No. of Trades"]}
-              defaultValue="Balance"
-              innerWidth="91"
-              // onChange={handleSegmentChange}
-              borderRadiusSM={6}
-              newClassName="round"
-              className="gs-segmented"
-            />
-          </Flex>
-          <CurveGraph
-            series={dummySeries2}
-            categories={dummyCategories2}
-            graphType="Win/Loss"
-            barType="area"
-          />
-        </Flex>
-      </Flex>
+      <Flex className="analysis-tab-content">{renderTabContent()}</Flex>
     </Flex>
   );
 };
