@@ -1,11 +1,86 @@
-import React from 'react'
+import React from "react";
+import "./AccountInfo.scss";
+import { Flex } from "antd";
+import CustImage from "../../../Assets/Images/Ellipse.png";
+import { ReactComponent as EditIcon } from "../../../Assets/Icons/Editicon.svg";
+import { ReactComponent as CopyIcon } from "../../../Assets/Icons/CopyIcon.svg";
+import { ReactComponent as AlphaTrader } from "../../../Assets/Icons/AlphaTrader.svg";
+import { ReactComponent as CTrader } from "../../../Assets/Icons/CTrader.svg";
+import { ReactComponent as MT5 } from "../../../Assets/Icons/MT5.svg";
+import InputField from "../../../ReusableComponents/InputField/InputField";
+import NormalButton from "../../../ReusableComponents/Button/NormalButton/NormalButton";
 
 const AccountInfo = () => {
   return (
-    <div style={{width:"100%",}}>
-      
-    </div>
-  )
-}
+    <Flex className="account-info">
+      <Flex className="customer-image-info">
+        <Flex className="customer-image">
+          <img src={CustImage} alt="CustImage" />
+        </Flex>
+        <Flex className="customer-name">
+          <p>
+            DavidHanson <br /> <span>Funded Trader</span>{" "}
+          </p>
+          <Flex className="img-background">
+            <EditIcon />
+          </Flex>
+        </Flex>
+      </Flex>
+      <Flex className="customer-information">
+        <Flex className="inputs">
+          <InputField
+            label="Account number"
+            placeholder=""
+            suffixIcon={<CopyIcon />}
+          />
+          <InputField label="Type" placeholder="" />
+          <InputField label="Group" placeholder="" />
+        </Flex>
+        <Flex className="inputs">
+          <InputField
+            label="Investor Password"
+            placeholder=""
+            suffixIcon={<CopyIcon />}
+          />
+          <InputField
+            label="Master Password"
+            placeholder=""
+            suffixIcon={<CopyIcon />}
+          />
+          <InputField label="Leverage" placeholder="" />
+        </Flex>
+        <Flex className="inputs">
+          <InputField
+            label="Starting Balance"
+            placeholder=""
+            suffixIcon={<CopyIcon />}
+          />
+          <InputField
+            label="Account Start Date"
+            placeholder=""
+            suffixIcon={<CopyIcon />}
+          />
+          <InputField label="Account expiry Date" placeholder="" />
+        </Flex>
+      </Flex>
+      <Flex className="linked-platforms">
+        <Flex className="platforms">
+          <h3 className="heading">Linked Platforms</h3>
+          <Flex className="platform-box box-one">
+            <AlphaTrader/>
+            <p>Alpha Trader</p>
+          </Flex><Flex className="platform-box">
+            <MT5/>
+            <p>MT5</p>
+          </Flex><Flex className="platform-box">
+            <CTrader/>
+            <p>C Trader</p>
+          </Flex>
+        </Flex>
+        <NormalButton text="Save Changes"/>
+      </Flex>
+    </Flex>
+  );
+};
 
-export default AccountInfo
+export default AccountInfo;

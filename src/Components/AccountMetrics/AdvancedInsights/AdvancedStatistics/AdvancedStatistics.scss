@@ -60,6 +60,14 @@
               height: 18px;
             }
           }
+          .currency-names {
+            color: var(--Text, #fff);
+            font-family: Outfit;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 119%; /* 14.28px */
+          }
         }
         .right-info {
           display: flex;
@@ -268,8 +276,17 @@
     }
   }
 }
+.Red-Text {
+  color: var(--Red, #cb2f2e) !important;
+}
+.Green-text {
+  color: var(--Green, #39912f) !important;
+}
 
 .light-mode {
+  .currency-names {
+    color: #5c5a55 !important;
+  }
   .advanced-statistics-data-component {
     // background-color: #fdfbee !important;
 
@@ -277,7 +294,7 @@
       border-bottom: 1px solid #cfd0cb !important;
 
       .scroller-component {
-        scrollbar-color: #6E4E02 transparent !important;
+        scrollbar-color: #6e4e02 transparent !important;
 
         &::-webkit-scrollbar-thumb {
           background-color: #888 !important; // optional lighter thumb for light mode
@@ -288,9 +305,11 @@
 
           .left-info,
           .right-info,
-          .right-info .price,
-          .right-info .change {
-            color: #1b1b1b !important;
+          .right-info .price{
+            color: #1b1b1b ;
+          }
+          .right-info .change{
+            color: #39912f !important;
           }
 
           .left-info .countries-flag {
@@ -308,14 +327,15 @@
 
         .statistics-details-box {
           border-bottom: 1px solid #cfd0cb !important;
-          &:last-child{
+          &:last-child {
             border-bottom: none !important;
           }
 
           .box-one p,
           .box-two p {
-            color: #1b1b1b !important;
+            color: #1b1b1b ;
           }
+          
         }
       }
     }
@@ -325,9 +345,9 @@
 
       .statistics-calendar {
         .months {
-          background: #fdfbee  !important;
+          background: #fdfbee !important;
           border: 1px solid #cfd0cb !important;
-          svg{
+          svg {
             filter: brightness(0.5) !important;
           }
 
@@ -354,13 +374,13 @@
             .date-box {
               color: #1b1b1b;
               border: 1px solid #cfd0cb !important;
-            //   background: #fdfbee !important;
+              //   background: #fdfbee !important;
             }
           }
 
           .description {
             .inner-box p {
-              color: #1b1b1b !important;
+              color: #1b1b1b ;
             }
           }
         }
@@ -375,4 +395,5 @@
       }
     }
   }
+ 
 }

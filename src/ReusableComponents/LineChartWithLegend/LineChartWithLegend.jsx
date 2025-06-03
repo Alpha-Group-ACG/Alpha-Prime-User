@@ -38,25 +38,25 @@ const LineChartWithLegend = ({
         showDuplicates: false,
         trim: false,
         style: {
-          colors: isDark ? "#ccc" : "#393939",
+          colors: isDark ? "#2F2820" : "#cfd0cb",
           fontSize: "10px",
         },
       },
       axisTicks: { show: false },
-      axisBorder: { color: isDark ? "#393939" : "#ccc" },
+      axisBorder: { color: isDark ? "#2F2820" : "#cfd0cb" },
     },
     yaxis: [
       {
         labels: {
           formatter: unitFormatters.left,
-          style: { colors: isDark ? "#393939" : "#333" },
+          style: { colors: isDark ? "#2F2820" : "#cfd0cb" },
         },
       },
       {
         opposite: true,
         labels: {
           formatter: unitFormatters.right,
-          style: { colors: isDark ? "#393939" : "#333" },
+          style: { colors: isDark ? "#2F2820" : "#cfd0cb" },
         },
       },
     ],
@@ -69,36 +69,37 @@ const LineChartWithLegend = ({
       ],
     },
     legend: {
-      position: legendPosition,
-      horizontalAlign: legendAlign,
-      labels: {
-        colors: isDark ? "#fff" : "#000",
-      },
-      markers: {
-        width: 10,
-        height: 10,
-        radius: 50,
-        fillColors: undefined,
-        strokeColor: "transparent",
-        strokeWidth: 0,
-      },
+      show: false,
     },
     grid: {
-      borderColor: isDark ? "#17150f" : "#e0e0e0",
+      borderColor: isDark ? "#2F2820" : "#cfd0cb",
     },
+    responsive: [
+      {
+        breakpoint: 768,
+        options: {
+          chart: { height: 250 },
+          xaxis: {
+            labels: {
+              rotate: -30,
+              style: { fontSize: "9px" },
+            },
+          },
+        },
+      },
+    ],
   };
 
   return (
     <div className="risk-per-trade-wrapper">
-      <div className="risk-per-trade" style={{ overflowX: "auto" }}>
-        <div style={{ width: `${xCategories.length * 39}px` }}>
-          <ReactApexChart
-            options={options}
-            series={series}
-            type="line"
-            height={height}
-          />
-        </div>
+      <div className="risk-per-trade">
+        <ReactApexChart
+          options={options}
+          series={series}
+          type="line"
+          height={height}
+          width="100%"
+        />
       </div>
     </div>
   );

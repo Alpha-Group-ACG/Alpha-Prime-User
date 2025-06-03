@@ -175,91 +175,7 @@ const AdvancedStatistics = () => {
     { title: "Graph", dataIndex: "graph", key: "graph", width: 112 },
   ];
 
-  const myExpandedRowRender = () => (
-    <Flex className="main-expandDropdown">
-      <Flex className="row1-table-description">
-        <Flex className="row1-all-items">
-          <h3>Is this a counter trend trade?</h3>
-          <p>No</p>
-        </Flex>
-        <Flex className="row1-all-items">
-          <h3>Trigger</h3>
-          <p>-</p>
-        </Flex>
-        <Flex className="row1-all-items">
-          <h3>Supporting Evidence</h3>
-          <p>-</p>
-        </Flex>
-        <Flex className="row1-all-items">
-          <h3>Opposing Evidence</h3>
-          <p>-</p>
-        </Flex>
-        <Flex className="row1-all-items">
-          <h3>Heads up</h3>
-          <p>-</p>
-        </Flex>
-      </Flex>
-      <Flex className="row2-main-container">
-        <Flex className="row2-table-description">
-          <Flex className="row2-header">
-            <h3>EntryPlans</h3>
-          </Flex>
-
-          <Flex className="row2-table-content">
-            <Flex className="row2-all-items">
-              <h3>Entry Oder Price</h3>
-              <p>No</p>
-            </Flex>
-            <Flex className="row2-all-items">
-              <h3>Max stop price</h3>
-              <p>-</p>
-            </Flex>
-            <Flex className="row2-all-items">
-              <h3>Size</h3>
-              <p>-</p>
-            </Flex>
-            <Flex className="row2-all-items">
-              <h3>Max $ Loss</h3>
-              <p>-</p>
-            </Flex>
-          </Flex>
-        </Flex>
-
-        <Flex className="row2-table-description">
-          <Flex className="row2-header">
-            <h3>Exit Plans</h3>
-          </Flex>
-
-          <Flex className="row2-table-content">
-            <Flex className="row2-all-items">
-              <h3>Technical Stop</h3>
-              <p>No</p>
-            </Flex>
-            <Flex className="row2-all-items">
-              <h3>Exit target/Trigger</h3>
-              <p>-</p>
-            </Flex>
-            <Flex className="row2-all-items">
-              <h3>Time Stop</h3>
-              <p>-</p>
-            </Flex>
-            <Flex className="row2-all-items">
-              <h3>Est. Risk/Reward</h3>
-              <p>-</p>
-            </Flex>
-          </Flex>
-        </Flex>
-      </Flex>
-
-      <Flex className="row3-table-description">
-        <h3>Notes/Insights/Results</h3>
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt.
-        </p>
-      </Flex>
-    </Flex>
-  );
+  
   return (
     <Flex className="advanced-statistics-data-component">
       <Flex className="statistics-first-component">
@@ -460,7 +376,7 @@ const AdvancedStatistics = () => {
           </Flex>
           <Flex className="statistics-details-box">
             <Flex className="box-one">
-              <p>Average Win</p>
+              <p className="Green-text">Average Win</p>
               <p>Worst Trade: -1,985.28</p>
             </Flex>
             <Flex className="box-two">
@@ -470,7 +386,7 @@ const AdvancedStatistics = () => {
           </Flex>
           <Flex className="statistics-details-box">
             <Flex className="box-one">
-              <p>Average Loss</p>
+              <p className="Red-Text">Average Loss</p>
               <p>Best Trade (Pips): 550.0</p>
             </Flex>
             <Flex className="box-two">
@@ -548,11 +464,11 @@ const AdvancedStatistics = () => {
                 <p>30,21,980</p>
               </Flex>
               <Flex className="inner-box">
-                <p>Winners</p>
+                <p className="Green-text">Winners</p>
                 <p>30,000</p>
               </Flex>
               <Flex className="inner-box">
-                <p>Losers</p>
+                <p className="Red-Text">Losers</p>
                 <p>30,21,980</p>
               </Flex>
               <Flex className="inner-box">
@@ -570,7 +486,7 @@ const AdvancedStatistics = () => {
         </Flex>
         <CustomTable
           columns={columns}
-          expandedRowRender={myExpandedRowRender}
+        //   expandedRowRender={myExpandedRowRender}
           data={data}
           totalItems={data.length}
           serverSide={false}

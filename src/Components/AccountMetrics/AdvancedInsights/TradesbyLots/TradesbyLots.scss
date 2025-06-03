@@ -1,0 +1,169 @@
+.trades-by-lots {
+  width: 100%;
+  flex-direction: column;
+  .upper-container {
+    width: 100%;
+  }
+  .lower-container {
+    flex-direction: column;
+    .legend-container {
+      display: flex;
+      padding: 20px 30px;
+      justify-content: space-between;
+      align-items: center;
+      align-self: stretch;
+      .legend {
+        display: flex;
+        // width: 1;
+        height: 39px;
+        padding: 14px 0px;
+        align-items: center;
+        gap: 10px;
+        .legend-box {
+          border-radius: 6.661px;
+          background: var(--Box-bg, #221907);
+          display: flex;
+          height: 39px;
+          align-items: center !important;
+          justify-content: center;
+          padding: 15px 11px;
+          //   flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+          p {
+            color: var(--Secondary-SB-250-White, #f6f6f6);
+            font-family: Outfit;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 119%; /* 14.28px */
+          }
+          .orange-circle {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #e66933;
+          }
+          .purple-circle {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #877ced;
+          }
+        }
+      }
+    }
+  }
+  .countries-container {
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+    border-right: 1px solid var(--Stroke, #2f2820);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 16px;
+    width: 100%;
+    align-self: stretch;
+    &:last-child {
+      border-right: none !important;
+    }
+    .left-info {
+      color: var(--Text, #fff);
+      font-family: Outfit;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 119%; /* 16.66px */
+      flex-direction: column;
+      gap: 10px;
+      .countries-flag {
+        gap: 5px;
+        align-items: center;
+        // justify-content: center;
+        img {
+          border-radius: 50px;
+          width: 18px;
+          height: 18px;
+        }
+      }
+    }
+    .right-info {
+      display: flex;
+      //   flex-direction: column;
+      //   align-items: flex-end;
+      gap: 10px;
+      .price {
+        color: var(--Text, #fff);
+        font-family: "TT Norms Pro";
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 119%; /* 16.66px */
+      }
+      .change {
+        color: var(--Green, #39912f);
+        font-family: "TT Norms Pro";
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 119%; /* 16.66px */
+      }
+    }
+    .countries-flag {
+    }
+  }
+}
+.light-mode {
+  .trades-by-lots {
+    // background-color: #FBFBF9;
+
+    .countries-container {
+      border-bottom: 1px solid #cfd0cb;
+      border-right: 1px solid #cfd0cb;
+      background-color: transparent;
+
+      .left-info {
+        color: #1b1b1b;
+
+        .countries-flag {
+          img {
+            // flag styling remains unchanged
+          }
+        }
+      }
+
+      .right-info {
+        .price {
+          color: #1b1b1b;
+        }
+        .change {
+          color: #39912f; // Keep this unless you want to change green in light mode
+        }
+      }
+    }
+
+    .lower-container {
+      .legend-container {
+        .legend {
+          .legend-box {
+            border: 1px solid var(--Stroke, #cfd0cb);
+            background: var(--Box-bg, #fbfbf9);
+
+            p {
+              color: #1b1b1b;
+            }
+
+            .orange-circle {
+              background-color: #e66933;
+            }
+
+            .purple-circle {
+              background-color: #877ced;
+            }
+          }
+        }
+      }
+    }
+  }
+}
