@@ -1,14 +1,13 @@
 import ReactApexCharts from "react-apexcharts";
 import { Empty } from "antd";
-import { useTheme } from "../../../Context/ThemeContext"; // Remove if you don't have this context
+import { useTheme } from "../../../Context/ThemeContext";
 
 function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
   const { darkMode } = useTheme();
-  const isDark = darkMode === "dark-mode";
+  const isDark = darkMode === "dark-mode" || darkMode === undefined;
 
   const defaultData = { data: [], time: [] };
   const chartData = data && data.data && data.time ? data : defaultData;
-
   const seriesData = Array.isArray(chartData.data) ? chartData.data : [];
 
   const options = {
@@ -38,12 +37,12 @@ function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
       custom: function ({ series, seriesIndex, dataPointIndex, w }) {
         const value = series[seriesIndex][dataPointIndex];
         const label = w.globals.labels[dataPointIndex];
-
+        const bgColor = isDark ? "#B38A2B" : "#6E4E02";
         return `
           <div style="
             padding: 8px 12px;
             border-radius: 4px;
-            background: var(--Brand, #B38A2B);
+            background: ${bgColor};
             color: white;
             font-family: Nunito Sans;
             font-size: 13px;
@@ -58,41 +57,37 @@ function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
       show: true,
       borderColor: isDark ? "#262626" : "#B2B2B2",
       xaxis: { lines: { show: false } },
-      yaxis: {
-        lines: {
-          show: true, // ✅ Keep all horizontal lines
-        },
-      },
+      yaxis: { lines: { show: true } },
     },
-
     plotOptions: {
       bar: {
         columnWidth: "30%",
-        colors: {
-          ranges: [
-            { from: -Infinity, to: 0, color: "#ff4d4f" },
-            { from: 0, to: Infinity, color: "#4bb390" },
-          ],
-        },
+        borderRadius: 0,
+        distributed: false,
       },
     },
     stroke: {
       show: true,
-      width: 5,
-      colors: ["#B38A2B"],
+      width: 2,
+      colors: [isDark ? "#B38A2B" : "#6E4E02"],
     },
     fill: {
       type: "gradient",
       gradient: {
-        shade: "light",
         type: "vertical",
-        shadeIntensity: 0.7,
-        opacityFrom: 0.5,
-        opacityTo: 0.1,
+        gradientToColors: undefined,
         stops: [0, 100],
         colorStops: [
-          { offset: 0, color: "#B38A2B", opacity: 0.5 },
-          { offset: 100, color: "#B38A2B", opacity: 0.1 },
+          {
+            offset: 0,
+            color: isDark ? "#B38A2B" : "#6E4E02",
+            opacity: 0.5,
+          },
+          {
+            offset: 100,
+            color: isDark ? "#B38A2B" : "#6E4E02",
+            opacity: 0,
+          },
         ],
       },
     },
@@ -106,7 +101,7 @@ function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
           const value = y.toFixed(0);
           if (dataSymbol === "percentage") return value + "%";
           if (dataSymbol === "count") return value + " Count";
-          return value; // No $ for "amount"
+          return value;
         },
         style: {
           colors: isDark ? "#9E9A90" : "#5C5A55",
@@ -122,9 +117,7 @@ function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
         color: isDark ? "#262626" : "#B2B2B2",
         height: 1,
       },
-      axisTicks: {
-        show: false,
-      },
+      axisTicks: { show: false },
       type: "category",
       categories: Array.isArray(chartData.time) ? chartData.time : [],
       labels: {

@@ -24,7 +24,7 @@
   .ant-segmented-item-label {
     min-width: 102px;
     height: 38px !important;
-    padding: 16px 24px;
+    padding: 16px 20px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -44,10 +44,11 @@
     width: 100%;
     &.round {
       .ant-select-selector {
-        border-radius: var(--Box-2-corner-Radius, 43px) !important;
+        border-radius: var(--Box-2-corner-Radius, 6px) !important;
       }
     }
     .ant-select-selector {
+      width: 100%;
       border-radius: var(--Box-2-corner-Radius, 6px) !important;
       border: 1px solid var(--Stroke, #2f2820) !important;
       background: transparent !important;
@@ -64,8 +65,8 @@
       }
     }
     .ant-select-selection-item {
-      color: var(--Paragraph-text-colour, #a6a6a6) !important;
-      font-family: "Nunito Sans";
+      color: var(--Paragraph-text-colour, #fff) !important;
+      font-family: "TT Norms Pro";
       font-size: 14px;
       font-style: normal;
       font-weight: 400;
@@ -75,6 +76,10 @@
     }
     .ant-select-arrow {
       color: white;
+    }
+
+    .segmented-selector {
+      width: 100% !important;
     }
   }
   .ant-select-item-option {
@@ -128,30 +133,64 @@
 .ant-card-bordered {
   border: none;
 }
+
 .light-mode {
   .segmented-selector {
     .ant-segmented {
       border: 1px solid var(--Stroke, #cfd0cb) !important;
-      color: #000 !important;
+      color: #1b1b1b !important;
     }
   }
   .ant-segmented-item-selected {
     background-color: #6e4e02 !important;
-    
-  }
-  .ant-segmented-item-selected :hover{
+    color: #fff !important;
+
+    &:hover {
       color: #fff !important;
     }
-  .ant-segmented-item{
-    :hover {
-    color: #1B1B1B !important;
-    background-color: transparent !important;
-    box-shadow: none !important;
-  }}
+  }
+  // .ant-segmented-item-selected :hover {
+  //   color: #fff !important;
+  // }
+  // .ant-segmented-item {
+  //   :hover {
+  //     // color: #1b1b1b !important;
+  //     // background-color: transparent !important;
+  //     box-shadow: none !important;
+  //   }
+  // }
 
   .Mob-selector {
     .ant-select-selector {
-      border: 1px solid var(--Brand, #6E4E02) !important;
+      border: 1px solid var(--Brand, #6e4e02) !important;
+      border-radius: 6px !important;
+      width: 100% !important;
+    }
+
+    .segmented-selector {
+      border-radius: 6px !important;
+      width: 100% !important;
     }
   }
+}
+// .ant-segmented-item-selected :hover {
+//   color: #fff !important;
+// }
+
+.ant-segmented-item-selected {
+  &:hover {
+    color: #fff !important;
+  }
+}
+
+.light-mode {
+  .Mob-selector {
+    .ant-select-selection-item {
+      color: #1b1b1b !important;
+    }
+  }
+}
+
+.segmented-selector {
+  width: 100% !important;
 }

@@ -2,7 +2,6 @@ import React from "react";
 import ReactApexCharts from "react-apexcharts";
 import { Empty } from "antd";
 import "./CurveGraph.scss";
-import { FormatUSD } from "../../../utils/helpers/string";
 import { useTheme } from "../../../Context/ThemeContext";
 
 const CurveGraph = ({ series, categories, graphType, barType = "area" }) => {
@@ -38,31 +37,26 @@ const CurveGraph = ({ series, categories, graphType, barType = "area" }) => {
       gradient: {
         shade: "light",
         type: "vertical",
-        shadeIntensity: 0.5,
+        shadeIntensity: 0,
         inverseColors: false,
-        opacityFrom: 0.12,
+        opacityFrom: 0.4,
         opacityTo: 0,
-        stops: [0, 90, 100],
+        stops: [0, 100],
         colorStops: [
           {
             offset: 0,
-            color: "#B38A2B",
-            opacity: 0.7,
-          },
-          {
-            offset: 90,
-            color: "rgba(179, 138, 43, 0.12)",
+            color: isDark ? "#B38A2B" : "#6E4E02",
             opacity: 0.4,
           },
           {
             offset: 100,
-            color: "rgba(179, 138, 43, 0.00)",
+            color: isDark ? "#B38A2B" : "#6E4E02",
             opacity: 0,
           },
         ],
       },
     },
-    colors: ["#B38A2B"],
+    colors: isDark ? ["#B38A2B"] : ["#6E4E02"],
     grid: {
       show: true,
       borderColor: isDark ? "#262626" : "#B2B2B2",
@@ -106,14 +100,16 @@ const CurveGraph = ({ series, categories, graphType, barType = "area" }) => {
         fontSize: "13px",
         fontFamily: "Nunito Sans",
       },
-      custom: function ({ series, seriesIndex, dataPointIndex, w }) {
+      custom: function ({ series, seriesIndex, dataPointIndex }) {
         const value = series[seriesIndex][dataPointIndex];
+
+        const bgColor = isDark ? "#B38A2B" : "#6E4E02";
         return `
           <div style="
             height: 42px;
             padding: 4px 11px;
             border-radius: 4px;
-            background: #B38A2B;
+            background: ${bgColor};
           ">
             <div style="
               color: white;

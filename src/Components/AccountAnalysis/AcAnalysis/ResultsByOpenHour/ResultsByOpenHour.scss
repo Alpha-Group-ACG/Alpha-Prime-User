@@ -1,0 +1,28 @@
+.open-hour-container {
+  width: 100%;
+  flex-direction: column;
+
+  .open-hour-table {
+    flex-direction: column;
+    .open-hour-header {
+      display: flex;
+      padding: 20px 30px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+      align-self: stretch;
+      color: var(--Text, #fff);
+      font-family: "TT Norms Pro";
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+    }
+  }
+}
+
+.light-mode {
+  .open-hour-header {
+    color: #1b1b1b !important;
+  }
+}
