@@ -1,0 +1,17 @@
+.copy-card-container {
+  gap: 8px;
+
+  .copy-text {
+    color: var(--Paragraph-text-colour, #a6a6a6);
+    font-family: Manrope;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+}
+.light-mode {
+  .copy-icon {
+    filter: brightness(0.1) !important;
+  }
+}

@@ -9,8 +9,9 @@ import { ReactComponent as CTrader } from "../../../Assets/Icons/CTrader.svg";
 import { ReactComponent as MT5 } from "../../../Assets/Icons/MT5.svg";
 import InputField from "../../../ReusableComponents/InputField/InputField";
 import NormalButton from "../../../ReusableComponents/Button/NormalButton/NormalButton";
+import CopyCard from "../../../ReusableComponents/CopyCard/CopyCard";
 
-const AccountInfo = () => {
+const AccountInfo = (item) => {
   return (
     <Flex className="account-info">
       <Flex className="customer-image-info">
@@ -31,7 +32,10 @@ const AccountInfo = () => {
           <InputField
             label="Account number"
             placeholder=""
-            suffixIcon={<CopyIcon />}
+            suffixIcon={<CopyCard
+          copyText={item.payment_id ?? ""}
+          classNameText="copy-card-text"
+        />}
           />
           <InputField label="Type" placeholder="" />
           <InputField label="Group" placeholder="" />
@@ -40,12 +44,18 @@ const AccountInfo = () => {
           <InputField
             label="Investor Password"
             placeholder=""
-            suffixIcon={<CopyIcon />}
+            suffixIcon={<CopyCard
+          copyText={item.payment_id ?? ""}
+          classNameText="copy-card-text"
+        />}
           />
           <InputField
             label="Master Password"
             placeholder=""
-            suffixIcon={<CopyIcon />}
+            suffixIcon={<CopyCard
+          copyText={item.payment_id ?? ""}
+          classNameText="copy-card-text"
+        />}
           />
           <InputField label="Leverage" placeholder="" />
         </Flex>
@@ -53,12 +63,18 @@ const AccountInfo = () => {
           <InputField
             label="Starting Balance"
             placeholder=""
-            suffixIcon={<CopyIcon />}
+            suffixIcon={<CopyCard
+          copyText={item.payment_id ?? ""}
+          classNameText="copy-card-text"
+        />}
           />
           <InputField
             label="Account Start Date"
             placeholder=""
-            suffixIcon={<CopyIcon />}
+            suffixIcon={<CopyCard
+          copyText={item.payment_id ?? ""}
+          classNameText="copy-card-text"
+        />}
           />
           <InputField label="Account expiry Date" placeholder="" />
         </Flex>
