@@ -1,0 +1,19 @@
+.market-screener {
+  width: 100%;
+  flex-direction: column;
+  .screener-first-container {
+    width: 100%;
+    display: flex;
+    padding: 0px 30px;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+    align-self: stretch;
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+  }
+}
+.light-mode{
+    .screener-first-container{
+        border-bottom: 1px solid var(--Stroke, #CFD0CB);
+    }
+}

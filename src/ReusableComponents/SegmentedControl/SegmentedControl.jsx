@@ -10,20 +10,20 @@ const SegmentedControl = ({
   segmentedProps = {},
   borderRadiusSM = 0,
   borderRadius = 6,
-  selectBorderRadius = 0, // <- Add this
-  innerWidth = {},
+  selectBorderRadius = 0,
+  breakpoint = {}, // ✅ NEW PROP: customizable breakpoint
   newClassName,
 }) => {
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 700);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= breakpoint); // ✅ use prop
 
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth <= innerWidth);
+      setIsMobile(window.innerWidth <= breakpoint); // ✅ use prop
     };
 
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  }, [breakpoint]); // ✅ react to prop changes
 
   const formattedOptions =
     typeof options[0] === "string"
@@ -41,7 +41,6 @@ const SegmentedControl = ({
               itemColor: "#A6A6A6",
               itemSelectedColor: "black",
               itemHoverColor: "#A6A6A6",
-
               borderRadius: borderRadius,
               borderRadiusSM: borderRadiusSM,
               fontSize: 14,

@@ -1,26 +1,38 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Trademate.scss";
 import { Flex } from "antd";
 import SegmentedControl from "../../ReusableComponents/SegmentedControl/SegmentedControl";
 import CustomTabs from "../../ReusableComponents/CustomTabs/CustomTabs";
 import NormalButton from "../../ReusableComponents/Button/NormalButton/NormalButton";
 import { ReactComponent as ShareIcon } from "../../Assets/Icons/ShareIcon.svg";
+import MarketScreener from "./HeaderPages/MarketScreener/MarketScreener";
+import EconomicCalender from "./HeaderPages/EconomicCalender/EconomicCalender";
+import MarketNews from "./HeaderPages/MarketNews/MarketNews";
+import MarketReport from "./HeaderPages/MarketReport/MarketReport";
 
 const Trademate = () => {
+  const [activeTab, setActiveTab] = useState("Market Screener");
+
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case "Market Screener":
+        return <MarketScreener />;
+      case "Economic Calender":
+        return <EconomicCalender />;
+      case "Market News":
+        return <MarketNews />;
+      case "Market Report":
+        return <MarketReport />;
+      default:
+        return null;
+    }
+  };
+
   const tabItems = [
-    { label: "Market Screener ", key: "Market Screener " },
+    { label: "Market Screener ", key: "Market Screener" },
     { label: "Economic Calender", key: "Economic Calender" },
     { label: "Market News", key: "Market News" },
     { label: "Market Report", key: "Market Report" },
-  ];
-
-  const SecondTabItems = [
-    { label: "Trading Opportunity ", key: "Trading Opportunity " },
-    { label: "Valatility Analysis", key: "Valatility Analysis" },
-    { label: "Screener", key: "Screener" },
-    { label: "Market Overview", key: "Market Overview" },
-    { label: "Forex Matrix", key: "Forex Matrix" },
-    { label: "Ticker Tape", key: "Ticker Tape" },
   ];
 
   return (
@@ -28,31 +40,13 @@ const Trademate = () => {
       <Flex className="trademate-first-container">
         <CustomTabs
           items={tabItems}
-          breakpoint={630}
-          // activeKey={activeTab}
-          // onChange={(key) => setActiveTab(key)}
+          breakpoint={738}
+          activeKey={activeTab}
+          onChange={(key) => setActiveTab(key)}
         />
         <NormalButton text="Share" prefixIcon={<ShareIcon />} width="119px" />
       </Flex>
-      <Flex className="trademate-second-container">
-        <CustomTabs
-          items={SecondTabItems}
-          breakpoint={630}
-          // activeKey={activeTab}
-          // onChange={(key) => setActiveTab(key)}
-        />
-      </Flex>
-      <Flex className="trademate-third-container">
-        <SegmentedControl
-          options={["Forex", "Commodities" , "Indicates" , "Settings", ]}
-          defaultValue="Profit"
-          // innerWidth={200}
-          // onChange={(val) => setSelectedSegment(val)}
-          borderRadiusSM={6}
-          newClassName="round"
-          className="lsb-segmented"
-        />
-      </Flex>
+      <Flex className="tab-content">{renderTabContent()}</Flex>
     </Flex>
   );
 };

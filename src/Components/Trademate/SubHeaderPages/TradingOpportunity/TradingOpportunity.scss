@@ -1,0 +1,18 @@
+.trading-opportunity {
+  flex-direction: column;
+  width: 100%;
+  .trading-opportunity-container {
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+    display: flex;
+    padding: 15px 30px;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+    align-self: stretch;
+  }
+}
+.light-mode {
+  .trading-opportunity-container {
+    border-bottom: 1px solid var(--Stroke, #cfd0cb);
+  }
+}

@@ -8,23 +8,15 @@
     justify-content: space-between;
     align-items: center;
     align-self: stretch;
+    @media screen and (max-width:738px) {
+        flex-direction: column;
+        align-items: flex-end;
+        padding-bottom: 20px;
+    }
   }
-  .trademate-second-container {
-    display: flex;
-    padding: 0px 30px;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 20px;
-    align-self: stretch;
-    border-bottom: 1px solid var(--Stroke, #2f2820);
-  }
-  .trademate-third-container {
-    border-bottom: 1px solid var(--Stroke, #2f2820);
-    display: flex;
-    padding: 15px 30px;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 20px;
-    align-self: stretch;
-  }
+}
+.light-mode{
+    .trademate-first-container{
+        border-bottom: 1px solid var(--Stroke, #CFD0CB);
+    }
 }
