@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Flex } from "antd";
+import { Flex, Modal, message } from "antd";
 import NormalButton from "../../ReusableComponents/Button/NormalButton/NormalButton";
 import CustomTabs from "../../ReusableComponents/CustomTabs/CustomTabs";
 import { ReactComponent as ShareIcon } from "../../Assets/Icons/ShareIcon.svg";
@@ -7,10 +7,45 @@ import "./AccountMetrics.scss";
 import ProgramObjectives from "./ProgramObjectives/ProgramObjectives";
 import AccountInfo from "./AccountInfo/AccountInfo";
 import AdvancedInsights from "./AdvancedInsights/AdvancedInsights";
-
+import { CloseOutlined } from "@ant-design/icons";
+import { ReactComponent as CheckedIcon } from "../../Assets/Icons/CheckedIcon.svg";
 
 const AccountMetrics = () => {
   const [activeTab, setActiveTab] = useState("Program Objectives");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [linkGenerated, setLinkGenerated] = useState(false);
+  const [generateClickedOnce, setGenerateClickedOnce] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleGenerate = () => {
+    if (!linkGenerated) {
+      setLinkGenerated(true);
+    } else {
+      setGenerateClickedOnce(true);
+    }
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText("https://www.figma.com/design");
+      setCopied(true);
+      message.success("Link copied to clipboard!");
+      setTimeout(() => setCopied(false), 2000); // 2 seconds
+    } catch (err) {
+      message.error("Failed to copy.");
+    }
+  };
+
+  const showModal = () => {
+    setIsModalOpen(true);
+    setLinkGenerated(false);
+    setGenerateClickedOnce(false);
+    setCopied(false);
+  };
+
+  const handleCancel = () => {
+    setIsModalOpen(false);
+  };
 
   const tabItems = [
     { label: "Program Objectives", key: "Program Objectives" },
@@ -32,7 +67,7 @@ const AccountMetrics = () => {
   };
 
   return (
-    <Flex className="account-metrics" vertical >
+    <Flex className="account-metrics" vertical>
       <Flex className="header-container">
         <CustomTabs
           items={tabItems}
@@ -40,7 +75,64 @@ const AccountMetrics = () => {
           activeKey={activeTab}
           onChange={(key) => setActiveTab(key)}
         />
-        <NormalButton text="Share" prefixIcon={<ShareIcon />} width="119px" />
+
+        <NormalButton
+          text="Share"
+          prefixIcon={<ShareIcon />}
+          width="119px"
+          onClick={showModal}
+        />
+
+        <Modal
+          open={isModalOpen}
+          footer={null}
+          closable={false}
+          onCancel={handleCancel}
+          title={
+            <Flex justify="space-between" align="center">
+              <span>Share</span>
+              <CloseOutlined
+                onClick={handleCancel}
+                style={{ fontSize: 18, cursor: "pointer", color: "#999" }}
+              />
+            </Flex>
+          }
+        >
+          <p className="changeable-text">
+            {!linkGenerated
+              ? "Link not generated before. To share, generate link."
+              : generateClickedOnce
+              ? "Link is already generated. Click Copy Link and share."
+              : "Link generated. Click Copy Link and share."}
+          </p>
+
+          {!generateClickedOnce && (
+            <Flex className="general-button">
+              <NormalButton
+                text="Generate"
+                width="120px"
+                onClick={() => {
+                  if (!linkGenerated) {
+                    setLinkGenerated(true);
+                  } else {
+                    setGenerateClickedOnce(true);
+                  }
+                }}
+              />
+            </Flex>
+          )}
+
+          {linkGenerated && (
+            <Flex className="generate-link-box">
+              <p>https://www.figma.com/design</p>
+              <NormalButton
+                text={copied ? "Copied" : "Copy"}
+                onClick={handleCopy}
+                suffixIcon={copied ? <CheckedIcon /> : null}
+              />
+            </Flex>
+          )}
+        </Modal>
       </Flex>
 
       <Flex className="tab-content">{renderTabContent()}</Flex>

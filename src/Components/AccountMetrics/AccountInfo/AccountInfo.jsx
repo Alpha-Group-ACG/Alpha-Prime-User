@@ -32,10 +32,12 @@ const AccountInfo = (item) => {
           <InputField
             label="Account number"
             placeholder=""
-            suffixIcon={<CopyCard
-          copyText={item.payment_id ?? ""}
-          classNameText="copy-card-text"
-        />}
+            suffixIcon={
+              <CopyCard
+                copyText={item.payment_id ?? ""}
+                classNameText="copy-card-text"
+              />
+            }
           />
           <InputField label="Type" placeholder="" />
           <InputField label="Group" placeholder="" />
@@ -44,18 +46,22 @@ const AccountInfo = (item) => {
           <InputField
             label="Investor Password"
             placeholder=""
-            suffixIcon={<CopyCard
-          copyText={item.payment_id ?? ""}
-          classNameText="copy-card-text"
-        />}
+            suffixIcon={
+              <CopyCard
+                copyText={item.payment_id ?? ""}
+                classNameText="copy-card-text"
+              />
+            }
           />
           <InputField
             label="Master Password"
             placeholder=""
-            suffixIcon={<CopyCard
-          copyText={item.payment_id ?? ""}
-          classNameText="copy-card-text"
-        />}
+            suffixIcon={
+              <CopyCard
+                copyText={item.payment_id ?? ""}
+                classNameText="copy-card-text"
+              />
+            }
           />
           <InputField label="Leverage" placeholder="" />
         </Flex>
@@ -63,18 +69,22 @@ const AccountInfo = (item) => {
           <InputField
             label="Starting Balance"
             placeholder=""
-            suffixIcon={<CopyCard
-          copyText={item.payment_id ?? ""}
-          classNameText="copy-card-text"
-        />}
+            suffixIcon={
+              <CopyCard   
+                copyText={item.payment_id ?? ""}
+                classNameText="copy-card-text"
+              />
+            }
           />
           <InputField
             label="Account Start Date"
             placeholder=""
-            suffixIcon={<CopyCard
-          copyText={item.payment_id ?? ""}
-          classNameText="copy-card-text"
-        />}
+            suffixIcon={
+              <CopyCard
+                copyText={item.payment_id ?? ""}
+                classNameText="copy-card-text"
+              />
+            }
           />
           <InputField label="Account expiry Date" placeholder="" />
         </Flex>

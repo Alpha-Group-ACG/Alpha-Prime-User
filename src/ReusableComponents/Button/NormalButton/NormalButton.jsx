@@ -15,6 +15,7 @@ const NormalButton = ({
   loadingIndex = 0,
   isLoading = false,
   prefixIcon = null,
+  suffixIcon = null, 
   ...restProps
 }) => {
   const [loadings, setLoadings] = useState([]);
@@ -68,12 +69,13 @@ const NormalButton = ({
     : {
         Button: {
           defaultBg: "#6e4e02",
-          defaultHoverBorderColor: "#fff",
+          defaultHoverBorderColor: "none",
           colorText: "#fff",
           defaultHoverColor: "#fff",
           colorPrimaryActive: "#fff",
           // defaultBorderColor: "darkred",
           dangerShadow: "none",
+          defaultBorderColor: "none",
           controlHeight: 44,
           colorBgContainerDisabled: "#ffcccc",
           colorTextDisabled: "#fff",
@@ -98,6 +100,7 @@ const NormalButton = ({
             <span className="button-content">
               {prefixIcon && <span className="prefix-icon">{prefixIcon}</span>}
               {children || text}
+              {suffixIcon && <span className="suffix-icon">{suffixIcon}</span>}
             </span>
           )}
         </Button>
