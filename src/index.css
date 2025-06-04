@@ -20,8 +20,6 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #0e0a00 !important;
-  
 }
 
 * {
@@ -30,6 +28,10 @@ html {
   @media only screen and (max-width: 380px) {
     font-size: 14px;
   }
+}
+
+body {
+  background-color: #0e0a00 !important;
 }
 *,
 *:before,
@@ -125,4 +127,14 @@ body.light-mode .header-txt,
 .redirect-header,
 .redirect-subheader {
   color: var(--Text, #1b1b1b) !important;
+}
+
+.light-mode {
+  body {
+    background-color: #fff !important;
+  }
+}
+
+body.light-mode {
+  background-color: #fff !important;
 }

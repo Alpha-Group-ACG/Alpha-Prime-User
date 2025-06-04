@@ -1,0 +1,71 @@
+.resultsby-days-container {
+  flex-direction: column;
+  width: 100%;
+  .lsb-table-container {
+    //   border: 1px solid red;
+    align-items: center;
+    width: 100%;
+    flex: 1 0 0;
+    @media only screen and (max-width: 850px) {
+      flex-direction: column;
+    }
+
+    .results-balance-table {
+      flex-direction: column;
+      // border: 1px solid green;
+      border-right: 1px solid var(--Stroke, #2f2820);
+      border-bottom: 1px solid var(--Stroke, #2f2820);
+      width: 50%;
+      padding-top: 20px;
+      padding-bottom: 20px;
+      padding-right: 20px;
+      padding-left: 10px;
+      height: 100%;
+      min-height: 262px;
+
+      @media only screen and (max-width: 850px) {
+        flex: 0 1 100%;
+        width: 100% !important;
+      }
+      .balance-header {
+        gap: 20px;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 30px 0px 30px;
+
+        //   .lsb-segmented {
+        //     .segmented-selector {
+        //       .ant-segmented {
+        //         height: 38px !important;
+        //       }
+        //     }
+        //   }
+      }
+    }
+  }
+
+  .results-by-days-label-wrapper {
+    display: flex;
+    padding: 20px 30px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    align-self: stretch;
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+  }
+
+  .lsb-container-label {
+    color: var(--Text, #fff);
+    font-family: "TT Norms Pro Regular";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+  }
+}
+.light-mode {
+  .results-balance-table {
+    border-right: 1px solid var(--Stroke, #cfd0cb) !important;
+    border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;
+  }
+}
