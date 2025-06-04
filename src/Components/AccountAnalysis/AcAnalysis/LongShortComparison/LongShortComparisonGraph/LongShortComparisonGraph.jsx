@@ -142,6 +142,7 @@ const columns = [
     title: "Close",
     dataIndex: "instrument",
     key: "instrument",
+    width: 180,
     render: (value) => (
       <div className="instrument-cell">
         <span className="flag-placeholder"></span>
@@ -154,12 +155,14 @@ const columns = [
     dataIndex: "number_of_trade",
     key: "number_of_trade",
     align: "center",
+    width: 180,
   },
   {
     title: "Results",
     dataIndex: "results",
     key: "results",
     align: "center",
+    width: 180,
     render: (value) => {
       const result = Number(value) || 0;
       return (
@@ -172,6 +175,7 @@ const columns = [
   {
     title: "Long Trades",
     className: "long-trades-header",
+    // width: 180,
     children: [
       {
         title: "No. of Trades",
@@ -179,6 +183,7 @@ const columns = [
         className: "long-no-trades",
         key: "long_trade",
         align: "center",
+        width: 180,
       },
       {
         title: "Results",
@@ -186,6 +191,7 @@ const columns = [
         className: "long-result",
         key: "long_result",
         align: "center",
+        width: 180,
         render: (value) => {
           const result = Number(value) || 0;
           return (
@@ -200,6 +206,7 @@ const columns = [
   {
     title: "Short Trades",
     className: "short-trades-header",
+    // width: 180,
     children: [
       {
         title: "No. of Trades",
@@ -207,6 +214,7 @@ const columns = [
         className: "short-no-trades",
         key: "short_trade",
         align: "center",
+        width: 180,
       },
       {
         title: "Results",
@@ -214,6 +222,7 @@ const columns = [
         className: "short-result",
         key: "short_result",
         align: "center",
+        width: 180,
         render: (value) => {
           const result = Number(value) || 0;
           return (
