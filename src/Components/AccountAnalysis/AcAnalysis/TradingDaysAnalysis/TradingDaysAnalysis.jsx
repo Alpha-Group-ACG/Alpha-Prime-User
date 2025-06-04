@@ -39,42 +39,69 @@ const TradingDaysAnalysis = () => {
     "33",
   ];
 
+  const tradingDataRows = [
+    [
+      { label: "Number of days", value: "10" },
+      { label: "Avg no. of trades", value: "3.20" },
+    ],
+    [
+      { label: "Positive Days", value: "06" },
+      { label: "Average Positive day", value: "$271" },
+    ],
+    [
+      { label: "Negative Days", value: "04" },
+      { label: "Average Negative Days", value: "-$155.58" },
+    ],
+  ];
+
   return (
     <Flex className="tradingdays-analysis-container">
       <Flex className="trading-days-data">
         <p className="td-header  bb-generic">Trading days analysis</p>
 
+        {/* <Flex className="td-data-main">
+          <Flex className="td-data-container  bb-generic">
+            <Flex className="td-data-wrapper">
+              <p className="td-label">Number of days</p>
+              <p className="td-value">10</p>
+            </Flex>
+            <Flex className="td-data-wrapper">
+              <p className="td-label">Avg no. of trades</p>
+              <p className="td-value">3.20</p>
+            </Flex>
+          </Flex>
+          <Flex className="td-data-container  bb-generic">
+            <Flex className="td-data-wrapper">
+              <p className="td-label">Positive Days</p>
+              <p className="td-value">06</p>
+            </Flex>
+            <Flex className="td-data-wrapper">
+              <p className="td-label">Average Positive day</p>
+              <p className="td-value">$271</p>
+            </Flex>
+          </Flex>
+          <Flex className="td-data-container  bb-generic">
+            <Flex className="td-data-wrapper">
+              <p className="td-label">Negative Days</p>
+              <p className="td-value">04</p>
+            </Flex>
+            <Flex className="td-data-wrapper">
+              <p className="td-label">Average Negative Days</p>
+              <p className="td-value">-$155.58</p>
+            </Flex>
+          </Flex>
+        </Flex> */}
         <Flex className="td-data-main">
-          <Flex className="td-data-container  bb-generic">
-            <Flex className="td-data-wrapper">
-              <p className="td-label">Number of days</p>
-              <p className="td-value">10</p>
+          {tradingDataRows.map((row, index) => (
+            <Flex key={index} className="td-data-container bb-generic">
+              {row.map((item, idx) => (
+                <Flex key={idx} className="td-data-wrapper">
+                  <p className="td-label">{item.label}</p>
+                  <p className="td-value">{item.value}</p>
+                </Flex>
+              ))}
             </Flex>
-            <Flex className="td-data-wrapper">
-              <p className="td-label">Number of days</p>
-              <p className="td-value">10</p>
-            </Flex>
-          </Flex>
-          <Flex className="td-data-container  bb-generic">
-            <Flex className="td-data-wrapper">
-              <p className="td-label">Number of days</p>
-              <p className="td-value">10</p>
-            </Flex>
-            <Flex className="td-data-wrapper">
-              <p className="td-label">Number of days</p>
-              <p className="td-value">10</p>
-            </Flex>
-          </Flex>
-          <Flex className="td-data-container  bb-generic">
-            <Flex className="td-data-wrapper">
-              <p className="td-label">Number of days</p>
-              <p className="td-value">10</p>
-            </Flex>
-            <Flex className="td-data-wrapper">
-              <p className="td-label">Number of days</p>
-              <p className="td-value">10</p>
-            </Flex>
-          </Flex>
+          ))}
         </Flex>
       </Flex>
 
