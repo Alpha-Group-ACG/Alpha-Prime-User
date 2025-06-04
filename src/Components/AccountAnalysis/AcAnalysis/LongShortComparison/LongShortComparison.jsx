@@ -1,10 +1,11 @@
 import { Flex } from "antd";
 import "./LongShortComparison.scss";
+import LongShortComparisonGraph from "./LongShortComparisonGraph/LongShortComparisonGraph";
 
 const LongShortComparison = () => {
   return (
-    <Flex className="longshortcomparison-container">
-      <h1>jjjjjjjjjjjjjjjjjjj</h1>
+    <Flex className="longshort-comparison-container">
+      <LongShortComparisonGraph />
     </Flex>
   );
 };

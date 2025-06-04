@@ -83,7 +83,7 @@ const LongShortBalance = () => {
             <SegmentedControl
               options={["Balance", "No. of Trades"]}
               defaultValue="Balance"
-              innerWidth="91"
+              // innerWidth="91"
               // onChange={handleSegmentChange}
               borderRadiusSM={6}
               newClassName="round"
@@ -103,7 +103,7 @@ const LongShortBalance = () => {
             <SegmentedControl
               options={["Balance", "No. of Trades"]}
               defaultValue="Balance"
-              innerWidth="91"
+              // innerWidth="91"
               // onChange={handleSegmentChange}
               borderRadiusSM={6}
               newClassName="round"

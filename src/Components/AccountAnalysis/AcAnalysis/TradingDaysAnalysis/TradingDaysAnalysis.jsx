@@ -42,7 +42,7 @@ const TradingDaysAnalysis = () => {
   return (
     <Flex className="tradingdays-analysis-container">
       <Flex className="trading-days-data">
-        <p className="td-header  bb-generic">Trading days anaysis</p>
+        <p className="td-header  bb-generic">Trading days analysis</p>
 
         <Flex className="td-data-main">
           <Flex className="td-data-container  bb-generic">
@@ -85,7 +85,7 @@ const TradingDaysAnalysis = () => {
             <SegmentedControl
               options={["Win", "Loss"]}
               defaultValue="Win"
-              innerWidth="91"
+              // innerWidth="91"
               // onChange={handleSegmentChange}
               borderRadiusSM={6}
               newClassName="round"

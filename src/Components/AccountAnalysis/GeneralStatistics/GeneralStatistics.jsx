@@ -125,7 +125,7 @@ const GeneralStatistics = () => {
             <SegmentedControl
               options={["Win", "Loss"]}
               defaultValue="Win"
-              innerWidth="91"
+              // innerWidth="91"
               // onChange={handleSegmentChange}
               borderRadiusSM={6}
               newClassName="round"
