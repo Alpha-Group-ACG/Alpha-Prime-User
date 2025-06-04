@@ -44,7 +44,7 @@ const columns = [
 const ResultsByDaysTable = () => {
   return (
     <Flex className="resultby-days-table_wrapper">
-      <p className="alpha-prime-header bb-generic">Results by Open Hour</p>
+      <p className="alpha-prime-header bb-generic">Result by Days</p>
       <CustomTable
         columns={columns}
         data={data}

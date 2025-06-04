@@ -11,7 +11,7 @@ const dummyData = {
 const ResultsByDays = () => {
   return (
     <Flex className="resultsby-days-container">
-      <p className="alpha-prime-header bb-generic">Results by Close</p>
+      <p className="alpha-prime-header bb-generic">Result by Close</p>
       <Flex className="lsb-table-container">
         <Flex className="results-balance-table">
           <CandleGraph

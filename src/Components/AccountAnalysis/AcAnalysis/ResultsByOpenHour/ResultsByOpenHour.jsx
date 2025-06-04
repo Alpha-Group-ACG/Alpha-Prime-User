@@ -68,7 +68,7 @@ const ResultsByOpenHour = () => {
     <Flex className="open-hour-container">
       <ResultsByOpenHourGraph />
       <Flex className="open-hour-table">
-        <p className="open-hour-header bb-generic">Results by Open Hour</p>
+        <p className="open-hour-header bb-generic">Result by Open Hour</p>
         <CustomTable
           columns={columns}
           data={data}

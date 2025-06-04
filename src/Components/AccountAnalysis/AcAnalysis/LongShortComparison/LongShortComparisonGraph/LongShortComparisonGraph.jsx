@@ -334,7 +334,7 @@ const LongShortComparisonGraph = () => {
   return (
     <Flex className="candle-graph-main-container">
       <p className="graph-container-label">Long Balance</p>
-      <Flex className="graph-wrapper">
+      <Flex className="ls-graph-wrapper bb-generic">
         <CandleGraph
           data={dummyData}
           graphType="Monthly Performance"
