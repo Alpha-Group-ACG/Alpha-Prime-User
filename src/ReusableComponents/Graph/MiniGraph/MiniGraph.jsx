@@ -4,7 +4,8 @@ import { useTheme } from "../../../Context/ThemeContext";
 
 const MiniGraph = ({
   data = [],
-  height = 50,
+  height = 24,
+  width = 67,
   strokeColor, // optional override
 }) => {
   const { darkMode } = useTheme();
@@ -58,7 +59,15 @@ const MiniGraph = ({
     },
   };
 
-  return <Chart options={options} series={series} type="area" height={height} />;
+  return (
+    <Chart
+      options={options}
+      series={series}
+      type="area"
+      height={height}
+      width={width}
+    />
+  );
 };
 
 export default MiniGraph;

@@ -2,10 +2,12 @@ import CustomTable from "../../../ReusableComponents/CustomTable/CustomTable";
 import "./TradingHistoryTable.scss";
 import { Flex } from "antd";
 import { useTheme } from "../../../Context/ThemeContext";
+import MiniGraph from "../../../ReusableComponents/Graph/MiniGraph/MiniGraph";
 
 const TradingHistoryTable = () => {
   const actions = ["Buy", "Sell"];
   const symbols = ["EUR/USD", "USD/JPY", "GBP/USD"];
+  const sampleData = [80, 60, 40, 50, 55, 30];
 
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
@@ -167,7 +169,13 @@ const TradingHistoryTable = () => {
         </span>
       ),
     },
-    { title: "Graph", dataIndex: "graph", key: "graph", width: 112 },
+    {
+      title: "Graph",
+      dataIndex: "graph",
+      key: "graph",
+      width: 110,
+      render: () => <MiniGraph data={sampleData} />,
+    },
   ];
 
   return (

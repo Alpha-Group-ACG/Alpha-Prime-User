@@ -14,7 +14,7 @@ const AdvancedInsights = () => {
       <Flex className="pages-segmenter">
         <SegmentedControl
           options={["Advanced Statistics", "Trades by Lots"]}
-          defaultValue="Profit"
+          defaultValue="Advanced Statistics"
           // innerWidth={200}
           onChange={(val) => setSelectedSegment(val)}
           borderRadiusSM={6}
