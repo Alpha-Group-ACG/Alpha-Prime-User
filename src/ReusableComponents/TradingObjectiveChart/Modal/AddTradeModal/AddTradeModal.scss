@@ -1,0 +1,22 @@
+.addTrade-modal-wrapper {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(1px);
+}
+
+.addTrade-modal .ant-modal-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 940px;
+  border-radius: 10px !important;
+  border: 1px solid var(--Stroke, #2f2820) !important;
+  background: var(--Box-bg, #221907) !important;
+  box-shadow: 1px 4px 8.8px 0px rgba(17, 12, 0, 0.29) !important;
+
+  @media only screen and (max-width: "800px") {
+    width: 100%;
+  }
+}

@@ -16,7 +16,7 @@
     }
   }
 }
-.ant-modal-content {
+.share-modal .ant-modal-content {
   max-width: 439px;
   width: 100%;
   border-radius: 10px !important;
@@ -102,7 +102,7 @@
   .generate-link-box {
     border: 1px solid var(--Stroke, #cfd0cb) !important;
     background: var(--Header-Bg, #fdfbee) !important;
-    p{
+    p {
       color: #1b1b1b !important;
     }
   }

@@ -86,6 +86,7 @@ const AccountMetrics = () => {
         <Modal
           open={isModalOpen}
           footer={null}
+          className="share-modal"
           closable={false}
           onCancel={handleCancel}
           title={

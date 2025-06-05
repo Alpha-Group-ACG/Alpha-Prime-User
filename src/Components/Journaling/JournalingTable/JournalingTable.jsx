@@ -8,11 +8,15 @@ import { ReactComponent as AddIcon } from "../../../Assets/Icons/AddIcon.svg";
 import { ReactComponent as WhiteIcon } from "../../../Assets/Icons/whiteAddIcon.svg";
 import FilterButton from "../JournalingFilterButton/JournalingFilterButton";
 import JournalingFilterButton from "../JournalingFilterButton/JournalingFilterButton";
+import MiniGraph from "../../../ReusableComponents/Graph/MiniGraph/MiniGraph";
+import { useState } from "react";
+import AddTradeModal from "../../../ReusableComponents/TradingObjectiveChart/Modal/AddTradeModal/AddTradeModal";
 
 const JournalingTable = () => {
   const actions = ["Buy", "Sell"];
   const symbols = ["EUR/USD", "USD/JPY", "GBP/USD"];
-
+  const sampleData = [80, 60, 40, 50, 55, 30];
+  const [modalOpen, setModalOpen] = useState(false);
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
@@ -173,7 +177,13 @@ const JournalingTable = () => {
         </span>
       ),
     },
-    { title: "Graph", dataIndex: "graph", key: "graph", width: 112 },
+    {
+      title: "Graph",
+      dataIndex: "graph",
+      key: "graph",
+      width: 112,
+      render: () => <MiniGraph data={sampleData} />,
+    },
   ];
 
   const myExpandedRowRender = () => (
@@ -271,6 +281,7 @@ const JournalingTable = () => {
             text="Add Trade"
             controlHeight={44}
             leftIcon={isDark ? <WhiteIcon /> : <AddIcon />}
+            onClick={() => setModalOpen(true)}
           />
 
           <JournalingFilterButton />
@@ -290,6 +301,8 @@ const JournalingTable = () => {
         rowId="key"
         showTotalRow={false}
       />
+
+      <AddTradeModal open={modalOpen} onClose={() => setModalOpen(false)} />
     </Flex>
   );
 };
