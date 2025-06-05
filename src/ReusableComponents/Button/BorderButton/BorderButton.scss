@@ -1,5 +1,6 @@
 .border-button {
   .ant-btn {
+    width: 100%;
     display: flex;
     // height: px !important;
     width: fit-content !important;
@@ -9,6 +10,7 @@
   }
 
   .button-border {
+    width: 100%;
     border: 1px solid var(--Brand-Gradient, #b38a2b) !important;
     color: var(--White, #fff);
     font-family: "TT Norms Pro Regular";

@@ -116,19 +116,19 @@ const TradingHistoryTable = () => {
       ),
     },
     { title: "Lots", dataIndex: "lots", key: "lots", width: 110 },
-    { title: "SL(pips)", dataIndex: "sl", key: "sl", width: 110 },
-    { title: "TP(pips)", dataIndex: "tp", key: "tp", width: 110 },
+    { title: "SL(pips)", dataIndex: "sl", key: "sl", width: 120 },
+    { title: "TP(pips)", dataIndex: "tp", key: "tp", width: 120 },
     {
       title: "Open Price",
       dataIndex: "openPrice",
       key: "openPrice",
-      width: 110,
+      width: 130,
     },
     {
       title: "Close Price",
       dataIndex: "closePrice",
       key: "closePrice",
-      width: 110,
+      width: 130,
     },
     {
       title: "Pips",
@@ -156,7 +156,7 @@ const TradingHistoryTable = () => {
       title: "Duration",
       dataIndex: "duration",
       key: "duration",
-      width: 110,
+      width: 120,
     },
     {
       title: "Gain",

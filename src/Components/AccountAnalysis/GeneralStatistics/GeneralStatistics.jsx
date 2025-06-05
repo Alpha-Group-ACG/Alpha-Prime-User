@@ -8,6 +8,8 @@ import GSFilterButton from "./GSFilterButton/GSFilterButton";
 import SegmentedControl from "../../../ReusableComponents/SegmentedControl/SegmentedControl";
 import CurveGraph from "../../../ReusableComponents/Graph/CurveGraph/CurveGraph";
 import StatisticsData from "./StatisticsData/StatisticsData";
+import { useState } from "react";
+import AddTradeModal from "../../../ReusableComponents/TradingObjectiveChart/Modal/AddTradeModal/AddTradeModal";
 
 const dummySeries = [
   {
@@ -82,15 +84,28 @@ const dummyCategories2 = [
 const GeneralStatistics = () => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
+
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalKey, setModalKey] = useState(0);
   return (
     <Flex className="general-statistics-container">
       <Flex className="gs-header-container bb-generic">
         <p className="header-txt">Trading Activity</p>
         <Flex className="gs-header-btn">
+          {/* <BorderButton
+            text="Add Trade"
+            controlHeight={44}
+            leftIcon={isDark ? <WhiteIcon /> : <AddIcon />}
+          /> */}
+
           <BorderButton
             text="Add Trade"
             controlHeight={44}
             leftIcon={isDark ? <WhiteIcon /> : <AddIcon />}
+            onClick={() => {
+              setModalKey((prev) => prev + 1); // This will force the modal to remount
+              setModalOpen(true); // This will open the modal
+            }}
           />
           <GSFilterButton />
         </Flex>
@@ -142,6 +157,12 @@ const GeneralStatistics = () => {
       </Flex>
 
       <StatisticsData />
+
+      <AddTradeModal
+        // key={modalKey}
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+      />
     </Flex>
   );
 };

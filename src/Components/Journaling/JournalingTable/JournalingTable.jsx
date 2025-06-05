@@ -17,6 +17,7 @@ const JournalingTable = () => {
   const symbols = ["EUR/USD", "USD/JPY", "GBP/USD"];
   const sampleData = [80, 60, 40, 50, 55, 30];
   const [modalOpen, setModalOpen] = useState(false);
+  const [modalKey, setModalKey] = useState(0);
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
@@ -124,19 +125,19 @@ const JournalingTable = () => {
       ),
     },
     { title: "Lots", dataIndex: "lots", key: "lots", width: 110 },
-    { title: "SL(pips)", dataIndex: "sl", key: "sl", width: 110 },
-    { title: "TP(pips)", dataIndex: "tp", key: "tp", width: 110 },
+    { title: "SL(pips)", dataIndex: "sl", key: "sl", width: 120 },
+    { title: "TP(pips)", dataIndex: "tp", key: "tp", width: 120 },
     {
       title: "Open Price",
       dataIndex: "openPrice",
       key: "openPrice",
-      width: 110,
+      width: 130,
     },
     {
       title: "Close Price",
       dataIndex: "closePrice",
       key: "closePrice",
-      width: 110,
+      width: 130,
     },
     {
       title: "Pips",
@@ -164,7 +165,7 @@ const JournalingTable = () => {
       title: "Duration",
       dataIndex: "duration",
       key: "duration",
-      width: 110,
+      width: 120,
     },
     {
       title: "Gain",
@@ -181,7 +182,7 @@ const JournalingTable = () => {
       title: "Graph",
       dataIndex: "graph",
       key: "graph",
-      width: 112,
+      width: 110,
       render: () => <MiniGraph data={sampleData} />,
     },
   ];
@@ -281,7 +282,10 @@ const JournalingTable = () => {
             text="Add Trade"
             controlHeight={44}
             leftIcon={isDark ? <WhiteIcon /> : <AddIcon />}
-            onClick={() => setModalOpen(true)}
+            onClick={() => {
+              setModalKey((prev) => prev + 1); // This will force the modal to remount
+              setModalOpen(true); // This will open the modal
+            }}
           />
 
           <JournalingFilterButton />
@@ -302,7 +306,11 @@ const JournalingTable = () => {
         showTotalRow={false}
       />
 
-      <AddTradeModal open={modalOpen} onClose={() => setModalOpen(false)} />
+      <AddTradeModal
+        // key={modalKey}
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+      />
     </Flex>
   );
 };

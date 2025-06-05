@@ -1,0 +1,85 @@
+.custom-dark-picker .ant-picker-panel {
+  background-color: var(--Header-Bg, #120e04) !important;
+  border-radius: 10px;
+  color: #fff;
+}
+.ant-picker-dropdown .ant-picker-header {
+  border: none !important;
+}
+.ant-picker-panel-layout {
+  border-radius: 10px;
+  border: 1px solid var(--Stroke, #2f2820);
+  background: var(--Header-Bg, #120e04);
+  //   .ant-picker-cell-inner{
+  //     background-color: #B38A2B !important;
+  //   }
+}
+.custom-dark-picker .ant-picker-header {
+  color: #fff;
+
+  .ant-picker-header-view {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--Text, #fff);
+    font-family: "TT Norms Pro Regular";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+}
+
+.custom-dark-picker .ant-picker-header button {
+  color: #ffffff; // sets arrow color
+  //   font-size: 16px;
+  //   transition: color 0.3s ease;
+  //   display: flex;
+  //   align-items: center;
+  //   justify-content: center;
+}
+
+.ant-picker-suffix {
+  color: white !important;
+}
+
+.custom-dark-picker .ant-picker-cell {
+  color: #fff;
+}
+
+.custom-dark-picker .ant-picker-cell-in-view.ant-picker-cell-selected,
+.custom-dark-picker .ant-picker-cell-in-view.ant-picker-cell-range-start,
+.custom-dark-picker .ant-picker-cell-in-view.ant-picker-cell-range-end {
+  //   background-color: #B38A2B !important;
+  color: #000 !important;
+  border-radius: 6px;
+  .ant-picker-cell-inner {
+    background-color: #b38a2b !important;
+  }
+}
+
+.custom-dark-picker .ant-picker-cell:hover {
+  background-color: #292929 !important;
+}
+.custom-date-picker-wrapper {
+  width: 100%;
+  .ant-picker {
+    width: 100% !important;
+    border-radius: 6px;
+    border: 1px solid var(--Stroke, #2f2820) !important;
+    // border: 1px solid var(--Brand, #b38a2b) !important;
+    background: var(--Header-Bg, #120e04) !important;
+    display: flex;
+    height: 46px !important;
+    padding: 0px 15px;
+    // justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    &.ant-picker-focused {
+      border: 1px solid var(--Brand, #b38a2b) !important;
+      box-shadow: 0 0 0 2px rgba(179, 138, 43, 0.2); // Optional soft glow
+    }
+    // width: 95px !important;
+  }
+}

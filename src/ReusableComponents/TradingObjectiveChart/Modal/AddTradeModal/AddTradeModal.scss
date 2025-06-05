@@ -9,14 +9,304 @@
   padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 20px;
   width: 940px;
+  //   height: 634px;
   border-radius: 10px !important;
   border: 1px solid var(--Stroke, #2f2820) !important;
-  background: var(--Box-bg, #221907) !important;
-  box-shadow: 1px 4px 8.8px 0px rgba(17, 12, 0, 0.29) !important;
+  background: var(--Header-Bg, #120e04) !important ;
 
-  @media only screen and (max-width: "800px") {
+  scrollbar-color: #b38a2b #1f1f1f;
+
+  @media only screen and (max-width: 940px) {
     width: 100%;
+  }
+}
+
+.addTrade-modal .ant-modal-header {
+  background: var(--Box-Bg, transparent) !important;
+  padding: 0px;
+  border-bottom: none; /* optional: remove bottom border */
+  align-items: center;
+}
+
+.addTrade-modal .ant-modal-title {
+  color: var(--Text, #fff);
+  font-family: "TT Norms Pro";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.addTrade-modal {
+  .ant-modal-close {
+    color: white !important;
+  }
+}
+
+.addTrade-modal {
+  .antTradeModal-form {
+    width: 100%;
+    height: 550px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    padding-right: 10px !important;
+    align-self: stretch;
+    // border: 1px solid pink;
+    overflow: auto scroll;
+    .addTradeModal-cont1 {
+      //   border: 1px solid red;
+      display: grid;
+      grid-auto-flow: column;
+      align-items: center;
+      gap: 20px;
+      align-self: stretch;
+
+      @media only screen and (max-height: 620px),
+        only screen and (max-width: 600px) {
+        grid-auto-flow: row;
+        grid-template-columns: 1fr; // force vertical stacking
+      }
+
+      .addTrade-date {
+        width: 100%;
+        // border: 1px solid red;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 10px;
+        flex: 1 0 0;
+
+        .date-addTrade {
+          width: 100%;
+        }
+      }
+    }
+
+    .addTrade-radio {
+      display: flex;
+      gap: 5px;
+
+      .ant-radio-wrapper {
+        display: flex;
+        align-items: center;
+        // gap: 10px;
+        font-family: TT Norms Pro Regular;
+        font-size: 16px;
+        color: #ffffff;
+
+        .ant-radio {
+          .ant-radio-inner {
+            width: 18px;
+            height: 18px;
+            background-color: #1e1e1e; // matches the dark gray inner circle
+            border: 2px solid #b3ab9f; // outer border light gray
+            box-shadow: none;
+
+            &::after {
+              width: 12px;
+              height: 12px;
+              border-radius: 50%;
+              margin-top: -6px;
+              margin-left: -6px;
+              background-color: #1e1e1e; // same as background to simulate hollow center
+              transform: scale(1);
+            }
+          }
+
+          &.ant-radio-checked .ant-radio-inner {
+            background-color: #1e1e1e; // keep same base
+            border-color: #b3ab9f;
+
+            &::after {
+              background-color: #b38a2b; // selected center color
+            }
+          }
+        }
+
+        &:hover .ant-radio-inner {
+          border-color: #b3ab9f;
+        }
+      }
+    }
+
+    .addTradeModal-cont2 {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      //   width: 100%;
+
+      .addTrade-radio {
+        display: flex;
+        align-items: center;
+        // gap: 40px;
+      }
+    }
+
+    .addTradeModal-cont3 {
+      display: flex;
+      width: 100%;
+      //   height: 105px;
+      align-items: flex-start;
+      gap: 20px;
+      align-self: stretch;
+      .cont3-btn {
+        .ant-btn {
+        }
+      }
+    }
+
+    .addTradeModal-cont4 {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      align-self: stretch;
+      .addTrade-text {
+        width: 50%;
+        color: var(--Text, #fff);
+        font-family: "TT Norms Pro";
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: normal;
+      }
+    }
+
+    .rate-yourself-wrapper {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 10px;
+
+      .rate-title {
+        display: block;
+        color: var(--Text, #fff);
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .rate-row {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: 30px;
+        .rate-block {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+
+        .custom-rate {
+          color: #b38a2b; // AntD default gold star
+          //   font-size: 18px;
+
+          .ant-rate-star-zero .ant-rate-star-second {
+            color: #262626; // for empty stars in dark mode
+          }
+        }
+      }
+    }
+
+    .addTrade-submit-btn {
+      width: 100% !important;
+      border: 1px solid red;
+      margin-top: 25px;
+      .addTrade-btn .ant-btn {
+        // width: 800px !important;
+      }
+    }
+  }
+
+  .textArea-addTrade {
+    @media only screen and (max-width: 940px) {
+      display: flex !important;
+      flex-direction: column !important;
+    }
+  }
+
+  .addTrade-text {
+    // width: 50%;
+    color: var(--Text, #fff);
+    font-family: "TT Norms Pro";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+  }
+
+  .radio-text {
+    color: var(--Text, #fff);
+    font-family: "TT Norms Pro";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .addTrade-subtext {
+    color: var(--Text, #fff);
+    leading-trim: both;
+    text-edge: cap;
+    font-family: "TT Norms Pro";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 119%; /* 19.04px */
+  }
+}
+
+.light-mode {
+  .addTrade-modal .ant-modal-content {
+    border: 1px solid var(--Stroke, #cfd0cb) !important;
+    background: var(--Bg, #fff) !important;
+    scrollbar-color: #6e4e02 #d7d4bd !important;
+  }
+
+  .addTrade-subtext,
+  .addTrade-text,
+  .radio-text {
+    color: #1b1b1b !important;
+  }
+
+  .addTrade-modal {
+    .ant-modal-close {
+      color: #5c5857 !important;
+    }
+  }
+
+  .rate-yourself-wrapper {
+    .custom-rate {
+      color: #6e4e02 !important;
+
+      .ant-rate-star-zero .ant-rate-star-second {
+        color: #b2b2b2 !important; // for empty stars in dark mode
+      }
+    }
+  }
+
+  .addTrade-radio {
+    .ant-radio-wrapper {
+      color: #000;
+
+      .ant-radio-inner {
+        background-color: #eee !important;
+        border-color: #999 !important;
+
+        &::after {
+          background-color: #eee !important;
+        }
+      }
+
+      .ant-radio-checked .ant-radio-inner::after {
+        background-color: #6e4e02 !important;
+      }
+    }
   }
 }
