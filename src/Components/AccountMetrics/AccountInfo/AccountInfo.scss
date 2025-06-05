@@ -7,6 +7,7 @@
   align-items: flex-start;
   gap: 20px;
   align-self: stretch;
+
   .customer-image-info {
     display: flex;
     align-items: center;
@@ -49,14 +50,13 @@
     flex-direction: column;
     width: 100%;
     gap: 10px;
-    
+
     .inputs {
       gap: 39px;
-      @media screen and (max-width:880px) {
+      @media screen and (max-width: 880px) {
         flex-direction: column;
         gap: 15px;
       }
-      
     }
   }
   .linked-platforms {
@@ -65,9 +65,9 @@
     justify-content: space-between;
     align-items: center;
     align-self: stretch;
-    @media screen and (max-width:700px) {
+    @media screen and (max-width: 700px) {
       flex-direction: column;
-      gap: 10px ;
+      gap: 10px;
       align-items: flex-end;
     }
     .platforms {
@@ -75,18 +75,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      @media screen and (max-width:700px) {
+      @media screen and (max-width: 700px) {
         justify-content: space-between;
         width: 100%;
       }
-      @media screen and (max-width:540px) {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 10px;
-        }
-      .inner-content{
+      @media screen and (max-width: 540px) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .inner-content {
         gap: 20px;
-        
       }
       .heading {
         color: #fff;
@@ -118,6 +117,76 @@
     }
   }
 }
+.ant-message-notice-content {
+  width: 100%;
+  border-radius: 8px !important;
+  border: 1px solid var(--Stroke, #2f2820) !important;
+  background: var(--Box-bg, #221907) !important;
+  box-shadow: 0px 16px 20px -8px rgba(3, 5, 18, 0.1) !important;
+  align-items: center !important;
+  justify-content: center !important;
+  display: flex;
+  padding: 15px 16px !important;
+  width: 350px !important;
+  .anticon {
+    display: none !important;
+  }
+  .ant-message-custom-content {
+    display: block !important;
+  }
+  .Success-image {
+    display: flex;
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    background: var(--success-body, rgba(57, 145, 47, 0.1));
+  }
+  .Error-image {
+    border-radius: 50px;
+    background: var(--Failed-body, rgba(203, 47, 46, 0.1));
+    display: flex;
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    justify-content: center;
+    align-items: center;
+  }
+  .main-headline {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .headline {
+    color: var(--Text, #fff);
+    font-family: "TT Norms Pro";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 22px; /* 137.5% */
+  }
+  .sub-headline {
+    color: var(--secondary-sb-200-paragraph-text-i-con, #8f8f8f);
+    font-family: "TT Norms Pro";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 119%; /* 14.28px */
+  }
+  .main-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .inner-content {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  }
+}
+
 .light-mode {
   .account-info {
     border-bottom: 1px solid #cfd0cb !important;
@@ -167,6 +236,18 @@
           }
         }
       }
+    }
+  }
+  .ant-message-notice-content {
+    // border-radius: 8px;
+    border: 1px solid var(--Stroke, #cfd0cb) !important;
+    background: var(--Header-Bg, #fdfbee) !important;
+    box-shadow: 0px 16px 20px -8px rgba(3, 5, 18, 0.1) !important;
+    .headline{
+    color: #1B1B1B !important;
+    }
+    .sub-headline{
+      color: var(--secondary-sb-200-paragraph-text-i-con, #8F8F8F) !important;
     }
   }
 }

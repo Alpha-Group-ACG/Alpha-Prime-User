@@ -28,7 +28,7 @@ const CopyCard = ({
       align="center"
       gap="small"
     >
-      <p className={`copy-text ${classNameText}`}>{copyText}</p>
+      {/* <p className={`copy-text ${classNameText}`}>{copyText}</p> */}
       <Tooltip title={copied ? "Copied!" : "Copy"} trigger="hover">
         <img
           src={rightIcon}

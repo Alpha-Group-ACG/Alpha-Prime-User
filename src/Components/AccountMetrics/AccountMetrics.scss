@@ -16,6 +16,15 @@
     }
   }
 }
+.share-modal {
+  margin-right: -5px;
+  top: 150px !important;
+  // background-color: transparent !important;
+}
+.ant-modal-mask{
+  background-color: transparent !important;
+}
+
 .share-modal .ant-modal-content {
   max-width: 439px;
   width: 100%;
@@ -39,7 +48,7 @@
     margin-bottom: 20px !important;
     background-color: transparent !important;
     .ant-modal-title {
-      color: #fff !important;
+      color: #fff ;
       font-family: Outfit;
       font-size: 18px;
       font-style: normal;
@@ -92,13 +101,14 @@
   .ant-modal-content {
     border: 1px solid var(--Stroke, #cfd0cb) !important;
     background: var(--Box-bg, #fbfbf9) !important;
-    .ant-modal-title {
-      color: #1b1b1b !important;
-    }
+    
     .changeable-text {
       color: #1b1b1b !important;
     }
   }
+  .ant-modal-header{ .ant-modal-title {
+      color: #1b1b1b !important;
+    }}
   .generate-link-box {
     border: 1px solid var(--Stroke, #cfd0cb) !important;
     background: var(--Header-Bg, #fdfbee) !important;
