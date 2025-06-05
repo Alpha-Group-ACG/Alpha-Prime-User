@@ -1,0 +1,13 @@
+.market-news {
+  width: 100%;
+  flex-direction: column;
+  .tabs {
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+    display: flex;
+    padding: 0px 30px;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+    align-self: stretch;
+  }
+}

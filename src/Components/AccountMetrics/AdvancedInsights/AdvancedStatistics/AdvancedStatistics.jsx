@@ -7,10 +7,12 @@ import { ReactComponent as DownArrow } from "../../../../Assets/Icons/DownArrow.
 import CustomTable from "../../../../ReusableComponents/CustomTable/CustomTable";
 import { useTheme } from "../../../../Context/ThemeContext";
 import JournalingFilterButton from "../../../Journaling/JournalingFilterButton/JournalingFilterButton";
+import MiniGraph from "../../../../ReusableComponents/Graph/MiniGraph/MiniGraph";
 
 const AdvancedStatistics = () => {
   const actions = ["Buy", "Sell"];
   const symbols = ["EUR/USD", "USD/JPY", "GBP/USD"];
+  const sampleData = [80, 60, 40, 50, 55, 30];
 
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
@@ -172,10 +174,19 @@ const AdvancedStatistics = () => {
         </span>
       ),
     },
-    { title: "Graph", dataIndex: "graph", key: "graph", width: 112 },
+    {
+      title: "Graph",
+      dataIndex: "graph",
+      key: "graph",
+      width: 112,
+      render: () => (
+        <div>
+          <MiniGraph data={sampleData} />
+        </div>
+      ),
+    },
   ];
 
-  
   return (
     <Flex className="advanced-statistics-data-component">
       <Flex className="statistics-first-component">
@@ -486,7 +497,7 @@ const AdvancedStatistics = () => {
         </Flex>
         <CustomTable
           columns={columns}
-        //   expandedRowRender={myExpandedRowRender}
+          //   expandedRowRender={myExpandedRowRender}
           data={data}
           totalItems={data.length}
           serverSide={false}

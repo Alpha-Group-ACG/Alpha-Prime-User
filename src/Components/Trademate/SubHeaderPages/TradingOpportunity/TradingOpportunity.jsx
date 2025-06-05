@@ -2,6 +2,7 @@ import { Flex } from "antd";
 import React, { useState } from "react";
 import "./TradingOpportunity.scss";
 import SegmentedControl from "../../../../ReusableComponents/SegmentedControl/SegmentedControl";
+import Forex from "../../../../Assets/Images/Forex.png";
 
 const TradingOpportunity = () => {
   const [selectedSegment, setSelectedSegment] = useState("Forex");
@@ -21,10 +22,42 @@ const TradingOpportunity = () => {
       </Flex>
 
       {/* Conditionally render content based on selected segment */}
-      {selectedSegment === "Forex" && <p>Forex content goes here</p>}
-      {selectedSegment === "Commodities" && <p>Commodities content goes here</p>}
-      {selectedSegment === "Indicates" && <p>Indicates content goes here</p>}
-      {selectedSegment === "Settings" && <p>Settings content goes here</p>}
+      {selectedSegment === "Forex" && (
+        <iframe
+          title="Forex"
+          name="Forex"
+          // src=""
+          width={"100%"}
+          height={"100%"}
+        ></iframe>
+      )}
+      {selectedSegment === "Commodities" && (
+        <iframe
+          title="Commodities"
+          name="Commodities"
+          //   src=""
+          width={"100%"}
+          height={"100%"}
+        ></iframe>
+      )}
+      {selectedSegment === "Indicates" && (
+        <iframe
+          title="Indicates"
+          name="Indicates"
+          //   src=""
+          width={"100%"}
+          height={"100%"}
+        ></iframe>
+      )}
+      {selectedSegment === "Settings" && (
+        <iframe
+          title="Settings"
+          name="Settings"
+          //   src=""
+          width={"100%"}
+          height={"100%"}
+        ></iframe>
+      )}
     </Flex>
   );
 };
