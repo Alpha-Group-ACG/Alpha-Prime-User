@@ -148,21 +148,23 @@ const Navbar = ({ headerName }) => {
           &times;
         </button>
         <Flex className="nav-sidebar">
-          {navItems.map((item) => (
-            <Link to={item.to} key={item.to} onClick={closeSidebar}>
-              <div
-                className={`sidebar-item ${
-                  location.pathname === item.to ||
-                  (item.to === "/account-metrics" && location.pathname === "/")
-                    ? "active"
-                    : ""
-                }`}
-              >
-                <img src={item.icon} alt={item.label} />
-                <Text className="navbar-item-label">{item.label}</Text>
-              </div>
-            </Link>
-          ))}
+          {navItems.map((item, index) => {
+            const isActive =
+              location.pathname === item.to ||
+              (item.to === "/account-metrics" && location.pathname === "/");
+
+            return (
+              <Link to={item.to} key={item.to} onClick={closeSidebar}>
+                <div className={`sidebar-item ${isActive ? "active" : ""}`}>
+                  <img
+                    src={isActive ? item.activeIcon : item.icon}
+                    // alt={item.label}
+                  />
+                  <Text className="navbar-item-label">{item.label}</Text>
+                </div>
+              </Link>
+            );
+          })}
         </Flex>
       </div>
     </>

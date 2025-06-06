@@ -106,9 +106,9 @@ function Sidebar({ isCollapsed }) {
                 <div className={`sidebar-item ${active ? "active" : ""}`}>
                   <img
                     src={
-                      active || hoveredIndex === index
-                        ? item.activeIcon
-                        : item.icon
+                      // active || hoveredIndex === index
+                      // ? item.activeIcon
+                      item.icon
                     }
                     alt={item.label}
                   />

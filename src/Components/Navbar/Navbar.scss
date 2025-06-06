@@ -153,8 +153,8 @@
       padding: 10px 15px;
 
       &.active {
-        border-radius: 32px;
-        background: #b38a2b !important;
+        border-radius: 6px;
+        background: #8a6202 !important;
         color: #fff;
         padding: 10px 15px;
 
@@ -165,10 +165,10 @@
 
       &:hover {
         background: rgba(255, 255, 255, 0.05);
-        border-radius: 32px;
+        border-radius: 6px;
 
         .navbar-item-label {
-          color: #b38a2b;
+          // color: #8a6202;
         }
       }
 
@@ -188,7 +188,7 @@
 
         &.active,
         &:hover {
-          color: #b38a2b;
+          // color: #b38a2b;
         }
       }
     }
@@ -213,9 +213,7 @@
   .navbar-container {
     background-color: #fff !important;
     border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;
-    .navbar-headername {
-      color: black;
-    }
+
     .user-account {
       .username {
         color: black;
@@ -234,9 +232,13 @@
   }
   .mobile-sidebar {
     background-color: #fff !important;
-    .navbar-item-label {
-      color: #1b1b1b !important;
-    }
+    // .navbar-item-label {
+    //   color: #1b1b1b !important;
+
+    //   &.active {
+    //     color: #fff !important;
+    //   }
+    // }
     .sidebar-item {
       .active {
         background: #6e4e02 !important;
@@ -245,5 +247,41 @@
   }
   .mobile-sidebar .close-btn {
     color: #1b1b1b;
+  }
+}
+.light-mode {
+  .sidebar-item {
+    img {
+      filter: brightness(0.5) !important;
+    }
+
+    &.active {
+      img {
+        filter: none !important;
+      }
+    }
+  }
+
+  .mobile-sidebar {
+    .nav-sidebar {
+      .sidebar-item {
+        .navbar-item-label {
+          color: #1b1b1b; // default text color
+        }
+
+        &.active {
+          .navbar-item-label {
+            color: #fff !important; // white when active
+          }
+        }
+      }
+    }
+  }
+
+  .sidebar-item {
+    &:hover {
+      background: #fdfbee !important;
+      border-radius: 6px;
+    }
   }
 }
