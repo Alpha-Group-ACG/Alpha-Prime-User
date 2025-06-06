@@ -27,7 +27,7 @@
     display: flex;
     width: 140px;
     padding: 5px 15px;
-    justify-content: space-between;
+    // justify-content: space-between;
     align-items: center;
     border-radius: 8px;
     background: transparent !important;
@@ -36,12 +36,12 @@
     border: 1px solid #2f2820 !important;
     // border-radius: 6px !important;
     background: transparent !important;
-    height: 34px !important;
+    height: 38px !important;
     @media screen and (max-width: 748px) {
       margin-bottom: 20px;
     }
     .ant-select-arrow {
-      top: 16px !important;
+      top: 18px !important;
       color: #fff !important;
     }
   }
@@ -80,6 +80,8 @@
       background: none !important;
       border: none !important;
       box-shadow: none !important;
+      right: 20px;
+      width: 140px;
       .ant-select-arrow {
         color: #fff !important;
       }
@@ -98,7 +100,8 @@
   }
 
   .ant-select-selection-wrap {
-    background-color: #0d0f0e;
+    background-color: transparent;
+    width: 200px !important;
   }
 
   .ant-table-tbody > tr > td {
@@ -444,6 +447,14 @@
 .ant-select-selection-item {
   background-color: #0e0a00 !important;
   color: white !important;
+  // padding: none !important;
+}
+.ant-select-single {
+  .ant-select-show-arrow {
+    .ant-select-selection-item {
+      padding: 0px !important;
+    }
+  }
 }
 
 .blacklisted-row td {
