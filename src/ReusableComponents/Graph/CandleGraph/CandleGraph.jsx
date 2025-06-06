@@ -29,28 +29,12 @@ function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
       },
     ],
     tooltip: {
-      enabled: true,
-      style: {
-        fontSize: "13px",
-        fontFamily: "Nunito Sans",
-      },
-      custom: function ({ series, seriesIndex, dataPointIndex, w }) {
-        const value = series[seriesIndex][dataPointIndex];
-        const label = w.globals.labels[dataPointIndex];
-        const bgColor = isDark ? "#B38A2B" : "#6E4E02";
-        return `
-          <div style="
-            padding: 8px 12px;
-            border-radius: 4px;
-            background: ${bgColor};
-            color: white;
-            font-family: Nunito Sans;
-            font-size: 13px;
-          ">
-            <div><strong>${label}</strong></div>
-            <div>Value: ${value}</div>
-          </div>
-        `;
+      y: {
+        formatter: (val) =>
+          `$${val.toLocaleString(undefined, { minimumFractionDigits: 2 })}`,
+        title: {
+          formatter: () => "Profit:",
+        },
       },
     },
     grid: {

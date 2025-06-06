@@ -30,7 +30,7 @@
   }
 
   .page-layout__sider {
-    background-color: #171717 ;
+    background-color: #0e0a00 ;
 
     @media only screen and (max-width: 800px) {
       display: none;
@@ -38,7 +38,7 @@
   }
 
   .ant-layout-sider-children {
-    background-color: #171717 !important;
+    background-color: #0e0a00 !important;
   }
 
   &.collapsed {
@@ -113,7 +113,4 @@
     background-color: #fff !important;
   }
 
-  // .ant-layout-sider-trigger {
-  //   background-color: #fff !important;
-  // }
 }

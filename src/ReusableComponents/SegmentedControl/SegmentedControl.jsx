@@ -41,9 +41,11 @@ const SegmentedControl = ({
             Segmented: {
               trackBg: "Transparent",
               itemSelectedBg: isDark ? "#B38A2B" :"#6E4E02" ,
-              itemColor: "#A6A6A6",
+              itemColor: "#fff",
               itemSelectedColor: "black",
-              itemHoverColor: "#A6A6A6",
+              itemHoverBg: isDark ? "#120E04" :"#fdfbee" ,
+              itemActiveBg:isDark ? "#120E04" :"#fdfbee",
+              itemHoverColor: isDark ? "#fff" :"#000" ,
               borderRadius: borderRadius,
               borderRadiusSM: borderRadiusSM,
               fontSize: 14,

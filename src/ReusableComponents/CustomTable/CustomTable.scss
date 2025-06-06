@@ -181,6 +181,7 @@
           .ant-select-selection-search,
           .ant-select-selection-search-input {
             background-color: transparent !important;
+            box-shadow: none !important;
           }
         }
 
@@ -457,6 +458,7 @@
 
   .ant-table-thead > tr > th {
     color: #1b1b1b !important;
+    box-shadow: none !important;
   }
 
   .custom-pagination-wrapper {
@@ -481,6 +483,7 @@
     color: var(--Text, #1b1b1b) !important;
     border: none !important;
     outline: none !important;
+    box-shadow: none !important;
   }
 
   .ant-pagination .ant-pagination-item {

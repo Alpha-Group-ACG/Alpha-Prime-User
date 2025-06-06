@@ -145,6 +145,10 @@
     .ant-segmented {
       border: 1px solid var(--Stroke, #cfd0cb) !important;
       color: #1b1b1b !important;
+      &:hover{
+        background-color: #fff !important;
+        color: #000 !important;
+      }
     }
   }
   .ant-segmented-item-selected {
@@ -153,6 +157,7 @@
 
     &:hover {
       color: #fff !important;
+
     }
   }
   // .ant-segmented-item-selected :hover {
