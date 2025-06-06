@@ -1,12 +1,13 @@
 .journaling-main-container {
   width: 100%;
   flex-direction: column;
-  .journaling-table {
-  }
+  
 }
 
 .light-mode {
   .journaling-header-container {
     border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;
+
+   
   }
 }
