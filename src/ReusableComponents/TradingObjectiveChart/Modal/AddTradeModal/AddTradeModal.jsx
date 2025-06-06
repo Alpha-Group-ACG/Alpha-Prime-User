@@ -277,6 +277,7 @@ const AddTradeModal = ({ open, onClose }) => {
             text="Create Trade Journal"
             className="addTrade-btn"
             width="100%"
+            enableLoader={true}
             //   onClick={showModal}
           />
         </Flex>

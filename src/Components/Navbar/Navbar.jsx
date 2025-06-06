@@ -11,7 +11,7 @@ import TradingHistory from "../../Assets/Icons/Trading-History.svg";
 import PayoutRequest from "../../Assets/Icons/Payout-Request.svg";
 import Trademate from "../../Assets/Icons/Trademate.svg";
 import AccountTracker from "../../Assets/Icons/Account-Tracker.svg";
-
+import logout from "../../Assets/Icons/LogoutIcon.svg";
 import lightThemeIcon from "../../Assets/Icons/LightModeIcon.svg";
 import darkThemeIcon from "../../Assets/Icons/DarkModeIcon.svg";
 import lightThemeSearchIcon from "../../Assets/Icons/LightModeSearchIcon.svg";
@@ -81,6 +81,12 @@ const Navbar = ({ headerName }) => {
       label: "Account Tracker",
       icon: AccountTracker,
       activeIcon: AccountTracker,
+    },
+    {
+      to: "/",
+      label: "Logout",
+      icon: logout,
+      activeIcon: logout,
     },
   ];
 
