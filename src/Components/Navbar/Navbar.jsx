@@ -100,7 +100,7 @@ const Navbar = ({ headerName }) => {
           {headerName}
         </Title>
         <div className="rightCorner">
-          <SearchBar />
+          {/* <SearchBar /> */}
           <Flex className="search-icon">
             <img
               src={
