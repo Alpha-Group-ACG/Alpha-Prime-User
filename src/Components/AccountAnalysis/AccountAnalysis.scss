@@ -11,3 +11,14 @@
     align-self: stretch;
   }
 }
+
+.countries-flag {
+  gap: 5px;
+  align-items: center;
+  // justify-content: center;
+  img {
+    border-radius: 50px;
+    width: 18px;
+    height: 18px;
+  }
+}

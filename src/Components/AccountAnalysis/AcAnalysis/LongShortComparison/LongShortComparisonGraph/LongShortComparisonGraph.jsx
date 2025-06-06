@@ -144,10 +144,20 @@ const columns = [
     key: "instrument",
     width: 180,
     render: (value) => (
-      <div className="instrument-cell">
-        <span className="flag-placeholder"></span>
-        {value}
-      </div>
+      <Flex className="countries-flag">
+        <img
+          src="https://flagcdn.com/w40/us.png"
+          alt="usd"
+          className="flag-icon"
+        />
+        <span className="currency-code">USD /</span>
+        <img
+          src="https://flagcdn.com/w40/jp.png"
+          alt="jpy"
+          className="flag-icon"
+        />
+        <span className="currency-code">JPY</span>
+      </Flex>
     ),
   },
   {

@@ -221,6 +221,9 @@
     .addTrade-submit-btn {
       width: 100% !important;
       margin-top: 25px;
+      .normal-button {
+        width: 100%;
+      }
       .addTrade-btn .ant-btn {
         // width: 800px !important;
       }

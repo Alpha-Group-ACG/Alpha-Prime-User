@@ -19,6 +19,7 @@ import darkThemeSearchIcon from "../../Assets/Icons/DarkModeSearchIcon.svg";
 
 import { Card, Flex, Typography, Avatar } from "antd";
 import { useTheme } from "../../Context/ThemeContext"; // ✅ Import useTheme
+import SearchBar from "../../ReusableComponents/SearchBar/SearchBar";
 
 const { Text, Title } = Typography;
 
@@ -99,6 +100,7 @@ const Navbar = ({ headerName }) => {
           {headerName}
         </Title>
         <div className="rightCorner">
+          <SearchBar />
           <Flex className="search-icon">
             <img
               src={
