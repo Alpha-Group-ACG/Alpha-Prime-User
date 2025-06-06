@@ -243,11 +243,19 @@
     border: 1px solid var(--Stroke, #cfd0cb) !important;
     background: var(--Header-Bg, #fdfbee) !important;
     box-shadow: 0px 16px 20px -8px rgba(3, 5, 18, 0.1) !important;
-    .headline{
-    color: #1B1B1B !important;
+    .headline {
+      color: #1b1b1b !important;
     }
-    .sub-headline{
-      color: var(--secondary-sb-200-paragraph-text-i-con, #8F8F8F) !important;
+    .sub-headline {
+      color: var(--secondary-sb-200-paragraph-text-i-con, #8f8f8f) !important;
     }
   }
+}
+.ant-input {
+  font-family: "TT Norms Pro" !important;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  // padding: 0px !important;
 }

@@ -48,11 +48,8 @@ const AcAnalysis = () => {
             "Results by Open Hour",
           ]}
           defaultValue="Long/Short Balance"
-          // innerWidth="1000px"
           onChange={(val) => setActiveTab(val)}
-          // innerWidth="1362px"
           breakpoint={1362}
-          // borderRadiusSM={6}
           newClassName="round"
           className="ac-analysis-segmented bb-generic"
         />

@@ -82,8 +82,7 @@ const TradesbyLots = () => {
             ]}
             defaultValue="Risk per trade"
             onChange={setSelectedSegment}
-            innerWidth={830}
-            // borderRadiusSM={6}
+            breakpoint={830}
             newClassName="round"
             className="lsb-segmented"
           />
