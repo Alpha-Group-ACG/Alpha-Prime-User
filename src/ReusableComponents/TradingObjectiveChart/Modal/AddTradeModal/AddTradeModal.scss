@@ -122,6 +122,10 @@
             background-color: #1e1e1e; // keep same base
             border-color: #b3ab9f;
 
+            &::before {
+              background-color: red; // selected center color
+            }
+
             &::after {
               background-color: #b38a2b; // selected center color
             }
