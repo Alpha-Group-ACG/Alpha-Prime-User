@@ -116,7 +116,7 @@ const JournalingTable = () => {
     {
       title: (
         <div className="icon">
-          Symbol <DownIcon/>
+          Symbol <DownIcon />
         </div>
       ),
       dataIndex: "symbol",
@@ -126,7 +126,7 @@ const JournalingTable = () => {
     {
       title: (
         <div className="icon">
-          Action <DownIcon/>
+          Action <DownIcon />
         </div>
       ),
       dataIndex: "action",
@@ -138,11 +138,16 @@ const JournalingTable = () => {
         </span>
       ),
     },
-    { title: (
+    {
+      title: (
         <div className="icon">
-          Lots <DownIcon/>
+          Lots <DownIcon />
         </div>
-      ), dataIndex: "lots", key: "lots", width: 110 },
+      ),
+      dataIndex: "lots",
+      key: "lots",
+      width: 110,
+    },
     { title: "SL(pips)", dataIndex: "sl", key: "sl", width: 120 },
     { title: "TP(pips)", dataIndex: "tp", key: "tp", width: 120 },
     {

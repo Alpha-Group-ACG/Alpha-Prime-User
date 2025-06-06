@@ -10,6 +10,12 @@
     justify-content: space-between;
     align-items: center;
     align-self: stretch;
+    gap: 20px;
+
+    @media only screen and (max-width: 500px) {
+      flex-direction: column !important;
+      align-items: flex-start;
+    }
 
     .header-btn {
       gap: 10px;
@@ -196,7 +202,7 @@
     border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;
   }
 }
-.icon{
+.icon {
   display: flex;
   align-items: center;
   // justify-content: space-between;
