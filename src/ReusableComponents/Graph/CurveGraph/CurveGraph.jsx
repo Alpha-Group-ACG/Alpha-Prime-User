@@ -94,37 +94,12 @@ const CurveGraph = ({ series, categories, graphType, barType = "area" }) => {
       },
     },
     tooltip: {
-      enabled: true,
-      theme: isDark ? "dark" : "light",
-      style: {
-        fontSize: "13px",
-        fontFamily: "Nunito Sans",
-      },
-      custom: function ({ series, seriesIndex, dataPointIndex }) {
-        const value = series[seriesIndex][dataPointIndex];
-
-        const bgColor = isDark ? "#B38A2B" : "#6E4E02";
-        return `
-          <div style="
-            height: 42px;
-            padding: 4px 11px;
-            border-radius: 4px;
-            background: ${bgColor};
-          ">
-            <div style="
-              color: white;
-              font-family: TT Norms Pro Regular;
-              font-size: 12px;
-              font-weight: 400;
-            "><strong>${graphType}</strong></div>
-            <div style="
-              color: white;
-              font-family: TT Norms Pro Regular;
-              font-size: 12px;
-              font-weight: 700;
-            ">$ ${value}</div>
-          </div>
-        `;
+      y: {
+        formatter: (val) =>
+          `$${val.toLocaleString(undefined, { minimumFractionDigits: 2 })}`,
+        title: {
+          formatter: () => "Profit:",
+        },
       },
     },
     responsive: [

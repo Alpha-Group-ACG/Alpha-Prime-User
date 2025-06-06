@@ -161,7 +161,7 @@ const TradingObjectiveChart = () => {
       },
     },
     yaxis: {
-      min: 70000,
+      min: 0, // <<✅ Make sure this is set to 0
       max: 84000,
       tickAmount: 7,
       labels: {
@@ -170,6 +170,14 @@ const TradingObjectiveChart = () => {
           colors: isDark ? "#ccc" : "#000",
           fontSize: "12px",
         },
+      },
+    },
+    plotOptions: {
+      bar: {
+        borderRadius: 4,
+        borderRadiusApplication: "end", // ✅ Only top of vertical bars
+        borderRadiusWhenStacked: "last", // optional, if stacked
+        columnWidth: "50%",
       },
     },
     tooltip: {
