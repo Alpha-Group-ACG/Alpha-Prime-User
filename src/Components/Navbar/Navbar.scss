@@ -278,10 +278,21 @@
     }
   }
 
-  .sidebar-item {
-    &:hover {
-      background: #fdfbee !important;
+  .mobile-sidebar {
+    .sidebar-item {
       border-radius: 6px;
+
+      &:hover {
+        background: #fdfbee !important;
+      }
+
+      &:active {
+        background-color: #e0c75a !important; // temporary click effect
+      }
+
+      &.active {
+        background-color: #8a6202 !important;
+      }
     }
   }
 }
