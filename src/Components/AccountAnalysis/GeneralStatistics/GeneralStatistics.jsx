@@ -120,7 +120,7 @@ const GeneralStatistics = () => {
               defaultValue="Balance"
               innerWidth="91"
               // onChange={handleSegmentChange}
-              borderRadiusSM={6}
+              // borderRadiusSM={6}
               newClassName="round"
               className="gs-segmented"
             />
@@ -142,7 +142,7 @@ const GeneralStatistics = () => {
               defaultValue="Win"
               // innerWidth="91"
               // onChange={handleSegmentChange}
-              borderRadiusSM={6}
+              // borderRadiusSM={6}
               newClassName="round"
               className="gs-segmented"
             />

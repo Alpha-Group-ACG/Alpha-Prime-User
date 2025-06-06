@@ -113,7 +113,7 @@ const LongShortBalance = () => {
                 defaultValue="Win"
                 // innerWidth="91"
                 // onChange={handleSegmentChange}
-                borderRadiusSM={6}
+                // borderRadiusSM={}
                 newClassName="round"
                 className="gs-segmented"
               />

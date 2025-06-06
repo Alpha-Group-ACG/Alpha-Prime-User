@@ -17,7 +17,7 @@ const AdvancedInsights = () => {
           defaultValue="Advanced Statistics"
           // innerWidth={200}
           onChange={(val) => setSelectedSegment(val)}
-          borderRadiusSM={6}
+          // borderRadiusSM={6}
           newClassName="round"
           className="lsb-segmented"
         />

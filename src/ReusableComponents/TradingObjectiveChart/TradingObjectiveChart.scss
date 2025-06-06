@@ -4,7 +4,7 @@
   background: transparent;
   min-width: 970px;
   width: 100%;
-  @media screen and (max-width:1000px) {
+  @media screen and (max-width: 1000px) {
     min-width: 100% !important;
   }
   .legend-and-segmented {
@@ -12,7 +12,7 @@
     width: 100%;
     justify-content: space-between;
     align-items: center;
-    @media screen and (max-width:440px) {
+    @media screen and (max-width: 440px) {
       flex-direction: column;
       gap: 10px;
     }
@@ -22,7 +22,7 @@
     width: 100%;
     justify-content: space-between;
     align-items: flex-start;
-    @media screen and (max-width:540px) {
+    @media screen and (max-width: 540px) {
       padding-bottom: 10px;
       flex-direction: column;
       gap: 10px;
@@ -42,11 +42,11 @@
     gap: 10px;
     align-items: center;
     justify-content: center;
-     @media screen and (max-width:440px){
+    @media screen and (max-width: 440px) {
       width: 100%;
       // align-items: flex-end;
       justify-content: flex-start;
-     }
+    }
     // margin-top: 10px;
     .line {
       height: 30px; /* Adjust height as needed */
@@ -95,4 +95,28 @@
   .line {
     background-color: #cfd0cb !important;
   }
+}
+.apexcharts-tooltip-title {
+  display: none !important;
+}
+.apexcharts-tooltip {
+  border-radius: 6px;
+    border: 1px solid var(--L-stroke, #9b948c) !important;
+    background: #585346 !important; 
+    display: inline-flex;
+    padding: 8px !important;
+    // width: 89px !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    color: #fff;
+  // .apexcharts-theme-light {
+    
+  // }
+}
+.apexcharts-tooltip-series-group{
+padding: 0px !important;
+}
+.apexcharts-tooltip-marker{
+text-align: start !important;
 }

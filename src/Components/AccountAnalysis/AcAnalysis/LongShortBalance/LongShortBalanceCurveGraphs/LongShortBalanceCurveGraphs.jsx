@@ -84,7 +84,7 @@ const LongShortBalanceCurveGraph = () => {
             defaultValue="Balance"
             // innerWidth="91"
             // onChange={handleSegmentChange}
-            borderRadiusSM={6}
+            // borderRadiusSM={6}
             newClassName="round"
             className="gs-segmented"
           />
@@ -104,7 +104,7 @@ const LongShortBalanceCurveGraph = () => {
             defaultValue="Balance"
             // innerWidth="91"
             // onChange={handleSegmentChange}
-            borderRadiusSM={6}
+            // borderRadiusSM={6}
             newClassName="round"
             className="gs-segmented"
           />

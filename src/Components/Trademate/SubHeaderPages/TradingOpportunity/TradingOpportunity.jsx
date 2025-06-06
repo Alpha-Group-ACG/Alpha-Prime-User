@@ -13,7 +13,7 @@ const TradingOpportunity = () => {
         <SegmentedControl
           options={["Forex", "Commodities", "Indicates", "Settings"]}
           defaultValue="Forex"
-          borderRadiusSM={6}
+        //   borderRadiusSM={6}
           breakpoint={488}
           newClassName="round"
           className="lsb-segmented"

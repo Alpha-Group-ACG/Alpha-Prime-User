@@ -205,7 +205,7 @@ const TradingObjectiveChart = () => {
           defaultValue="Profit"
           innerWidth="1000px"
           onChange={(val) => setSelectedSegment(val)}
-          borderRadiusSM={6}
+          // borderRadiusSM={6}
           newClassName="round"
           className="lsb-segmented"
         />

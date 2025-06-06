@@ -52,7 +52,7 @@ const AcAnalysis = () => {
           onChange={(val) => setActiveTab(val)}
           // innerWidth="1362px"
           breakpoint={1362}
-          borderRadiusSM={6}
+          // borderRadiusSM={6}
           newClassName="round"
           className="ac-analysis-segmented bb-generic"
         />

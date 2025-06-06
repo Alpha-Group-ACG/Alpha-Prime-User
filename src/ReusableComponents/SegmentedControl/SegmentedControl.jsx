@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./SegmentedControl.scss";
 import { Card, ConfigProvider, Flex, Segmented, Select } from "antd";
+import { useTheme } from "../../Context/ThemeContext";
 
 const SegmentedControl = ({
   options = [],
@@ -15,6 +16,8 @@ const SegmentedControl = ({
   newClassName,
 }) => {
   const [isMobile, setIsMobile] = useState(window.innerWidth <= breakpoint); // ✅ use prop
+  const { darkMode } = useTheme();
+    const isDark = darkMode === "dark-mode";
 
   useEffect(() => {
     const handleResize = () => {
@@ -37,7 +40,7 @@ const SegmentedControl = ({
           components: {
             Segmented: {
               trackBg: "Transparent",
-              itemSelectedBg: "#B38A2B",
+              itemSelectedBg: isDark ? "#B38A2B" :"#6E4E02" ,
               itemColor: "#A6A6A6",
               itemSelectedColor: "black",
               itemHoverColor: "#A6A6A6",
