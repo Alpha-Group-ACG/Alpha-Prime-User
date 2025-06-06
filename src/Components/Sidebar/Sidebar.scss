@@ -111,6 +111,14 @@ a {
   height: 80px;
 }
 .light-mode {
+  
+    .ant-tooltip{
+      --antd-arrow-background-color: #fdfbee !important ;
+      .ant-tooltip-inner{
+      background-color: #fdfbee;
+      color: #1b1b1b;
+    }
+  }
   .sidebar-item-list {
     .active {
       img {
