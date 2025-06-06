@@ -16,7 +16,7 @@ const MarketNews = () => {
       <Flex className="tabs">
         <CustomTabs
           items={tabItems}
-          breakpoint={738}
+          breakpoint={300}
           //   activeKey={activeTab}
           //   onChange={(key) => setActiveTab(key)}
         />

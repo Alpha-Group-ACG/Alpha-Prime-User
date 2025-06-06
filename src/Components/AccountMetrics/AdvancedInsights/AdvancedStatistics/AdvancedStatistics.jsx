@@ -8,6 +8,8 @@ import CustomTable from "../../../../ReusableComponents/CustomTable/CustomTable"
 import { useTheme } from "../../../../Context/ThemeContext";
 import JournalingFilterButton from "../../../Journaling/JournalingFilterButton/JournalingFilterButton";
 import MiniGraph from "../../../../ReusableComponents/Graph/MiniGraph/MiniGraph";
+import { ReactComponent as DownIcon } from "../../../../Assets/Icons/DownArrow.svg";
+
 
 const AdvancedStatistics = () => {
   const actions = ["Buy", "Sell"];
@@ -108,9 +110,22 @@ const AdvancedStatistics = () => {
         );
       },
     },
-    { title: "Symbol", dataIndex: "symbol", key: "symbol", width: 110 },
     {
-      title: "Action",
+      title: (
+        <div className="icon">
+          Symbol <DownIcon />
+        </div>
+      ),
+      dataIndex: "symbol",
+      key: "symbol",
+      width: 110,
+    },
+    {
+      title: (
+        <div className="icon">
+          Action <DownIcon />
+        </div>
+      ),
       dataIndex: "action",
       key: "action",
       width: 110,
@@ -120,7 +135,16 @@ const AdvancedStatistics = () => {
         </span>
       ),
     },
-    { title: "Lots", dataIndex: "lots", key: "lots", width: 110 },
+    {
+      title: (
+        <div className="icon">
+          Lots <DownIcon />
+        </div>
+      ),
+      dataIndex: "lots",
+      key: "lots",
+      width: 110,
+    },
     { title: "SL(pips)", dataIndex: "sl", key: "sl", width: 110 },
     { title: "TP(pips)", dataIndex: "tp", key: "tp", width: 110 },
     {

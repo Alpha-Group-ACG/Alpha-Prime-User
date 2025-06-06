@@ -3,6 +3,8 @@ import "./TradingHistoryTable.scss";
 import { Flex } from "antd";
 import { useTheme } from "../../../Context/ThemeContext";
 import MiniGraph from "../../../ReusableComponents/Graph/MiniGraph/MiniGraph";
+import { ReactComponent as DownIcon } from "../../../Assets/Icons/DownArrow.svg";
+
 
 const TradingHistoryTable = () => {
   const actions = ["Buy", "Sell"];
@@ -103,9 +105,22 @@ const TradingHistoryTable = () => {
         );
       },
     },
-    { title: "Symbol", dataIndex: "symbol", key: "symbol", width: 110 },
+     {
+      title: (
+        <div className="icon">
+          Symbol <DownIcon/>
+        </div>
+      ),
+      dataIndex: "symbol",
+      key: "symbol",
+      width: 110,
+    },
     {
-      title: "Action",
+      title: (
+        <div className="icon">
+          Action <DownIcon/>
+        </div>
+      ),
       dataIndex: "action",
       key: "action",
       width: 110,
@@ -115,7 +130,11 @@ const TradingHistoryTable = () => {
         </span>
       ),
     },
-    { title: "Lots", dataIndex: "lots", key: "lots", width: 110 },
+    { title: (
+        <div className="icon">
+          Lots <DownIcon/>
+        </div>
+      ), dataIndex: "lots", key: "lots", width: 110 },
     { title: "SL(pips)", dataIndex: "sl", key: "sl", width: 120 },
     { title: "TP(pips)", dataIndex: "tp", key: "tp", width: 120 },
     {
