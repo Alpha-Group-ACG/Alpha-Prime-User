@@ -48,6 +48,21 @@
 
 .ant-picker-suffix {
   color: white !important;
+  cursor: pointer;
+}
+
+.ant-picker-suffix,
+.ant-picker-suffix > * {
+  cursor: pointer !important;
+}
+
+.ant-picker-suffix {
+  cursor: pointer !important;
+
+  svg,
+  span {
+    cursor: pointer !important;
+  }
 }
 
 .custom-dark-picker .ant-picker-cell {
@@ -86,7 +101,7 @@
 
     &.ant-picker-focused {
       border: 1px solid var(--Brand, #b38a2b) !important;
-      box-shadow: 0 0 0 2px rgba(179, 138, 43, 0.2);
+      // box-shadow: 0 0 0 2px rgba(179, 138, 43, 0.2);
     }
   }
 }
@@ -117,7 +132,6 @@
 
   .ant-picker-suffix {
     color: #1b1b1b !important;
-    cursor: pointer;
   }
 
   .custom-dark-picker .ant-picker-header {
@@ -151,7 +165,6 @@
   }
 
   .ant-picker-dropdown .ant-picker-date-panel .ant-picker-content th {
-    border: 1px solid green;
     color: #1b1b1b;
   }
 

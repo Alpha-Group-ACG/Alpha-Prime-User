@@ -71,3 +71,7 @@ textarea:-webkit-autofill:active {
     -webkit-text-fill-color: #1b1b1b !important;
   }
 }
+
+.ant-input-outlined:focus-within {
+  box-shadow: none !important;
+}
