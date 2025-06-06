@@ -1,5 +1,5 @@
 .custom-dark-picker .ant-picker-panel {
-  background-color: var(--Header-Bg, #120e04) !important;
+  background-color: var(--Header-Bg, #120e04);
   border-radius: 10px;
   color: #fff;
 }
@@ -27,16 +27,23 @@
     font-style: normal;
     font-weight: 400;
     line-height: normal;
+
+    .ant-picker-month-btn,
+    .ant-picker-year-btn,
+    .ant-picker-decade-btn {
+      &:hover {
+        color: var(--Text, #fff);
+      }
+    }
+
+    &:hover {
+      color: var(--Text, #fff);
+    }
   }
 }
 
 .custom-dark-picker .ant-picker-header button {
   color: #ffffff; // sets arrow color
-  //   font-size: 16px;
-  //   transition: color 0.3s ease;
-  //   display: flex;
-  //   align-items: center;
-  //   justify-content: center;
 }
 
 .ant-picker-suffix {
@@ -51,15 +58,16 @@
 .custom-dark-picker .ant-picker-cell-in-view.ant-picker-cell-range-start,
 .custom-dark-picker .ant-picker-cell-in-view.ant-picker-cell-range-end {
   //   background-color: #B38A2B !important;
-  color: #000 !important;
+  // color: #000 !important;
   border-radius: 6px;
   .ant-picker-cell-inner {
     background-color: #b38a2b !important;
+    // border: 1px solid green;
   }
 }
 
 .custom-dark-picker .ant-picker-cell:hover {
-  background-color: #292929 !important;
+  background-color: #292929;
 }
 .custom-date-picker-wrapper {
   width: 100%;
@@ -78,8 +86,84 @@
 
     &.ant-picker-focused {
       border: 1px solid var(--Brand, #b38a2b) !important;
-      box-shadow: 0 0 0 2px rgba(179, 138, 43, 0.2); // Optional soft glow
+      box-shadow: 0 0 0 2px rgba(179, 138, 43, 0.2);
     }
-    // width: 95px !important;
+  }
+}
+
+.light-mode {
+  .custom-dark-picker .ant-picker-panel {
+    // border-radius: 6px;
+    // border: 1px solid var(--Brand, #6e4e02);
+    background: var(--Header-Bg, #fdfbee);
+  }
+
+  .ant-picker-panel-layout {
+    border: 1px solid var(--Stroke, #cfd0cb) !important;
+    background: var(--Header-Bg, #fdfbee);
+  }
+
+  .custom-date-picker-wrapper .ant-picker {
+    // border: 1px solid var(--Brand, #6e4e02);
+    background: var(--Header-Bg, #fdfbee) !important;
+    border: 1px solid var(--Stroke, #cfd0cb) !important;
+    color: #1b1b1b !important;
+
+    &.ant-picker-focused {
+      border: 1px solid var(--Brand, #b38a2b) !important;
+      // box-shadow: 0 0 0 2px rgba(179, 138, 43, 0.2); // Optional soft glow
+    }
+  }
+
+  .ant-picker-suffix {
+    color: #1b1b1b !important;
+    cursor: pointer;
+  }
+
+  .custom-dark-picker .ant-picker-header {
+    color: #1b1b1b !important;
+
+    .ant-picker-header-view {
+      color: var(--Text, #1b1b1b) !important;
+    }
+  }
+
+  .custom-dark-picker .ant-picker-cell {
+    color: #1b1b1b;
+  }
+
+  .custom-dark-picker .ant-picker-cell:hover {
+    background-color: #cfd0cb !important;
+  }
+
+  .custom-dark-picker .ant-picker-header button {
+    color: #1b1b1b; // sets arrow color
+  }
+
+  .custom-dark-picker .ant-picker-cell-in-view.ant-picker-cell-selected,
+  .custom-dark-picker .ant-picker-cell-in-view.ant-picker-cell-range-start,
+  .custom-dark-picker .ant-picker-cell-in-view.ant-picker-cell-range-end {
+    color: #000 !important;
+    border-radius: 6px;
+    .ant-picker-cell-inner {
+      background-color: #6e4e02 !important;
+    }
+  }
+
+  .ant-picker-dropdown .ant-picker-date-panel .ant-picker-content th {
+    border: 1px solid green;
+    color: #1b1b1b;
+  }
+
+  .custom-dark-picker .ant-picker-dropdown .ant-picker-content th {
+    color: 1b1b1b !important;
+  }
+
+  .ant-picker-month-btn,
+  .ant-picker-year-btn,
+  .ant-picker-decade-btn {
+    &:hover {
+      color: var(--Text, #1b1b1b) !important;
+    }
   }
 }

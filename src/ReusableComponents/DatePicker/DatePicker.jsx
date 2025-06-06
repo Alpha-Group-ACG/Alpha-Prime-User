@@ -2,9 +2,12 @@ import { ConfigProvider, DatePicker as AntDatePicker } from "antd";
 import React from "react";
 import dayjs from "dayjs";
 import "./DatePicker.scss";
+import { useTheme } from "../../Context/ThemeContext";
 // import { ReactComponent as Calender } from "../../assets/icons/CalenderIcon.svg";
 
 const DatePicker = () => {
+  const { darkMode } = useTheme();
+  const isDark = darkMode === "dark-mode";
   return (
     <div className="custom-date-picker-wrapper">
       {" "}
@@ -22,9 +25,9 @@ const DatePicker = () => {
               colorBgContainer: "#1A1A1A",
               colorTextPlaceholder: "#777",
               colorTextDisabled: "#555",
-              cellHoverBg: "#292929",
+              cellHoverBg: isDark ? "#292929" : "#cfd0cb",
               colorIcon: "##B38A2B",
-              borderRadius: 8,
+              borderRadius: 6,
               controlHeight: 40,
               fontSize: 14,
             },
@@ -43,12 +46,12 @@ const DatePicker = () => {
           //     </span>
           //   }
           style={{
-            backgroundColor: "#1A1A1A",
+            // backgroundColor: "#1A1A1A",
             borderColor: "#333",
             color: "#FFF",
             height: 40,
             width: "100%",
-            borderRadius: 8,
+            borderRadius: 6,
             paddingLeft: 12,
           }}
         />
