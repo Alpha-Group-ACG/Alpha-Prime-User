@@ -110,12 +110,18 @@ a {
   padding: 0px;
   height: 80px;
 }
+.ant-tooltip-inner{
+    border: 1px solid var(--Stroke, #2f2820);
+    background-color: #120e04;
+
+}
 .light-mode {
-  
-    .ant-tooltip{
-      --antd-arrow-background-color: #fdfbee !important ;
-      .ant-tooltip-inner{
+  .ant-tooltip {
+    --antd-arrow-background-color: #fdfbee !important ;
+    .ant-tooltip-inner {
       background-color: #fdfbee;
+      border: 1px solid #cfd0cb !important;
+
       color: #1b1b1b;
     }
   }
@@ -135,12 +141,12 @@ a {
     background-color: #fff !important;
     border-right: 1px solid #cfd0cb;
   }
-  .items-list{
+  .items-list {
     color: #000 !important;
   }
-  .sidebar-item{
-    &.active{
-      .items-list{
+  .sidebar-item {
+    &.active {
+      .items-list {
         color: #fff !important;
       }
     }
