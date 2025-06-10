@@ -6,13 +6,33 @@ import axiosInstance from "../../axiosInstance";
 export const login = createAsyncThunk(
   "auth/login",
   async (credentials, thunkAPI) => {
+    console.log(credentials);
     try {
       const response = await axiosInstance.post(
-        `auth/login/`,
+        `/auth/login/`,
         credentials.loginData
       );
+      console.log(response, "responseresponse");
 
-      return { data: response.data, rememberMe: credentials.rememberMe };
+      return { data: response.data?.data, rememberMe: credentials.rememberMe };
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response);
+    }
+  }
+);
+
+export const register = createAsyncThunk(
+  "auth/register",
+  async (credentials, thunkAPI) => {
+    console.log(credentials);
+    try {
+      const response = await axiosInstance.post(
+        `auth/register/`,
+        credentials.registerData
+      );
+      console.log(response, "responseresponseregister");
+
+      return { data: response.data?.data, rememberMe: credentials.rememberMe };
     } catch (error) {
       return thunkAPI.rejectWithValue(error.response);
     }
@@ -50,6 +70,7 @@ const userData = createSlice({
       state.isAuthenticated = false;
     });
     builder.addCase(login.fulfilled, (state, action) => {
+      console.log(action, "actionaction");
       const { data, rememberMe } = action.payload;
       state.isLoading = false;
       state.currentUser = data;
@@ -59,6 +80,32 @@ const userData = createSlice({
       state.rememberMe = rememberMe;
     });
     builder.addCase(login.rejected, (state) => {
+      state.isLoading = false;
+      state.isError = true;
+      state.currentUser = null;
+      state.isAuthenticated = false;
+    });
+
+    builder.addCase(PURGE, () => initialState);
+  },
+  extraReducers: (builder) => {
+    builder.addCase(register.pending, (state) => {
+      state.isLoading = true;
+      state.isError = false;
+      state.currentUser = null;
+      state.isAuthenticated = false;
+    });
+    builder.addCase(register.fulfilled, (state, action) => {
+      console.log(action, "actionaction");
+      const { data, rememberMe } = action.payload;
+      state.isLoading = false;
+      state.currentUser = data;
+      state.idToken = data.idToken;
+      state.refreshToken = data.refreshToken;
+      state.isAuthenticated = true;
+      state.rememberMe = rememberMe;
+    });
+    builder.addCase(register.rejected, (state) => {
       state.isLoading = false;
       state.isError = true;
       state.currentUser = null;

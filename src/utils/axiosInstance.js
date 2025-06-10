@@ -2,10 +2,10 @@ import axios from "axios";
 
 // Environment URLs mapping
 const ENV_URLS = {
-  development: "http://3.11.113.147/",
-  production: "http://3.11.113.147/",
-  uat: "http://3.11.113.147/",
-  legacy: "http://3.11.113.147/", // For reference
+  development: "http://3.11.113.147",
+  production: "http://3.11.113.147",
+  uat: "http://3.11.113.147",
+  legacy: "http://3.11.113.147", // For reference
 };
 
 // Dynamically determine the base URL based on hostname

@@ -2,8 +2,8 @@ import { combineReducers } from "redux";
 import { configureStore } from "@reduxjs/toolkit";
 import { persistReducer, persistStore } from "redux-persist";
 import storage from "redux-persist/lib/storage"; // defaults to localStorage for web
+import authSlice from "./reducers/authSlice";
 import userData from "./reducers/authSlice";
-
 const persistConfig = {
   key: "acg-prime-user-root",
   storage,
@@ -11,6 +11,7 @@ const persistConfig = {
 
 // Combine all reducers into a single reducer
 const rootReducer = combineReducers({
+  // auth: authSlice,
   auth: userData,
 });
 

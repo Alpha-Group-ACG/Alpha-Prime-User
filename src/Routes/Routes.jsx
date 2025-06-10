@@ -11,6 +11,7 @@ import Trademate from "../Pages/TradematePage/TradematePage";
 import AccountTracker from "../Pages/AccountTrackerPage/AccountTrackerPage";
 import TradingHistory from "../Pages/TradinghistoryPage/TradingHistoryPage";
 import NewPayout from "../Components/PayoutRequest/NewPayout/NewPayout";
+import AuthForm from "../Components/AuthForm/AuthForm";
 
 const AppRoutes = () => {
   return (

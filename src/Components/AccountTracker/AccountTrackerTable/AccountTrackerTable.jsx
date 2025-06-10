@@ -8,7 +8,7 @@ const AccountTrackerTable = () => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
-  const data = Array.from({ length: 10 }, (_, i) => ({
+  const data = Array?.from({ length: 10 }, (_, i) => ({
     key: i + 1,
     id: 1000 + i,
     phase: `Phase ${i % 2 === 0 ? "1" : "2"}`,
