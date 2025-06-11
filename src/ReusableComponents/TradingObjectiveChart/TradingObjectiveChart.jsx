@@ -1,9 +1,12 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ReactApexChart from "react-apexcharts";
 import "./TradingObjectiveChart.scss";
 import SegmentedControl from "../SegmentedControl/SegmentedControl";
 import { useTheme } from "../../Context/ThemeContext";
 import BorderButton from "../../ReusableComponents/Button/BorderButton/BorderButton";
+import { cleanObject } from "../../utils/helpers/string";
+import { useSelector } from "react-redux";
+import { getBalanceEquity } from "../../utils/apis/metrics";
 
 const TradingObjectiveChart = () => {
   const { darkMode } = useTheme();
@@ -11,39 +14,164 @@ const TradingObjectiveChart = () => {
 
   const [selectedSegment, setSelectedSegment] = useState("Profit");
 
-  const balanceCategories = [
-    "Feb 2",
-    "Feb 8",
-    "Feb 9",
-    "Feb 10",
-    "Feb 23",
-    "Mar 1",
-    "Mar 7",
-    "Mar 15",
-    "Mar 17",
-    "Mar 26",
-    "Apr 2",
-    "Apr 7",
-    "Apr 8",
-    "Apr 10",
-  ];
+  const { idToken } = useSelector((state) => state.auth);
+  const [isLoading, setIsLoading] = useState(false);
+  const [balanceEquity, setBalanceEquity] = useState([]); // ← start as an array
+
+  const fetchBalanceEquity = async () => {
+    try {
+      setIsLoading(true);
+      const userData = await getBalanceEquity(idToken, "292652");
+      setBalanceEquity(userData?.data || []);
+      console.log(userData?.data, "acountmetrics metrics");
+    } catch (error) {
+      console.error("Error fetching account metrics", error);
+      setBalanceEquity([]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchBalanceEquity();
+  }, []);
+
+  console.log(balanceEquity, "bababababbab");
+
+  const balanceData = Array.isArray(balanceEquity)
+    ? balanceEquity.map((item) => item.balance)
+    : [];
+
+  const equityData = Array.isArray(balanceEquity)
+    ? balanceEquity.map((item) => item.equity)
+    : [];
+
+  const timeLabels = Array.isArray(balanceEquity)
+    ? balanceEquity.map((item) =>
+        new Date(item.time).toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+        })
+      )
+    : [];
+
+  // const balanceCategories = [
+  //   "Feb 2",
+  //   "Feb 8",
+  //   "Feb 9",
+  //   "Feb 10",
+  //   "Feb 23",
+  //   "Mar 1",
+  //   "Mar 7",
+  //   "Mar 15",
+  //   "Mar 17",
+  //   "Mar 26",
+  //   "Apr 2",
+  //   "Apr 7",
+  //   "Apr 8",
+  //   "Apr 10",
+  // ];
+
+  // const balanceSeries = [
+  //   {
+  //     name: "Balance",
+  //     data: [
+  //       79000, 80000, 83000, 79000, 77000, 75000, 72000, 71000, 75000, 76000,
+  //       78000, 76000, 75000, 79000,
+  //     ],
+  //   },
+  //   {
+  //     name: "Equity",
+  //     data: [
+  //       75000, 76000, 78000, 76000, 75000, 79000, 82000, 80000, 79000, 80000,
+  //       83000, 79000, 80000, 82000,
+  //     ],
+  //   },
+  // ];
 
   const balanceSeries = [
     {
       name: "Balance",
-      data: [
-        79000, 80000, 83000, 79000, 77000, 75000, 72000, 71000, 75000, 76000,
-        78000, 76000, 75000, 79000,
-      ],
+      data: balanceData,
     },
     {
       name: "Equity",
-      data: [
-        75000, 76000, 78000, 76000, 75000, 79000, 82000, 80000, 79000, 80000,
-        83000, 79000, 80000, 82000,
-      ],
+      data: equityData,
     },
   ];
+
+  const balanceCategories = timeLabels;
+
+  const allValues = [...balanceData, ...equityData].filter(
+    (val) => typeof val === "number"
+  );
+
+  const minY = Math.min(...allValues);
+  const maxY = Math.max(...allValues);
+
+  const buffer = 5000;
+  const dynamicMin = Math.floor((minY - buffer) / 1000) * 1000;
+  const dynamicMax = Math.ceil((maxY + buffer) / 1000) * 1000;
+
+  // const balanceOptions = {
+  //   chart: {
+  //     type: "area",
+  //     background: "transparent",
+  //     toolbar: { show: false },
+  //   },
+  //   colors: ["#6c5ce7", "#e17055"],
+  //   dataLabels: { enabled: false },
+  //   stroke: {
+  //     curve: "stepline",
+  //     width: 2,
+  //   },
+  //   fill: {
+  //     type: "gradient",
+  //     gradient: {
+  //       shadeIntensity: 1,
+  //       inverseColors: false,
+  //       opacityFrom: 0.6,
+  //       opacityTo: 0.1,
+  //       stops: [0, 90, 100],
+  //     },
+  //   },
+  //   xaxis: {
+  //     categories: balanceCategories,
+  //     labels: {
+  //       style: {
+  //         colors: isDark ? "#ccc" : "#000",
+  //         fontSize: "12px",
+  //       },
+  //     },
+  //     axisTicks: {
+  //       show: false,
+  //     },
+  //     axisBorder: {
+  //       color: isDark ? "#fff" : "#39393d",
+  //     },
+  //   },
+  //   yaxis: {
+  //     min: 40000,
+  //     max: 90000,
+  //     tickAmount: 7,
+  //     labels: {
+  //       formatter: (val) => `$${(val / 1000).toFixed(0)}K`,
+  //       style: {
+  //         colors: isDark ? "#ccc" : "#000",
+  //         fontSize: "12px",
+  //       },
+  //     },
+  //   },
+  //   tooltip: {
+  //     x: { show: true },
+  //   },
+  //   legend: {
+  //     show: false,
+  //   },
+  //   grid: {
+  //     borderColor: isDark ? "#17150f" : "#a8a8a8",
+  //   },
+  // };
 
   const balanceOptions = {
     chart: {
@@ -83,8 +211,8 @@ const TradingObjectiveChart = () => {
       },
     },
     yaxis: {
-      min: 70000,
-      max: 84000,
+      min: dynamicMin,
+      max: dynamicMax,
       tickAmount: 7,
       labels: {
         formatter: (val) => `$${(val / 1000).toFixed(0)}K`,
@@ -232,12 +360,18 @@ const TradingObjectiveChart = () => {
         )}
       </div>
 
-      <ReactApexChart
-        options={selectedSegment === "Profit" ? balanceOptions : profitOptions}
-        series={selectedSegment === "Profit" ? balanceSeries : profitSeries}
-        type={selectedSegment === "Profit" ? "area" : "bar"}
-        height={260}
-      />
+      {isLoading ? (
+        <div className="chart-loader">Loading...</div>
+      ) : (
+        <ReactApexChart
+          options={
+            selectedSegment === "Profit" ? balanceOptions : profitOptions
+          }
+          series={selectedSegment === "Profit" ? balanceSeries : profitSeries}
+          type={selectedSegment === "Profit" ? "area" : "bar"}
+          height={260}
+        />
+      )}
     </div>
   );
 };

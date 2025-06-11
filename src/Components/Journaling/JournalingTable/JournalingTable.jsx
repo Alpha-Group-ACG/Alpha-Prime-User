@@ -9,9 +9,12 @@ import { ReactComponent as WhiteIcon } from "../../../Assets/Icons/whiteAddIcon.
 import FilterButton from "../JournalingFilterButton/JournalingFilterButton";
 import JournalingFilterButton from "../JournalingFilterButton/JournalingFilterButton";
 import MiniGraph from "../../../ReusableComponents/Graph/MiniGraph/MiniGraph";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ReactComponent as DownIcon } from "../../../Assets/Icons/DownArrow.svg";
 import AddTradeModal from "../../../ReusableComponents/TradingObjectiveChart/Modal/AddTradeModal/AddTradeModal";
+import { getTradeJournal } from "../../../utils/apis/tradeJournal";
+import { cleanObject } from "../../../utils/helpers/string";
+import { useSelector } from "react-redux";
 
 const JournalingTable = () => {
   const actions = ["Buy", "Sell"];
@@ -21,6 +24,33 @@ const JournalingTable = () => {
   const [modalKey, setModalKey] = useState(0);
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
+  const { idToken } = useSelector((state) => state.auth);
+  const [isLoading, setIsLoading] = useState(false);
+  const [tradeJournal, setTradeJournal] = useState([]);
+  const [params, setParams] = useState({
+    page: 1,
+    page_size: 10,
+    search: "",
+  });
+
+  const fetchTradeJournal = async () => {
+    try {
+      setIsLoading(true);
+      const newParams = cleanObject(params);
+      const userData = await getTradeJournal(idToken, newParams, "292652");
+      setTradeJournal(userData);
+      console.log(userData, "acountmetrics metrics");
+    } catch (error) {
+      console.error("Error fetching account metrics", error);
+      setTradeJournal({ results: [], count: 0 });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchTradeJournal();
+  }, [params]);
 
   const data = Array.from({ length: 50 }, (_, i) => {
     const action = actions[Math.floor(Math.random() * actions.length)];

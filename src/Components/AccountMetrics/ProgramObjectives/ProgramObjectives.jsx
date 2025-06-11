@@ -1,5 +1,5 @@
 import { Flex } from "antd";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./ProgramObjectives.scss";
 import Calendar from "../../../ReusableComponents/Calendar/Calendar";
 import TradingObjectiveChart from "../../../ReusableComponents/TradingObjectiveChart/TradingObjectiveChart";
@@ -7,10 +7,12 @@ import StatusButton from "../../../ReusableComponents/Button/StatusButton/Status
 import BorderButton from "../../../ReusableComponents/Button/BorderButton/BorderButton";
 import AccountProgress from "../../../ReusableComponents/AccountProgress/AccountProgress";
 import ConsistencyScore from "../../../ReusableComponents/ConsistencyScore/ConsistencyScore";
-import {ReactComponent as UpArrow} from "../../../Assets/Icons/UpArrow.svg";
-import {ReactComponent as DownArrow} from "../../../Assets/Icons/DownArrow.svg";
+import { ReactComponent as UpArrow } from "../../../Assets/Icons/UpArrow.svg";
+import { ReactComponent as DownArrow } from "../../../Assets/Icons/DownArrow.svg";
+import { useSelector } from "react-redux";
+import { getBalanceEquity } from "../../../utils/apis/metrics";
+import { cleanObject } from "../../../utils/helpers/string";
 
- 
 const ProgramObjectives = () => {
   const [showCalendar, setShowCalendar] = useState(true);
 
@@ -185,7 +187,7 @@ const ProgramObjectives = () => {
           text={showCalendar ? "Show Less" : "Show More"}
           onClick={() => setShowCalendar(!showCalendar)}
           controlHeight={30}
-          RightIcon={showCalendar ? <UpArrow/> : <DownArrow/>}
+          RightIcon={showCalendar ? <UpArrow /> : <DownArrow />}
         />
         <div className="right-line"></div>
       </Flex>

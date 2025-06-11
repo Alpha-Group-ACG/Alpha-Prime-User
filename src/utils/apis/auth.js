@@ -7,7 +7,7 @@ export const registerUser = async (idToken, data) => {
         Authorization: `Bearer ${idToken}`,
       },
     };
-    const response = await axiosInstance.post("auth/register/", data, config);
+    const response = await axiosInstance.post("/auth/register/", data, config);
     return response;
   } catch (error) {
     console.error("Error registering users:", error);
@@ -22,7 +22,7 @@ export const userLogin = async (idToken, data) => {
         Authorization: `Bearer ${idToken}`,
       },
     };
-    const response = await axiosInstance.post("auth/login/", data, config);
+    const response = await axiosInstance.post("/auth/login/", data, config);
     return response;
   } catch (error) {
     console.error("Error fetching user login details:", error);
@@ -38,7 +38,7 @@ export const resetPass = async (idToken, data) => {
       },
     };
     const response = await axiosInstance.post(
-      "auth/reset-password/",
+      "/auth/reset-password/",
       data,
       config
     );
@@ -57,7 +57,7 @@ export const changePass = async (idToken, data) => {
       },
     };
     const response = await axiosInstance.post(
-      "auth/change-password/",
+      "/auth/change-password/",
       data,
       config
     );
@@ -77,7 +77,7 @@ export const updateProfile = async (idToken, data, params) => {
       params,
     };
     const response = await axiosInstance.patch(
-      "auth/update-profile/",
+      "/auth/update-profile/",
       data,
       config
     );

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Flex, Modal, message } from "antd";
 import NormalButton from "../../ReusableComponents/Button/NormalButton/NormalButton";
 import CustomTabs from "../../ReusableComponents/CustomTabs/CustomTabs";
@@ -9,6 +9,9 @@ import AccountInfo from "./AccountInfo/AccountInfo";
 import AdvancedInsights from "./AdvancedInsights/AdvancedInsights";
 import { CloseOutlined } from "@ant-design/icons";
 import { ReactComponent as CheckedIcon } from "../../Assets/Icons/CheckedIcon.svg";
+import { getAccountMetrics } from "../../utils/apis/metrics";
+import { cleanObject } from "../../utils/helpers/string";
+import { useSelector } from "react-redux";
 
 const AccountMetrics = () => {
   const [activeTab, setActiveTab] = useState("Program Objectives");
@@ -16,6 +19,17 @@ const AccountMetrics = () => {
   const [linkGenerated, setLinkGenerated] = useState(false);
   const [generateClickedOnce, setGenerateClickedOnce] = useState(false);
   const [copied, setCopied] = useState(false);
+  const { idToken } = useSelector((state) => state.auth);
+  const [isLoading, setIsLoading] = useState(false);
+  const [accountMetrics, setAccountMetrics] = useState({
+    results: [],
+    count: 0,
+  });
+  const [params, setParams] = useState({
+    page: 1,
+    page_size: 10,
+    search: "",
+  });
 
   const handleGenerate = () => {
     if (!linkGenerated) {
@@ -65,6 +79,25 @@ const AccountMetrics = () => {
         return null;
     }
   };
+
+  const fetchAccountMetrics = async () => {
+    try {
+      setIsLoading(true);
+      const newParams = cleanObject(params);
+      const userData = await getAccountMetrics(idToken, newParams, "292652");
+      setAccountMetrics(userData);
+      console.log(userData, "acountmetrics metrics");
+    } catch (error) {
+      console.error("Error fetching account metrics", error);
+      setAccountMetrics({ results: [], count: 0 });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAccountMetrics();
+  }, [params]);
 
   return (
     <Flex className="account-metrics" vertical>

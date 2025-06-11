@@ -15,6 +15,12 @@ export const FormatUSD = (data) => {
   });
 };
 
+export const cleanObject = (obj) => {
+  return Object.fromEntries(
+    Object.entries(obj).filter(([_, value]) => value != null && value !== "")
+  );
+};
+
 export function capitalizeFirstLetter(str) {
   return str.slice(0, 1).toUpperCase() + str.slice(1, str.length);
 }

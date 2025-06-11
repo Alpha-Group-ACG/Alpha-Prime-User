@@ -6,6 +6,9 @@ import "./PayoutRequestTable.scss";
 import { ReactComponent as LightDownload } from "../../../Assets/Icons/LightModeDownload.svg";
 import { ReactComponent as DarkDownload } from "../../../Assets/Icons/DarkModeDownload.svg";
 import StatusButton from "../../../ReusableComponents/Button/StatusButton/StatusButton";
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import { getPayoutList } from "../../../utils/apis/payout";
 
 const PayoutRequestTable = () => {
   const { darkMode } = useTheme();
@@ -14,6 +17,28 @@ const PayoutRequestTable = () => {
   const statuses = ["In progress", "Approved", "Rejected"];
   const payoutTypes = ["Paypal", "Bank", "Coinbase"];
   const methods = ["Online"];
+
+  const { idToken } = useSelector((state) => state.auth);
+  const [isLoading, setIsLoading] = useState(false);
+  const [payoutList, setPayoutList] = useState([]);
+
+  const fetchPayoutList = async () => {
+    try {
+      setIsLoading(true);
+      const userData = await getPayoutList(idToken);
+      setPayoutList(userData);
+      console.log(userData, "acountmetrics metrics");
+    } catch (error) {
+      console.error("Error fetching account metrics", error);
+      setPayoutList([]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchPayoutList();
+  }, []);
 
   const data = Array.from({ length: 50 }, (_, i) => {
     const status = statuses[i % statuses.length];

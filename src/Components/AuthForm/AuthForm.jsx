@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import { login } from "../../utils/redux/reducers/authSlice";
-import { changePass } from "../../utils/apis/register"; // Adjust the path
+import { changePass } from "../../utils/apis/auth"; // Adjust the path
 import { useNavigate } from "react-router-dom";
 
 const AuthForm = () => {
