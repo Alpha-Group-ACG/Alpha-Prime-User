@@ -11,100 +11,108 @@ import Trademate from "../Pages/TradematePage/TradematePage";
 import AccountTracker from "../Pages/AccountTrackerPage/AccountTrackerPage";
 import TradingHistory from "../Pages/TradinghistoryPage/TradingHistoryPage";
 import NewPayout from "../Components/PayoutRequest/NewPayout/NewPayout";
-import AuthForm from "../Components/AuthForm/AuthForm";
+import PublicRoutes from "./PublicRoutes";
+import Signin from "../Components/Signin/Signin";
+import PrivateRoutes from "./PrivateRoutes";
 
 const AppRoutes = () => {
   return (
     <div className="router_Main" style={{ padding: "0px" }}>
       <Routes>
-        <Route
-          path="/"
-          element={
-            <PageLayout headerName="Account Metrics">
-              <AccountMetrics />
-            </PageLayout>
-          }
-        />
-        <Route
-          path="/account-metrics"
-          element={
-            <PageLayout headerName="Account Metrics">
-              <AccountMetrics />
-            </PageLayout>
-          }
-        />
-        <Route
-          path="/account-analysis"
-          element={
-            <PageLayout headerName="Account Analysis">
-              <AccountAnalysis />
-            </PageLayout>
-          }
-        />
-        <Route
-          path="/trading-view-chart"
-          element={
-            <PageLayout headerName="Trading View Chart">
-              <TradingViewChart />
-            </PageLayout>
-          }
-        />
-        <Route
-          path="/journaling"
-          element={
-            <PageLayout headerName="Journaling">
-              <Journaling />
-            </PageLayout>
-          }
-        />
-        <Route
-          path="/trading-objective"
-          element={
-            <PageLayout headerName="Trading Objective">
-              <TradingObjective />
-            </PageLayout>
-          }
-        />
-        <Route
-          path="/trading-history"
-          element={
-            <PageLayout headerName="Trading History">
-              <TradingHistory />
-            </PageLayout>
-          }
-        />
-        <Route
-          path="/payout-request"
-          element={
-            <PageLayout headerName="Payout Request">
-              <PayoutRequest />
-            </PageLayout>
-          }
-        />
-        <Route
-          path="/payout-request/new-payout"
-          element={
-            <PageLayout headerName="Payout Request">
-              <NewPayout />
-            </PageLayout>
-          }
-        />
-        <Route
-          path="/trademate"
-          element={
-            <PageLayout headerName="Trademate">
-              <Trademate />
-            </PageLayout>
-          }
-        />
-        <Route
-          path="/account-tracker"
-          element={
-            <PageLayout headerName="Account Tracker">
-              <AccountTracker />
-            </PageLayout>
-          }
-        />
+        <Route element={<PublicRoutes />}>
+          <Route path="/signin" element={<Signin />} />
+        </Route>
+        {/* Private Routes */}
+        <Route element={<PrivateRoutes />}>
+          <Route
+            path="/"
+            element={
+              <PageLayout headerName="Account Metrics">
+                <AccountMetrics />
+              </PageLayout>
+            }
+          />
+          <Route
+            path="/account-metrics"
+            element={
+              <PageLayout headerName="Account Metrics">
+                <AccountMetrics />
+              </PageLayout>
+            }
+          />
+          <Route
+            path="/account-analysis"
+            element={
+              <PageLayout headerName="Account Analysis">
+                <AccountAnalysis />
+              </PageLayout>
+            }
+          />
+          <Route
+            path="/trading-view-chart"
+            element={
+              <PageLayout headerName="Trading View Chart">
+                <TradingViewChart />
+              </PageLayout>
+            }
+          />
+          <Route
+            path="/journaling"
+            element={
+              <PageLayout headerName="Journaling">
+                <Journaling />
+              </PageLayout>
+            }
+          />
+          <Route
+            path="/trading-objective"
+            element={
+              <PageLayout headerName="Trading Objective">
+                <TradingObjective />
+              </PageLayout>
+            }
+          />
+          <Route
+            path="/trading-history"
+            element={
+              <PageLayout headerName="Trading History">
+                <TradingHistory />
+              </PageLayout>
+            }
+          />
+          <Route
+            path="/payout-request"
+            element={
+              <PageLayout headerName="Payout Request">
+                <PayoutRequest />
+              </PageLayout>
+            }
+          />
+          <Route
+            path="/payout-request/new-payout"
+            element={
+              <PageLayout headerName="Payout Request">
+                <NewPayout />
+              </PageLayout>
+            }
+          />
+          <Route
+            path="/trademate"
+            element={
+              <PageLayout headerName="Trademate">
+                <Trademate />
+              </PageLayout>
+            }
+          />
+          <Route
+            path="/account-tracker"
+            element={
+              <PageLayout headerName="Account Tracker">
+                <AccountTracker />
+              </PageLayout>
+            }
+          />
+        </Route>
       </Routes>
     </div>
   );

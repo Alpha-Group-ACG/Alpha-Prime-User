@@ -2,19 +2,24 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { PURGE } from "redux-persist";
 import axiosInstance from "../../axiosInstance";
 
-// Define the login action
+// ----------------------------------
+// Async Thunks: login and register
+// ----------------------------------
+
 export const login = createAsyncThunk(
   "auth/login",
   async (credentials, thunkAPI) => {
-    console.log(credentials);
     try {
       const response = await axiosInstance.post(
         `/auth/login/`,
         credentials.loginData
       );
-      console.log(response, "responseresponse");
+      console.log(response, "LOGIN RESPONSE");
 
-      return { data: response.data?.data, rememberMe: credentials.rememberMe };
+      return {
+        data: response.data?.data,
+        rememberMe: credentials.rememberMe,
+      };
     } catch (error) {
       return thunkAPI.rejectWithValue(error.response);
     }
@@ -24,31 +29,40 @@ export const login = createAsyncThunk(
 export const register = createAsyncThunk(
   "auth/register",
   async (credentials, thunkAPI) => {
-    console.log(credentials);
     try {
       const response = await axiosInstance.post(
-        `auth/register/`,
+        `/auth/register/`,
         credentials.registerData
       );
-      console.log(response, "responseresponseregister");
+      console.log(response, "REGISTER RESPONSE");
 
-      return { data: response.data?.data, rememberMe: credentials.rememberMe };
+      return {
+        data: response.data?.data,
+        rememberMe: credentials.rememberMe,
+      };
     } catch (error) {
       return thunkAPI.rejectWithValue(error.response);
     }
   }
 );
 
-// Create the slice
+// ----------------------------------
+// Initial State
+// ----------------------------------
+
 const initialState = {
   currentUser: null,
   isLoading: false,
   isError: false,
-  idToken: null,
   isAuthenticated: false,
+  idToken: null,
   refreshToken: null,
   rememberMe: false,
 };
+
+// ----------------------------------
+// Slice
+// ----------------------------------
 
 const userData = createSlice({
   name: "user",
@@ -59,10 +73,13 @@ const userData = createSlice({
       state.isAuthenticated = false;
       state.idToken = null;
       state.refreshToken = null;
+      state.rememberMe = false;
     },
   },
-  // Add the login action to extraReducers
   extraReducers: (builder) => {
+    // -------------------------------
+    // Login reducers
+    // -------------------------------
     builder.addCase(login.pending, (state) => {
       state.isLoading = true;
       state.isError = false;
@@ -70,7 +87,6 @@ const userData = createSlice({
       state.isAuthenticated = false;
     });
     builder.addCase(login.fulfilled, (state, action) => {
-      console.log(action, "actionaction");
       const { data, rememberMe } = action.payload;
       state.isLoading = false;
       state.currentUser = data;
@@ -86,9 +102,9 @@ const userData = createSlice({
       state.isAuthenticated = false;
     });
 
-    builder.addCase(PURGE, () => initialState);
-  },
-  extraReducers: (builder) => {
+    // -------------------------------
+    // Register reducers
+    // -------------------------------
     builder.addCase(register.pending, (state) => {
       state.isLoading = true;
       state.isError = false;
@@ -96,7 +112,6 @@ const userData = createSlice({
       state.isAuthenticated = false;
     });
     builder.addCase(register.fulfilled, (state, action) => {
-      console.log(action, "actionaction");
       const { data, rememberMe } = action.payload;
       state.isLoading = false;
       state.currentUser = data;
@@ -112,9 +127,16 @@ const userData = createSlice({
       state.isAuthenticated = false;
     });
 
+    // -------------------------------
+    // PURGE for logout/reset
+    // -------------------------------
     builder.addCase(PURGE, () => initialState);
   },
 });
-export const { deAuthenticate } = userData.actions;
 
+// ----------------------------------
+// Exports
+// ----------------------------------
+
+export const { deAuthenticate } = userData.actions;
 export default userData.reducer;
