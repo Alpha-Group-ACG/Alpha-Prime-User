@@ -32,7 +32,7 @@ const PayoutRequest = () => {
           text="Request Payout"
           width={166}
           onClick={goToRequestPayout}
-          // enableLoader={isLoading}
+          enableLoader={true}
         />
       </div>
       <PayoutRequestTable />
