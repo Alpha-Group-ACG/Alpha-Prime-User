@@ -55,29 +55,9 @@ const PayoutRequestTable = () => {
     }
   }, [idToken, params]);
 
-  // const data = Array.from({ length: 50 }, (_, i) => {
-  //   const status = statuses[i % statuses.length];
-  //   const payoutType = payoutTypes[i % payoutTypes.length];
-  //   const method = methods[0];
-  //   const id = 215846545 + i;
-  //   const requestedOn = "02/07/2024 04:07:43";
-  //   const amount = "$1,826.00";
-
-  //   return {
-  //     key: i,
-  //     id,
-  //     payoutType,
-  //     requestedOn,
-  //     method,
-  //     status,
-  //     amount,
-  //   };
-  // });
-
-  const statusColors = {
-    "In progress": "#f4b740",
-    Approved: "#2eb67d",
-    Rejected: "#e01e5a",
+  const formatStatus = (str) => {
+    if (!str) return "N/A";
+    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
   };
 
   const columns = [
@@ -86,26 +66,28 @@ const PayoutRequestTable = () => {
       dataIndex: "id",
       key: "id",
       width: 200,
+      render: (id) => id ?? "N/A",
     },
     {
       title: "Login ID",
       dataIndex: "login_id",
       key: "login_id",
       width: 120,
+      render: (login_id) => login_id ?? "N/A",
     },
     {
       title: "Payout Type",
       dataIndex: "payout_type",
       key: "payout_type",
       width: 150,
-      render: (text) => <div>{text || "-"}</div>,
+      render: (text) => text || "N/A",
     },
     {
       title: "Method",
       dataIndex: "method",
       key: "method",
       width: 130,
-      render: (text) => <div>{text || "-"}</div>,
+      render: (text) => text || "N/A",
     },
     {
       title: "Requested On",
@@ -113,7 +95,7 @@ const PayoutRequestTable = () => {
       key: "created_at",
       width: 160,
       render: (created_at) => {
-        if (!created_at) return <div>-</div>;
+        if (!created_at) return <div>N/A</div>;
         const dateObj = new Date(created_at);
         const date = dateObj.toLocaleDateString();
         const time = dateObj.toLocaleTimeString();
@@ -130,7 +112,7 @@ const PayoutRequestTable = () => {
       dataIndex: "profit_split",
       key: "profit_split",
       width: 160,
-      render: (val) => <div>{val ? `${val}%` : "-"}</div>,
+      render: (val) => (val != null ? `${val}%` : "N/A"),
     },
     {
       title: "Status",
@@ -138,7 +120,7 @@ const PayoutRequestTable = () => {
       key: "status",
       width: 130,
       render: (status) => (
-        <StatusButton text={status?.toUpperCase()} controlHeight={27} />
+        <StatusButton text={formatStatus(status)} controlHeight={27} />
       ),
     },
     {
@@ -146,12 +128,12 @@ const PayoutRequestTable = () => {
       dataIndex: "amount",
       key: "amount",
       width: 110,
-      render: (val) => `$${val?.toFixed(2)}`,
+      render: (val) => (val != null ? `$${val.toFixed(2)}` : "N/A"),
     },
     {
       title: "Certificate",
       key: "certificate",
-      width: 100,
+      width: 130,
       render: () => (
         <Flex justify="center">
           {isDark ? <DarkDownload /> : <LightDownload />}
