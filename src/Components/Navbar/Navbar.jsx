@@ -53,12 +53,12 @@ const Navbar = ({ headerName }) => {
       icon: Journaling,
       activeIcon: Journaling,
     },
-    {
-      to: "/trading-objective",
-      label: "Trading Objective",
-      icon: TradingObjective,
-      activeIcon: TradingObjective,
-    },
+    // {
+    //   to: "/trading-objective",
+    //   label: "Trading Objective",
+    //   icon: TradingObjective,
+    //   activeIcon: TradingObjective,
+    // },
     {
       to: "/trading-history",
       label: "Trading History",

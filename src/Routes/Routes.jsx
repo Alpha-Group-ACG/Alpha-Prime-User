@@ -5,7 +5,7 @@ import AccountMetrics from "../Pages/AccountMetricsPage/AccountMetricsPage";
 import AccountAnalysis from "../Pages/AccountAnalysisPage/AccountAnalysisPage";
 import TradingViewChart from "../Pages/TradingViewChartPage/TradingViewChartPage";
 import Journaling from "../Pages/JournalingPage/JournalingPage";
-import TradingObjective from "../Pages/TradingObjectivePage/TradingObjectivePage";
+// import TradingObjective from "../Pages/TradingObjectivePage/TradingObjectivePage";
 import PayoutRequest from "../Pages/PayoutRequestPage/PayoutRequestPage";
 import Trademate from "../Pages/TradematePage/TradematePage";
 import AccountTracker from "../Pages/AccountTrackerPage/AccountTrackerPage";
@@ -64,14 +64,14 @@ const AppRoutes = () => {
               </PageLayout>
             }
           />
-          <Route
+          {/* <Route
             path="/trading-objective"
             element={
               <PageLayout headerName="Trading Objective">
                 <TradingObjective />
               </PageLayout>
             }
-          />
+          /> */}
           <Route
             path="/trading-history"
             element={
