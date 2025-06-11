@@ -37,7 +37,7 @@ const DonutChart = () => {
         {
           name: "Market",
           type: "pie",
-          radius: ["40%", "70%"],
+          radius: ["60%", "90%"],
           avoidLabelOverlap: false,
           label: {
             show: false,
@@ -48,7 +48,7 @@ const DonutChart = () => {
               show: true,
               fontSize: 20,
               fontWeight: "bold",
-              formatter: "{b}",
+              formatter: "{b}\n{d}%",
             },
           },
           labelLine: {
@@ -74,6 +74,8 @@ const DonutChart = () => {
 
   return (
     <div className="donut-chart-container">
+      <p className="chart-title">Asset Allocation</p>{" "}
+      {/* ✅ Add your headline here */}
       <div ref={chartRef} className="echart" />
       <div className="custom-legend">
         {data.map((item, index) => (

@@ -1,10 +1,13 @@
 .account-tracker-chart {
-  padding: 20px;
+  padding-top: 20px;
+  padding-left: 20px;
+  padding-right: 20px;
   border-radius: 10px;
   background: transparent;
-  min-width: 970px;
+  min-width: 940px;
   width: 100%;
-  @media screen and (max-width: 1100px) {
+  // gap: 10px !important;
+  @media screen and (max-width: 1440px) {
     min-width: 100% !important;
   }
   .legend-and-segmented {
@@ -12,8 +15,9 @@
     width: 100%;
     justify-content: space-between;
     align-items: center;
-    @media screen and (max-width: 440px) {
+    @media screen and (max-width: 840px) {
       flex-direction: column;
+      align-items: flex-end;
       gap: 10px;
     }
   }
@@ -22,10 +26,51 @@
     width: 100%;
     justify-content: space-between;
     align-items: flex-start;
+    margin-bottom: 10px;
     @media screen and (max-width: 540px) {
       padding-bottom: 10px;
       flex-direction: column;
       gap: 10px;
+    }
+    .button-and-switch {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      @media screen and (max-width:455px) {
+        flex-direction: column;
+        align-items: flex-end;
+        width: 100%;
+      }
+      .switch-container {
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+        p {
+          color: var(--Text, #fff);
+          font-family: "TT Norms Pro";
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: normal;
+          letter-spacing: 0.14px;
+        }
+      }
+      .ant-switch {
+        background: #1d1d1d;
+
+        .ant-switch-handle::before {
+          background-color: #4a4a4a;
+        }
+      }
+
+      // ✅ This needs to be a separate block or use &.ant-switch-checked
+      .ant-switch.ant-switch-checked {
+        background: #8a6202 !important;
+        .ant-switch-handle::before {
+          background-color: #fff !important;
+        }
+      }
     }
     .head-line {
       color: var(--Text, #fff);
@@ -37,7 +82,7 @@
     }
   }
 
-  .custom-legend {
+  .custom-legends {
     display: flex;
     gap: 10px;
     align-items: center;
@@ -48,6 +93,7 @@
       justify-content: flex-start;
     }
     // margin-top: 10px;
+
     .line {
       height: 30px; /* Adjust height as needed */
       width: 1px; /* Adjust width for visibility */
@@ -79,6 +125,7 @@
 
       .legend-label {
         font-size: 14px;
+        white-space: nowrap;
         color: #ccc;
       }
     }
@@ -86,16 +133,12 @@
 
   // Optional: Light mode override
   body.light-mode & {
-    .custom-legend .legend-label {
+    .custom-legends .legend-label {
       color: #1b1b1b;
     }
   }
 }
-.light-mode {
-  .line {
-    background-color: #cfd0cb !important;
-  }
-}
+
 .apexcharts-tooltip-title {
   display: none !important;
 }
@@ -122,4 +165,119 @@
 }
 .apexcharts-xaxistooltip {
   display: none !important;
+}
+.arrow-box {
+  background-color: var(--Box-bg-2, #221907);
+  border: 1px solid #2f2820;
+  border-radius: 3px;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.ant-dropdown-menu {
+  border-radius: 10px;
+  border: 1px solid var(--Stroke, #2f2820);
+  background: var(--Header-Bg, #120e04) !important;
+  box-shadow: 1px 4px 8.8px 0px rgba(17, 12, 0, 0.29);
+  display: flex;
+  width: 183px;
+  padding: 10px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  .ant-dropdown-menu-item {
+    color: #fff !important;
+    width: 100%;
+    justify-content: center;
+    align-items: center !important;
+    display: flex !important;
+    &:hover {
+      border-radius: 5px;
+      background-color: #b38a2b;
+    }
+    &:focus-within {
+      border-radius: 5px;
+      background-color: #b38a2b !important;
+    }
+  }
+  .ant-dropdown-menu-title-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+.ant-dropdown-arrow {
+  display: none !important;
+}
+.legends-and-dropdown {
+  gap: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+// AccountTrackerChart.scss
+
+.ant-dropdown-menu-item.active-menu-item,
+.ant-dropdown-menu-item.active-menu-item:hover {
+  background-color: #b38a2b; // Customize the background color
+  color: #fff; // Customize the text color
+  font-weight: 500; // Optional: make the active item bold
+}
+.light-mode {
+  .line {
+    background-color: #cfd0cb !important;
+  }
+  .head-line {
+    color: #1b1b1b !important;
+  }
+  .switch-container {
+    p {
+      color: #1b1b1b !important;
+    }
+  }
+  .arrow-box {
+    background-color: var(--Box-bg-2, #fdfbee);
+    border: 1px solid #6e4e02 !important;
+    svg {
+      filter: brightness(0.1) !important;
+    }
+  }
+  .ant-dropdown-menu {
+    border: 1px solid var(--Stroke, #cfd0cb) !important;
+    background: var(--Header-Bg, #fdfbee) !important;
+    box-shadow: 1px 4px 8.8px 0px rgba(17, 12, 0, 0.29) !important;
+  }
+  .ant-dropdown-menu-item {
+    color: #1b1b1b !important;
+    &:hover {
+      border-radius: 5px;
+      background-color: #6e4e02;
+    }
+    &:active {
+      border-radius: 5px;
+      background-color: #6e4e02;
+    }
+  }
+  .ant-dropdown-menu-item.active-menu-item,
+  .ant-dropdown-menu-item.active-menu-item:hover {
+    background-color: #6e4e02; // Customize the background color
+    color: #fff; // Customize the text color
+    font-weight: 500; // Optional: make the active item bold
+  }
+  .ant-switch {
+        background: #cfd0cb !important;
+
+        .ant-switch-handle::before {
+          background-color: #FDFBEE !important;
+        }
+      }
+
+      // ✅ This needs to be a separate block or use &.ant-switch-checked
+      .ant-switch.ant-switch-checked {
+        background: #6e4e02 !important;
+        .ant-switch-handle::before {
+          background-color: #fff !important;
+        }
+      }
 }

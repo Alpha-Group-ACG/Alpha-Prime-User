@@ -4,46 +4,68 @@ import "./AccountTrackerChart.scss";
 import { useTheme } from "../../../Context/ThemeContext";
 import BorderButton from "../../../ReusableComponents/Button/BorderButton/BorderButton";
 import SegmentedControl from "../../../ReusableComponents/SegmentedControl/SegmentedControl";
+import { Dropdown, Flex, Switch } from "antd";
+import { ReactComponent as DownArrow } from "../../../Assets/Icons/DownArrow.svg";
 
 const AccountTrackerChart = () => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
+  const [action, setAction] = useState("Dow Jones");
 
-  const [selectedSegment, setSelectedSegment] = useState("Profit");
+  const [visibleSeries, setVisibleSeries] = useState({
+    Balance: true,
+    Equity: true,
+  });
 
-  const balanceCategories = [
-    "Feb 2",
-    "Feb 8",
-    "Feb 9",
-    "Feb 10",
-    "Feb 23",
-    "Mar 1",
-    "Mar 7",
-    "Mar 15",
-    "Mar 17",
-    "Mar 26",
-    "Apr 2",
-    "Apr 7",
-    "Apr 8",
-    "Apr 10",
+  const toggleSeriesVisibility = (seriesName) => {
+    setVisibleSeries((prev) => ({
+      ...prev,
+      [seriesName]: !prev[seriesName],
+    }));
+  };
+
+  const items = [
+    {
+      key: "1",
+      label: "Dow Jones",
+      className: action === "Dow Jones" ? "active-menu-item" : "",
+    },
+    {
+      key: "2",
+      label: "S&P 500",
+      className: action === "S&P 500" ? "active-menu-item" : "",
+    },
+    {
+      key: "3",
+      label: "NQ (nasdaq)",
+      className: action === "NQ (nasdaq)" ? "active-menu-item" : "",
+    },
   ];
 
-  const balanceSeries = [
+  const handleMenuClick = (info) => {
+    const selectedItem = items.find((item) => item.key === info.key);
+    if (selectedItem) {
+      setAction(selectedItem.label);
+    }
+  };
+
+  const balanceCategories = [
+    "Feb 2", "Feb 8", "Feb 9", "Feb 10", "Feb 23", "Mar 1", "Mar 7",
+    "Mar 15", "Mar 17", "Mar 26", "Apr 2", "Apr 7", "Apr 8", "Apr 10",
+  ];
+
+  const fullSeries = [
     {
       name: "Balance",
-      data: [
-        79000, 80000, 83000, 79000, 77000, 75000, 72000, 71000, 75000, 76000,
-        78000, 76000, 75000, 79000,
-      ],
+      data: [79000, 80000, 83000, 79000, 77000, 75000, 72000, 71000, 75000, 76000, 78000, 76000, 75000, 79000],
     },
     {
       name: "Equity",
-      data: [
-        75000, 76000, 78000, 76000, 75000, 79000, 82000, 80000, 79000, 80000,
-        83000, 79000, 80000, 82000,
-      ],
+      data: [75000, 76000, 78000, 76000, 75000, 79000, 82000, 80000, 79000, 80000, 83000, 79000, 80000, 82000],
     },
   ];
+
+  const balanceSeries = fullSeries.filter((s) => visibleSeries[s.name]);
 
   const balanceOptions = {
     chart: {
@@ -53,15 +75,11 @@ const AccountTrackerChart = () => {
     },
     colors: ["#6c5ce7", "#e17055"],
     dataLabels: { enabled: false },
-    stroke: {
-      curve: "smooth",
-      width: 2,
-    },
+    stroke: { curve: "smooth", width: 2 },
     fill: {
       type: "gradient",
       gradient: {
         shadeIntensity: 1,
-        inverseColors: false,
         opacityFrom: 0.6,
         opacityTo: 0.1,
         stops: [0, 90, 100],
@@ -75,12 +93,8 @@ const AccountTrackerChart = () => {
           fontSize: "12px",
         },
       },
-      axisTicks: {
-        show: false,
-      },
-      axisBorder: {
-        color: isDark ? "#fff" : "#39393d",
-      },
+      axisTicks: { show: false },
+      axisBorder: { color: isDark ? "#fff" : "#39393d" },
     },
     yaxis: {
       min: 70000,
@@ -94,149 +108,75 @@ const AccountTrackerChart = () => {
         },
       },
     },
-    tooltip: {
-      x: { show: true },
-    },
-    legend: {
-      show: false,
-    },
+    tooltip: { x: { show: true } },
+    legend: { show: false },
     grid: {
       borderColor: isDark ? "#17150f" : "#a8a8a8",
-    },
-  };
-
-  const profitCategories = [
-    "Feb 2",
-    "Feb 8",
-    "Feb 9",
-    "Feb 10",
-    "Feb 23",
-    "Mar 1",
-    "Mar 7",
-    "Mar 15",
-    "Mar 17",
-    "Mar 26",
-    "Apr 2",
-    "Apr 7",
-    "Apr 8",
-    "Apr 10",
-  ];
-
-  const profitSeries = [
-    {
-      name: "Profit",
-      data: [
-        79000, 73000, 78000, 72000, 76000, 83000, 74000, 79000, 77000, 72000,
-        78000, 80000, 72000, 76000,
-      ],
-    },
-  ];
-
-  const profitOptions = {
-    chart: {
-      type: "bar",
-      background: "transparent",
-      toolbar: { show: false },
-    },
-    plotOptions: {
-      bar: {
-        borderRadius: 4,
-        horizontal: false,
-        columnWidth: "50%",
-        distributed: false,
-      },
-    },
-    dataLabels: { enabled: false },
-    xaxis: {
-      categories: profitCategories,
-      labels: {
-        style: {
-          colors: isDark ? "#ccc" : "#000",
-          fontSize: "12px",
-        },
-      },
-      axisTicks: { show: false },
-      axisBorder: {
-        color: isDark ? "#fff" : "#39393d",
-      },
-    },
-    yaxis: {
-      min: 0, // <<✅ Make sure this is set to 0
-      max: 84000,
-      tickAmount: 7,
-      labels: {
-        formatter: (val) => `$${(val / 1000).toFixed(0)}K`,
-        style: {
-          colors: isDark ? "#ccc" : "#000",
-          fontSize: "12px",
-        },
-      },
-    },
-    plotOptions: {
-      bar: {
-        borderRadius: 4,
-        borderRadiusApplication: "end", // ✅ Only top of vertical bars
-        borderRadiusWhenStacked: "last", // optional, if stacked
-        columnWidth: "50%",
-      },
-    },
-    tooltip: {
-      y: {
-        formatter: (val) =>
-          `$${val.toLocaleString(undefined, { minimumFractionDigits: 2 })}`,
-        title: {
-          formatter: () => "Profit:",
-        },
-      },
-    },
-    fill: {
-      type: "solid", // ✅ Solid fill only
-    },
-    colors: ["#9A721A"], // ✅ Solid gold color
-    grid: {
-      borderColor: isDark ? "#17150f" : "#a8a8a8",
-    },
-    legend: {
-      show: false,
     },
   };
 
   return (
     <div className="account-tracker-chart">
       <div className="heading">
-        <p className="head-line">Trading Objective</p>
-        <BorderButton text="02/02/2024 - 10/04/2024" controlHeight={38} />
+        <p className="head-line">Performance</p>
+        <Flex className="button-and-switch">
+          <BorderButton text="02/02/2024 - 10/04/2024" controlHeight={38} />
+          <Flex className="switch-container">
+            <p>v/s benchmark</p>
+            <Switch defaultChecked />
+          </Flex>
+        </Flex>
       </div>
+
       <div className="legend-and-segmented">
         <SegmentedControl
-          options={["Profit", "Balance"]}
-          defaultValue="Profit"
-          innerWidth="1000px"
-          onChange={(val) => setSelectedSegment(val)}
-          // borderRadiusSM={6}
+          options={["1M", "3M", "6M", "1Y", "2Y", "3Y", "5Y"]}
+          defaultValue="1M"
+          // innerWidth="1000px"
+          breakpoint = {470}
+          onChange={() => {}}
           newClassName="round"
           className="lsb-segmented"
         />
-        {selectedSegment === "Profit" && (
-          <div className="custom-legend">
-            <div className="legend-item">
+
+        <div className="legends-and-dropdown">
+          <div className="custom-legends">
+            <div
+              className={`legend-item ${visibleSeries.Balance ? "" : "inactive"}`}
+              onClick={() => toggleSeriesVisibility("Balance")}
+            >
               <span className="legend-color balance"></span>
-              <span className="legend-label">Balance</span>
+              <span className="legend-label">Your Portfolio</span>
             </div>
             <div className="line"></div>
-            <div className="legend-item">
+            <div
+              className={`legend-item ${visibleSeries.Equity ? "" : "inactive"}`}
+              onClick={() => toggleSeriesVisibility("Equity")}
+            >
               <span className="legend-color equity"></span>
-              <span className="legend-label">Equity</span>
+              <span className="legend-label">{action}</span>
             </div>
           </div>
-        )}
+
+          <Dropdown
+            menu={{ items, onClick: handleMenuClick }}
+            placement="bottomRight"
+            arrow
+          >
+            <a onClick={(e) => e.preventDefault()}>
+              <Flex className="arrow-box">
+                <DownArrow />
+              </Flex>
+            </a>
+          </Dropdown>
+        </div>
       </div>
 
       <ReactApexChart
-        options={selectedSegment === "Profit" ? balanceOptions : profitOptions}
-        series={selectedSegment === "Profit" ? balanceSeries : profitSeries}
-        type={selectedSegment === "Profit" ? "area" : "bar"}
-        height={260}
+        options={balanceOptions}
+        series={balanceSeries}
+        type="area"
+        height={300}
       />
     </div>
   );

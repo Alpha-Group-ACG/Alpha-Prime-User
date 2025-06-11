@@ -11,11 +11,15 @@ import { ReactComponent as AnnualizedReturn } from "../../Assets/Icons/Annualise
 import { ReactComponent as BestMonth } from "../../Assets/Icons/BestMonth.svg";
 import AccountTrackerTable from "./AccountTrackerTable/AccountTrackerTable";
 import NormalButton from "../../ReusableComponents/Button/NormalButton/NormalButton";
+import AccountTrackerChart from "./AccountTrackerChart/AccountTrackerChart";
 
 const AccountTracker = () => {
   return (
     <Flex className="account-tracker-main">
       <Flex className="account-tracker-charts">
+        <Flex className="Performance-chart">
+          <AccountTrackerChart/>
+        </Flex>
         <DonutChart />
       </Flex>
       <Flex className="account-tracker-data-container">
@@ -56,9 +60,9 @@ const AccountTracker = () => {
             <div className="segmented">
               <SegmentedControl
                 options={["Volume", "Profit"]}
-                defaultValue="Long/Short Balance"
+                defaultValue="Volume"
                 // onChange={(val) => setActiveTab(val)}
-                breakpoint={1362}
+                breakpoint={420}
                 newClassName="round"
                 className="ac-analysis-segmented bb-generic"
               />

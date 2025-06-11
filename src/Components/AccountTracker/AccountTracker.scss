@@ -3,11 +3,28 @@
   flex-direction: column;
   .account-tracker-charts {
     width: 100%;
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+    @media screen and (max-width: 1250px) {
+      flex-direction: column;
+    }
+    .Performance-chart {
+      // min-width: 900px !important;
+      width: 100%;
+      border-right: 1px solid var(--Stroke, #2f2820);
+      @media screen and (max-width: 1250px){
+        border-right:none !important;
+      border-bottom: 1px solid var(--Stroke, #2f2820);
+
+      }
+    }
   }
   .account-tracker-data-container {
     width: 100%;
     border-bottom: 1px solid var(--Stroke, #2f2820);
-
+    @media screen and (max-width: 1190px) {
+      display: grid;
+      grid-template-columns: auto auto auto;
+    }
     .main-container {
       display: flex;
       padding: 30px 20px 30px 30px;
@@ -37,11 +54,18 @@
     }
   }
   .instrument-and-statistics {
+    @media screen and (max-width: 980px) {
+      flex-direction: column;
+    }
     .account-tracker-instruments {
       max-width: 547px;
       width: 100%;
       flex-direction: column;
       border-right: 1px solid var(--Stroke, #2f2820);
+      @media screen and (max-width: 980px) {
+        max-width: 100%;
+        border-right: none !important;
+      }
       .instruments-boxes-head-container {
         border-bottom: 1px solid var(--Stroke, #2f2820);
         display: flex;
@@ -50,6 +74,15 @@
         align-items: center;
         align-self: stretch;
         width: 100%;
+        @media screen and (max-width: 420px) {
+          flex-direction: column;
+          gap: 10px;
+          align-items: flex-start;
+          width: 100%;
+          .segmented {
+            width: 100%;
+          }
+        }
         .heading {
           color: var(--Text, #fff);
           font-family: "TT Norms Pro";
@@ -109,6 +142,9 @@
     .advance-statistics-main-box {
       display: grid;
       grid-template-columns: auto auto auto;
+      @media screen and (max-width: 585px) {
+        grid-template-columns: auto auto;
+      }
       .advance-statistics-box {
         border-right: 1px solid var(--Stroke, #2f2820);
         border-bottom: 1px solid var(--Stroke, #2f2820);
@@ -125,6 +161,17 @@
         }
         &:nth-child(6) {
           border-right: none !important;
+        }
+        @media screen and (max-width: 585px) {
+          &:nth-child(3) {
+            border-right: 1px solid var(--Stroke, #2f2820) !important;
+          }
+          &:nth-child(2) {
+            border-right: none !important;
+          }
+          &:nth-child(4) {
+            border-right: none !important;
+          }
         }
         .image-box {
           display: flex;
@@ -188,6 +235,11 @@
     align-self: stretch;
     border-top: 1px solid var(--Stroke, #2f2820);
     border-bottom: 1px solid var(--Stroke, #2f2820);
+    @media screen and (max-width: 499px) {
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
     .report-section {
       display: flex;
       flex-direction: column;
@@ -218,5 +270,121 @@
   span {
     display: flex;
     align-items: flex-start;
+  }
+}
+.light-mode {
+  .image-box {
+    background: #6e4e02 !important;
+  }
+  .account-tracker-main {
+    --Text: #1b1b1b;
+    --Stroke: #cfd0cb;
+    --Paragraph-text: #1b1b1b;
+
+    .account-tracker-charts {
+      border-bottom: 1px solid var(--Stroke);
+
+      .Performance-chart {
+        border-right: 1px solid var(--Stroke);
+      }
+    }
+
+    .account-tracker-data-container {
+      border-bottom: 1px solid var(--Stroke);
+
+      .main-container {
+        p {
+          color: var(--Text);
+        }
+
+        h3 {
+          color: var(--Text);
+        }
+      }
+    }
+
+    .instrument-and-statistics {
+      .account-tracker-instruments {
+        border-right: 1px solid var(--Stroke);
+
+        .instruments-boxes-head-container {
+          border-bottom: 1px solid var(--Stroke);
+
+          .heading {
+            color: var(--Text);
+          }
+        }
+
+        .instruments-boxes {
+          border-bottom: 1px solid var(--Stroke);
+
+          p {
+            color: var(--Text);
+          }
+
+          h3 {
+            color: var(--Text);
+          }
+        }
+      }
+    }
+
+    .advance-statistics {
+      .advance-statistics-header {
+        border-bottom: 1px solid var(--Stroke);
+
+        p {
+          color: var(--Text);
+        }
+      }
+
+      .advance-statistics-main-box {
+        .advance-statistics-box {
+          border-right: 1px solid var(--Stroke);
+          border-bottom: 1px solid var(--Stroke);
+
+          .inner-box {
+            p {
+              color: var(--Text);
+            }
+
+            h3 {
+              color: var(--Text);
+            }
+          }
+        }
+      }
+    }
+
+    .account-tracker-table {
+      .headline {
+        border-bottom: 1px solid var(--Stroke);
+
+        p {
+          color: var(--Text);
+        }
+      }
+    }
+
+    .account-tracker-last-component {
+      border-top: 1px solid var(--Stroke);
+      border-bottom: 1px solid var(--Stroke);
+
+      .report-section {
+        p {
+          color: var(--Text);
+        }
+
+        h3 {
+          color: var(--Paragraph-text);
+        }
+      }
+    }
+  }
+
+  .dual-line-data {
+    span {
+      color: var(--Text);
+    }
   }
 }
