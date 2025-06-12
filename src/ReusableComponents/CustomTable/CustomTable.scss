@@ -507,6 +507,22 @@
   }
 }
 
+.ant-table-wrapper {
+  .ant-table-tbody {
+    > tr.ant-table-placeholder {
+      background-color: transparent;
+    }
+  }
+}
+
+.dark-mode {
+  .ant-empty-normal {
+    .ant-empty-description {
+      color: #fff;
+    }
+  }
+}
+
 .light-mode .ant-select-dropdown {
   padding: 10px !important;
   border-radius: 10px !important;
