@@ -1,100 +1,158 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./NewPayout.scss";
 import { Link } from "react-router-dom";
 import { Flex, message } from "antd";
+import { Formik, Form } from "formik";
+import * as Yup from "yup";
+import { useSelector } from "react-redux";
+
 import CustomBreadcrumb from "../../../ReusableComponents/CustomBreadcrumb/CustomBreadcrumb";
 import SimpleDropdown from "../../../ReusableComponents/Dropdown/SimpleDropdown/SimpleDropdown";
 import InputField from "../../../ReusableComponents/InputField/InputField";
 import NormalButton from "../../../ReusableComponents/Button/NormalButton/NormalButton";
-import { payoutRequest } from "../../../utils/apis/payout";
-import { useSelector } from "react-redux";
+import { getEligibleAccount, payoutRequest } from "../../../utils/apis/payout";
 
 const NewPayout = () => {
-  const [action, setAction] = useState();
   const { idToken } = useSelector((state) => state.auth);
-
+  const [eligibleAccount, setEligibleAccount] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
 
-  const [accountMethod, setAccountMethod] = useState(null); // WISE | RISE
-  const [payoutType, setPayoutType] = useState(null); // PFS | AFS
-  const [amount, setAmount] = useState("");
   const items = [
-    {
-      title: <Link to="/payout-request">Payout Request</Link>,
-    },
-    {
-      title: <span className="code-page">Request a New Payout</span>,
-    },
+    { title: <Link to="/payout-request">Payout Request</Link> },
+    { title: <span className="code-page">Request a New Payout</span> },
   ];
 
-  const fetchPayoutRequest = async () => {
+  const fetchEligibleAccount = async () => {
     try {
       setIsLoading(true);
-      const payload = {
-        payout_type: payoutType,
-        amount: parseFloat(amount),
-        method: accountMethod,
-      };
-      const res = await payoutRequest(idToken, payload);
-      message.success("Payout request submitted!");
+      const userData = await getEligibleAccount(idToken);
+      setEligibleAccount(
+        userData?.data?.data?.data?.map((item) => ({
+          label: item?.account,
+          value: item?.account,
+          amount: item?.payable_amt,
+        })) || []
+      );
     } catch (error) {
-      message.error("Failed to submit payout request.");
-      console.error("Error fetching account metrics", error);
+      console.error("Error fetching Eligible account:", error);
+      setEligibleAccount([]);
     } finally {
       setIsLoading(false);
     }
   };
 
+  useEffect(() => {
+    if (idToken) fetchEligibleAccount();
+  }, [idToken]);
+
+  const validationSchema = Yup.object().shape({
+    account: Yup.string().required("Account is required"),
+    payout_type: Yup.string().required("Payout type is required"),
+    method: Yup.string().required("Payout method is required"),
+    amount: Yup.number()
+      .typeError("Amount must be a number")
+      .required("Amount is required")
+      .positive("Amount must be positive"),
+  });
+
+  const handleSubmit = async (values, { setSubmitting, resetForm }) => {
+    try {
+      setIsLoading(true);
+      await payoutRequest(idToken, values);
+      message.success("Payout request submitted!");
+      resetForm();
+    } catch (error) {
+      console.error("Error submitting payout request:", error);
+      message.error("Failed to submit payout request.");
+    } finally {
+      setIsLoading(false);
+      setSubmitting(false);
+    }
+  };
+
   return (
-    <Flex className="new-payout-container">
+    <Flex className="new-payout-container" vertical>
       <Flex className="new-payout-header">
         <CustomBreadcrumb items={items} />
       </Flex>
 
-      <Flex className="new-payout-form">
-        <Flex className="new-payout-form-wrapper">
-          <SimpleDropdown
-            label="Account"
-            placeholder="Select Account"
-            value={accountMethod}
-            onChange={setAccountMethod}
-            options={[
-              { value: "WISE", label: "WISE" },
-              { value: "RISE", label: "RISE" },
-            ]}
-            className="simple-dropdown"
-          />
+      <Formik
+        initialValues={{
+          account: "",
+          payout_type: "",
+          method: "WISE",
+          amount: "",
+        }}
+        validationSchema={validationSchema}
+        onSubmit={handleSubmit}
+      >
+        {({
+          values,
+          errors,
+          touched,
+          setFieldValue,
+          handleSubmit,
+          isSubmitting,
+        }) => (
+          <Form className="new-payout-form">
+            <Flex className="new-payout-form-wrapper">
+              <SimpleDropdown
+                label="Account"
+                placeholder="Select Account"
+                value={values.account}
+                onChange={(val, option) => {
+                  setFieldValue("account", val);
+                  setFieldValue("amount", option?.amount || "");
+                }}
+                options={eligibleAccount}
+                className="simple-dropdown"
+                error={touched.account && errors.account}
+              />
 
-          <SimpleDropdown
-            label="Payout Type"
-            placeholder="Select Payout Type"
-            value={payoutType}
-            onChange={setPayoutType}
-            options={[
-              { value: "PFS", label: "PFS" },
-              { value: "AFS", label: "AFS" },
-            ]}
-            className="simple-dropdown"
-          />
-        </Flex>
-        <Flex className="new-payout-form-wrapper2">
-          <InputField
-            label="Amount"
-            placeholder="Enter your amount"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-          />
-        </Flex>
+              <SimpleDropdown
+                label="Payout Type"
+                placeholder="Select Payout Type"
+                value={values.payout_type}
+                onChange={(val) => setFieldValue("payout_type", val)}
+                options={[{ value: "PFS", label: "PFS" }]}
+                className="simple-dropdown"
+                error={touched.payout_type && errors.payout_type}
+              />
+            </Flex>
 
-        <Flex className="new-payout-btn">
-          <NormalButton
-            text="Request Payout"
-            enableLoader={true}
-            width={166}
-            onClick={fetchPayoutRequest}
-          />
-        </Flex>
-      </Flex>
+            <Flex className="new-payout-form-wrapper2">
+              <SimpleDropdown
+                label="Payout Method"
+                placeholder="Select Payout Method"
+                value={values.method}
+                onChange={(val) => setFieldValue("method", val)}
+                options={[{ value: "WISE", label: "WISE" }]}
+                className="simple-dropdown"
+                error={touched.method && errors.method}
+              />
+
+              <InputField
+                label="Amount"
+                placeholder="Enter your amount"
+                value={values.amount}
+                onChange={(e) => setFieldValue("amount", e.target.value)}
+                error={touched.amount && errors.amount}
+              />
+            </Flex>
+
+            <Flex className="new-payout-btn">
+              <NormalButton
+                text="Request Payout"
+                htmlType="submit"
+                enableLoader={true}
+                width={166}
+                onClick={handleSubmit}
+                loading={isLoading || isSubmitting}
+              />
+            </Flex>
+          </Form>
+        )}
+      </Formik>
     </Flex>
   );
 };

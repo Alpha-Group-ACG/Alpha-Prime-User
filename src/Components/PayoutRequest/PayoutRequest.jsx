@@ -9,20 +9,9 @@ import { useSelector } from "react-redux";
 
 const PayoutRequest = () => {
   const navigate = useNavigate();
-  const { idToken } = useSelector((state) => state.auth);
-  const [isLoading, setIsLoading] = useState(false);
 
   const goToRequestPayout = async () => {
-    try {
-      setIsLoading(true);
-      const userData = await getEligibleAccount(idToken);
-      console.log(userData, "eligible account");
-      navigate("/payout-request/new-payout");
-    } catch (error) {
-      console.error("Error fetching eligible accounts", error);
-    } finally {
-      setIsLoading(false);
-    }
+    navigate("/payout-request/new-payout");
   };
 
   return (

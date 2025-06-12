@@ -32,11 +32,13 @@
 
     .new-payout-form-wrapper2 {
       width: 100%;
-      max-width: 612px;
+      // max-width: 612px;
+      display: flex;
+      gap: 20px;
     }
 
     .new-payout-btn {
-      paddingF-top: 15px;
+      paddingf-top: 15px;
     }
   }
 }

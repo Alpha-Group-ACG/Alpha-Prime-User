@@ -14,10 +14,6 @@ const PayoutRequestTable = () => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
-  const statuses = ["In progress", "Approved", "Rejected"];
-  const payoutTypes = ["Paypal", "Bank", "Coinbase"];
-  const methods = ["Online"];
-
   const { idToken } = useSelector((state) => state.auth);
   const [payoutList, setPayoutList] = useState({ results: [], count: 0 });
   const [isLoading, setIsLoading] = useState(false);
