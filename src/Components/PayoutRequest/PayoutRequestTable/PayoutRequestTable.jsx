@@ -158,7 +158,6 @@ const PayoutRequestTable = () => {
           triggerChange={(page) => setParams((prev) => ({ ...prev, page }))}
           rowId="id"
           showTotalRow={false}
-          className="payoutrequest-table-container"
         />
       </Flex>
     </Spin>

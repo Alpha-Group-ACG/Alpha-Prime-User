@@ -12,6 +12,7 @@ import { ReactComponent as CheckedIcon } from "../../Assets/Icons/CheckedIcon.sv
 import { getAccountMetrics } from "../../utils/apis/metrics";
 import { cleanObject } from "../../utils/helpers/string";
 import { useSelector } from "react-redux";
+import LoaderOverlay from "../../ReusableComponents/LoaderOverlay/LoaderOverlay";
 
 const AccountMetrics = () => {
   const [activeTab, setActiveTab] = useState("Program Objectives");
@@ -21,6 +22,7 @@ const AccountMetrics = () => {
   const [copied, setCopied] = useState(false);
   const { idToken } = useSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(false);
+
   const [accountMetrics, setAccountMetrics] = useState({
     results: [],
     count: 0,
@@ -100,77 +102,80 @@ const AccountMetrics = () => {
   }, [params]);
 
   return (
-    <Flex className="account-metrics" vertical>
-      <Flex className="header-container">
-        <CustomTabs
-          items={tabItems}
-          breakpoint={630}
-          activeKey={activeTab}
-          onChange={(key) => setActiveTab(key)}
-        />
+    <>
+      <LoaderOverlay isLoading={isLoading} />
+      <Flex className="account-metrics" vertical>
+        <Flex className="header-container">
+          <CustomTabs
+            items={tabItems}
+            breakpoint={630}
+            activeKey={activeTab}
+            onChange={(key) => setActiveTab(key)}
+          />
 
-        <NormalButton
-          text="Share"
-          prefixIcon={<ShareIcon />}
-          width="119px"
-          onClick={showModal}
-        />
+          <NormalButton
+            text="Share"
+            prefixIcon={<ShareIcon />}
+            width="119px"
+            onClick={showModal}
+          />
 
-        <Modal
-          open={isModalOpen}
-          footer={null}
-          className="share-modal"
-          closable={false}
-          onCancel={handleCancel}
-          title={
-            <Flex justify="space-between" align="center">
-              <span>Share</span>
-              <CloseOutlined
-                onClick={handleCancel}
-                style={{ fontSize: 18, cursor: "pointer", color: "#999" }}
-              />
-            </Flex>
-          }
-        >
-          <p className="changeable-text">
-            {!linkGenerated
-              ? "Link not generated before. To share, generate link."
-              : generateClickedOnce
-              ? "Link is already generated. Click Copy Link and share."
-              : "Link generated. Click Copy Link and share."}
-          </p>
+          <Modal
+            open={isModalOpen}
+            footer={null}
+            className="share-modal"
+            closable={false}
+            onCancel={handleCancel}
+            title={
+              <Flex justify="space-between" align="center">
+                <span>Share</span>
+                <CloseOutlined
+                  onClick={handleCancel}
+                  style={{ fontSize: 18, cursor: "pointer", color: "#999" }}
+                />
+              </Flex>
+            }
+          >
+            <p className="changeable-text">
+              {!linkGenerated
+                ? "Link not generated before. To share, generate link."
+                : generateClickedOnce
+                ? "Link is already generated. Click Copy Link and share."
+                : "Link generated. Click Copy Link and share."}
+            </p>
 
-          {!generateClickedOnce && (
-            <Flex className="general-button">
-              <NormalButton
-                text="Generate"
-                width="120px"
-                onClick={() => {
-                  if (!linkGenerated) {
-                    setLinkGenerated(true);
-                  } else {
-                    setGenerateClickedOnce(true);
-                  }
-                }}
-              />
-            </Flex>
-          )}
+            {!generateClickedOnce && (
+              <Flex className="general-button">
+                <NormalButton
+                  text="Generate"
+                  width="120px"
+                  onClick={() => {
+                    if (!linkGenerated) {
+                      setLinkGenerated(true);
+                    } else {
+                      setGenerateClickedOnce(true);
+                    }
+                  }}
+                />
+              </Flex>
+            )}
 
-          {linkGenerated && (
-            <Flex className="generate-link-box">
-              <p>https://www.figma.com/design</p>
-              <NormalButton
-                text={copied ? "Copied" : "Copy"}
-                onClick={handleCopy}
-                suffixIcon={copied ? <CheckedIcon /> : null}
-              />
-            </Flex>
-          )}
-        </Modal>
+            {linkGenerated && (
+              <Flex className="generate-link-box">
+                <p>https://www.figma.com/design</p>
+                <NormalButton
+                  text={copied ? "Copied" : "Copy"}
+                  onClick={handleCopy}
+                  suffixIcon={copied ? <CheckedIcon /> : null}
+                />
+              </Flex>
+            )}
+          </Modal>
+        </Flex>
+
+        <Flex className="tab-content">{renderTabContent()}</Flex>
       </Flex>
-
-      <Flex className="tab-content">{renderTabContent()}</Flex>
-    </Flex>
+    </>
   );
 };
 

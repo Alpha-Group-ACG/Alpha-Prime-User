@@ -1,10 +1,7 @@
-import React from 'react'
+import React, { useState } from "react";
 import AccountMetrics from "../../Components/AccountMetrics/AccountMetrics";
-
 const AccountMetricsPage = () => {
-  return (
-    <AccountMetrics/>
-  );
+  return <AccountMetrics />;
 };
 
 export default AccountMetricsPage;

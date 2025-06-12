@@ -179,6 +179,19 @@ const TradingObjectiveChart = () => {
       background: "transparent",
       toolbar: { show: false },
     },
+    animations: {
+      enabled: true,
+      easing: "easeinout",
+      speed: 800,
+      animateGradually: {
+        enabled: true,
+        delay: 150,
+      },
+      dynamicAnimation: {
+        enabled: true,
+        speed: 350,
+      },
+    },
     colors: ["#6c5ce7", "#e17055"],
     dataLabels: { enabled: false },
     stroke: {
@@ -265,6 +278,19 @@ const TradingObjectiveChart = () => {
       type: "bar",
       background: "transparent",
       toolbar: { show: false },
+    },
+    animations: {
+      enabled: true,
+      easing: "easeinout",
+      speed: 800,
+      animateGradually: {
+        enabled: true,
+        delay: 150,
+      },
+      dynamicAnimation: {
+        enabled: true,
+        speed: 350,
+      },
     },
     plotOptions: {
       bar: {
