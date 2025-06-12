@@ -1,0 +1,37 @@
+<svg width="528" height="903" viewBox="0 0 528 903" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M326.734 6.38086L271.934 1.6966L236.617 180.888L291.417 185.572L326.734 6.38086Z" fill="url(#paint0_linear_977_42951)" fill-opacity="0.8"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M528 872.998C528 889.567 514.569 902.998 498 902.998H30C13.4315 902.998 0 889.567 0 872.998V178.998C0 162.429 13.4315 148.998 30 148.998H498C514.569 148.998 528 162.43 528 178.998V872.998ZM211.5 173.998C202.387 173.998 195 181.385 195 190.498C195 199.611 202.387 206.998 211.5 206.998H315.5C324.613 206.998 332 199.611 332 190.498C332 181.385 324.613 173.998 315.5 173.998H211.5Z" fill="url(#paint1_radial_977_42951)"/>
+<rect x="195.4" y="173.396" width="136.2" height="33.2" rx="16.6" stroke="url(#paint2_linear_977_42951)" stroke-width="0.8"/>
+<foreignObject x="181.817" y="-11.1027" width="128.4" height="215.473"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(9.4px);clip-path:url(#bgblur_0_977_42951_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter0_d_977_42951)" data-figma-bg-blur-radius="18.8">
+<path d="M200.617 12.3809L255.417 7.6966L291.417 185.57L236 185.57L200.617 12.3809Z" fill="url(#paint3_linear_977_42951)" shape-rendering="crispEdges"/>
+</g>
+<defs>
+<filter id="filter0_d_977_42951" x="181.817" y="-11.1027" width="128.4" height="215.473" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="4.4"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_977_42951"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_977_42951" result="shape"/>
+</filter>
+<clipPath id="bgblur_0_977_42951_clip_path" transform="translate(-181.817 11.1027)"><path d="M200.617 12.3809L255.417 7.6966L291.417 185.57L236 185.57L200.617 12.3809Z"/>
+</clipPath><linearGradient id="paint0_linear_977_42951" x1="303.5" y1="-2.50195" x2="278.5" y2="165.498" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0E0A00" stop-opacity="0"/>
+<stop offset="1" stop-color="#B38A2B"/>
+</linearGradient>
+<radialGradient id="paint1_radial_977_42951" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(626.5 -99.5) rotate(118.101) scale(1117.76 536.374)">
+<stop stop-color="#443208"/>
+<stop offset="1" stop-color="#150E01"/>
+</radialGradient>
+<linearGradient id="paint2_linear_977_42951" x1="274.138" y1="174.641" x2="273.004" y2="209.81" gradientUnits="userSpaceOnUse">
+<stop stop-color="#433109"/>
+<stop offset="1" stop-color="#4C3000" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint3_linear_977_42951" x1="233" y1="-19.502" x2="253.266" y2="188.428" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0E0A00" stop-opacity="0"/>
+<stop offset="1" stop-color="#B38A2B"/>
+</linearGradient>
+</defs>
+</svg>

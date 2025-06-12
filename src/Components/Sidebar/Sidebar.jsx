@@ -13,6 +13,8 @@ import PayoutRequest from "../../Assets/Icons/Payout-Request.svg";
 import Trademate from "../../Assets/Icons/Trademate.svg";
 import AccountTracker from "../../Assets/Icons/Account-Tracker.svg";
 import logout from "../../Assets/Icons/LogoutIcon.svg";
+import { deAuthenticates } from "../../utils/redux/deAuthenticater";
+import { useDispatch } from "react-redux";
 
 const sidebarItems = [
   {
@@ -70,9 +72,9 @@ const sidebarItems = [
     activeIcon: AccountTracker,
   },
 ];
-
 function Sidebar({ isCollapsed }) {
   const location = useLocation();
+const dispatch = useDispatch();
 
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
@@ -121,7 +123,10 @@ function Sidebar({ isCollapsed }) {
       </div>
 
       <Link>
-        <div className={`sidebar-item2 ${isCollapsed ? "collapsed" : ""}`}>
+        <div
+          onClick={() => deAuthenticates(dispatch)}
+          className={`sidebar-item2 ${isCollapsed ? "collapsed" : ""}`}
+        >
           <img src={logout} alt="logout" />
           {!isCollapsed && <p className="items-list2">Logout</p>}
         </div>

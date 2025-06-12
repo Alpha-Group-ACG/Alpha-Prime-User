@@ -12,7 +12,6 @@ const PageLayout = ({ headerName, children }) => {
   const [collapsed, setCollapsed] = useState(true);
 
   return (
-    <ThemeProvider>
       <Layout className={`page-layout ${collapsed ? "col" : "exp"}`}>
         <Sider
           width={220}
@@ -35,7 +34,6 @@ const PageLayout = ({ headerName, children }) => {
           </Content>
         </Layout>
       </Layout>
-    </ThemeProvider>
   );
 };
 
