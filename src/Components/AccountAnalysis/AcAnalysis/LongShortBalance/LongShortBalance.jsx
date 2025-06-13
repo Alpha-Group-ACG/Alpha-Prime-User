@@ -8,8 +8,34 @@ import { ReactComponent as ResultsIcon } from "../../../../Assets/Icons/results.
 import { ReactComponent as TrophyIcon } from "../../../../Assets/Icons/winrate.svg";
 import { ReactComponent as ProfitIcon } from "../../../../Assets/Icons/averageprofit.svg";
 import { ReactComponent as RRRIcon } from "../../../../Assets/Icons/rrr.svg";
+import { getAccountAnalysis } from "../../../../utils/apis/accountAnalysis";
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 
 const LongShortBalance = () => {
+  const { idToken } = useSelector((state) => state.auth);
+  const [longShortComp, setLongShortComp] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const fetchAccountAnalysis = async () => {
+    try {
+      setIsLoading(true);
+      const userData = await getAccountAnalysis(idToken, "292652");
+      setLongShortComp(
+        userData?.data?.data?.account_data_analysis?.long_short_comp
+      );
+    } catch (error) {
+      console.error("Error fetching account analysis", error);
+      setLongShortComp({ results: [], count: 0 });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAccountAnalysis();
+  }, []);
+
   const dummySeries = [
     {
       name: "Long Balance",
@@ -49,32 +75,32 @@ const LongShortBalance = () => {
     {
       label: "No. of Traders",
       icon: <TradersIcon />,
-      long: "24",
-      short: "08",
+      long: `${longShortComp?.number_of_long_trade ?? "-"}`,
+      short: `${longShortComp?.number_of_Short_trade ?? "-"}`,
     },
     {
       label: "Results",
       icon: <ResultsIcon />,
-      long: "$784.32",
-      short: "$223.52",
+      long: `$${longShortComp?.long_profit ?? "-"}`,
+      short: `$${longShortComp?.short_profit ?? "-"}`,
     },
     {
       label: "Win Rate",
       icon: <TrophyIcon />,
-      long: "50.00%",
-      short: "75.00%",
+      long: `${longShortComp?.long_win_rate?.toFixed(2) ?? "-"}%`,
+      short: `${longShortComp?.short_win_rate?.toFixed(2) ?? "-"}%`,
     },
     {
       label: "Average Profit",
       icon: <ProfitIcon />,
-      long: "$64.23",
-      short: "$64.23",
+      long: `$${longShortComp?.long_avg_profit ?? "-"}`,
+      short: `$${longShortComp?.short_avg_profit ?? "-"}`,
     },
     {
       label: "RRR",
       icon: <RRRIcon />,
-      long: "1.97",
-      short: "0.79",
+      long: `${longShortComp?.long_rrr ?? "-"}`,
+      short: `${longShortComp?.short_rrr ?? "-"}`,
     },
   ];
 

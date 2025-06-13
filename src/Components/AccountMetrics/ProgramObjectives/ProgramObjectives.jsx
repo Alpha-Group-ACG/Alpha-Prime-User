@@ -17,10 +17,7 @@ const ProgramObjectives = () => {
   const { idToken } = useSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(false);
 
-  const [calculatedData, setCalculatedData] = useState({
-    results: [],
-    count: 0,
-  });
+  const [calculatedData, setCalculatedData] = useState([]);
 
   const [balanceEquity, setBalanceEquity] = useState({
     results: [],
