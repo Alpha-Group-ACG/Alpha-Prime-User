@@ -1,39 +1,48 @@
-import { Flex } from "antd";
+import { Flex, Spin } from "antd";
 import "./ResultsByOpenHour.scss";
 import CustomTable from "../../../../ReusableComponents/CustomTable/CustomTable";
-import ResultsByOpenHourGraph from "./ResultsByOpenHourGraph/ResultsByOpenHourGraph";
+import CandleGraph from "../../../../ReusableComponents/Graph/CandleGraph/CandleGraph";
+import { getAccountAnalysis } from "../../../../utils/apis/accountAnalysis";
+import { useSelector } from "react-redux";
+import { useEffect, useState } from "react";
 
 const ResultsByOpenHour = () => {
-  const data = Array.from({ length: 100 }, (_, i) => {
-    // Generate a numeric result (positive or negative)
-    const getRandomResult = () => {
-      const val = (Math.random() * 1000).toFixed(2);
-      return Math.random() > 0.5 ? parseFloat(val) : -parseFloat(val);
-    };
-
-    // Generate a random duration time range like "02:00–04:00"
-    const getRandomTime = () => {
-      const startHour = Math.floor(Math.random() * 24);
-      const endHour = Math.min(
-        startHour + Math.floor(Math.random() * 3) + 1, // random range of 1–3 hours
-        24
-      );
-      const pad = (n) => n.toString().padStart(2, "0");
-      return `${pad(startHour)}:00–${pad(endHour)}:00`;
-    };
-
-    // Generate a random number of trades (1–10)
-    const getRandomTrades = () => {
-      return Math.floor(Math.random() * 10) + 1;
-    };
-
-    return {
-      key: i + 1,
-      duration: getRandomTime(),
-      noOfTrades: getRandomTrades(),
-      result: getRandomResult(), // numeric value
-    };
+  const { idToken } = useSelector((state) => state.auth);
+  const [openHours, setOpenHours] = useState({
+    data: [],
+    chart_data: {
+      duration: [],
+      average_profit_loss: [],
+    },
   });
+  const [isLoading, setIsLoading] = useState(false);
+
+  const fetchAccountAnalysis = async () => {
+    try {
+      setIsLoading(true);
+      const userData = await getAccountAnalysis(idToken, "292652");
+      // Validate API response
+
+      setOpenHours(
+        userData?.data?.data?.account_data_analysis?.result_by_open_hour
+      );
+      console.log("Account analysis data:", userData);
+    } catch (error) {
+      console.error("Error fetching Open Hour:", error);
+      setOpenHours({ results: [], count: 0 });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAccountAnalysis();
+  }, []);
+
+  const chartData = {
+    time: openHours.chart_data?.duration ?? [],
+    data: openHours.chart_data?.average_profit_loss ?? [],
+  };
 
   const columns = [
     {
@@ -44,14 +53,14 @@ const ResultsByOpenHour = () => {
     },
     {
       title: "No. Of Trades",
-      dataIndex: "noOfTrades",
-      key: "noOfTrades",
+      dataIndex: "no_of_trade",
+      key: "no_of_trade",
       width: 160,
     },
     {
       title: "Result",
-      dataIndex: "result",
-      key: "result",
+      dataIndex: "results",
+      key: "results",
       width: 160,
       render: (value) => {
         const formatted = `$${Math.abs(value).toFixed(2)}`;
@@ -66,20 +75,32 @@ const ResultsByOpenHour = () => {
 
   return (
     <Flex className="open-hour-container">
-      <ResultsByOpenHourGraph />
-      <Flex className="open-hour-table">
-        <p className="open-hour-header bb-generic">Result by Open Hour</p>
-        <CustomTable
-          columns={columns}
-          data={data}
-          totalItems={data.length}
-          pageSize={10}
-          setPageSize={() => {}}
-          CurrentPageNo={1}
-          rowId="key"
-          triggerChange={() => {}}
-        />
+      {/* <ResultsByOpenHourGraph /> */}
+      <Flex className="candle-graph-main-container bb-generic">
+        <p className="graph-container-label">Average profit/ loss</p>
+        <Flex className="graph-wrapper">
+          <CandleGraph
+            data={chartData}
+            graphType="Monthly Performance"
+            dataSymbol="amount"
+          />
+        </Flex>
       </Flex>
+      <Spin spinning={isLoading}>
+        <Flex className="open-hour-table">
+          <p className="open-hour-header bb-generic">Result by Open Hour</p>
+          <CustomTable
+            columns={columns}
+            data={openHours?.data || []}
+            totalItems={openHours?.data?.length || 0}
+            pageSize={10}
+            setPageSize={() => {}}
+            CurrentPageNo={1}
+            rowId="key"
+            triggerChange={() => {}}
+          />
+        </Flex>
+      </Spin>
     </Flex>
   );
 };
