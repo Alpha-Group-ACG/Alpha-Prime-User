@@ -2,8 +2,41 @@ import { Flex } from "antd";
 import "./TradingDaysAnalysis.scss";
 import SegmentedControl from "../../../../ReusableComponents/SegmentedControl/SegmentedControl";
 import CurveGraph from "../../../../ReusableComponents/Graph/CurveGraph/CurveGraph";
+import { useSelector } from "react-redux";
+import { useEffect, useState } from "react";
+import { getAccountAnalysis } from "../../../../utils/apis/accountAnalysis";
 
 const TradingDaysAnalysis = () => {
+  const { idToken } = useSelector((state) => state.auth);
+  const [tradingAnalysis, setTradingAnalysis] = useState({});
+  const [tradingStats, setTradingStats] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
+
+  const fetchAccountAnalysis = async () => {
+    try {
+      setIsLoading(true);
+      const userData = await getAccountAnalysis(idToken, "292652");
+
+      setTradingAnalysis(
+        userData?.data?.data?.account_data_analysis?.trading_days_analysis
+      );
+      setTradingStats(
+        userData?.data?.data?.account_data_analysis?.trading_days_stats
+      );
+      console.log("Account analysis data:", userData);
+    } catch (error) {
+      console.error("Error fetching Trading analysis and stats:", error);
+      setTradingAnalysis({});
+      setTradingStats({});
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAccountAnalysis();
+  }, []);
+
   const dummySeries = [
     {
       name: "Long Balance",
@@ -41,16 +74,34 @@ const TradingDaysAnalysis = () => {
 
   const tradingDataRows = [
     [
-      { label: "Number of days", value: "10" },
-      { label: "Avg no. of trades", value: "3.20" },
+      {
+        label: "Number of days",
+        value: `${tradingStats?.number_of_days ?? "-"}`,
+      },
+      {
+        label: "Avg no. of trades",
+        value: `${tradingStats?.average_no_of_trades ?? "-"}`,
+      },
     ],
     [
-      { label: "Positive Days", value: "06" },
-      { label: "Average Positive day", value: "$271" },
+      {
+        label: "Positive Days",
+        value: `${tradingStats?.positive_days ?? "-"}`,
+      },
+      {
+        label: "Average Positive day",
+        value: `${tradingStats?.negative_days ?? "-"}`,
+      },
     ],
     [
-      { label: "Negative Days", value: "04" },
-      { label: "Average Negative Days", value: "-$155.58" },
+      {
+        label: "Negative Days",
+        value: `${tradingStats?.avg_negative_days ?? "-"}`,
+      },
+      {
+        label: "Average Negative Days",
+        value: `${tradingStats?.avg_negative_days ?? "-"}`,
+      },
     ],
   ];
 
