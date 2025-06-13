@@ -8,8 +8,10 @@ import GSFilterButton from "./GSFilterButton/GSFilterButton";
 import SegmentedControl from "../../../ReusableComponents/SegmentedControl/SegmentedControl";
 import CurveGraph from "../../../ReusableComponents/Graph/CurveGraph/CurveGraph";
 import StatisticsData from "./StatisticsData/StatisticsData";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AddTradeModal from "../../../ReusableComponents/TradingObjectiveChart/Modal/AddTradeModal/AddTradeModal";
+import { getAccountAnalysis } from "../../../utils/apis/accountAnalysis";
+import { useSelector } from "react-redux";
 
 const dummySeries = [
   {
@@ -87,6 +89,32 @@ const GeneralStatistics = () => {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [modalKey, setModalKey] = useState(0);
+
+  const { idToken } = useSelector((state) => state.auth);
+  const [AccountAnalysis, setAccountAnalysis] = useState({
+    results: [],
+    count: 0,
+  });
+  const [isLoading, setIsLoading] = useState(false);
+
+  const fetchAccountAnalysis = async () => {
+    try {
+      setIsLoading(true);
+      const userData = await getAccountAnalysis(idToken, "292652");
+      setAccountAnalysis(userData);
+      console.log(userData, "acount analysis");
+    } catch (error) {
+      console.error("Error fetching account analysis", error);
+      setAccountAnalysis({ results: [], count: 0 });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAccountAnalysis();
+  }, []);
+
   return (
     <Flex className="general-statistics-container">
       <Flex className="gs-header-container bb-generic">

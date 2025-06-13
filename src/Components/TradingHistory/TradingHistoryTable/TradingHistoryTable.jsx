@@ -41,7 +41,7 @@ const TradingHistoryTable = () => {
 
   useEffect(() => {
     fetchAccountMetrics();
-  }, []);
+  }, [idToken]);
 
  const columns = [
   {

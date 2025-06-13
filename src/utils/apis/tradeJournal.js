@@ -1,6 +1,6 @@
 import axiosInstance from "../axiosInstance";
 
-export const getTradeJournal = async (idToken, params = {}, id) => {
+export const getTradeJournal = async (idToken, params = {}) => {
   const config = {
     headers: {
       Authorization: `Bearer ${idToken}`,

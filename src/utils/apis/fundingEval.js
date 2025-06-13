@@ -1,6 +1,6 @@
 import axiosInstance from "../axiosInstance";
 
-export const getFundingEval = async (idToken, params = {}, id) => {
+export const getFundingEval = async (idToken, params = {}) => {
   const config = {
     headers: {
       Authorization: `Bearer ${idToken}`,
@@ -23,7 +23,7 @@ export const getFundingEval = async (idToken, params = {}, id) => {
   }
 };
 
-export const getAccountList = async (idToken, params = {}, id) => {
+export const getAccountList = async (idToken, params = {}) => {
   const config = {
     headers: {
       Authorization: `Bearer ${idToken}`,
