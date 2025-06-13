@@ -9,9 +9,44 @@ import AccountProgress from "../../../ReusableComponents/AccountProgress/Account
 import ConsistencyScore from "../../../ReusableComponents/ConsistencyScore/ConsistencyScore";
 import { ReactComponent as UpArrow } from "../../../Assets/Icons/UpArrow.svg";
 import { ReactComponent as DownArrow } from "../../../Assets/Icons/DownArrow.svg";
+import { getAccountMetrics } from "../../../utils/apis/metrics";
+import { useSelector } from "react-redux";
 
 const ProgramObjectives = () => {
   const [showCalendar, setShowCalendar] = useState(true);
+  const { idToken } = useSelector((state) => state.auth);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const [calculatedData, setCalculatedData] = useState({
+    results: [],
+    count: 0,
+  });
+
+  const [balanceEquity, setBalanceEquity] = useState({
+    results: [],
+    count: 0,
+  });
+
+  const fetchAccountMetrics = async () => {
+    try {
+      setIsLoading(true);
+      const userData = await getAccountMetrics(idToken, "292652");
+      setCalculatedData(userData?.data?.data?.account_metrics?.calculated_data);
+      const balanceData = await getAccountMetrics(idToken, "292652");
+      setBalanceEquity(balanceData?.data?.data?.account_balance_equity);
+    } catch (error) {
+      console.error("Error fetching account metrics", error);
+      setCalculatedData({ results: [], count: 0 });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAccountMetrics();
+  }, []);
+
+  console.log(calculatedData, "Account metricsssssss");
 
   return (
     <Flex className="program-objectives">
@@ -90,82 +125,86 @@ const ProgramObjectives = () => {
             <Flex className="inner-container">
               <Flex className="date-container">
                 <p>Equity</p>
-                <h3>$ 52,136.96</h3>
+                <h3>{balanceEquity?.equity}</h3>
               </Flex>
               <Flex className="date-container">
                 <p>Balance</p>
-                <h3>$ 52,215.52</h3>
+                <h3>$ {balanceEquity?.balance}</h3>
               </Flex>
               <Flex className="date-container">
                 <p>No. of trades</p>
-                <h3>48</h3>
+                <h3>{calculatedData?.total_trades ?? "-"}</h3>
               </Flex>
               <Flex className="date-container">
                 <p>Lots</p>
-                <h3>7.09</h3>
+                <h3>{calculatedData?.lots ?? "-"}</h3>
               </Flex>
             </Flex>
+
             <Flex className="inner-container">
               <Flex className="date-container">
                 <p>Win rate</p>
-                <h3>100.00 %</h3>
+                <h3>{calculatedData?.win_rate?.toFixed(2) ?? "0.00"}%</h3>
               </Flex>
               <Flex className="date-container">
                 <p>Highest</p>
-                <h3>$ 115,596.55</h3>
+                <h3>$ {calculatedData?.highest ?? "-"}</h3>
               </Flex>
               <Flex className="date-container">
                 <p>Average profit</p>
-                <h3 className="gold-color">$ 46.16</h3>
-              </Flex>
-              <Flex className="date-container">
-                <p>Average loss</p>
-                <h3>-</h3>
-              </Flex>
-            </Flex>
-            <Flex className="inner-container">
-              <Flex className="date-container">
-                <p>Average RRR</p>
-                <h3>-</h3>
-              </Flex>
-              <Flex className="date-container">
-                <p>Expectancy</p>
-                <h3>$ 46.16</h3>
-              </Flex>
-              <Flex className="date-container">
-                <p>Profit factor</p>
-                <h3>$ 15,395.12</h3>
-              </Flex>
-              <Flex className="date-container">
-                <p>Interest</p>
-                <h3>$ 53.96</h3>
-              </Flex>
-              <Flex className="date-container">
-                <p>Rollover Equity</p>
-                <h3>$ 46.16</h3>
-              </Flex>
-            </Flex>
-            <Flex className="inner-container">
-              <Flex className="date-container">
-                <p>Rollover Balance</p>
-                <h3>$ 42,156.16</h3>
-              </Flex>
-              <Flex className="date-container">
-                <p>Breached at</p>
-                <h3>
-                  <span>02:24:46 15</span> Jun,2024
+                <h3 className="gold-color">
+                  $ {calculatedData?.average_profit ?? "-"}
                 </h3>
               </Flex>
               <Flex className="date-container">
+                <p>Average loss</p>
+                <h3>$ {calculatedData?.average_loss ?? "-"}</h3>
+              </Flex>
+            </Flex>
+
+            <Flex className="inner-container">
+              <Flex className="date-container">
+                <p>Average RRR</p>
+                <h3>{calculatedData?.average_rrr ?? "-"}</h3>
+              </Flex>
+              <Flex className="date-container">
+                <p>Expectancy</p>
+                <h3>$ {calculatedData?.expectancy_ratio ?? "-"}</h3>
+              </Flex>
+              <Flex className="date-container">
+                <p>Profit factor</p>
+                <h3>$ {calculatedData?.profit_factor ?? "-"}</h3>
+              </Flex>
+              <Flex className="date-container">
+                <p>Interest</p>
+                <h3>N/A</h3> {/* Replace with API value if available */}
+              </Flex>
+              <Flex className="date-container">
+                <p>Rollover Equity</p>
+                <h3>N/A</h3> {/* Replace with API value if available */}
+              </Flex>
+            </Flex>
+
+            <Flex className="inner-container">
+              <Flex className="date-container">
+                <p>Rollover Balance</p>
+                <h3>N/A</h3> {/* Replace with API value if available */}
+              </Flex>
+              <Flex className="date-container">
+                <p>Breached at</p>
+                <h3>N/A</h3>
+              </Flex>
+              <Flex className="date-container">
                 <p>Breached balance</p>
-                <h3>$ 42,156.16</h3>
+                <h3>N/A</h3>
               </Flex>
               <Flex className="date-container">
                 <p>Breached equity</p>
-                <h3>$ 15,395.12</h3>
+                <h3>N/A</h3>
               </Flex>
             </Flex>
           </Flex>
+
           <Flex className="small-data-container">
             <Flex className="inner-data-container">
               <p>Timezone:</p>
@@ -173,7 +212,7 @@ const ProgramObjectives = () => {
             </Flex>
             <Flex className="inner-data-container">
               <p>Last Updated:</p>
-              <p className="gold-color">5 Jan 2022 00:20:12</p>
+              <p className="gold-color">N/A</p>
             </Flex>
           </Flex>
         </Flex>
