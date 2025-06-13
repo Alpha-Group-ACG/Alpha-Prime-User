@@ -37,6 +37,8 @@ const TradingDaysAnalysis = () => {
     fetchAccountAnalysis();
   }, []);
 
+  console.log(tradingStats, "tradingStatstradingStats");
+
   const dummySeries = [
     {
       name: "Long Balance",
@@ -90,7 +92,7 @@ const TradingDaysAnalysis = () => {
       },
       {
         label: "Average Positive day",
-        value: `${tradingStats?.negative_days ?? "-"}`,
+        value: `${tradingStats?.avg_positive_days ?? "-"}`,
       },
     ],
     [
