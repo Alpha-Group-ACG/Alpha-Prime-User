@@ -12,7 +12,6 @@ const TradingHistoryTable = () => {
   const actions = ["Buy", "Sell"];
   const symbols = ["EUR/USD", "USD/JPY", "GBP/USD"];
   const sampleData = [80, 60, 40, 50, 55, 30];
-
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
   const { idToken } = useSelector((state) => state.auth);
@@ -43,42 +42,6 @@ const TradingHistoryTable = () => {
   useEffect(() => {
     fetchAccountMetrics();
   }, []);
-
-  const data = Array.from({ length: 50 }, (_, i) => {
-    const action = actions[Math.floor(Math.random() * actions.length)];
-    const symbol = symbols[Math.floor(Math.random() * symbols.length)];
-    const openTime = "02/07/2024 04:07:43";
-    const closeTime = "02/07/2024 04:07:43";
-    const lots = "0.16";
-    const sl = "1.24";
-    const tp = "1.18";
-    const openPrice = "1.862.08";
-    const closePrice = `${Math.floor(Math.random() * 10)}/${Math.floor(
-      Math.random() * 10
-    )}/${Math.floor(Math.random() * 30)}`;
-    const pips = "-3.651";
-    const profit = "-3.651";
-    const duration = `${Math.floor(Math.random() * 3) + 1}D`;
-    const gain = "-0.10%";
-
-    return {
-      key: i + 1,
-      id: 67592488 + i,
-      openTime,
-      closeTime,
-      symbol,
-      action,
-      lots,
-      sl,
-      tp,
-      openPrice,
-      closePrice,
-      pips,
-      profit,
-      duration,
-      gain,
-    };
-  });
 
   const columns = [
     {
@@ -228,7 +191,7 @@ const TradingHistoryTable = () => {
       <CustomTable
         columns={columns}
         data={accountMetrics?.data?.data?.account_metrics?.trade_history}
-        totalItems={data.length}
+        totalItems={accountMetrics.length}
         serverSide={false}
         pageSize={10}
         CurrentPageNo={1}

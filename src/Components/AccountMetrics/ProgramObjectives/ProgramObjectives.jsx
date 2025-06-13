@@ -9,9 +9,6 @@ import AccountProgress from "../../../ReusableComponents/AccountProgress/Account
 import ConsistencyScore from "../../../ReusableComponents/ConsistencyScore/ConsistencyScore";
 import { ReactComponent as UpArrow } from "../../../Assets/Icons/UpArrow.svg";
 import { ReactComponent as DownArrow } from "../../../Assets/Icons/DownArrow.svg";
-import { useSelector } from "react-redux";
-import { getBalanceEquity } from "../../../utils/apis/metrics";
-import { cleanObject } from "../../../utils/helpers/string";
 
 const ProgramObjectives = () => {
   const [showCalendar, setShowCalendar] = useState(true);
