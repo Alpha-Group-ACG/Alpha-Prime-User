@@ -1,6 +1,6 @@
 import axiosInstance from "../axiosInstance";
 
-export const getAccountMetrics = async (idToken, params = {}, id) => {
+export const getAccountMetrics = async (idToken, id) => {
   if (!idToken) {
     console.error("Missing ID Token — cannot fetch account metrics.");
     return;
@@ -10,7 +10,6 @@ export const getAccountMetrics = async (idToken, params = {}, id) => {
     headers: {
       Authorization: `Bearer ${idToken}`,
     },
-    params,
   };
 
   try {

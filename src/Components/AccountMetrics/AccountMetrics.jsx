@@ -27,11 +27,6 @@ const AccountMetrics = () => {
     results: [],
     count: 0,
   });
-  const [params, setParams] = useState({
-    page: 1,
-    page_size: 10,
-    search: "",
-  });
 
   const handleGenerate = () => {
     if (!linkGenerated) {
@@ -85,8 +80,7 @@ const AccountMetrics = () => {
   const fetchAccountMetrics = async () => {
     try {
       setIsLoading(true);
-      const newParams = cleanObject(params);
-      const userData = await getAccountMetrics(idToken, newParams, "292652");
+      const userData = await getAccountMetrics(idToken, "292652");
       setAccountMetrics(userData);
       console.log(userData, "acountmetrics metrics");
     } catch (error) {
@@ -99,7 +93,7 @@ const AccountMetrics = () => {
 
   useEffect(() => {
     fetchAccountMetrics();
-  }, [params]);
+  }, []);
 
   return (
     <>

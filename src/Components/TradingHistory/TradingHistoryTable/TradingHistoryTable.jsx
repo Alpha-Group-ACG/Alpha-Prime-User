@@ -4,7 +4,9 @@ import { Flex } from "antd";
 import { useTheme } from "../../../Context/ThemeContext";
 import MiniGraph from "../../../ReusableComponents/Graph/MiniGraph/MiniGraph";
 import { ReactComponent as DownIcon } from "../../../Assets/Icons/DownArrow.svg";
-
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import { getAccountMetrics } from "../../../utils/apis/metrics";
 
 const TradingHistoryTable = () => {
   const actions = ["Buy", "Sell"];
@@ -13,6 +15,34 @@ const TradingHistoryTable = () => {
 
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
+  const { idToken } = useSelector((state) => state.auth);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const [accountMetrics, setAccountMetrics] = useState({
+    results: [],
+    count: 0,
+  });
+
+  const fetchAccountMetrics = async () => {
+    try {
+      setIsLoading(true);
+      const userData = await getAccountMetrics(idToken, "292652");
+      setAccountMetrics(userData);
+      console.log(
+        userData?.data?.data?.account_metrics?.trade_history,
+        "acountmetrics metrics"
+      );
+    } catch (error) {
+      console.error("Error fetching account metrics", error);
+      setAccountMetrics({ results: [], count: 0 });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAccountMetrics();
+  }, []);
 
   const data = Array.from({ length: 50 }, (_, i) => {
     const action = actions[Math.floor(Math.random() * actions.length)];
@@ -53,24 +83,13 @@ const TradingHistoryTable = () => {
   const columns = [
     {
       title: "Id",
-      dataIndex: "id",
-      key: "id",
+      dataIndex: "account_id",
+      key: "account_id",
       width: 125,
-      render: (id, row) => {
+      render: (account_id, row) => {
         return (
           <Flex className="id-trade-history" vertical>
-            <p
-            //   style={{ textDecoration: "underline", cursor: "pointer" }}
-            //   onClick={() => {
-            //     setSelectedTradeData(null); // Reset first to allow re-click
-            //     setTimeout(() => {
-            //       setSelectedTradeData(row);
-            //       setGraphModalOpen(true);
-            //     }, 0);
-            //   }}
-            >
-              {id}
-            </p>
+            <p>{account_id}</p>
           </Flex>
         );
       },
@@ -81,6 +100,7 @@ const TradingHistoryTable = () => {
       key: "openTime",
       width: 110,
       render: (openTime) => {
+        if (!openTime) return <p>--</p>;
         const [open, time] = openTime.split(" ");
         return (
           <div>
@@ -96,6 +116,7 @@ const TradingHistoryTable = () => {
       key: "closeTime",
       width: 110,
       render: (closeTime) => {
+        if (!closeTime) return <p>--</p>;
         const [close, time] = closeTime.split(" ");
         return (
           <div>
@@ -105,10 +126,10 @@ const TradingHistoryTable = () => {
         );
       },
     },
-     {
+    {
       title: (
         <div className="icon">
-          Symbol <DownIcon/>
+          Symbol <DownIcon />
         </div>
       ),
       dataIndex: "symbol",
@@ -118,7 +139,7 @@ const TradingHistoryTable = () => {
     {
       title: (
         <div className="icon">
-          Action <DownIcon/>
+          Action <DownIcon />
         </div>
       ),
       dataIndex: "action",
@@ -130,11 +151,16 @@ const TradingHistoryTable = () => {
         </span>
       ),
     },
-    { title: (
+    {
+      title: (
         <div className="icon">
-          Lots <DownIcon/>
+          Lots <DownIcon />
         </div>
-      ), dataIndex: "lots", key: "lots", width: 110 },
+      ),
+      dataIndex: "lots",
+      key: "lots",
+      width: 110,
+    },
     { title: "SL(pips)", dataIndex: "sl", key: "sl", width: 120 },
     { title: "TP(pips)", dataIndex: "tp", key: "tp", width: 120 },
     {
@@ -201,7 +227,7 @@ const TradingHistoryTable = () => {
     <Flex className="tradinghistory-table-container">
       <CustomTable
         columns={columns}
-        data={data}
+        data={accountMetrics?.data?.data?.account_metrics?.trade_history}
         totalItems={data.length}
         serverSide={false}
         pageSize={10}
