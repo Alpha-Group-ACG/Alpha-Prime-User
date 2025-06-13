@@ -1,4 +1,4 @@
-import { Flex, Spin } from "antd";
+import { Flex } from "antd";
 import "./ResultsByOpenHour.scss";
 import CustomTable from "../../../../ReusableComponents/CustomTable/CustomTable";
 import CandleGraph from "../../../../ReusableComponents/Graph/CandleGraph/CandleGraph";
@@ -86,21 +86,20 @@ const ResultsByOpenHour = () => {
           />
         </Flex>
       </Flex>
-      <Spin spinning={isLoading}>
-        <Flex className="open-hour-table">
-          <p className="open-hour-header bb-generic">Result by Open Hour</p>
-          <CustomTable
-            columns={columns}
-            data={openHours?.data || []}
-            totalItems={openHours?.data?.length || 0}
-            pageSize={10}
-            setPageSize={() => {}}
-            CurrentPageNo={1}
-            rowId="key"
-            triggerChange={() => {}}
-          />
-        </Flex>
-      </Spin>
+
+      <Flex className="open-hour-table">
+        <p className="open-hour-header bb-generic">Result by Open Hour</p>
+        <CustomTable
+          columns={columns}
+          data={openHours?.data || []}
+          totalItems={openHours?.data?.length || 0}
+          pageSize={10}
+          setPageSize={() => {}}
+          CurrentPageNo={1}
+          rowId="key"
+          triggerChange={() => {}}
+        />
+      </Flex>
     </Flex>
   );
 };
