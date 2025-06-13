@@ -1,8 +1,36 @@
 import { Flex } from "antd";
 import "./StatisticsData.scss";
 import StatusButton from "../../../../ReusableComponents/Button/StatusButton/StatusButton";
+import { useSelector } from "react-redux";
+import { useEffect, useState } from "react";
+import { getAccountAnalysis } from "../../../../utils/apis/accountAnalysis";
+import moment from "moment";
 
 const StatisticsData = () => {
+  const { idToken } = useSelector((state) => state.auth);
+  const [accountAnalysis, setAccountAnalysis] = useState({
+    results: [],
+    count: 0,
+  });
+  const [isLoading, setIsLoading] = useState(false);
+
+  const fetchAccountAnalysis = async () => {
+    try {
+      setIsLoading(true);
+      const userData = await getAccountAnalysis(idToken, "292652");
+      setAccountAnalysis(userData?.data?.data?.account_data_analysis);
+    } catch (error) {
+      console.error("Error fetching account analysis", error);
+      setAccountAnalysis({ results: [], count: 0 });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAccountAnalysis();
+  }, []);
+
   return (
     <Flex className="statistics-data-container">
       <Flex className="statistics-info-evaluation-wrapper">
@@ -12,19 +40,35 @@ const StatisticsData = () => {
           <Flex className="infoeval-data-grid">
             <Flex className="data-item">
               <p className="label">Log ID</p>
-              <p className="value">215896535552</p>
+              <p className="value">
+                {accountAnalysis?.Basic_info?.login_id || "-"}
+              </p>
             </Flex>
             <Flex className="data-item">
               <p className="label">Start Date</p>
-              <p className="value">31st Jan 2022</p>
+              <p className="value">
+                {accountAnalysis?.Basic_info?.start_date
+                  ? moment(accountAnalysis.Basic_info.start_date).format(
+                      "Do MMM YYYY"
+                    )
+                  : "-"}
+              </p>
             </Flex>
             <Flex className="data-item">
               <p className="label">Account Size</p>
-              <p className="value">$20,352.00</p>
+              <p className="value">
+                ${accountAnalysis?.Basic_info?.account_size || "-"}
+              </p>
             </Flex>
             <Flex className="data-item">
               <p className="label">End Date</p>
-              <p className="value">31st Jan 2022</p>
+              <p className="value">
+                {accountAnalysis?.Basic_info?.end_date
+                  ? moment(accountAnalysis.Basic_info.end_date).format(
+                      "Do MMM YYYY"
+                    )
+                  : "-"}
+              </p>
             </Flex>
           </Flex>
         </Flex>
@@ -38,37 +82,37 @@ const StatisticsData = () => {
                 <p className="sub-header">Max Daily Loss</p>
                 <Flex className="results">
                   <p className="result-header">Result</p>
-                  <p className="result-value">$1.898</p>
+                  <p className="result-value">N/A</p>
                 </Flex>
               </Flex>
               <StatusButton text="Pass" width={51} controlHeight={26} />
             </Flex>
             <Flex className="data-item">
               <Flex className="sub-data-item">
-                <p className="sub-header">Max Daily Loss</p>
+                <p className="sub-header">Minimum 10 Trading Days</p>
                 <Flex className="results">
                   <p className="result-header">Result</p>
-                  <p className="result-value">$1.898</p>
+                  <p className="result-value">N/A</p>
                 </Flex>
               </Flex>
               <StatusButton text="Pass" width={51} controlHeight={26} />
             </Flex>
             <Flex className="data-item">
               <Flex className="sub-data-item">
-                <p className="sub-header">Max Daily Loss</p>
+                <p className="sub-header">Max Loss</p>
                 <Flex className="results">
                   <p className="result-header">Result</p>
-                  <p className="result-value">$1.898</p>
+                  <p className="result-value">N/A</p>
                 </Flex>
               </Flex>
               <StatusButton text="Pass" width={51} controlHeight={26} />
             </Flex>
             <Flex className="data-item">
               <Flex className="sub-data-item">
-                <p className="sub-header">Max Daily Loss</p>
+                <p className="sub-header">Profit Target</p>
                 <Flex className="results">
                   <p className="result-header">Result</p>
-                  <p className="result-value">$1.898</p>
+                  <p className="result-value">N/A</p>
                 </Flex>
               </Flex>
               <StatusButton text="Pass" width={51} controlHeight={26} />
@@ -82,22 +126,27 @@ const StatisticsData = () => {
       <Flex className="infoeval-data-grid2 bb-generic">
         <Flex className="data-item ">
           <span className="label">Result</span>
-          <span className="value">$1,007.02</span>
+          <span className="value">
+            ${accountAnalysis?.General_statistics?.result || "-"}
+          </span>
         </Flex>
         <Flex className="data-item ">
           <span className="label">Win Rate</span>
-          <span className="value">84.25%</span>
+          <span className="value">
+            {" "}
+            {accountAnalysis?.General_statistics?.win_rate || "-"}%
+          </span>
         </Flex>
         <Flex className="data-item ">
           <span className="label">Average Profit</span>
           <span className="value" style={{ color: "#28c76f" }}>
-            $110.14
+            ${accountAnalysis?.General_statistics?.Average_profit || "-"}
           </span>
         </Flex>
         <Flex className="data-item ">
           <span className="label">Average Loss</span>
           <span className="value" style={{ color: "#ea5455" }}>
-            $63.54
+            ${accountAnalysis?.General_statistics?.Average_loss || "-"}
           </span>
         </Flex>
       </Flex>
@@ -106,18 +155,20 @@ const StatisticsData = () => {
         <Flex className="data-item ">
           <span className="label">Max Profit</span>
           <span className="value" style={{ color: "#28c76f" }}>
-            $295.52
+            ${accountAnalysis?.General_statistics?.max_profit || "-"}
           </span>
         </Flex>
         <Flex className="data-item ">
           <span className="label">Max Loss</span>
           <span className="value" style={{ color: "#ea5455" }}>
-            $210.01
+            ${accountAnalysis?.General_statistics?.max_loss || "-"}
           </span>
         </Flex>
         <Flex className="data-item ">
           <span className="label">RRR</span>
-          <span className="value">1.59</span>
+          <span className="value">
+            {accountAnalysis?.General_statistics?.RRR || "-"}
+          </span>
         </Flex>
       </Flex>
     </Flex>
