@@ -123,3 +123,10 @@ text-align: start !important;
 .apexcharts-xaxistooltip{
   display: none !important;
 }
+.legend-item {
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+.legend-item.inactive {
+  opacity: 0.4;
+} 

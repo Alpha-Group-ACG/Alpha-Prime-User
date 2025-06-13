@@ -6,8 +6,6 @@ import NormalButton from "../../ReusableComponents/Button/NormalButton/NormalBut
 import BorderButton from "../../ReusableComponents/Button/BorderButton/BorderButton";
 import { ReactComponent as GoogleLogo } from "../../Assets/Icons/googleLogo.svg";
 import { ReactComponent as DownArrow } from "../../Assets/Icons/DownBigIcon.svg";
-import { ReactComponent as LogoBg } from "../../Assets/Icons/logoBG.svg";
-import { ReactComponent as BgAsset } from "../../Assets/Icons/BGAsset.svg";
 import { useDispatch } from "react-redux";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -43,7 +41,7 @@ const SignInForm = () => {
   const handleResetPassword = async () => {
     try {
       setLoading(true);
-      const dummyIdToken = "yourDummyTokenOrFetchedTokenHere"; // TODO: Replace with real token
+      const dummyIdToken = "yourDummyTokenOrFetchedTokenHere";
       await changePass(dummyIdToken, { password: newPassword });
       setMessage("Password changed successfully.");
       setShowForgot(false);
@@ -64,89 +62,94 @@ const SignInForm = () => {
   };
 
   return (
-    <Flex className="sign-in-form">
-      <Flex className="sign-in-form-inner">
-        <Flex className="card-detail-box">
-          <Flex className="logo-image">
-            <img src={SignInLogo} alt="SignInLogo" />
-          </Flex>
-          <Flex className="sign-in-details">
-            <Flex className="sign-in-headline">
-              <h3>Sign in</h3>
-              <p>Please login to continue to your account.</p>
+    <Flex className="signin-container">
+      <Flex className="sign-in-form">
+        <Flex className="sign-in-form-inner">
+          <Flex className="card-detail-box">
+            <Flex className="logo-image">
+              <img src={SignInLogo} alt="SignInLogo" />
             </Flex>
-            <form onSubmit={handleSubmit}>
-              <Flex className="inputs">
-                <InputField
-                  name="email"
-                  label="Email"
-                  placeholder="Enter Your Name"
-                  value={formData.email}
-                  onChange={handleChange}
-                />
-                <Flex className="forgot-password">
+            <Flex className="sign-in-details">
+              <Flex className="sign-in-headline">
+                <h3>{showForgot ? "Forgot Password" : "Sign in"}</h3>
+                <p>{showForgot ? "" : "Please login to continue to your account."}</p>
+              </Flex>
+              <form onSubmit={handleSubmit}>
+                <Flex className="inputs">
                   <InputField
-                    name="password"
-                    label="Password"
-                    placeholder="Enter Your Password"
-                    suffixIcon={<DownArrow />}
-                    value={formData.password}
+                    name="email"
+                    label="Email"
+                    placeholder="Enter Your Name"
+                    value={formData.email}
                     onChange={handleChange}
                   />
-                  <Flex className="check-box-component">
-                    <Checkbox onChange={onChange}>Keep me logged in</Checkbox>
-                    <p
-                      onClick={() => setShowForgot(true)}
-                      style={{ cursor: "pointer", color: "#1890ff" }}
-                    >
-                      Forgot Password
-                    </p>
-                  </Flex>
+                  {!showForgot && (
+                    <Flex className="forgot-password">
+                      <InputField
+                        name="password"
+                        label="Password"
+                        placeholder="Enter Your Password"
+                        suffixIcon={<DownArrow />}
+                        value={formData.password}
+                        onChange={handleChange}
+                      />
+                      <Flex className="check-box-component">
+                        <Checkbox onChange={onChange}>Keep me logged in</Checkbox>
+                        <p
+                          onClick={() => setShowForgot(true)}
+                          
+                        >
+                          Forgot Password
+                        </p>
+                      </Flex>
+                    </Flex>
+                  )}
+                  {showForgot && (
+                    <Flex className="forgot-password-reset" vertical>
+                      <InputField
+                        label="New Password"
+                        placeholder="Enter new password"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                      />
+                      <NormalButton
+                        onClick={handleResetPassword}
+                        text="Reset Password"
+                        loading={loading}
+                      />
+                    </Flex>
+                  )}
                 </Flex>
-
-                {showForgot && (
-                  <Flex className="forgot-password-reset" vertical>
-                    <InputField
-                      label="New Password"
-                      placeholder="Enter new password"
-                      value={newPassword}
-                      onChange={(e) => setNewPassword(e.target.value)}
-                    />
+                {!showForgot && (
+                  <Flex className="sign-in-button">
                     <NormalButton
-                      onClick={handleResetPassword}
-                      text="Reset Password"
+                      text="Sign In"
+                      htmlType="submit"
                       loading={loading}
                     />
                   </Flex>
                 )}
+              </form>
+              <Flex className="or-section">
+                <div className="left-line"></div>
+                <p className="line-divider">or</p>
+                <div className="right-line"></div>
               </Flex>
-              <Flex className="sign-in-button">
-                <NormalButton
-                  text="Sign In"
-                  htmlType="submit"
-                  loading={loading}
+              <Flex className="continue-with-google">
+                <BorderButton
+                  text="Continue with Google"
+                  RightIcon={<GoogleLogo />}
                 />
+                <Flex className="Create-account">
+                  <p>
+                    Need an account? <span> Create one</span>
+                  </p>
+                </Flex>
               </Flex>
-            </form >
-            <Flex className="or-section">
-              <div className="left-line"></div>
-              <p className="line-divider">or</p>
-              <div className="right-line"></div>
+              {message && (
+                <p style={{ color: "red", marginTop: "10px" }}>{message}</p>
+              )}
             </Flex>
-            <Flex className="continue-with-google">
-              <BorderButton
-                text="Continue with Google"
-                RightIcon={<GoogleLogo />}
-              />
-              <Flex className="Create-account">
-                <p>
-                  Need an account? <span> Create one</span>
-                </p>
-              </Flex>
-            </Flex>
-            {message && (
-              <p style={{ color: "red", marginTop: "10px" }}>{message}</p>
-            )}
           </Flex>
         </Flex>
       </Flex>

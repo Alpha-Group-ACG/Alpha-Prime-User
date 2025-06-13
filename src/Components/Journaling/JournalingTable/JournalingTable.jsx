@@ -1,24 +1,19 @@
-import BorderButton from "../../../ReusableComponents/Button/BorderButton/BorderButton";
-import WhiteBorderButton from "../../../ReusableComponents/Button/WhiteBorderButton/WhiteBorderButton";
-import CustomTable from "../../../ReusableComponents/CustomTable/CustomTable";
-import "./JournalingTable.scss";
 import { Flex } from "antd";
-import { useTheme } from "../../../Context/ThemeContext";
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { ReactComponent as AddIcon } from "../../../Assets/Icons/AddIcon.svg";
 import { ReactComponent as WhiteIcon } from "../../../Assets/Icons/whiteAddIcon.svg";
-import FilterButton from "../JournalingFilterButton/JournalingFilterButton";
-import JournalingFilterButton from "../JournalingFilterButton/JournalingFilterButton";
+import { useTheme } from "../../../Context/ThemeContext";
+import BorderButton from "../../../ReusableComponents/Button/BorderButton/BorderButton";
+import CustomTable from "../../../ReusableComponents/CustomTable/CustomTable";
 import MiniGraph from "../../../ReusableComponents/Graph/MiniGraph/MiniGraph";
-import { useEffect, useState } from "react";
-import { ReactComponent as DownIcon } from "../../../Assets/Icons/DownArrow.svg";
 import AddTradeModal from "../../../ReusableComponents/TradingObjectiveChart/Modal/AddTradeModal/AddTradeModal";
 import { getTradeJournal } from "../../../utils/apis/tradeJournal";
 import { cleanObject } from "../../../utils/helpers/string";
-import { useSelector } from "react-redux";
+import JournalingFilterButton from "../JournalingFilterButton/JournalingFilterButton";
+import "./JournalingTable.scss";
 
 const JournalingTable = () => {
-  const actions = ["Buy", "Sell"];
-  const symbols = ["EUR/USD", "USD/JPY", "GBP/USD"];
   const sampleData = [80, 60, 40, 50, 55, 30];
   const [modalOpen, setModalOpen] = useState(false);
   const [modalKey, setModalKey] = useState(0);
@@ -32,17 +27,18 @@ const JournalingTable = () => {
     page_size: 10,
     search: "",
   });
+  console.log(tradeJournal,"tradeJournaltradeJournal")
 
   const fetchTradeJournal = async () => {
     try {
       setIsLoading(true);
       const newParams = cleanObject(params);
       const userData = await getTradeJournal(idToken, newParams, "292652");
-      setTradeJournal(userData);
-      console.log(userData, "acountmetrics metrics");
+      setTradeJournal(userData?.data?.data);
+      console.log(userData, "account metrics");
     } catch (error) {
       console.error("Error fetching account metrics", error);
-      setTradeJournal({ results: [], count: 0 });
+      setTradeJournal([]);
     } finally {
       setIsLoading(false);
     }
@@ -52,276 +48,226 @@ const JournalingTable = () => {
     fetchTradeJournal();
   }, [params]);
 
-  const data = Array.from({ length: 50 }, (_, i) => {
-    const action = actions[Math.floor(Math.random() * actions.length)];
-    const symbol = symbols[Math.floor(Math.random() * symbols.length)];
-    const openTime = "02/07/2024 04:07:43";
-    const closeTime = "02/07/2024 04:07:43";
-    const lots = "0.16";
-    const sl = "1.24";
-    const tp = "1.18";
-    const openPrice = "1.862.08";
-    const closePrice = `${Math.floor(Math.random() * 10)}/${Math.floor(
-      Math.random() * 10
-    )}/${Math.floor(Math.random() * 30)}`;
-    const pips = "-3.651";
-    const profit = "-3.651";
-    const duration = `${Math.floor(Math.random() * 3) + 1}D`;
-    const gain = "-0.10%";
-
-    return {
-      key: i + 1,
-      id: 67592488 + i,
-      openTime,
-      closeTime,
-      symbol,
-      action,
-      lots,
-      sl,
-      tp,
-      openPrice,
-      closePrice,
-      pips,
-      profit,
-      duration,
-      gain,
-    };
-  });
-
   const columns = [
     {
-      title: "Id",
+      title: "ID",
       dataIndex: "id",
       key: "id",
-      width: 125,
-      render: (id, row) => {
-        return (
-          <Flex className="id-trade-history" vertical>
-            <p
-            //   style={{ textDecoration: "underline", cursor: "pointer" }}
-            //   onClick={() => {
-            //     setSelectedTradeData(null); // Reset first to allow re-click
-            //     setTimeout(() => {
-            //       setSelectedTradeData(row);
-            //       setGraphModalOpen(true);
-            //     }, 0);
-            //   }}
-            >
-              {id}
-            </p>
-          </Flex>
-        );
-      },
+      width: 100,
+      render: (id) => <p>{id ?? "NA"}</p>,
     },
     {
-      title: "Open Time",
-      dataIndex: "openTime",
-      key: "openTime",
-      width: 110,
-      render: (openTime) => {
-        const [open, time] = openTime.split(" ");
+      title: "Date",
+      dataIndex: "date",
+      key: "date",
+      width: 160,
+      render: (dateStr) => {
+        if (!dateStr) return "NA";
+        const date = new Date(dateStr);
+        const formattedDate = date.toLocaleDateString();
+        const formattedTime = date.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
         return (
           <div>
-            <p>{open}</p>
-            <p>{time}</p>
+            <p>{formattedDate}</p>
+            <p>{formattedTime}</p>
           </div>
         );
       },
     },
     {
-      title: "Close Time",
-      dataIndex: "closeTime",
-      key: "closeTime",
-      width: 110,
-      render: (closeTime) => {
-        const [close, time] = closeTime.split(" ");
-        return (
-          <div>
-            <p>{close}</p>
-            <p>{time}</p>
-          </div>
-        );
-      },
-    },
-    {
-      title: (
-        <div className="icon">
-          Symbol <DownIcon />
-        </div>
-      ),
+      title: "Symbol",
       dataIndex: "symbol",
       key: "symbol",
-      width: 110,
+      width: 120,
+      render: (symbol) => symbol ?? "NA",
     },
     {
-      title: (
-        <div className="icon">
-          Action <DownIcon />
-        </div>
-      ),
-      dataIndex: "action",
-      key: "action",
+      title: "Action",
+      dataIndex: "trade_type",
+      key: "trade_type",
       width: 110,
-      render: (action) => (
-        <span style={{ color: action === "Buy" ? "#39912F" : "#CB2F2E" }}>
-          {action}
+      render: (type) => (
+        <span style={{ color: type === "Buy" ? "#39912F" : "#CB2F2E" }}>
+          {type ?? "NA"}
         </span>
       ),
     },
     {
-      title: (
-        <div className="icon">
-          Lots <DownIcon />
-        </div>
-      ),
-      dataIndex: "lots",
-      key: "lots",
-      width: 110,
+      title: "Entry",
+      dataIndex: "entry",
+      key: "entry",
+      width: 100,
+      render: (entry) => entry ?? "NA",
     },
-    { title: "SL(pips)", dataIndex: "sl", key: "sl", width: 120 },
-    { title: "TP(pips)", dataIndex: "tp", key: "tp", width: 120 },
     {
-      title: "Open Price",
-      dataIndex: "openPrice",
-      key: "openPrice",
+      title: "Order Price",
+      dataIndex: "order_price",
+      key: "order_price",
       width: 130,
+      render: (price) => price ?? "NA",
     },
     {
-      title: "Close Price",
-      dataIndex: "closePrice",
-      key: "closePrice",
+      title: "Max Stop Price",
+      dataIndex: "max_stop_price",
+      key: "max_stop_price",
       width: 130,
+      render: (price) => price ?? "NA",
     },
     {
-      title: "Pips",
-      dataIndex: "pips",
-      key: "pips",
-      width: 110,
-      render: (pips) => (
-        <span style={{ color: parseFloat(pips) < 0 ? "#CB2F2E" : "#39912F" }}>
-          {pips}
-        </span>
-      ),
+      title: "Size",
+      dataIndex: "size",
+      key: "size",
+      width: 100,
+      render: (size) => size ?? "NA",
+    },
+    {
+      title: "Max $ Loss",
+      dataIndex: "max_loss",
+      key: "max_loss",
+      width: 120,
+      render: (loss) => loss ?? "NA",
+    },
+    {
+      title: "Technical Stop",
+      dataIndex: "technical_stop",
+      key: "technical_stop",
+      width: 130,
+      render: (stop) => stop ?? "NA",
+    },
+    {
+      title: "Exit Target",
+      dataIndex: "exit_target",
+      key: "exit_target",
+      width: 130,
+      render: (target) => target ?? "NA",
+    },
+    {
+      title: "Time Stop",
+      dataIndex: "time_stop",
+      key: "time_stop",
+      width: 120,
+      render: (time) => time ?? "NA",
+    },
+    {
+      title: "Risk/Reward",
+      dataIndex: "risk_or_reward",
+      key: "risk_or_reward",
+      width: 120,
+      render: (rr) => rr ?? "NA",
     },
     {
       title: "Profit",
       dataIndex: "profit",
       key: "profit",
-      width: 110,
+      width: 100,
       render: (profit) => (
         <span style={{ color: parseFloat(profit) < 0 ? "#CB2F2E" : "#39912F" }}>
-          {profit}
-        </span>
-      ),
-    },
-    {
-      title: "Duration",
-      dataIndex: "duration",
-      key: "duration",
-      width: 120,
-    },
-    {
-      title: "Gain",
-      dataIndex: "gain",
-      key: "gain",
-      width: 110,
-      render: (gain) => (
-        <span style={{ color: parseFloat(gain) < 0 ? "#CB2F2E" : "#39912F" }}>
-          {gain}
+          {profit ?? "NA"}
         </span>
       ),
     },
     {
       title: "Graph",
-      dataIndex: "graph",
       key: "graph",
       width: 110,
       render: () => <MiniGraph data={sampleData} />,
     },
   ];
 
-  const myExpandedRowRender = () => (
+  const myExpandedRowRender = (record) => (
     <Flex className="main-expandDropdown">
       <Flex className="row1-table-description">
         <Flex className="row1-all-items">
           <h3>Is this a counter trend trade?</h3>
-          <p>No</p>
+          <p>{record.counter_trend ? "Yes" : "No"}</p>
         </Flex>
         <Flex className="row1-all-items">
           <h3>Trigger</h3>
-          <p>-</p>
+          <p>{record.trigger || "N/A"}</p>
         </Flex>
         <Flex className="row1-all-items">
           <h3>Supporting Evidence</h3>
-          <p>-</p>
+          <p>{record.supporting_evidence || "N/A"}</p>
         </Flex>
         <Flex className="row1-all-items">
           <h3>Opposing Evidence</h3>
-          <p>-</p>
+          <p>{record.opposing_evidence || "N/A"}</p>
         </Flex>
         <Flex className="row1-all-items">
-          <h3>Heads up</h3>
-          <p>-</p>
+          <h3>Heads Up</h3>
+          <p>{record.heads_up || "N/A"}</p>
+        </Flex>
+        <Flex className="row1-all-items">
+          <h3>Alerts Placed</h3>
+          <p>{record.alerts_placed ? "Yes" : "No"}</p>
+        </Flex>
+        <Flex className="row1-all-items">
+          <h3>System Rules</h3>
+          <p>{record.system_rules ?? "N/A"}</p>
+        </Flex>
+        <Flex className="row1-all-items">
+          <h3>Result in Fear</h3>
+          <p>{record.result_in_fear ?? "N/A"}</p>
+        </Flex>
+        <Flex className="row1-all-items">
+          <h3>Greed or Pride</h3>
+          <p>{record.greed_or_pride ?? "N/A"}</p>
         </Flex>
       </Flex>
       <Flex className="row2-main-container">
         <Flex className="row2-table-description">
           <Flex className="row2-header">
-            <h3>EntryPlans</h3>
+            <h3>Entry Plans</h3>
           </Flex>
-
           <Flex className="row2-table-content">
             <Flex className="row2-all-items">
-              <h3>Entry Oder Price</h3>
-              <p>No</p>
+              <h3>Entry Order Price</h3>
+              <p>{record.order_price ?? "N/A"}</p>
             </Flex>
             <Flex className="row2-all-items">
-              <h3>Max stop price</h3>
-              <p>-</p>
+              <h3>Max Stop Price</h3>
+              <p>{record.max_stop_price ?? "N/A"}</p>
             </Flex>
             <Flex className="row2-all-items">
               <h3>Size</h3>
-              <p>-</p>
+              <p>{record.size ?? "N/A"}</p>
             </Flex>
             <Flex className="row2-all-items">
               <h3>Max $ Loss</h3>
-              <p>-</p>
+              <p>{record.max_loss ?? "N/A"}</p>
             </Flex>
           </Flex>
         </Flex>
-
         <Flex className="row2-table-description">
           <Flex className="row2-header">
             <h3>Exit Plans</h3>
           </Flex>
-
           <Flex className="row2-table-content">
             <Flex className="row2-all-items">
               <h3>Technical Stop</h3>
-              <p>No</p>
+              <p>{record.technical_stop ?? "N/A"}</p>
             </Flex>
             <Flex className="row2-all-items">
-              <h3>Exit target/Trigger</h3>
-              <p>-</p>
+              <h3>Exit Target/Trigger</h3>
+              <p>{record.exit_target ?? "N/A"}</p>
             </Flex>
             <Flex className="row2-all-items">
               <h3>Time Stop</h3>
-              <p>-</p>
+              <p>{record.time_stop ?? "N/A"}</p>
             </Flex>
             <Flex className="row2-all-items">
               <h3>Est. Risk/Reward</h3>
-              <p>-</p>
+              <p>{record.risk_or_reward ?? "N/A"}</p>
             </Flex>
           </Flex>
         </Flex>
       </Flex>
-
       <Flex className="row3-table-description">
         <h3>Notes/Insights/Results</h3>
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt.
-        </p>
+        <p dangerouslySetInnerHTML={{ __html: record.notes || "N/A" }} />
       </Flex>
     </Flex>
   );
@@ -336,11 +282,10 @@ const JournalingTable = () => {
             controlHeight={44}
             leftIcon={isDark ? <WhiteIcon /> : <AddIcon />}
             onClick={() => {
-              setModalKey((prev) => prev + 1); // This will force the modal to remount
-              setModalOpen(true); // This will open the modal
+              setModalKey((prev) => prev + 1); // Force modal remount
+              setModalOpen(true); // Open modal
             }}
           />
-
           <JournalingFilterButton />
         </Flex>
       </Flex>
@@ -348,19 +293,20 @@ const JournalingTable = () => {
       <CustomTable
         columns={columns}
         expandedRowRender={myExpandedRowRender}
-        data={data}
-        totalItems={data.length}
-        serverSide={false}
-        pageSize={10}
-        CurrentPageNo={1}
-        setPageSize={() => {}}
-        triggerChange={() => {}}
-        rowId="key"
+        data={tradeJournal || []}
+        totalItems={tradeJournal?.length}
+        serverSide={true}
+        pageSize={params.page_size}
+        CurrentPageNo={params.page}
+        setPageSize={(size) => setParams({ ...params, page_size: size })}
+        triggerChange={(page) => setParams({ ...params, page })}
+        rowId="id"
         showTotalRow={false}
+        loading={isLoading}
       />
 
       <AddTradeModal
-        // key={modalKey}
+        key={modalKey}
         open={modalOpen}
         onClose={() => setModalOpen(false)}
       />

@@ -43,148 +43,150 @@ const TradingHistoryTable = () => {
     fetchAccountMetrics();
   }, []);
 
-  const columns = [
-    {
-      title: "Id",
-      dataIndex: "account_id",
-      key: "account_id",
-      width: 125,
-      render: (account_id, row) => {
-        return (
-          <Flex className="id-trade-history" vertical>
-            <p>{account_id}</p>
-          </Flex>
-        );
-      },
-    },
-    {
-      title: "Open Time",
-      dataIndex: "openTime",
-      key: "openTime",
-      width: 110,
-      render: (openTime) => {
-        if (!openTime) return <p>--</p>;
-        const [open, time] = openTime.split(" ");
-        return (
-          <div>
-            <p>{open}</p>
-            <p>{time}</p>
-          </div>
-        );
-      },
-    },
-    {
-      title: "Close Time",
-      dataIndex: "closeTime",
-      key: "closeTime",
-      width: 110,
-      render: (closeTime) => {
-        if (!closeTime) return <p>--</p>;
-        const [close, time] = closeTime.split(" ");
-        return (
-          <div>
-            <p>{close}</p>
-            <p>{time}</p>
-          </div>
-        );
-      },
-    },
-    {
-      title: (
-        <div className="icon">
-          Symbol <DownIcon />
+ const columns = [
+  {
+    title: "Id",
+    dataIndex: "account_id",
+    key: "account_id",
+    width: 125,
+    render: (account_id) => (
+      <Flex className="id-trade-history" vertical>
+        <p>{account_id}</p>
+      </Flex>
+    ),
+  },
+  {
+    title: "Open Time",
+    dataIndex: "open_time",
+    key: "open_time",
+    width: 140,
+    render: (openTime) => {
+      if (!openTime) return <p>--</p>;
+      const [date, time] = openTime.split("T");
+      return (
+        <div>
+          <p>{date}</p>
+          <p>{time?.slice(0, 8)}</p>
         </div>
-      ),
-      dataIndex: "symbol",
-      key: "symbol",
-      width: 110,
+      );
     },
-    {
-      title: (
-        <div className="icon">
-          Action <DownIcon />
+  },
+  {
+    title: "Close Time",
+    dataIndex: "close_time",
+    key: "close_time",
+    width: 140,
+    render: (closeTime) => {
+      if (!closeTime) return <p>--</p>;
+      const [date, time] = closeTime.split("T");
+      return (
+        <div>
+          <p>{date}</p>
+          <p>{time?.slice(0, 8)}</p>
         </div>
-      ),
-      dataIndex: "action",
-      key: "action",
-      width: 110,
-      render: (action) => (
-        <span style={{ color: action === "Buy" ? "#39912F" : "#CB2F2E" }}>
-          {action}
-        </span>
-      ),
+      );
     },
-    {
-      title: (
-        <div className="icon">
-          Lots <DownIcon />
-        </div>
-      ),
-      dataIndex: "lots",
-      key: "lots",
-      width: 110,
-    },
-    { title: "SL(pips)", dataIndex: "sl", key: "sl", width: 120 },
-    { title: "TP(pips)", dataIndex: "tp", key: "tp", width: 120 },
-    {
-      title: "Open Price",
-      dataIndex: "openPrice",
-      key: "openPrice",
-      width: 130,
-    },
-    {
-      title: "Close Price",
-      dataIndex: "closePrice",
-      key: "closePrice",
-      width: 130,
-    },
-    {
-      title: "Pips",
-      dataIndex: "pips",
-      key: "pips",
-      width: 110,
-      render: (pips) => (
+  },
+  {
+    title: (
+      <div className="icon">
+        Symbol <DownIcon />
+      </div>
+    ),
+    dataIndex: "symbol",
+    key: "symbol",
+    width: 110,
+  },
+  {
+    title: (
+      <div className="icon">
+        Action <DownIcon />
+      </div>
+    ),
+    dataIndex: "out_action",
+    key: "out_action",
+    width: 110,
+    render: (action) => (
+      <span style={{ color: action === "BUY" ? "#39912F" : "#CB2F2E" }}>
+        {action}
+      </span>
+    ),
+  },
+  {
+    title: (
+      <div className="icon">
+        Lots <DownIcon />
+      </div>
+    ),
+    dataIndex: "volume",
+    key: "volume",
+    width: 110,
+  },
+  { title: "SL(pips)", dataIndex: "sl", key: "sl", width: 120, render: (sl) => sl ?? "NA" },
+  { title: "TP(pips)", dataIndex: "tp", key: "tp", width: 120, render: (tp) => tp ?? "NA" },
+  {
+    title: "Open Price",
+    dataIndex: "open_price",
+    key: "open_price",
+    width: 130,
+  },
+  {
+    title: "Close Price",
+    dataIndex: "close_price",
+    key: "close_price",
+    width: 130,
+  },
+  {
+    title: "Pips",
+    dataIndex: "pips",
+    key: "pips",
+    width: 110,
+    render: (_, row) => {
+      const pips = (row.close_price - row.open_price).toFixed(2);
+      return (
         <span style={{ color: parseFloat(pips) < 0 ? "#CB2F2E" : "#39912F" }}>
           {pips}
         </span>
-      ),
+      );
     },
-    {
-      title: "Profit",
-      dataIndex: "profit",
-      key: "profit",
-      width: 110,
-      render: (profit) => (
-        <span style={{ color: parseFloat(profit) < 0 ? "#CB2F2E" : "#39912F" }}>
-          {profit}
-        </span>
-      ),
-    },
-    {
-      title: "Duration",
-      dataIndex: "duration",
-      key: "duration",
-      width: 120,
-    },
-    {
-      title: "Gain",
-      dataIndex: "gain",
-      key: "gain",
-      width: 110,
-      render: (gain) => (
-        <span style={{ color: parseFloat(gain) < 0 ? "#CB2F2E" : "#39912F" }}>
-          {gain}
-        </span>
-      ),
-    },
-    {
-      title: "Graph",
-      dataIndex: "graph",
-      key: "graph",
-      width: 110,
-      render: () => <MiniGraph data={sampleData} />,
-    },
-  ];
+  },
+  {
+    title: "Profit",
+    dataIndex: "pnl",
+    key: "pnl",
+    width: 110,
+    render: (pnl) => (
+      <span style={{ color: parseFloat(pnl) < 0 ? "#CB2F2E" : "#39912F" }}>
+        {pnl}
+      </span>
+    ),
+  },
+  {
+    title: "Duration",
+    dataIndex: "trade_duration",
+    key: "trade_duration",
+    width: 120,
+  },
+  {
+    title: "Gain",
+    dataIndex: "pnl",
+    key: "gain",
+    width: 110,
+    render: (gain) => (
+      <span style={{ color: parseFloat(gain) < 0 ? "#CB2F2E" : "#39912F" }}>
+        {gain}
+      </span>
+    ),
+  },
+  {
+    title: "Graph",
+    dataIndex: "graph",
+    key: "graph",
+    width: 110,
+    render: () => <MiniGraph data={sampleData} />,
+  },
+];
+
 
   return (
     <Flex className="tradinghistory-table-container">
