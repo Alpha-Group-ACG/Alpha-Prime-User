@@ -20,13 +20,28 @@ const AccountMetrics = () => {
   const [linkGenerated, setLinkGenerated] = useState(false);
   const [generateClickedOnce, setGenerateClickedOnce] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [showCalendar, setShowCalendar] = useState(true);
   const { idToken } = useSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(false);
 
-  const [accountMetrics, setAccountMetrics] = useState({
-    results: [],
-    count: 0,
-  });
+  const [accountMetrics, setAccountMetrics] = useState([]);
+
+  const fetchAccountMetrics = async () => {
+    try {
+      setIsLoading(true);
+      const userData = await getAccountMetrics(idToken, "292652");
+      setAccountMetrics(userData?.data?.data);
+    } catch (error) {
+      console.error("Error fetching account metrics", error);
+      setAccountMetrics({ results: [], count: 0 });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAccountMetrics();
+  }, []);
 
   const handleGenerate = () => {
     if (!linkGenerated) {
@@ -67,7 +82,12 @@ const AccountMetrics = () => {
   const renderTabContent = () => {
     switch (activeTab) {
       case "Program Objectives":
-        return <ProgramObjectives />;
+        return (
+          <ProgramObjectives
+            accountMetrics={accountMetrics}
+            acmetrics={accountMetrics?.account_metrics}
+          />
+        );
       case "Advanced Insights":
         return <AdvancedInsights />;
       case "Account Info":
@@ -76,25 +96,6 @@ const AccountMetrics = () => {
         return null;
     }
   };
-
-  const fetchAccountMetrics = async () => {
-    try {
-      setIsLoading(true);
-      const userData = await getAccountMetrics(idToken, "292652");
-      setAccountMetrics(userData);
-      console.log(userData, "acountmetrics metrics");
-    } catch (error) {
-      console.error("Error fetching account metrics", error);
-      setAccountMetrics({ results: [], count: 0 });
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchAccountMetrics();
-  }, []);
-
   return (
     <>
       <LoaderOverlay isLoading={isLoading} />

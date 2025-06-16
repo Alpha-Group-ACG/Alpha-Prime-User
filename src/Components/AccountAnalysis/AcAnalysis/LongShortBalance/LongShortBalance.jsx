@@ -12,31 +12,8 @@ import { getAccountAnalysis } from "../../../../utils/apis/accountAnalysis";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 
-const LongShortBalance = () => {
-  const { idToken } = useSelector((state) => state.auth);
-  const [longShortComp, setLongShortComp] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-
-  const fetchAccountAnalysis = async () => {
-    try {
-      setIsLoading(true);
-      const userData = await getAccountAnalysis(idToken, "292652");
-      setLongShortComp(
-        userData?.data?.data?.account_data_analysis?.long_short_comp
-      );
-    } catch (error) {
-      console.error("Error fetching account analysis", error);
-      setLongShortComp({ results: [], count: 0 });
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchAccountAnalysis();
-  }, []);
-
-  const dummySeries = [
+const LongShortBalance = ({ accountAnalysis }) => {
+    const dummySeries = [
     {
       name: "Long Balance",
       data: [
@@ -75,32 +52,38 @@ const LongShortBalance = () => {
     {
       label: "No. of Traders",
       icon: <TradersIcon />,
-      long: `${longShortComp?.number_of_long_trade ?? "-"}`,
-      short: `${longShortComp?.number_of_Short_trade ?? "-"}`,
+      long: `${accountAnalysis?.long_short_comp?.number_of_long_trade ?? "-"}`,
+      short: `${
+        accountAnalysis?.long_short_comp?.number_of_Short_trade ?? "-"
+      }`,
     },
     {
       label: "Results",
       icon: <ResultsIcon />,
-      long: `$${longShortComp?.long_profit ?? "-"}`,
-      short: `$${longShortComp?.short_profit ?? "-"}`,
+      long: `$${accountAnalysis?.long_short_comp?.long_profit ?? "-"}`,
+      short: `$${accountAnalysis?.long_short_comp?.short_profit ?? "-"}`,
     },
     {
       label: "Win Rate",
       icon: <TrophyIcon />,
-      long: `${longShortComp?.long_win_rate?.toFixed(2) ?? "-"}%`,
-      short: `${longShortComp?.short_win_rate?.toFixed(2) ?? "-"}%`,
+      long: `${
+        accountAnalysis?.long_short_comp?.long_win_rate?.toFixed(2) ?? "-"
+      }%`,
+      short: `${
+        accountAnalysis?.long_short_comp?.short_win_rate?.toFixed(2) ?? "-"
+      }%`,
     },
     {
       label: "Average Profit",
       icon: <ProfitIcon />,
-      long: `$${longShortComp?.long_avg_profit ?? "-"}`,
-      short: `$${longShortComp?.short_avg_profit ?? "-"}`,
+      long: `$${accountAnalysis?.long_short_comp?.long_avg_profit ?? "-"}`,
+      short: `$${accountAnalysis?.long_short_comp?.short_avg_profit ?? "-"}`,
     },
     {
       label: "RRR",
       icon: <RRRIcon />,
-      long: `${longShortComp?.long_rrr ?? "-"}`,
-      short: `${longShortComp?.short_rrr ?? "-"}`,
+      long: `${accountAnalysis?.long_short_comp?.long_rrr ?? "-"}`,
+      short: `${accountAnalysis?.long_short_comp?.short_rrr ?? "-"}`,
     },
   ];
 

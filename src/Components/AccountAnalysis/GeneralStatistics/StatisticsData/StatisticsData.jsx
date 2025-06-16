@@ -6,31 +6,7 @@ import { useEffect, useState } from "react";
 import { getAccountAnalysis } from "../../../../utils/apis/accountAnalysis";
 import moment from "moment";
 
-const StatisticsData = () => {
-  const { idToken } = useSelector((state) => state.auth);
-  const [accountAnalysis, setAccountAnalysis] = useState({
-    results: [],
-    count: 0,
-  });
-  const [isLoading, setIsLoading] = useState(false);
-
-  const fetchAccountAnalysis = async () => {
-    try {
-      setIsLoading(true);
-      const userData = await getAccountAnalysis(idToken, "292652");
-      setAccountAnalysis(userData?.data?.data?.account_data_analysis);
-    } catch (error) {
-      console.error("Error fetching account analysis", error);
-      setAccountAnalysis({ results: [], count: 0 });
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchAccountAnalysis();
-  }, []);
-
+const StatisticsData = ({ accountAnalysis }) => {
   return (
     <Flex className="statistics-data-container">
       <Flex className="statistics-info-evaluation-wrapper">

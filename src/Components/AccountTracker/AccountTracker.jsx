@@ -12,13 +12,46 @@ import { ReactComponent as BestMonth } from "../../Assets/Icons/BestMonth.svg";
 import AccountTrackerTable from "./AccountTrackerTable/AccountTrackerTable";
 import NormalButton from "../../ReusableComponents/Button/NormalButton/NormalButton";
 import AccountTrackerChart from "./AccountTrackerChart/AccountTrackerChart";
+import { useSelector } from "react-redux";
+import { useEffect, useState } from "react";
+import { getAccountList } from "../../utils/apis/accountList";
+import { cleanObject } from "../../utils/helpers/string";
 
 const AccountTracker = () => {
+  const { idToken } = useSelector((state) => state.auth);
+  const [isLoading, setIsLoading] = useState(false);
+  const [accountList, setAccountList] = useState([]);
+  const [params, setParams] = useState({
+    page: 1,
+    page_size: 10,
+    search: "",
+  });
+  console.log(accountList, "accountlistaccountlist");
+
+  const fetchAccountList = async () => {
+    try {
+      setIsLoading(true);
+      const newParams = cleanObject(params);
+      const userData = await getAccountList(idToken, newParams);
+      setAccountList(userData?.data?.data);
+      console.log(userData?.data?.data, " account listsaccount lists");
+    } catch (error) {
+      console.error("Error fetching account Lists", error);
+      setAccountList([]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAccountList();
+  }, [params]);
+
   return (
     <Flex className="account-tracker-main">
       <Flex className="account-tracker-charts">
         <Flex className="Performance-chart">
-          <AccountTrackerChart/>
+          <AccountTrackerChart accountList={accountList} />
         </Flex>
         <DonutChart />
       </Flex>
@@ -162,14 +195,14 @@ const AccountTracker = () => {
         <Flex className="headline">
           <p>Account List</p>
         </Flex>
-        <AccountTrackerTable/>
+        <AccountTrackerTable accountList={accountList} />
       </Flex>
       <Flex className="account-tracker-last-component">
         <Flex className="report-section">
           <p>Get Detailed Report</p>
           <h3>Loreum ipsum dolor set ipsum dolor set</h3>
         </Flex>
-        <NormalButton text="Download Report"/>
+        <NormalButton text="Download Report" />
       </Flex>
     </Flex>
   );

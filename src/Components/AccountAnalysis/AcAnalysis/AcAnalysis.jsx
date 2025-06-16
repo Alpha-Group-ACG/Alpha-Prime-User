@@ -11,24 +11,24 @@ import ResultsByPositionSize from "./ResultsByPositionSize/ResultsByPositionSize
 import ResultsByTradeDuration from "./ResultsByTradeDuration/ResultsByTradeDuration";
 import ResultsByOpenHour from "./ResultsByOpenHour/ResultsByOpenHour";
 
-const AcAnalysis = () => {
+const AcAnalysis = ({ accountAnalysis }) => {
   const [activeTab, setActiveTab] = useState("Long/Short Balance");
   const renderTabContent = () => {
     switch (activeTab) {
       case "Long/Short Balance":
-        return <LongShortBalance />;
+        return <LongShortBalance accountAnalysis={accountAnalysis} />;
       case "Result by days":
-        return <ResultByDays />;
+        return <ResultByDays accountAnalysis={accountAnalysis} />;
       case "Long / Short Comparison":
-        return <LongShortComparison />;
+        return <LongShortComparison accountAnalysis={accountAnalysis} />;
       case "Trading days Analysis":
-        return <TradingDaysAnalysis />;
+        return <TradingDaysAnalysis accountAnalysis={accountAnalysis} />;
       case "Results by Position size":
-        return <ResultsByPositionSize />;
+        return <ResultsByPositionSize accountAnalysis={accountAnalysis} />;
       case "Results by Trade Duration":
-        return <ResultsByTradeDuration />;
+        return <ResultsByTradeDuration accountAnalysis={accountAnalysis} />;
       case "Results by Open Hour":
-        return <ResultsByOpenHour />;
+        return <ResultsByOpenHour accountAnalysis={accountAnalysis} />;
       default:
         return null;
     }

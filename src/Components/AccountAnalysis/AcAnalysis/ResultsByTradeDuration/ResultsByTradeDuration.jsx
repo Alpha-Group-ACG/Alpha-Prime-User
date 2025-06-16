@@ -1,45 +1,13 @@
 import { Flex } from "antd";
 import CustomTable from "../../../../ReusableComponents/CustomTable/CustomTable";
-import { getAccountAnalysis } from "../../../../utils/apis/accountAnalysis";
-import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
 import CandleGraph from "../../../../ReusableComponents/Graph/CandleGraph/CandleGraph";
 
-const ResultsByOpenHour = () => {
-  const { idToken } = useSelector((state) => state.auth);
-  const [tradeDuration, setTradeDuration] = useState({
-    data: [],
-    chart: {
-      duration: [],
-      average_profit_loss: [],
-    },
-  });
-  const [isLoading, setIsLoading] = useState(false);
-
-  const fetchAccountAnalysis = async () => {
-    try {
-      setIsLoading(true);
-      const userData = await getAccountAnalysis(idToken, "292652");
-
-      setTradeDuration(
-        userData?.data?.data?.account_data_analysis?.result_by_trade_duration
-      );
-      console.log("Account analysis data:", userData);
-    } catch (error) {
-      console.error("Error fetching Open Hour:", error);
-      setTradeDuration({ results: [], count: 0 });
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchAccountAnalysis();
-  }, []);
-
+const ResultsByOpenHour = ({ accountAnalysis }) => {
   const chartData = {
-    time: tradeDuration.chart?.duration ?? [],
-    data: tradeDuration.chart?.average_profit_loss ?? [],
+    time: accountAnalysis?.result_by_trade_duration?.chart?.duration ?? [],
+    data:
+      accountAnalysis?.result_by_trade_duration?.chart?.average_profit_loss ??
+      [],
   };
 
   const columns = [
@@ -87,8 +55,10 @@ const ResultsByOpenHour = () => {
         <p className="open-hour-header bb-generic">Result by Days</p>
         <CustomTable
           columns={columns}
-          data={tradeDuration?.data || []}
-          totalItems={tradeDuration?.data?.length || 0}
+          data={accountAnalysis?.result_by_trade_duration?.data || []}
+          totalItems={
+            accountAnalysis?.result_by_trade_duration?.data?.length || 0
+          }
           pageSize={10}
           setPageSize={() => {}}
           CurrentPageNo={1}

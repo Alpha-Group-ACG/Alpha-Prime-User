@@ -81,7 +81,7 @@ const dummyCategories2 = [
   "33",
 ];
 
-const GeneralStatistics = () => {
+const GeneralStatistics = ({ accountAnalysis }) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
@@ -151,7 +151,7 @@ const GeneralStatistics = () => {
         </Flex>
       </Flex>
 
-      <StatisticsData />
+      <StatisticsData accountAnalysis={accountAnalysis} />
 
       <AddTradeModal
         // key={modalKey}
