@@ -10,9 +10,9 @@ import AdvancedInsights from "./AdvancedInsights/AdvancedInsights";
 import { CloseOutlined } from "@ant-design/icons";
 import { ReactComponent as CheckedIcon } from "../../Assets/Icons/CheckedIcon.svg";
 import { getAccountMetrics } from "../../utils/apis/metrics";
-import { cleanObject } from "../../utils/helpers/string";
 import { useSelector } from "react-redux";
 import LoaderOverlay from "../../ReusableComponents/LoaderOverlay/LoaderOverlay";
+import { getAccountAnalysis } from "../../utils/apis/accountAnalysis";
 
 const AccountMetrics = () => {
   const [activeTab, setActiveTab] = useState("Program Objectives");
@@ -25,6 +25,7 @@ const AccountMetrics = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   const [accountMetrics, setAccountMetrics] = useState([]);
+  const [accountInsights, setAccountInsights] = useState([]);
 
   const fetchAccountMetrics = async () => {
     try {
@@ -41,6 +42,29 @@ const AccountMetrics = () => {
 
   useEffect(() => {
     fetchAccountMetrics();
+  }, []);
+
+  const fetchAccountInsights = async () => {
+    try {
+      setIsLoading(true);
+      const userData = await getAccountAnalysis(idToken, "292652");
+      // Validate API response
+
+      setAccountInsights(userData?.data?.data?.account_data_insights);
+      console.log(
+        "Account Insights data: Account Insights data:",
+        userData?.data?.data?.account_data_insights
+      );
+    } catch (error) {
+      console.error("Error Fetching Account Insights:", error);
+      setAccountInsights({ results: [], count: 0 });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAccountInsights();
   }, []);
 
   const handleGenerate = () => {
@@ -89,7 +113,12 @@ const AccountMetrics = () => {
           />
         );
       case "Advanced Insights":
-        return <AdvancedInsights />;
+        return (
+          <AdvancedInsights
+            accountInsights={accountInsights}
+            acmetrics={accountMetrics?.account_metrics}
+          />
+        );
       case "Account Info":
         return <AccountInfo />;
       default:

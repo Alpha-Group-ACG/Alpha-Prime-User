@@ -6,7 +6,7 @@ import TradesbyLots from "./TradesbyLots/TradesbyLots";
 import "./AdvancedInsights.scss";
 import { Flex } from "antd";
 
-const AdvancedInsights = () => {
+const AdvancedInsights = ({ accountInsights, acmetrics }) => {
   const [selectedSegment, setSelectedSegment] = useState("Advanced Statistics");
 
   return (
@@ -23,7 +23,12 @@ const AdvancedInsights = () => {
         />
       </Flex>
       <Flex className="pages">
-        {selectedSegment === "Advanced Statistics" && <AdvancedStatistics />}
+        {selectedSegment === "Advanced Statistics" && (
+          <AdvancedStatistics
+            accountInsights={accountInsights}
+            acmetrics={acmetrics}
+          />
+        )}
         {selectedSegment === "Trades by Lots" && <TradesbyLots />}
       </Flex>
     </Flex>
