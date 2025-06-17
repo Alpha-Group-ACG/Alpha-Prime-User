@@ -11,6 +11,10 @@ const STATUS_STYLE_MAP = {
     borderColor: "#DBAE29",
     backgroundColor: "rgba(219, 174, 41, 0.10)",
   },
+  in_progress: {
+    borderColor: "#DBAE29",
+    backgroundColor: "rgba(219, 174, 41, 0.10)",
+  },
   Approved: {
     borderColor: "#39912F",
     backgroundColor: "rgba(57, 145, 47, 0.10)",
@@ -64,7 +68,7 @@ const STATUS_STYLE_MAP = {
     borderColor: "#CB2F2E",
     backgroundColor: "rgba(203, 47, 46, 0.10)",
   },
-   Inactive: {
+  Inactive: {
     borderColor: "#CB2F2E",
     backgroundColor: "rgba(203, 47, 46, 0.10)",
   },
@@ -86,7 +90,7 @@ const StatusButton = ({
   ...restProps
 }) => {
   const statusKey = Object.keys(STATUS_STYLE_MAP).find(
-    (key) => key.toLowerCase() === text?.toLowerCase()
+    (key) => key.toLowerCase() === String(text).trim().toLowerCase()
   );
 
   const { borderColor, backgroundColor } = STATUS_STYLE_MAP[statusKey] || {
@@ -115,7 +119,9 @@ const StatusButton = ({
     >
       <Button style={mergedStyle} onClick={onClick} {...restProps}>
         {leftIcon && <span className="icon">{leftIcon}</span>}
-        {text}
+        {String(text)
+          .replace(/_/g, " ")
+          .replace(/\b\w/g, (c) => c.toUpperCase())}
         {rightIcon && <span className="icon">{rightIcon}</span>}
       </Button>
     </div>

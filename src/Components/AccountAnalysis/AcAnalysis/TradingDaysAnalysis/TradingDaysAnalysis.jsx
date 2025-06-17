@@ -2,8 +2,11 @@ import { Flex } from "antd";
 import "./TradingDaysAnalysis.scss";
 import SegmentedControl from "../../../../ReusableComponents/SegmentedControl/SegmentedControl";
 import CurveGraph from "../../../../ReusableComponents/Graph/CurveGraph/CurveGraph";
+import { useSelector } from "react-redux";
+import { useEffect, useState } from "react";
+import { getAccountAnalysis } from "../../../../utils/apis/accountAnalysis";
 
-const TradingDaysAnalysis = () => {
+const TradingDaysAnalysis = ({ tradingDayAnalysis }) => {
   const dummySeries = [
     {
       name: "Long Balance",
@@ -41,16 +44,34 @@ const TradingDaysAnalysis = () => {
 
   const tradingDataRows = [
     [
-      { label: "Number of days", value: "10" },
-      { label: "Avg no. of trades", value: "3.20" },
+      {
+        label: "Number of days",
+        value: `${tradingDayAnalysis?.number_of_days ?? "-"}`,
+      },
+      {
+        label: "Avg no. of trades",
+        value: `${tradingDayAnalysis?.average_no_of_trades ?? "-"}`,
+      },
     ],
     [
-      { label: "Positive Days", value: "06" },
-      { label: "Average Positive day", value: "$271" },
+      {
+        label: "Positive Days",
+        value: `${tradingDayAnalysis?.positive_days ?? "-"}`,
+      },
+      {
+        label: "Average Positive day",
+        value: `${tradingDayAnalysis?.avg_positive_days ?? "-"}`,
+      },
     ],
     [
-      { label: "Negative Days", value: "04" },
-      { label: "Average Negative Days", value: "-$155.58" },
+      {
+        label: "Negative Days",
+        value: `${tradingDayAnalysis?.avg_negative_days ?? "-"}`,
+      },
+      {
+        label: "Average Negative Days",
+        value: `${tradingDayAnalysis?.avg_negative_days ?? "-"}`,
+      },
     ],
   ];
 

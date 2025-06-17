@@ -8,107 +8,71 @@ import { ReactComponent as ResultsIcon } from "../../../../Assets/Icons/results.
 import { ReactComponent as TrophyIcon } from "../../../../Assets/Icons/winrate.svg";
 import { ReactComponent as ProfitIcon } from "../../../../Assets/Icons/averageprofit.svg";
 import { ReactComponent as RRRIcon } from "../../../../Assets/Icons/rrr.svg";
-import { getAccountAnalysis } from "../../../../utils/apis/accountAnalysis";
-import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useState } from "react";
 
-const LongShortBalance = () => {
-  const { idToken } = useSelector((state) => state.auth);
-  const [longShortComp, setLongShortComp] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-
-  const fetchAccountAnalysis = async () => {
-    try {
-      setIsLoading(true);
-      const userData = await getAccountAnalysis(idToken, "292652");
-      setLongShortComp(
-        userData?.data?.data?.account_data_analysis?.long_short_comp
-      );
-    } catch (error) {
-      console.error("Error fetching account analysis", error);
-      setLongShortComp({ results: [], count: 0 });
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchAccountAnalysis();
-  }, []);
-
-  const dummySeries = [
-    {
-      name: "Long Balance",
-      data: [
-        0, // 0
-        -600, // sharp dip
-        -400,
-        -100,
-        200,
-        500,
-        700,
-        600, // small dip
-        800,
-        1000,
-        1100,
-        1200, // peak
-      ],
-    },
-  ];
-
-  const dummyCategories = [
-    "0",
-    "3",
-    "6",
-    "9",
-    "12",
-    "15",
-    "18",
-    "21",
-    "24",
-    "27",
-    "30",
-    "33",
-  ];
+const LongShortBalance = ({ longShortBal = {} }) => {
+  const [viewMode, setViewMode] = useState("Win");
 
   const stats = [
     {
       label: "No. of Traders",
       icon: <TradersIcon />,
-      long: `${longShortComp?.number_of_long_trade ?? "-"}`,
-      short: `${longShortComp?.number_of_Short_trade ?? "-"}`,
+      long: `${longShortBal?.number_of_long_trade ?? "-"}`,
+      short: `${longShortBal?.number_of_Short_trade ?? "-"}`,
     },
     {
       label: "Results",
       icon: <ResultsIcon />,
-      long: `$${longShortComp?.long_profit ?? "-"}`,
-      short: `$${longShortComp?.short_profit ?? "-"}`,
+      long: `$${longShortBal?.long_profit ?? "-"}`,
+      short: `$${longShortBal?.short_profit ?? "-"}`,
     },
     {
       label: "Win Rate",
       icon: <TrophyIcon />,
-      long: `${longShortComp?.long_win_rate?.toFixed(2) ?? "-"}%`,
-      short: `${longShortComp?.short_win_rate?.toFixed(2) ?? "-"}%`,
+      long: `${longShortBal?.long_win_rate?.toFixed(2) ?? "-"}` + "%",
+      short: `${longShortBal?.short_win_rate?.toFixed(2) ?? "-"}` + "%",
     },
     {
       label: "Average Profit",
       icon: <ProfitIcon />,
-      long: `$${longShortComp?.long_avg_profit ?? "-"}`,
-      short: `$${longShortComp?.short_avg_profit ?? "-"}`,
+      long: `$${longShortBal?.long_avg_profit ?? "-"}`,
+      short: `$${longShortBal?.short_avg_profit ?? "-"}`,
     },
     {
       label: "RRR",
       icon: <RRRIcon />,
-      long: `${longShortComp?.long_rrr ?? "-"}`,
-      short: `${longShortComp?.short_rrr ?? "-"}`,
+      long: `${longShortBal?.long_rrr ?? "-"}`,
+      short: `${longShortBal?.short_rrr ?? "-"}`,
     },
   ];
+
+  const winChart = longShortBal?.win_chart || {};
+  const lossChart = longShortBal?.loss_chart || {};
+
+  const getChartData = () => {
+    const chart = viewMode === "Win" ? winChart : lossChart;
+    return [
+      {
+        name: "Long",
+        data: Object.values(chart?.long || {}),
+      },
+      {
+        name: "Short",
+        data: Object.values(chart?.short || {}),
+      },
+    ];
+  };
+
+  const getCategories = () => {
+    const chart = viewMode === "Win" ? winChart : lossChart;
+    return Object.keys(chart?.long || {});
+  };
 
   return (
     <Flex className="longshortbalance-container">
       <Flex className="tradingdays-analysis-container">
         <Flex className="trading-days-data">
-          <p className="td-header  bb-generic">Long/Short Comparison</p>
+          <p className="td-header bb-generic">Long/Short Comparison</p>
 
           <Flex className="summary-stats-container">
             <Flex className="summary-stats-header bb-generic">
@@ -137,17 +101,16 @@ const LongShortBalance = () => {
               <SegmentedControl
                 options={["Win", "Loss"]}
                 defaultValue="Win"
-                // innerWidth="91"
-                // onChange={handleSegmentChange}
-                // borderRadiusSM={}
+                onChange={setViewMode}
                 newClassName="round"
                 className="gs-segmented"
               />
             </Flex>
+
             <Flex className="trading-day-graph">
               <CurveGraph
-                series={dummySeries}
-                categories={dummyCategories}
+                series={getChartData()}
+                categories={getCategories()}
                 graphType="Balance"
                 barType="area"
               />
@@ -156,7 +119,7 @@ const LongShortBalance = () => {
         </Flex>
       </Flex>
 
-      <LongShortBalanceCurveGraph />
+      <LongShortBalanceCurveGraph data={longShortBal} />
     </Flex>
   );
 };

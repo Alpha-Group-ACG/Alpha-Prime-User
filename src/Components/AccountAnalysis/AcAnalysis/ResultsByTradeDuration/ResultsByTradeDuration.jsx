@@ -1,38 +1,12 @@
 import { Flex } from "antd";
 import CustomTable from "../../../../ReusableComponents/CustomTable/CustomTable";
-import ResultsByTradeDurationGraph from "./ResultsByTradeDurationGraph/ResultsByTradeDurationGraph";
+import CandleGraph from "../../../../ReusableComponents/Graph/CandleGraph/CandleGraph";
 
-const ResultsByOpenHour = () => {
-  const data = Array.from({ length: 100 }, (_, i) => {
-    // Generate a numeric result (positive or negative)
-    const getRandomResult = () => {
-      const val = (Math.random() * 1000).toFixed(2);
-      return Math.random() > 0.5 ? parseFloat(val) : -parseFloat(val);
-    };
-
-    // Generate a random duration time range like "02:00–04:00"
-    const getRandomTime = () => {
-      const startHour = Math.floor(Math.random() * 24);
-      const endHour = Math.min(
-        startHour + Math.floor(Math.random() * 3) + 1, // random range of 1–3 hours
-        24
-      );
-      const pad = (n) => n.toString().padStart(2, "0");
-      return `${pad(startHour)}:00–${pad(endHour)}:00`;
-    };
-
-    // Generate a random number of trades (1–10)
-    const getRandomTrades = () => {
-      return Math.floor(Math.random() * 10) + 1;
-    };
-
-    return {
-      key: i + 1,
-      duration: getRandomTime(),
-      noOfTrades: getRandomTrades(),
-      result: getRandomResult(), // numeric value
-    };
-  });
+const ResultsByTradeDuration = ({ resultsTradeDuration }) => {
+  const chartData = {
+    time: resultsTradeDuration?.chart?.duration ?? [],
+    data: resultsTradeDuration?.chart?.average_profit_loss ?? [],
+  };
 
   const columns = [
     {
@@ -43,14 +17,14 @@ const ResultsByOpenHour = () => {
     },
     {
       title: "No. Of Trades",
-      dataIndex: "noOfTrades",
-      key: "noOfTrades",
+      dataIndex: "no_of_trade",
+      key: "no_of_trade",
       width: 160,
     },
     {
       title: "Result",
-      dataIndex: "result",
-      key: "result",
+      dataIndex: "results",
+      key: "results",
       width: 160,
       render: (value) => {
         const formatted = `$${Math.abs(value).toFixed(2)}`;
@@ -65,13 +39,22 @@ const ResultsByOpenHour = () => {
 
   return (
     <Flex className="open-hour-container">
-      <ResultsByTradeDurationGraph />
+      <Flex className="candle-graph-main-container bb-generic">
+        <p className="graph-container-label">Average profit/ loss</p>
+        <Flex className="graph-wrapper">
+          <CandleGraph
+            data={chartData}
+            graphType="Monthly Performance"
+            dataSymbol="amount"
+          />
+        </Flex>
+      </Flex>
       <Flex className="open-hour-table">
         <p className="open-hour-header bb-generic">Result by Days</p>
         <CustomTable
           columns={columns}
-          data={data}
-          totalItems={data.length}
+          data={resultsTradeDuration?.data || []}
+          totalItems={resultsTradeDuration?.data?.length || 0}
           pageSize={10}
           setPageSize={() => {}}
           CurrentPageNo={1}
@@ -83,4 +66,4 @@ const ResultsByOpenHour = () => {
   );
 };
 
-export default ResultsByOpenHour;
+export default ResultsByTradeDuration;

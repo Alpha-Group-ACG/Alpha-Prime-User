@@ -2,46 +2,11 @@ import { Flex } from "antd";
 import "./ResultsByOpenHour.scss";
 import CustomTable from "../../../../ReusableComponents/CustomTable/CustomTable";
 import CandleGraph from "../../../../ReusableComponents/Graph/CandleGraph/CandleGraph";
-import { getAccountAnalysis } from "../../../../utils/apis/accountAnalysis";
-import { useSelector } from "react-redux";
-import { useEffect, useState } from "react";
 
-const ResultsByOpenHour = () => {
-  const { idToken } = useSelector((state) => state.auth);
-  const [openHours, setOpenHours] = useState({
-    data: [],
-    chart_data: {
-      duration: [],
-      average_profit_loss: [],
-    },
-  });
-  const [isLoading, setIsLoading] = useState(false);
-
-  const fetchAccountAnalysis = async () => {
-    try {
-      setIsLoading(true);
-      const userData = await getAccountAnalysis(idToken, "292652");
-      // Validate API response
-
-      setOpenHours(
-        userData?.data?.data?.account_data_analysis?.result_by_open_hour
-      );
-      console.log("Account analysis data:", userData);
-    } catch (error) {
-      console.error("Error fetching Open Hour:", error);
-      setOpenHours({ results: [], count: 0 });
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchAccountAnalysis();
-  }, []);
-
+const ResultsByOpenHour = ({ resultsOpenHour }) => {
   const chartData = {
-    time: openHours.chart_data?.duration ?? [],
-    data: openHours.chart_data?.average_profit_loss ?? [],
+    time: resultsOpenHour?.chart_data?.duration ?? [],
+    data: resultsOpenHour?.chart_data?.average_profit_loss ?? [],
   };
 
   const columns = [
@@ -91,8 +56,8 @@ const ResultsByOpenHour = () => {
         <p className="open-hour-header bb-generic">Result by Open Hour</p>
         <CustomTable
           columns={columns}
-          data={openHours?.data || []}
-          totalItems={openHours?.data?.length || 0}
+          data={resultsOpenHour?.data || []}
+          totalItems={resultsOpenHour?.data?.length || 0}
           pageSize={10}
           setPageSize={() => {}}
           CurrentPageNo={1}

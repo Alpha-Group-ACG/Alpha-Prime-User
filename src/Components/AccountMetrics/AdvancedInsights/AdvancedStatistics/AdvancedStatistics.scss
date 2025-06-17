@@ -5,11 +5,10 @@
     border-bottom: 1px solid var(--Stroke, #2f2820);
     display: grid;
     grid-template-columns: auto auto;
-    width: 100%;  
-    @media screen and (max-width:1050px) {
+    width: 100%;
+    @media screen and (max-width: 1050px) {
       display: flex;
       flex-direction: column;
-      
     }
     .scroller-component {
       display: flex;
@@ -46,10 +45,9 @@
         max-height: 519px !important ;
 
         align-self: stretch;
-        @media screen and (max-width:525px) {
+        @media screen and (max-width: 525px) {
           flex-direction: column;
           gap: 10px;
-          
         }
         .left-info {
           color: var(--Text, #fff);
@@ -60,7 +58,7 @@
           line-height: 119%; /* 16.66px */
           flex-direction: column;
           gap: 10px;
-          @media screen and (max-width:525px){
+          @media screen and (max-width: 525px) {
             width: 100%;
           }
           .countries-flag {
@@ -87,7 +85,7 @@
           flex-direction: column;
           align-items: flex-end;
           gap: 10px;
-          @media screen and (max-width:525px){
+          @media screen and (max-width: 525px) {
             width: 100%;
             align-items: flex-start;
           }
@@ -116,10 +114,10 @@
       flex-direction: column;
       border-left: 1px solid var(--Stroke, #2f2820);
       margin-left: 20px;
-       @media screen and (max-width:1050px) {
+      @media screen and (max-width: 1050px) {
         margin: 0px !important;
         border-left: none !important;
-       }
+      }
       .headline {
         color: var(--Primary-Text, #fff);
         font-family: "TT Norms Pro";
@@ -136,20 +134,23 @@
         justify-content: space-between;
         align-items: center;
         align-self: stretch;
+        flex-direction: column;
+        gap: 5px;
         &:last-child {
           border-bottom: none !important;
         }
-        @media screen and (max-width:525px) {
+        @media screen and (max-width: 525px) {
           flex-direction: column;
           gap: 10px;
-        
         }
         .box-one {
           display: flex;
-          flex-direction: column;
+          flex-direction: row;
           align-items: flex-start;
           gap: 5px;
-          @media screen and (max-width:525px){
+          width: 100%;
+          justify-content: space-between;
+          @media screen and (max-width: 525px) {
             width: 100%;
           }
           p {
@@ -163,11 +164,14 @@
         }
         .box-two {
           display: flex;
-          flex-direction: column;
+          flex-direction: row;
           align-items: flex-end;
           gap: 8px;
-          @media screen and (max-width:525px){
+          width: 100%;
+          justify-content: space-between;
+          @media screen and (max-width: 500px) {
             width: 100%;
+            flex-direction: column;
             align-items: flex-start;
           }
           p {
@@ -187,19 +191,18 @@
     width: 100%;
     gap: 20px;
     border-bottom: 1px solid var(--Stroke, #2f2820);
-    @media screen and (max-width:1050px){
+    @media screen and (max-width: 1050px) {
       flex-direction: column;
       padding: 0px;
     }
 
-
     .statistics-calendar {
       flex-direction: column;
       gap: 24px;
-      @media screen and (max-width:1050px){
+      @media screen and (max-width: 1050px) {
         margin: 20px 0px 0px 20px;
       }
-      
+
       .months {
         border-radius: 6px;
         border: 1px solid var(--Stroke, #2f2820);
@@ -259,14 +262,14 @@
           align-self: stretch;
           padding: 20px 0px 20px 20px;
           border-bottom: 1px solid var(--Stroke, #2f2820);
-          @media screen and (max-width:790px) {
+          @media screen and (max-width: 790px) {
             display: grid;
             grid-template-columns: auto auto auto;
             padding-right: 20px !important;
           }
-          @media screen  and (max-width:550px ){
+          @media screen and (max-width: 550px) {
             display: grid;
-            grid-template-columns: auto auto ;
+            grid-template-columns: auto auto;
           }
           .date-box {
             display: flex;
@@ -278,7 +281,7 @@
             flex: 1 0;
             border-radius: 10px;
             border: 1px solid var(--Stroke, #2f2820);
-            @media screen and (max-width:790px){
+            @media screen and (max-width: 790px) {
               max-width: 100% !important;
             }
           }
@@ -290,7 +293,7 @@
           justify-content: space-between;
           align-items: flex-start;
           flex-shrink: 0;
-          @media screen and (max-width:520px) {
+          @media screen and (max-width: 520px) {
             display: grid;
             grid-template-columns: auto auto auto;
             gap: 20px;
@@ -364,10 +367,10 @@
 
           .left-info,
           .right-info,
-          .right-info .price{
-            color: #1b1b1b ;
+          .right-info .price {
+            color: #1b1b1b;
           }
-          .right-info .change{
+          .right-info .change {
             color: #39912f !important;
           }
 
@@ -392,9 +395,8 @@
 
           .box-one p,
           .box-two p {
-            color: #1b1b1b ;
+            color: #1b1b1b;
           }
-          
         }
       }
     }
@@ -439,7 +441,7 @@
 
           .description {
             .inner-box p {
-              color: #1b1b1b ;
+              color: #1b1b1b;
             }
           }
         }
@@ -454,5 +456,4 @@
       }
     }
   }
- 
 }

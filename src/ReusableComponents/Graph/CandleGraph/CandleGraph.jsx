@@ -7,8 +7,20 @@ function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
   const isDark = darkMode === "dark-mode" || darkMode === undefined;
 
   const defaultData = { data: [], time: [] };
-  const chartData = data && data.data && data.time ? data : defaultData;
-  const seriesData = Array.isArray(chartData.data) ? chartData.data : [];
+  const chartData = data || defaultData;
+
+  const isXYFormat =
+    Array.isArray(chartData.data) &&
+    chartData.data.every((d) => typeof d === "object" && "x" in d && "y" in d);
+
+  const fallbackSeries = Array.isArray(chartData.data)
+    ? chartData.data.map((d, i) => ({
+        x: chartData.time?.[i] ?? i,
+        y: typeof d === "object" ? d.amount ?? 0 : Number(d) || 0,
+      }))
+    : [];
+
+  const seriesData = isXYFormat ? chartData.data : fallbackSeries;
 
   const options = {
     chart: {
@@ -102,8 +114,8 @@ function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
         height: 1,
       },
       axisTicks: { show: false },
-      type: "category",
-      categories: Array.isArray(chartData.time) ? chartData.time : [],
+      type: isXYFormat ? "numeric" : "category",
+      categories: isXYFormat ? undefined : chartData.time ?? [],
       labels: {
         rotate: -45,
         style: {
@@ -176,3 +188,4 @@ function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
 }
 
 export default CandleGraph;
+  

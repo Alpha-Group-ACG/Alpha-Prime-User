@@ -81,12 +81,17 @@ const dummyCategories2 = [
   "33",
 ];
 
-const GeneralStatistics = () => {
+const GeneralStatistics = ({ accountAnalysis, accountMetrics }) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
   const [modalOpen, setModalOpen] = useState(false);
   const [modalKey, setModalKey] = useState(0);
+
+  const chart = accountAnalysis?.chart;
+  console.log(chart, "charchart");
+
+  console.log(accountMetrics, "fffffffacccount");
 
   return (
     <Flex className="general-statistics-container">
@@ -151,7 +156,10 @@ const GeneralStatistics = () => {
         </Flex>
       </Flex>
 
-      <StatisticsData />
+      <StatisticsData
+        accountAnalysis={accountAnalysis}
+        accountMetrics={accountMetrics}
+      />
 
       <AddTradeModal
         // key={modalKey}

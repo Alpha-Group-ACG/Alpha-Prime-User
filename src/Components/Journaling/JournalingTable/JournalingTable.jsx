@@ -1,4 +1,4 @@
-import { Flex } from "antd";
+import { Flex, Spin } from "antd";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { ReactComponent as AddIcon } from "../../../Assets/Icons/AddIcon.svg";
@@ -27,7 +27,7 @@ const JournalingTable = () => {
     page_size: 10,
     search: "",
   });
-  console.log(tradeJournal,"tradeJournaltradeJournal")
+  console.log(tradeJournal, "tradeJournaltradeJournal");
 
   const fetchTradeJournal = async () => {
     try {
@@ -290,20 +290,24 @@ const JournalingTable = () => {
         </Flex>
       </Flex>
 
-      <CustomTable
-        columns={columns}
-        expandedRowRender={myExpandedRowRender}
-        data={tradeJournal || []}
-        totalItems={tradeJournal?.length}
-        serverSide={true}
-        pageSize={params.page_size}
-        CurrentPageNo={params.page}
-        setPageSize={(size) => setParams({ ...params, page_size: size })}
-        triggerChange={(page) => setParams({ ...params, page })}
-        rowId="id"
-        showTotalRow={false}
-        loading={isLoading}
-      />
+      <Spin spinning={isLoading}>
+        <Flex className="journaling-table">
+          <CustomTable
+            columns={columns}
+            expandedRowRender={myExpandedRowRender}
+            data={tradeJournal || []}
+            totalItems={tradeJournal?.length}
+            serverSide={true}
+            pageSize={params.page_size}
+            CurrentPageNo={params.page}
+            setPageSize={(size) => setParams({ ...params, page_size: size })}
+            triggerChange={(page) => setParams({ ...params, page })}
+            rowId="id"
+            showTotalRow={false}
+            loading={isLoading}
+          />
+        </Flex>
+      </Spin>
 
       <AddTradeModal
         key={modalKey}
