@@ -84,6 +84,12 @@ const Navbar = ({ headerName }) => {
       activeIcon: AccountTracker,
     },
     {
+      to: "/profile",
+      label: "Profile",
+      icon: AccountTracker,
+      activeIcon: AccountTracker,
+    },
+    {
       to: "/",
       label: "Logout",
       icon: logout,

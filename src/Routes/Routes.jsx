@@ -14,6 +14,7 @@ import NewPayout from "../Components/PayoutRequest/NewPayout/NewPayout";
 import PublicRoutes from "./PublicRoutes";
 import Signin from "../Components/Signin/Signin";
 import PrivateRoutes from "./PrivateRoutes";
+import ProfilePage from "../Pages/ProfilePage/ProfilePage";
 
 const AppRoutes = () => {
   return (
@@ -109,6 +110,14 @@ const AppRoutes = () => {
             element={
               <PageLayout headerName="Account Tracker">
                 <AccountTracker />
+              </PageLayout>
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <PageLayout headerName="Profile">
+                <ProfilePage/>
               </PageLayout>
             }
           />

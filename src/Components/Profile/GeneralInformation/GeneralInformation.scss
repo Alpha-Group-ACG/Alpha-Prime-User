@@ -1,0 +1,196 @@
+.general-info--main {
+  width: 100%;
+  flex-direction: column;
+  .general-info-segmented {
+    width: 100%;
+    display: flex;
+    padding: 15px 30px;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+    align-self: stretch;
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+  }
+  .profile-info-main {
+    display: flex;
+    width: 100%;
+    padding: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+  }
+  .customer-image-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    .customer-name {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      p {
+        color: var(--Text, #fff);
+        font-family: "TT Norms Pro";
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 119%; /* 16.66px */
+      }
+      span {
+        color: var(--Secondary-SB-250-White, #f6f6f6);
+        font-family: "TT Norms Pro";
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 119%; /* 16.66px */
+      }
+      .img-background {
+        border-radius: 605px;
+        background: rgba(255, 255, 255, 0.07);
+        width: 35px;
+        height: 35px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+  .all-inputs {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    .inputs {
+      gap: 20px;
+      @media screen and (max-width: 800px) {
+        flex-direction: column;
+      }
+    }
+  }
+  .inputs-and-button {
+    width: 100%;
+    flex-direction: column;
+    gap: 20px;
+    .save-changes {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      // gap: 645px;
+      align-self: stretch;
+    }
+  }
+  .password-page {
+    flex-direction: column;
+    width: 100%;
+    gap: 25px;
+    .save-changes {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      // gap: 645px;
+      align-self: stretch;
+    }
+  }
+  .account-setting {
+    flex-direction: column;
+    width: 100%;
+    .inputs {
+      gap: 20px;
+      @media screen and (max-width: 800px) {
+        flex-direction: column;
+      }
+    }
+    .save-changes {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      // gap: 645px;
+      align-self: stretch;
+    }
+  }
+
+  .ant-checkbox-checked .ant-checkbox-inner {
+    background-color: #120e04 !important;
+    border-color: #b38a2b !important;
+  }
+
+  .ant-checkbox-wrapper .ant-checkbox-inner {
+    background-color: #120e04 !important;
+    border-color: white;
+  }
+  .ant-checkbox-wrapper:hover .ant-checkbox-checked {
+    background-color: #120e04 !important;
+  }
+  .ant-checkbox-checked:hover .ant-checkbox-inner {
+    background-color: #120e04 !important;
+    border-color: #b38a2b !important;
+  }
+  .ant-checkbox-label {
+    color: #fff;
+    font-feature-settings: "liga" off, "clig" off;
+    font-family: "TT Norms Pro";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 150%; /* 21px */
+  }
+  .ant-checkbox .ant-checkbox-inner:after {
+    border-color: #b38a2b !important;
+  }
+  .input-and-checkbox {
+    gap: 20px;
+    flex-direction: column;
+  }
+}
+
+.light-mode {
+  .general-info--main {
+    .general-info-segmented {
+      border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;
+    }
+    .profile-info-main {
+      border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;
+    }
+    .ant-checkbox-wrapper .ant-checkbox-inner {
+      background-color: white !important;
+      border-color: #120e04;
+    }
+    .ant-checkbox-checked:hover .ant-checkbox-inner {
+      background-color: #fff !important;
+      border-color: #6e4e02 !important;
+    }
+    .ant-checkbox .ant-checkbox-inner:after {
+      border-color: #6e4e02 !important;
+    }
+    .ant-checkbox-label{
+        color: #1b1b1b;
+    }
+    .customer-image-info {
+      .customer-name {
+        p {
+          color: #1b1b1b !important;
+        }
+        span {
+          color: #1b1b1b !important;
+        }
+        .img-background {
+          background: none !important;
+
+          svg {
+            filter: brightness(0.1) !important;
+          }
+        }
+      }
+    }
+
+    .customer-information {
+      .inputs {
+        Svg {
+          filter: brightness(0.3) !important;
+        }
+      }
+    }
+  }
+}

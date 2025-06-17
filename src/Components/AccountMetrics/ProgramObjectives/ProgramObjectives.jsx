@@ -43,8 +43,6 @@ const ProgramObjectives = () => {
     fetchAccountMetrics();
   }, []);
 
-  console.log(calculatedData, "Account metricsssssss");
-
   return (
     <Flex className="program-objectives">
       <Flex className="first-container">
@@ -150,7 +148,7 @@ const ProgramObjectives = () => {
               <Flex className="date-container">
                 <p>Average profit</p>
                 <h3 className="gold-color">
-                  $ {calculatedData?.average_profit ?? "-"}
+                $ {calculatedData?.average_profit ?? "-"}
                 </h3>
               </Flex>
               <Flex className="date-container">

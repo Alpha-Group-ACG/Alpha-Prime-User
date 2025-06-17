@@ -1,0 +1,209 @@
+.verification {
+  //   gap: 20px;
+  flex-direction: column;
+  .payment-verification-and-method {
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+    width: 100%;
+    @media screen and (max-width:950px) {
+        flex-direction: column;
+
+    }
+    .payment-verification {
+      flex-direction: column;
+      display: flex;
+      max-width: 448px;
+      width: 100%;
+      padding: 20px 30px;
+      // flex-direction: column;
+      align-items: flex-start;
+      align-self: stretch;
+      gap: 20px;
+      width: 100%;
+      border-right: 1px solid var(--Stroke, #2f2820);
+      @media screen and (max-width:950px) {
+        max-width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--Stroke, #2f2820);
+    }
+      .heading {
+        color: var(--Text, #fff);
+        font-family: "FK Grotesk Neue Trial";
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 119%; /* 19.04px */
+      }
+      .verification-method {
+        gap: 10px;
+
+        .border-button .button-border {
+          min-width: 189px;
+          border: 1px solid var(--Stroke, #2f2820) !important;
+          &:hover {
+            border: 1px solid var(--Brand-Gradient, #b38a2b) !important;
+            background: rgba(179, 138, 43, 0.2);
+          }
+          &:active {
+            border: 1px solid var(--Brand-Gradient, #b38a2b) !important;
+            background: rgba(179, 138, 43, 0.2);
+          }
+        //   &:focus-visible {
+        //     outline: 2px solid rgba(179, 138, 43, 0.6);
+        //   }
+        }
+        .button-border {
+          &.active {
+            border: 1px solid var(--Brand-Gradient, #b38a2b) !important;
+            background: rgba(179, 138, 43, 0.35);
+          }
+        }
+      }
+    }
+  }
+  .payment-method {
+    width: 100%;
+    display: flex;
+    padding: 20px 30px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    flex: 1 0 0;
+    .heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      align-self: stretch;
+      .headline {
+        color: var(--Text, #fff);
+        font-family: "FK Grotesk Neue Trial";
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 119%; /* 19.04px */
+      }
+    }
+    .inputs {
+      width: 100%;
+      gap: 20px;
+    }
+  }
+  .billing-details {
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
+    padding: 20px;
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+    .headline {
+      color: var(--Text, #fff);
+      font-family: "FK Grotesk Neue Trial";
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 119%; /* 19.04px */
+    }
+    .all-inputs {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 28px;
+      align-self: stretch;
+      
+      .inputs {
+        width: 100%;
+        gap: 20px;
+        @media screen and (max-width:666px) {
+        flex-direction: column;
+      }
+      }
+    }
+    .save-changes {
+      display: flex;
+      margin-top: 9px;
+      justify-content: flex-end;
+      align-items: center;
+      // gap: 645px;
+      align-self: stretch;
+    }
+  }
+}
+.light-mode {
+  .verification {
+    .payment-verification-and-method {
+      border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;
+
+      .payment-verification {
+        border-right: 1px solid var(--Stroke, #cfd0cb) !important;
+        @media screen and (max-width:950px) {
+        max-width: 100%;
+        border-right: none !important;
+        border-bottom: 1px solid var(--Stroke, #cfd0cb);
+    }
+        .heading {
+          color: var(--Text, #1b1b1b) !important;
+        }
+        .verification-method {
+          .border-button {
+            .icon {
+              svg {
+                filter: brightness(0.1) !important;
+              }
+            }
+          }
+          .border-button .button-border {
+            //   min-width: 189px;
+            border: 1px solid var(--Stroke, #cfd0cb) !important;
+            &:hover {
+              border: 1px solid var(--Brand, #6e4e02) !important;
+              background: rgba(138, 98, 2, 0.1) !important;
+            }
+            &:active {
+              border: 1px solid var(--Brand, #6e4e02) !important;
+              background: rgba(138, 98, 2, 0.1) !important;
+            }
+            // &:focus-visible {
+            //   outline: 1px solid var(--Brand, #6e4e02) !important;
+            // }
+          }
+          .button-border {
+            &.active {
+              border: 1px solid var(--Brand, #6e4e02) !important;
+              background: rgba(138, 98, 2, 0.1) !important;
+            }
+          }
+        }
+      }
+    }
+    .payment-method {
+      .heading {
+        .headline {
+          color: var(--Text, #1b1b1b) !important;
+        }
+      }
+      .inputs {
+      }
+    }
+    .billing-details {
+      border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;
+      .headline {
+        color: var(--Text, #1b1b1b) !important;
+      }
+      .all-inputs {
+        .inputs {
+        }
+      }
+      .save-changes {
+      }
+    }
+  }
+  .ant-input-prefix {
+    svg {
+      filter: brightness(0.1) !important;
+    }
+  }
+  .ant-input-suffix {
+    svg {
+      filter: brightness(0.1) !important;
+    }
+  }
+}

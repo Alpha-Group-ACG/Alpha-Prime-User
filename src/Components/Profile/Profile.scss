@@ -1,0 +1,22 @@
+.Profile-main {
+  width: 100%;
+  .tabs {
+    width: 100%;
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+    display: flex;
+    padding: 0px 30px;
+    align-items: center;
+    gap: 24px;
+    align-self: stretch;
+  }
+  .tab-content {
+    width: 100%;
+  }
+}
+.light-mode {
+  .Profile-main {
+    .tabs {
+      border-bottom: 1px solid var(--Stroke, #cfd0cb);
+    }
+  }
+}
