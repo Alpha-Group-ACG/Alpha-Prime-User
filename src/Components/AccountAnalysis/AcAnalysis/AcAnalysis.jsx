@@ -13,26 +13,62 @@ import ResultsByOpenHour from "./ResultsByOpenHour/ResultsByOpenHour";
 
 const AcAnalysis = ({ accountAnalysis }) => {
   const [activeTab, setActiveTab] = useState("Long/Short Balance");
+
   const renderTabContent = () => {
+    // Fallback if no data
+    if (!accountAnalysis || Object.keys(accountAnalysis).length === 0) {
+      return <div className="fallback-msg">No analysis data available.</div>;
+    }
+
     switch (activeTab) {
       case "Long/Short Balance":
-        return <LongShortBalance accountAnalysis={accountAnalysis} />;
+        return (
+          <LongShortBalance
+            longShortBal={accountAnalysis?.long_short_comp || {}}
+          />
+        );
       case "Result by days":
-        return <ResultByDays accountAnalysis={accountAnalysis} />;
+        return <ResultByDays data={accountAnalysis?.day_wise_data || {}} />;
       case "Long / Short Comparison":
-        return <LongShortComparison accountAnalysis={accountAnalysis} />;
+        return (
+          <LongShortComparison
+            longShortComp={accountAnalysis?.result_by_instruments || []}
+          />
+        );
       case "Trading days Analysis":
-        return <TradingDaysAnalysis accountAnalysis={accountAnalysis} />;
+        return (
+          <TradingDaysAnalysis
+            tradingDayAnalysis={accountAnalysis?.trading_days_stats || {}}
+          />
+        );
       case "Results by Position size":
-        return <ResultsByPositionSize accountAnalysis={accountAnalysis} />;
+        return (
+          <ResultsByPositionSize
+            resultsPositionSize={
+              accountAnalysis?.average_profit_loss_chart || {}
+            }
+          />
+        );
       case "Results by Trade Duration":
-        return <ResultsByTradeDuration accountAnalysis={accountAnalysis} />;
+        return (
+          <ResultsByTradeDuration
+            resultsTradeDuration={
+              accountAnalysis?.result_by_trade_duration || {}
+            }
+          />
+        );
       case "Results by Open Hour":
-        return <ResultsByOpenHour accountAnalysis={accountAnalysis} />;
+        return (
+          <ResultsByOpenHour
+            resultsOpenHour={accountAnalysis?.result_by_open_hour || {}}
+          />
+        );
       default:
         return null;
     }
   };
+
+  console.log(accountAnalysis, "accountAnalysisaccountAnalysis");
 
   return (
     <Flex className="ac-analysis-container">

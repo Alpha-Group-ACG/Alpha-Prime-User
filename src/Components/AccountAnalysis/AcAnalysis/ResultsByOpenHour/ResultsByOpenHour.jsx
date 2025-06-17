@@ -2,16 +2,11 @@ import { Flex } from "antd";
 import "./ResultsByOpenHour.scss";
 import CustomTable from "../../../../ReusableComponents/CustomTable/CustomTable";
 import CandleGraph from "../../../../ReusableComponents/Graph/CandleGraph/CandleGraph";
-import { getAccountAnalysis } from "../../../../utils/apis/accountAnalysis";
-import { useSelector } from "react-redux";
-import { useEffect, useState } from "react";
 
-const ResultsByOpenHour = ({ accountAnalysis }) => {
+const ResultsByOpenHour = ({ resultsOpenHour }) => {
   const chartData = {
-    time: accountAnalysis?.result_by_open_hour?.chart_data?.duration ?? [],
-    data:
-      accountAnalysis?.result_by_open_hour?.chart_data?.average_profit_loss ??
-      [],
+    time: resultsOpenHour?.chart_data?.duration ?? [],
+    data: resultsOpenHour?.chart_data?.average_profit_loss ?? [],
   };
 
   const columns = [
@@ -61,8 +56,8 @@ const ResultsByOpenHour = ({ accountAnalysis }) => {
         <p className="open-hour-header bb-generic">Result by Open Hour</p>
         <CustomTable
           columns={columns}
-          data={accountAnalysis?.result_by_open_hour?.data || []}
-          totalItems={accountAnalysis?.result_by_open_hour?.data?.length || 0}
+          data={resultsOpenHour?.data || []}
+          totalItems={resultsOpenHour?.data?.length || 0}
           pageSize={10}
           setPageSize={() => {}}
           CurrentPageNo={1}

@@ -26,6 +26,9 @@ const CurveGraph = ({ series, categories, graphType, barType = "area" }) => {
         speed: 800,
       },
     },
+    legend: {
+      show: false, // 👈 Hides the legend
+    },
     dataLabels: { enabled: false },
     stroke: {
       width: 2,

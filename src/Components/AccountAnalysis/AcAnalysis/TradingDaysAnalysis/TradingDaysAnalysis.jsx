@@ -6,7 +6,7 @@ import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { getAccountAnalysis } from "../../../../utils/apis/accountAnalysis";
 
-const TradingDaysAnalysis = ({ accountAnalysis }) => {
+const TradingDaysAnalysis = ({ tradingDayAnalysis }) => {
   const dummySeries = [
     {
       name: "Long Balance",
@@ -46,39 +46,31 @@ const TradingDaysAnalysis = ({ accountAnalysis }) => {
     [
       {
         label: "Number of days",
-        value: `${accountAnalysis?.trading_days_stats?.number_of_days ?? "-"}`,
+        value: `${tradingDayAnalysis?.number_of_days ?? "-"}`,
       },
       {
         label: "Avg no. of trades",
-        value: `${
-          accountAnalysis?.trading_days_stats?.average_no_of_trades ?? "-"
-        }`,
+        value: `${tradingDayAnalysis?.average_no_of_trades ?? "-"}`,
       },
     ],
     [
       {
         label: "Positive Days",
-        value: `${accountAnalysis?.trading_days_stats?.positive_days ?? "-"}`,
+        value: `${tradingDayAnalysis?.positive_days ?? "-"}`,
       },
       {
         label: "Average Positive day",
-        value: `${
-          accountAnalysis?.trading_days_stats?.avg_positive_days ?? "-"
-        }`,
+        value: `${tradingDayAnalysis?.avg_positive_days ?? "-"}`,
       },
     ],
     [
       {
         label: "Negative Days",
-        value: `${
-          accountAnalysis?.trading_days_stats?.avg_negative_days ?? "-"
-        }`,
+        value: `${tradingDayAnalysis?.avg_negative_days ?? "-"}`,
       },
       {
         label: "Average Negative Days",
-        value: `${
-          accountAnalysis?.trading_days_stats?.avg_negative_days ?? "-"
-        }`,
+        value: `${tradingDayAnalysis?.avg_negative_days ?? "-"}`,
       },
     ],
   ];

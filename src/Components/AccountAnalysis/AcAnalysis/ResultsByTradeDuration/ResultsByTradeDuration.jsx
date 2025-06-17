@@ -2,12 +2,10 @@ import { Flex } from "antd";
 import CustomTable from "../../../../ReusableComponents/CustomTable/CustomTable";
 import CandleGraph from "../../../../ReusableComponents/Graph/CandleGraph/CandleGraph";
 
-const ResultsByOpenHour = ({ accountAnalysis }) => {
+const ResultsByTradeDuration = ({ resultsTradeDuration }) => {
   const chartData = {
-    time: accountAnalysis?.result_by_trade_duration?.chart?.duration ?? [],
-    data:
-      accountAnalysis?.result_by_trade_duration?.chart?.average_profit_loss ??
-      [],
+    time: resultsTradeDuration?.chart?.duration ?? [],
+    data: resultsTradeDuration?.chart?.average_profit_loss ?? [],
   };
 
   const columns = [
@@ -55,10 +53,8 @@ const ResultsByOpenHour = ({ accountAnalysis }) => {
         <p className="open-hour-header bb-generic">Result by Days</p>
         <CustomTable
           columns={columns}
-          data={accountAnalysis?.result_by_trade_duration?.data || []}
-          totalItems={
-            accountAnalysis?.result_by_trade_duration?.data?.length || 0
-          }
+          data={resultsTradeDuration?.data || []}
+          totalItems={resultsTradeDuration?.data?.length || 0}
           pageSize={10}
           setPageSize={() => {}}
           CurrentPageNo={1}
@@ -70,4 +66,4 @@ const ResultsByOpenHour = ({ accountAnalysis }) => {
   );
 };
 
-export default ResultsByOpenHour;
+export default ResultsByTradeDuration;

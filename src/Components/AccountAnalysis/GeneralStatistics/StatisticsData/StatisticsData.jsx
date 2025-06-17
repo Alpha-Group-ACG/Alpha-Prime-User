@@ -6,7 +6,9 @@ import { useEffect, useState } from "react";
 import { getAccountAnalysis } from "../../../../utils/apis/accountAnalysis";
 import moment from "moment";
 
-const StatisticsData = ({ accountAnalysis }) => {
+const StatisticsData = ({ accountAnalysis, accountMetrics }) => {
+  console.log(accountMetrics, "divtmax_daily_lossmax_daily_loss");
+
   return (
     <Flex className="statistics-data-container">
       <Flex className="statistics-info-evaluation-wrapper">
@@ -58,10 +60,15 @@ const StatisticsData = ({ accountAnalysis }) => {
                 <p className="sub-header">Max Daily Loss</p>
                 <Flex className="results">
                   <p className="result-header">Result</p>
-                  <p className="result-value">N/A</p>
+                  <p className="result-value">
+                    {accountMetrics?.max_daily_loss || "-"}
+                  </p>
                 </Flex>
               </Flex>
-              <StatusButton text="Pass" width={51} controlHeight={26} />
+              <StatusButton
+                text={accountMetrics?.max_daily_loss_status}
+                controlHeight={26}
+              />
             </Flex>
             <Flex className="data-item">
               <Flex className="sub-data-item">
@@ -78,20 +85,31 @@ const StatisticsData = ({ accountAnalysis }) => {
                 <p className="sub-header">Max Loss</p>
                 <Flex className="results">
                   <p className="result-header">Result</p>
-                  <p className="result-value">N/A</p>
+                  <p className="result-value">
+                    {accountMetrics?.max_loss || "-"}
+                  </p>
                 </Flex>
               </Flex>
-              <StatusButton text="Pass" width={51} controlHeight={26} />
+              <StatusButton
+                text={accountMetrics?.max_loss_status}
+                controlHeight={26}
+              />
             </Flex>
             <Flex className="data-item">
               <Flex className="sub-data-item">
                 <p className="sub-header">Profit Target</p>
                 <Flex className="results">
                   <p className="result-header">Result</p>
-                  <p className="result-value">N/A</p>
+                  <p className="result-value">
+                    {" "}
+                    ${accountMetrics?.profit_target || "-"}
+                  </p>
                 </Flex>
               </Flex>
-              <StatusButton text="Pass" width={51} controlHeight={26} />
+              <StatusButton
+                text={accountMetrics?.profit_status}
+                controlHeight={26}
+              />
             </Flex>
           </Flex>
         </Flex>
