@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./Verification.scss";
-import { Flex } from "antd";
+import { Flex, Modal } from "antd";
 import BorderButton from "../../../ReusableComponents/Button/BorderButton/BorderButton";
 import { ReactComponent as DeelIcon } from "../../../Assets/Icons/VerificationDeel.svg";
 import { ReactComponent as BankICon } from "../../../Assets/Icons/VerificationBank.svg";
@@ -15,6 +15,16 @@ const Verification = () => {
   const [activeMethod, setActiveMethod] = useState(null);
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [selectedCity, setSelectedCity] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const showModal = () => {
+    setIsModalOpen(true);
+  };
+  const handleOk = () => {
+    setIsModalOpen(false);
+  };
+  const handleCancel = () => {
+    setIsModalOpen(false);
+  };
 
   return (
     <Flex className="verification">
@@ -45,7 +55,7 @@ const Verification = () => {
         <Flex className="payment-method">
           <Flex className="heading">
             <p className="headline">Payment Method</p>
-            <BorderButton text="Add new Card" />
+            <BorderButton text="Add new Card" onClick={showModal} />
           </Flex>
           <Flex className="inputs">
             <InputField
@@ -105,6 +115,39 @@ const Verification = () => {
           <NormalButton text="Save Changes" />
         </Flex>
       </Flex>
+      <Modal
+        title="Add Card Details"
+        wrapClassName="custom-verification-modal"
+        maskStyle={{
+          backdropFilter: "blur(6px)",
+          backgroundColor: "rgba(0, 0, 0, 0.3)", // optional for dark blur
+        }}
+        closable={{ "aria-label": "Custom Close Button" }}
+        open={isModalOpen}
+        onOk={handleOk}
+        width={940}
+        onCancel={handleCancel}
+        footer={null} //
+      >
+        <Flex className="input-and-button">
+          <Flex className="modal-input">
+            <Flex className="inner-input">
+              <InputField label="Card Holder Name" placeholder="Type..." />
+              <InputField
+                label="Card Number"
+                placeholder="**** **** **** ****"
+              />
+            </Flex>
+            <Flex className="inner-input">
+              <InputField label="CVV" placeholder="Type..." />
+              <InputField label="Expired  Date" placeholder="MM/YY" />
+            </Flex>
+          </Flex>
+          <Flex className="save-button">
+            <NormalButton text="Save Details" />
+          </Flex>
+        </Flex>
+      </Modal>
     </Flex>
   );
 };
