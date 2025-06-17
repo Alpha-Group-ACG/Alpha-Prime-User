@@ -3,11 +3,6 @@ import "./ResultByDays.scss";
 import CandleGraph from "../../../../ReusableComponents/Graph/CandleGraph/CandleGraph";
 import ResultsByDaysTable from "./ResultByDaysTable/ResultByDaysTable";
 
-const dummyData = {
-  time: ["Mon", "Tue", "Wed", "Thur", "Fri"],
-  data: [1500, -6200, 1800, -900, 5300],
-};
-
 const ResultsByDays = ({ data }) => {
   // Validate data and extract categories
   const categories = data && typeof data === "object" ? Object.keys(data) : [];
