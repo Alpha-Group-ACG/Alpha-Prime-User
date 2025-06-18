@@ -27,18 +27,21 @@ const CustomTable = ({
   enableRowSelection = false,
   expandedRowRender = null,
   defaultExpandedRowKeys = [],
-  rowClassName, // ✅ Accept rowClassName prop
+  rowClassName,
 }) => {
   const [pagination, setPagination] = useState({
     current: propCurrentPageNo || 1,
     pageSize: propPageSize || 10,
-    total: serverSide ? totalItems : data.length,
+    total: serverSide ? totalItems : Array.isArray(data) ? data.length : 0,
   });
 
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
 
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
+
+  // Ensure data is always an array
+  const validData = Array.isArray(data) ? data : [];
 
   useEffect(() => {
     if (serverSide) {
@@ -51,10 +54,16 @@ const CustomTable = ({
     } else {
       setPagination((prev) => ({
         ...prev,
-        total: data.length,
+        total: validData.length,
       }));
     }
-  }, [serverSide, data.length, totalItems, propPageSize, propCurrentPageNo]);
+  }, [
+    serverSide,
+    validData.length,
+    totalItems,
+    propPageSize,
+    propCurrentPageNo,
+  ]);
 
   const handlePageChange = (page, pageSize) => {
     setPagination((prev) => ({
@@ -70,8 +79,8 @@ const CustomTable = ({
   };
 
   const paginatedData = serverSide
-    ? data
-    : data.slice(
+    ? validData
+    : validData.slice(
         (pagination.current - 1) * pagination.pageSize,
         pagination.current * pagination.pageSize
       );
@@ -135,7 +144,7 @@ const CustomTable = ({
           })}
           columns={columns}
           dataSource={paginatedData}
-          rowClassName={(record) => (rowClassName ? rowClassName(record) : "")} // ✅ Use rowClassName here
+          rowClassName={(record) => (rowClassName ? rowClassName(record) : "")}
           pagination={false}
           scroll={{
             y: "100%",

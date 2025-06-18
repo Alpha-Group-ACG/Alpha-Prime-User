@@ -24,7 +24,7 @@ const ProgramObjectives = ({ accountMetrics, acmetrics }) => {
             <p className="data-status">
               {accountMetrics?.created_at
                 ? moment(accountMetrics.created_at).format("D MMM, YYYY")
-                : "N/A"}
+                : "-"}
             </p>
           </Flex>
           <Flex className="date-box">
@@ -34,12 +34,12 @@ const ProgramObjectives = ({ accountMetrics, acmetrics }) => {
           <Flex className="date-box">
             <p className="data">Account Size</p>
             <p className="data-status">
-              {`$${accountMetrics?.initial_deposit}` || "N/A"}
+              {`$${accountMetrics?.initial_deposit}` || "-"}
             </p>
           </Flex>
           <Flex className="date-box">
             <p className="data">Login Id</p>
-            <p className="data-status">{accountMetrics?.login_id || "N/A"} </p>
+            <p className="data-status">{accountMetrics?.login_id || "-"} </p>
           </Flex>
           <Flex className="date-box">
             <p className="data">Status</p>

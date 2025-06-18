@@ -66,10 +66,14 @@ const TradingObjectiveChart = () => {
     },
   ];
 
-  const filteredBalanceSeries = balanceSeries.filter((s) => activeSeries[s.name]);
+  const filteredBalanceSeries = balanceSeries.filter(
+    (s) => activeSeries[s.name]
+  );
 
   const balanceCategories = timeLabels;
-  const allValues = [...balanceData, ...equityData].filter((val) => typeof val === "number");
+  const allValues = [...balanceData, ...equityData].filter(
+    (val) => typeof val === "number"
+  );
   const minY = Math.min(...allValues);
   const maxY = Math.max(...allValues);
   const buffer = 5000;
@@ -78,7 +82,8 @@ const TradingObjectiveChart = () => {
 
   const toggleSeries = (seriesName) => {
     setActiveSeries((prev) => {
-      const onlyThisActive = prev[seriesName] && Object.values(prev).filter(Boolean).length === 1;
+      const onlyThisActive =
+        prev[seriesName] && Object.values(prev).filter(Boolean).length === 1;
       const allInactive = !prev.Balance && !prev.Equity;
 
       return {
@@ -171,20 +176,12 @@ const TradingObjectiveChart = () => {
     },
   };
 
-  const profitCategories = [
-    "Feb 2", "Feb 8", "Feb 9", "Feb 10", "Feb 23",
-    "Mar 1", "Mar 7", "Mar 15", "Mar 17", "Mar 26",
-    "Apr 2", "Apr 7", "Apr 8", "Apr 10"
-  ];
+  const profitCategories = timeLabels;
 
   const profitSeries = [
     {
       name: "Profit",
-      data: [
-        79000, 73000, 78000, 72000, 76000, 83000,
-        74000, 79000, 77000, 72000, 78000, 80000,
-        72000, 76000,
-      ],
+      data: balanceData,
     },
   ];
 
@@ -281,7 +278,9 @@ const TradingObjectiveChart = () => {
         {selectedSegment === "Profit" && (
           <div className="custom-legend">
             <div
-              className={`legend-item ${activeSeries.Balance ? "" : "inactive"}`}
+              className={`legend-item ${
+                activeSeries.Balance ? "" : "inactive"
+              }`}
               onClick={() => toggleSeries("Balance")}
             >
               <span className="legend-color balance"></span>
@@ -303,8 +302,12 @@ const TradingObjectiveChart = () => {
         <div className="chart-loader">Loading...</div>
       ) : (
         <ReactApexChart
-          options={selectedSegment === "Profit" ? balanceOptions : profitOptions}
-          series={selectedSegment === "Profit" ? filteredBalanceSeries : profitSeries}
+          options={
+            selectedSegment === "Profit" ? balanceOptions : profitOptions
+          }
+          series={
+            selectedSegment === "Profit" ? filteredBalanceSeries : profitSeries
+          }
           type={selectedSegment === "Profit" ? "area" : "bar"}
           height={260}
         />

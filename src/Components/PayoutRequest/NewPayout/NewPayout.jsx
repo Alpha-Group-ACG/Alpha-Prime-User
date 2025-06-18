@@ -79,7 +79,7 @@ const NewPayout = () => {
       <Formik
         initialValues={{
           account: "",
-          payout_type: "",
+          payout_type: "PFS",
           method: "WISE",
           amount: "",
         }}

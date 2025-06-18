@@ -68,13 +68,12 @@ export const changePass = async (idToken, data) => {
   }
 };
 
-export const updateProfile = async (idToken, data, params) => {
+export const updateProfile = async (idToken, data) => {
   try {
     const config = {
       headers: {
         Authorization: `Bearer ${idToken}`,
       },
-      params,
     };
     const response = await axiosInstance.patch(
       "/auth/update-profile/",

@@ -1,7 +1,6 @@
 import CustomTable from "../../../ReusableComponents/CustomTable/CustomTable";
 import "./TradingHistoryTable.scss";
 import { Flex, Spin } from "antd";
-import { useTheme } from "../../../Context/ThemeContext";
 import MiniGraph from "../../../ReusableComponents/Graph/MiniGraph/MiniGraph";
 import { ReactComponent as DownIcon } from "../../../Assets/Icons/DownArrow.svg";
 import { useEffect, useState } from "react";
@@ -9,16 +8,12 @@ import { useSelector } from "react-redux";
 import { getAccountMetrics } from "../../../utils/apis/metrics";
 
 const TradingHistoryTable = () => {
-  const actions = ["Buy", "Sell"];
-  const symbols = ["EUR/USD", "USD/JPY", "GBP/USD"];
   const sampleData = [80, 60, 40, 50, 55, 30];
-  const { darkMode } = useTheme();
-  const isDark = darkMode === "dark-mode";
   const { idToken } = useSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(false);
 
   const [accountMetrics, setAccountMetrics] = useState({
-    results: [],
+    results: {},
     count: 0,
   });
 
@@ -26,14 +21,10 @@ const TradingHistoryTable = () => {
     try {
       setIsLoading(true);
       const userData = await getAccountMetrics(idToken, "292652");
-      setAccountMetrics(userData);
-      console.log(
-        userData?.data?.data?.account_metrics?.trade_history,
-        "acountmetrics metrics"
-      );
+      setAccountMetrics(userData?.data?.data?.account_metrics);
     } catch (error) {
       console.error("Error fetching account metrics", error);
-      setAccountMetrics({ results: [], count: 0 });
+      setAccountMetrics({ results: {}, count: 0 });
     } finally {
       setIsLoading(false);
     }
@@ -204,13 +195,13 @@ const TradingHistoryTable = () => {
       <Flex className="tradinghistory-table-container">
         <CustomTable
           columns={columns}
-          data={accountMetrics?.data?.data?.account_metrics?.trade_history}
+          data={accountMetrics?.trade_history}
           totalItems={accountMetrics.length}
           serverSide={false}
           pageSize={10}
           CurrentPageNo={1}
           setPageSize={() => {}}
-          triggerChange={() => {}}
+          triggerChange={() => {}}  
           rowId="key"
           showTotalRow={false}
         />
