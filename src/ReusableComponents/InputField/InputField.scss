@@ -100,13 +100,13 @@ input:-webkit-autofill:active {
   }
 
   input:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0 1000px #171717 inset !important;
+    -webkit-box-shadow: 0 0 0 1000px #120E04 inset !important;
     -webkit-text-fill-color: #fff !important;
   }
 
   // When hovering on the container, make autofill background black
   &.hovering input:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0 1000px #000 inset !important;
+    -webkit-box-shadow: 0 0 0 1000px #120E04 inset !important;
     -webkit-text-fill-color: #fff !important;
   }
 }

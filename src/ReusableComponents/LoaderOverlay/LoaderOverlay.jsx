@@ -1,6 +1,7 @@
 import React from "react";
 import "./LoaderOverlay.scss";
-import logo from "../../Assets/Images/Logo.png";
+import { Bouncy } from "ldrs/react";
+import "ldrs/react/Bouncy.css";
 
 function LoaderOverlay({ desc = "Loading...", isLoading }) {
   React.useEffect(() => {
@@ -15,7 +16,7 @@ function LoaderOverlay({ desc = "Loading...", isLoading }) {
   return (
     <div className="custom-loader-overlay">
       <div className="custom-loader-container">
-        <img src={logo} alt="Platform Logo" className="rotating-logo" />
+        <Bouncy size="70" speed="1.75" color="#B38A2B"/>
         <h1>{desc}</h1>
       </div>
     </div>

@@ -123,6 +123,7 @@
     // overflow: hidden;
     // max-width: 1237px;
     scrollbar-color: #b38a2b #1f1f1f;
+    border-radius: 0px !important;
     @media (max-width: 1000px) {
       padding-bottom: 1rem; // Add some spacing if scroll bar overlaps content
       -webkit-overflow-scrolling: touch; // Smooth scrolling on iOS
@@ -410,7 +411,7 @@
 
 .allTablesContainer ::-webkit-scrollbar-thumb {
   background-color: #d4af37; // gold
-  border-radius: 10px !important;
+  // border-radius: 10px !important;
 }
 
 .allTablesContainer ::-webkit-scrollbar-track {
