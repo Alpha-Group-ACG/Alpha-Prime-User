@@ -1,17 +1,21 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Flex, Tooltip, message } from "antd";
 import "./CopyCard.scss";
 import defaultCopyIcon from "../../Assets/Icons/CopyIcon.svg";
 
 const CopyCard = ({
-  copyText = "12345",
+  copyText,
   className = "",
   classNameText = "",
-  rightIcon = defaultCopyIcon, // NEW PROP: fallback to default
+  rightIcon = defaultCopyIcon,
 }) => {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
+    if (!copyText) {
+      message.warning("No text to copy.");
+      return;
+    }
     try {
       await navigator.clipboard.writeText(copyText);
       setCopied(true);
@@ -28,16 +32,13 @@ const CopyCard = ({
       align="center"
       gap="small"
     >
-      {/* <p className={`copy-text ${classNameText}`}>{copyText}</p> */}
       <Tooltip title={copied ? "Copied!" : "Copy"} trigger="hover">
         <img
           src={rightIcon}
           alt="copy"
           className="copy-icon"
           onClick={handleCopy}
-          style={{
-            cursor: "pointer",
-          }}
+          style={{ cursor: "pointer" }}
         />
       </Tooltip>
     </Flex>

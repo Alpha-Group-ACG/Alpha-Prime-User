@@ -66,7 +66,7 @@ const AccountInfo = ({ accountMetrics }) => {
             label="Account number"
             value={formData.accountNumber}
             onChange={(e) => handleChange("accountNumber", e.target.value)}
-            suffixIcon={<CopyCard />}
+            suffixIcon={<CopyCard copyText={formData.accountNumber} />}
           />
           <InputField
             label="Type"
@@ -84,13 +84,13 @@ const AccountInfo = ({ accountMetrics }) => {
             label="Investor Password"
             value={formData.investorPassword}
             onChange={(e) => handleChange("investorPassword", e.target.value)}
-            suffixIcon={<CopyCard />}
+            suffixIcon={<CopyCard copyText={formData.investorPassword} />}
           />
           <InputField
             label="Master Password"
             value={formData.masterPassword}
             onChange={(e) => handleChange("masterPassword", e.target.value)}
-            suffixIcon={<CopyCard />}
+            suffixIcon={<CopyCard copyText={formData.masterPassword} />}
           />
           <InputField
             label="Leverage"
@@ -103,13 +103,13 @@ const AccountInfo = ({ accountMetrics }) => {
             label="Starting Balance"
             value={formData.startingBalance}
             onChange={(e) => handleChange("startingBalance", e.target.value)}
-            suffixIcon={<CopyCard />}
+            suffixIcon={<CopyCard copyText={formData.startingBalance} />}
           />
           <InputField
             label="Account Start Date"
             value={formData.startDate}
             onChange={(e) => handleChange("startDate", e.target.value)}
-            suffixIcon={<CopyCard />}
+            suffixIcon={<CopyCard copyText={formData.startDate} />}
           />
           <InputField
             label="Account Expiry Date"
