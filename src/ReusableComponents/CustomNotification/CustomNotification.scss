@@ -76,18 +76,18 @@
     }
   }
 }
-.ant-message-notice-content {
-  // border-radius: 8px;
-  border: 1px solid var(--Stroke, #cfd0cb) !important;
-  background: var(--Header-Bg, #fdfbee) !important;
-  box-shadow: 0px 16px 20px -8px rgba(3, 5, 18, 0.1) !important;
-  .headline {
-    color: #1b1b1b !important;
-  }
-  .sub-headline {
-    color: var(--secondary-sb-200-paragraph-text-i-con, #8f8f8f) !important;
-  }
-}
 
 .light-mode {
+  .ant-message-notice-content {
+    // border-radius: 8px;
+    border: 1px solid var(--Stroke, #cfd0cb) !important;
+    background: var(--Header-Bg, #fdfbee) !important;
+    box-shadow: 0px 16px 20px -8px rgba(3, 5, 18, 0.1) !important;
+    .headline {
+      color: #1b1b1b !important;
+    }
+    .sub-headline {
+      color: var(--secondary-sb-200-paragraph-text-i-con, #8f8f8f) !important;
+    }
+  }
 }
