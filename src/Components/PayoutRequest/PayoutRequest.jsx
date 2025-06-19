@@ -4,8 +4,6 @@ import PayoutRequestTable from "./PayoutRequestTable/PayoutRequestTable";
 import { Flex } from "antd";
 import NormalButton from "../../ReusableComponents/Button/NormalButton/NormalButton";
 import { useNavigate } from "react-router-dom";
-import { getEligibleAccount } from "../../utils/apis/payout";
-import { useSelector } from "react-redux";
 
 const PayoutRequest = () => {
   const navigate = useNavigate();

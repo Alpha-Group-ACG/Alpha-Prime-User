@@ -2,52 +2,63 @@ import { Flex } from "antd";
 import "./ResultByDaysTable.scss";
 import CustomTable from "../../../../../ReusableComponents/CustomTable/CustomTable";
 
-const data = Array.from({ length: 100 }, (_, i) => {
-  // Random dollar amount
-  const getRandomAmount = () =>
-    (Math.random() > 0.5 ? 1 : -1) * (Math.random() * 500 + 100);
+const ResultsByDaysTable = ({ data }) => {
+  console.log(data, "resultbydaysresultbydays");
 
-  return {
-    key: i + 1,
-    close: getRandomAmount(),
-    trades: String(Math.floor(Math.random() * 9 + 1)).padStart(2, "0"),
-    open: 306.25, // static value as in the image
-  };
-});
+  const tableData = Object.entries(data || {}).map(([day, values], index) => ({
+    key: index,
+    day,
+    open: values.open,
+    close: values.close,
+    trades: values.trades ?? "-", // fallback if trades is missing
+  }));
 
-const columns = [
-  {
-    title: "Close",
-    dataIndex: "close",
-    key: "close",
-    width: 160,
-    render: (value) => {
-      const formatted = `$${Math.abs(value).toFixed(2)}`;
-      return <span>{value >= 0 ? `+${formatted}` : `-${formatted}`}</span>;
+  const columns = [
+    // {
+    //   title: "Day",
+    //   dataIndex: "day",
+    //   key: "day",
+    //   width: 120,
+    // },
+    {
+      title: "Close",
+      dataIndex: "close",
+      key: "close",
+      width: 160,
+      render: (value) => {
+        const formatted = `$${Math.abs(value).toFixed(2)}`;
+        return <span>{value >= 0 ? `+${formatted}` : `-${formatted}`}</span>;
+      },
     },
-  },
-  {
-    title: "No. of Trades",
-    dataIndex: "trades",
-    key: "trades",
-    width: 160,
-  },
-  {
-    title: "Open",
-    dataIndex: "open",
-    key: "open",
-    width: 160,
-    render: (value) => <span>${parseFloat(value).toFixed(2)}</span>,
-  },
-];
+    {
+      title: "No. of Trades",
+      dataIndex: "no_of_trades",
+      key: "no_of_trades",
+      width: 160,
+      render: (value) => {
+        return <span>{value || "N/A"}</span>;
+      },
+    },
+    {
+      title: "Open",
+      dataIndex: "open",
+      key: "open",
+      width: 160,
+      render: (value) =>
+        value !== undefined ? (
+          <span>${parseFloat(value).toFixed(2)}</span>
+        ) : (
+          "-"
+        ),
+    },
+  ];
 
-const ResultsByDaysTable = () => {
   return (
     <Flex className="resultby-days-table_wrapper">
       <p className="alpha-prime-header bb-generic">Result by Days</p>
       <CustomTable
         columns={columns}
-        data={data}
+        data={tableData}
         totalItems={data.length}
         pageSize={10}
         setPageSize={() => {}}

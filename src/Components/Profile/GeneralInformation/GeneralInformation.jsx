@@ -13,6 +13,7 @@ import { changePass, updateProfile } from "../../../utils/apis/auth";
 import { useSelector } from "react-redux";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
+import CustomNotification from "../../../ReusableComponents/CustomNotification/CustomNotification";
 
 const GeneralInformation = () => {
   const [selectedSegment, setSelectedSegment] = useState("My Profile");
@@ -82,10 +83,12 @@ const GeneralInformation = () => {
               try {
                 setIsLoading(true);
                 await updateProfile(idToken, values);
-                message.success("Profile updated successfully");
+                // message.success("Profile updated successfully");
+                CustomNotification.show("success");
               } catch (err) {
                 console.error("Profile update error:", err);
-                message.error("Failed to update profile");
+                // message.error("Failed to update profile");
+                CustomNotification.show("error");
               } finally {
                 setIsLoading(false);
                 setSubmitting(false);
@@ -204,11 +207,12 @@ const GeneralInformation = () => {
                     current_password: values.current_password,
                     new_password: values.new_password,
                   });
-                  message.success("Password changed successfully");
+                  // message.success("Password changed successfully");
+                  CustomNotification.show("success");
                   resetForm();
                 } catch (error) {
                   console.error("Error changing password:", error);
-                  message.error("Failed to change password.");
+                  CustomNotification.show("error");
                 } finally {
                   setIsLoading(false);
                   setSubmitting(false);

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./AccountInfo.scss";
 import { Flex, message } from "antd";
 import CustImage from "../../../Assets/Images/Ellipse.png";
@@ -13,138 +13,39 @@ import SuccessIcon from "../../../Assets/Icons/SuccessIcon.svg";
 import GreenCrossIcon from "../../../Assets/Icons/GreenCrossIcon.svg";
 import ErrorIcon from "../../../Assets/Icons/ErrorIcon.svg";
 import RedCrossIcon from "../../../Assets/Icons/RedCrossIcon.svg";
+import moment from "moment";
 
-const AccountInfo = () => {
-  const [formData, setFormData] = useState({
-    accountNumber: "",
-    type: "",
-    group: "",
-    investorPassword: "",
-    masterPassword: "",
-    leverage: "",
-    startingBalance: "",
-    startDate: "",
-    expiryDate: "",
-  });
-  message.config({
-    maxCount: 5,
-  });
-
-  const [messageApi, contextHolder] = message.useMessage();
+const AccountInfo = ({ accountMetrics }) => {
+  console.log(accountMetrics, "acmetricsacmetricsA");
+  const [formData, setFormData] = useState({});
 
   const handleChange = (field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const showSuccess = () => {
-  messageApi.open({
-    duration: 4,
-    type: "success",
-    placement: "bottomRight",
-    icon: null,
-    content: (
-      <div className="custom-message-content">
-        <div
-          className="main-content"
-          style={{ display: "flex", alignItems: "center", gap: 10 }}
-        >
-          <div
-            className="inner-content"
-            style={{ display: "flex", alignItems: "center", gap: 10 }}
-          >
-            <div className="Success-image">
-              <img
-                src={SuccessIcon}
-                alt="Success"
-                style={{ width: 24, height: 24, borderRadius: "50%" }}
-              />
-            </div>
-            <div className="main-headline">
-              <div className="headline">
-                <strong>Success</strong>
-              </div>
-              <div className="sub-headline" style={{ fontSize: 12 }}>
-                Changes saved successfully!
-              </div>
-            </div>
-          </div>
-          <img
-            src={GreenCrossIcon}
-            alt="Close"
-            onClick={() => messageApi.destroy()} // clears all if user clicks it
-            style={{
-              marginLeft: "auto",
-              cursor: "pointer",
-              width: 20,
-              height: 20,
-            }}
-          />
-        </div>
-      </div>
-    ),
-  });
-};
-
-const showError = () => {
-  messageApi.open({
-    duration: 4,
-    type: "error",
-    placement: "bottomRight",
-    icon: null,
-    content: (
-      <div className="custom-message-content">
-        <div
-          className="main-content"
-          style={{ display: "flex", alignItems: "center", gap: 10 }}
-        >
-          <div
-            className="inner-content"
-            style={{ display: "flex", alignItems: "center", gap: 10 }}
-          >
-            <div className="Error-image">
-              <img
-                src={ErrorIcon}
-                alt="Error"
-                style={{ width: 24, height: 24, borderRadius: "50%" }}
-              />
-            </div>
-            <div className="main-headline">
-              <div className="headline">
-                <strong>Error</strong>
-              </div>
-              <div className="sub-headline" style={{ fontSize: 12 }}>
-                Something went wrong. Try again!
-              </div>
-            </div>
-          </div>
-          <img
-            src={RedCrossIcon}
-            alt="Close"
-            onClick={() => messageApi.destroy()} // clears all messages
-            style={{
-              marginLeft: "auto",
-              cursor: "pointer",
-              width: 20,
-              height: 20,
-            }}
-          />
-        </div>
-      </div>
-    ),
-  });
-};
-
-  const handleSave = () => {
-    if (formData.accountNumber.trim() === "12345") {
-      showSuccess();
-    } else {
-      showError();
+  useEffect(() => {
+    if (accountMetrics) {
+      setFormData({
+        accountNumber: accountMetrics.login_id || "",
+        type: "N/A",
+        group: "N/A",
+        investorPassword: accountMetrics.investor_password || "",
+        masterPassword: accountMetrics.password || "-",
+        leverage: "N/A",
+        startingBalance:
+          `$${accountMetrics.initial_deposit?.toString()}` || "-",
+        startDate: accountMetrics.created_at
+          ? moment(accountMetrics.created_at).format("YYYY-MM-DD")
+          : "-",
+        expiryDate: accountMetrics.expiry_date
+          ? moment(accountMetrics.expiry_date).format("YYYY-MM-DD")
+          : "N/A",
+      });
     }
-  };
+  }, [accountMetrics]);
 
   return (
     <Flex className="account-info" vertical gap={20}>
-      {contextHolder}
       <Flex className="customer-image-info">
         <Flex className="customer-image">
           <img src={CustImage} alt="CustImage" />
@@ -237,7 +138,7 @@ const showError = () => {
           </Flex>
         </Flex>
         <Flex className="Save-button">
-          <NormalButton text="Save Changes" onClick={handleSave} />
+          <NormalButton text="Save Changes" />
         </Flex>
       </Flex>
     </Flex>

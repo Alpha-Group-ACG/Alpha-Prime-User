@@ -19,12 +19,11 @@ export const getPayoutList = async (idToken, params = {}) => {
   }
 };
 
-export const getEligibleAccount = async (idToken, params = {}) => {
+export const getEligibleAccount = async (idToken) => {
   const config = {
     headers: {
       Authorization: `Bearer ${idToken}`,
     },
-    params,
   };
   try {
     const response = await axiosInstance.get(

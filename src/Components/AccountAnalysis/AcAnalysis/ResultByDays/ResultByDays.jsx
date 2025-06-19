@@ -58,7 +58,7 @@ const ResultsByDays = ({ data }) => {
         </Flex>
       </Flex>
 
-      <ResultsByDaysTable />
+      <ResultsByDaysTable data={data}/>
     </Flex>
   );
 };

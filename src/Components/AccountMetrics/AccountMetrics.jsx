@@ -120,7 +120,7 @@ const AccountMetrics = () => {
           />
         );
       case "Account Info":
-        return <AccountInfo />;
+        return <AccountInfo accountMetrics={accountMetrics} />;
       default:
         return null;
     }
