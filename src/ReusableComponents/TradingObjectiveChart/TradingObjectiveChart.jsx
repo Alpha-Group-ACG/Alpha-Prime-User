@@ -108,19 +108,7 @@ const TradingObjectiveChart = () => {
       type: "area",
       background: "transparent",
       toolbar: { show: false },
-    },
-    animations: {
-      enabled: true,
-      easing: "easeinout",
-      speed: 800,
-      animateGradually: {
-        enabled: true,
-        delay: 150,
-      },
-      dynamicAnimation: {
-        enabled: true,
-        speed: 350,
-      },
+      animations: { enabled: false }, // ✅ Fully disable chart animation
     },
     colors: ["#6c5ce7", "#e17055"],
     dataLabels: { enabled: false },
@@ -146,9 +134,7 @@ const TradingObjectiveChart = () => {
           fontSize: "12px",
         },
       },
-      axisTicks: {
-        show: false,
-      },
+      axisTicks: { show: false },
       axisBorder: {
         color: isDark ? "#fff" : "#39393d",
       },
@@ -168,13 +154,12 @@ const TradingObjectiveChart = () => {
     tooltip: {
       x: { show: true },
     },
-    legend: {
-      show: false,
-    },
+    legend: { show: false },
     grid: {
       borderColor: isDark ? "#17150f" : "#a8a8a8",
     },
   };
+  
 
   const profitCategories = timeLabels;
 
