@@ -10,6 +10,7 @@ import ConsistencyScore from "../../../ReusableComponents/ConsistencyScore/Consi
 import { ReactComponent as UpArrow } from "../../../Assets/Icons/UpArrow.svg";
 import { ReactComponent as DownArrow } from "../../../Assets/Icons/DownArrow.svg";
 import moment from "moment";
+import CalendarComponent from "../../../ReusableComponents/Calendar/CalendarComponent/CalendarComponent";
 
 const ProgramObjectives = ({ accountMetrics, acmetrics }) => {
   const [showCalendar, setShowCalendar] = useState(true);
@@ -252,6 +253,7 @@ const ProgramObjectives = ({ accountMetrics, acmetrics }) => {
         <div className="right-line"></div>
       </Flex>
       {showCalendar && <Calendar />}
+      <CalendarComponent />
     </Flex>
   );
 };

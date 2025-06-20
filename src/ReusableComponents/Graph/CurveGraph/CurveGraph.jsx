@@ -4,7 +4,7 @@ import { Empty } from "antd";
 import "./CurveGraph.scss";
 import { useTheme } from "../../../Context/ThemeContext";
 
-const CurveGraph = ({ series, categories, graphType, barType = "area" }) => {
+const CurveGraph = ({ series, categories, graphType, barType = "area", height = 250 }) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
@@ -27,7 +27,7 @@ const CurveGraph = ({ series, categories, graphType, barType = "area" }) => {
       },
     },
     legend: {
-      show: false, // 👈 Hides the legend
+      show: false,
     },
     dataLabels: { enabled: false },
     stroke: {
@@ -109,7 +109,7 @@ const CurveGraph = ({ series, categories, graphType, barType = "area" }) => {
       {
         breakpoint: 768,
         options: {
-          chart: { height: 250 },
+          chart: { height },
           xaxis: {
             labels: { style: { fontSize: "12px" }, rotate: -45 },
             title: { style: { fontSize: "12px" } },
@@ -131,14 +131,14 @@ const CurveGraph = ({ series, categories, graphType, barType = "area" }) => {
           options={options}
           series={series}
           type={barType}
-          height={250}
+          height={height}
           width="100%"
         />
       ) : (
         <div
           className="no-data-message"
           style={{
-            height: "330px",
+            height: `${height}px`,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",

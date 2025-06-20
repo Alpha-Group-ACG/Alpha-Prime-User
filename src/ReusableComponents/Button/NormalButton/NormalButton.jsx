@@ -16,6 +16,7 @@ const NormalButton = ({
   isLoading = false,
   prefixIcon = null,
   suffixIcon = null, 
+  controlHeight = 44,
   ...restProps
 }) => {
   const [loadings, setLoadings] = useState([]);
@@ -60,7 +61,7 @@ const NormalButton = ({
           colorPrimaryActive: "#fff",
           defaultBorderColor: "none",
           dangerShadow: "none",
-          controlHeight: 44,
+          controlHeight: controlHeight,
           colorBgContainerDisabled: "#B38A2B",
           colorTextDisabled: "#fff",
           borderColorDisabled: "#B38A2B",
