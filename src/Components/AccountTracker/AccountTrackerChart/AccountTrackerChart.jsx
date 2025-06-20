@@ -10,7 +10,15 @@ import { ReactComponent as DownArrow } from "../../../Assets/Icons/DownArrow.svg
 const AccountTrackerChart = () => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
-  const [action, setAction] = useState("Dow Jones");
+
+  // ✅ State with localStorage persistence
+  const [action, setAction] = useState(() => {
+    return localStorage.getItem("account_tracker_benchmark") || "Dow Jones";
+  });
+
+  const [timeRange, setTimeRange] = useState(() => {
+    return localStorage.getItem("account_tracker_time_range") || "1M";
+  });
 
   const [visibleSeries, setVisibleSeries] = useState({
     Balance: true,
@@ -46,22 +54,41 @@ const AccountTrackerChart = () => {
     const selectedItem = items.find((item) => item.key === info.key);
     if (selectedItem) {
       setAction(selectedItem.label);
+      localStorage.setItem("account_tracker_benchmark", selectedItem.label);
     }
   };
 
   const balanceCategories = [
-    "Feb 2", "Feb 8", "Feb 9", "Feb 10", "Feb 23", "Mar 1", "Mar 7",
-    "Mar 15", "Mar 17", "Mar 26", "Apr 2", "Apr 7", "Apr 8", "Apr 10",
+    "Feb 2",
+    "Feb 8",
+    "Feb 9",
+    "Feb 10",
+    "Feb 23",
+    "Mar 1",
+    "Mar 7",
+    "Mar 15",
+    "Mar 17",
+    "Mar 26",
+    "Apr 2",
+    "Apr 7",
+    "Apr 8",
+    "Apr 10",
   ];
 
   const fullSeries = [
     {
       name: "Balance",
-      data: [79000, 80000, 83000, 79000, 77000, 75000, 72000, 71000, 75000, 76000, 78000, 76000, 75000, 79000],
+      data: [
+        79000, 80000, 83000, 79000, 77000, 75000, 72000, 71000, 75000, 76000,
+        78000, 76000, 75000, 79000,
+      ],
     },
     {
       name: "Equity",
-      data: [75000, 76000, 78000, 76000, 75000, 79000, 82000, 80000, 79000, 80000, 83000, 79000, 80000, 82000],
+      data: [
+        75000, 76000, 78000, 76000, 75000, 79000, 82000, 80000, 79000, 80000,
+        83000, 79000, 80000, 82000,
+      ],
     },
   ];
 
@@ -131,10 +158,12 @@ const AccountTrackerChart = () => {
       <div className="legend-and-segmented">
         <SegmentedControl
           options={["1M", "3M", "6M", "1Y", "2Y", "3Y", "5Y"]}
-          defaultValue="1M"
-          // innerWidth="1000px"
-          breakpoint = {470}
-          onChange={() => {}}
+          value={timeRange}
+          onChange={(val) => {
+            setTimeRange(val);
+            localStorage.setItem("account_tracker_time_range", val);
+          }}
+          breakpoint={470}
           newClassName="round"
           className="lsb-segmented"
         />
@@ -142,7 +171,9 @@ const AccountTrackerChart = () => {
         <div className="legends-and-dropdown">
           <div className="custom-legends">
             <div
-              className={`legend-item ${visibleSeries.Balance ? "" : "inactive"}`}
+              className={`legend-item ${
+                visibleSeries.Balance ? "" : "inactive"
+              }`}
               onClick={() => toggleSeriesVisibility("Balance")}
             >
               <span className="legend-color balance"></span>
@@ -150,7 +181,9 @@ const AccountTrackerChart = () => {
             </div>
             <div className="line"></div>
             <div
-              className={`legend-item ${visibleSeries.Equity ? "" : "inactive"}`}
+              className={`legend-item ${
+                visibleSeries.Equity ? "" : "inactive"
+              }`}
               onClick={() => toggleSeriesVisibility("Equity")}
             >
               <span className="legend-color equity"></span>

@@ -5,19 +5,23 @@ import SegmentedControl from "../../../../ReusableComponents/SegmentedControl/Se
 import Forex from "../../../../Assets/Images/Forex.png";
 
 const TradingOpportunity = () => {
-  const [selectedSegment, setSelectedSegment] = useState("Forex");
+  const [selectedSegment, setSelectedSegment] = useState(() => {
+    return localStorage.getItem("tradingOpportunityTab") || "Forex";
+  });
 
   return (
     <Flex className="trading-opportunity" vertical>
       <Flex className="trading-opportunity-container">
         <SegmentedControl
           options={["Forex", "Commodities", "Indicates", "Settings"]}
-          defaultValue="Forex"
-        //   borderRadiusSM={6}
+          value={selectedSegment}
+          onChange={(val) => {
+            setSelectedSegment(val);
+            localStorage.setItem("tradingOpportunityTab", val);
+          }}
           breakpoint={488}
           newClassName="round"
           className="lsb-segmented"
-          onChange={(val) => setSelectedSegment(val)}
         />
       </Flex>
 
@@ -26,7 +30,6 @@ const TradingOpportunity = () => {
         <iframe
           title="Forex"
           name="Forex"
-          // src=""
           width={"100%"}
           height={"100%"}
         ></iframe>
@@ -35,7 +38,6 @@ const TradingOpportunity = () => {
         <iframe
           title="Commodities"
           name="Commodities"
-          //   src=""
           width={"100%"}
           height={"100%"}
         ></iframe>
@@ -44,7 +46,6 @@ const TradingOpportunity = () => {
         <iframe
           title="Indicates"
           name="Indicates"
-          //   src=""
           width={"100%"}
           height={"100%"}
         ></iframe>
@@ -53,7 +54,6 @@ const TradingOpportunity = () => {
         <iframe
           title="Settings"
           name="Settings"
-          //   src=""
           width={"100%"}
           height={"100%"}
         ></iframe>

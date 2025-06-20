@@ -12,10 +12,11 @@ import ResultsByTradeDuration from "./ResultsByTradeDuration/ResultsByTradeDurat
 import ResultsByOpenHour from "./ResultsByOpenHour/ResultsByOpenHour";
 
 const AcAnalysis = ({ accountAnalysis }) => {
-  const [activeTab, setActiveTab] = useState("Long/Short Balance");
+  const [activeTab, setActiveTab] = useState(() => {
+    return localStorage.getItem("acAnalysisActiveTab") || "Long/Short Balance";
+  });
 
   const renderTabContent = () => {
-    // Fallback if no data
     if (!accountAnalysis || Object.keys(accountAnalysis).length === 0) {
       return <div className="fallback-msg">No analysis data available.</div>;
     }
@@ -83,8 +84,11 @@ const AcAnalysis = ({ accountAnalysis }) => {
             "Results by Trade Duration",
             "Results by Open Hour",
           ]}
-          defaultValue="Long/Short Balance"
-          onChange={(val) => setActiveTab(val)}
+          value={activeTab}
+          onChange={(val) => {
+            setActiveTab(val);
+            localStorage.setItem("acAnalysisActiveTab", val);
+          }}
           breakpoint={1362}
           newClassName="round"
           className="ac-analysis-segmented bb-generic"

@@ -16,7 +16,9 @@ import * as Yup from "yup";
 import CustomNotification from "../../../ReusableComponents/CustomNotification/CustomNotification";
 
 const GeneralInformation = () => {
-  const [selectedSegment, setSelectedSegment] = useState("My Profile");
+  const [selectedSegment, setSelectedSegment] = useState(() => {
+    return localStorage.getItem("generalInfoTab") || "My Profile";
+  });
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [selectedCity, setSelectedCity] = useState(null);
   const [showCurrent, setShowCurrent] = useState(false);
@@ -35,8 +37,11 @@ const GeneralInformation = () => {
       <Flex className="general-info-segmented">
         <SegmentedControl
           options={["My Profile", "Password", "Account Setting"]}
-          defaultValue="My Profile"
-          onChange={(val) => setSelectedSegment(val)}
+          value={selectedSegment}
+          onChange={(val) => {
+            setSelectedSegment(val);
+            localStorage.setItem("generalInfoTab", val);
+          }}
           breakpoint={400}
           newClassName="round"
           className="ac-analysis-segmented bb-generic"

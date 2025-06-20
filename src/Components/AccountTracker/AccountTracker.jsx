@@ -18,6 +18,14 @@ import { getAccountList } from "../../utils/apis/accountList";
 import { cleanObject } from "../../utils/helpers/string";
 
 const AccountTracker = () => {
+  const [activeInstrumentTab, setActiveInstrumentTab] = useState(() => {
+    return localStorage.getItem("instrumentTab") || "Volume";
+  });
+
+  useEffect(() => {
+    localStorage.setItem("instrumentTab", activeInstrumentTab);
+  }, [activeInstrumentTab]);
+
   const { idToken } = useSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(false);
   const [accountList, setAccountList] = useState([]);
@@ -93,8 +101,8 @@ const AccountTracker = () => {
             <div className="segmented">
               <SegmentedControl
                 options={["Volume", "Profit"]}
-                defaultValue="Volume"
-                // onChange={(val) => setActiveTab(val)}
+                value={activeInstrumentTab} // controlled value
+                onChange={(val) => setActiveInstrumentTab(val)} // handle change
                 breakpoint={420}
                 newClassName="round"
                 className="ac-analysis-segmented bb-generic"

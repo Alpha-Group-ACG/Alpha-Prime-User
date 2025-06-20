@@ -11,7 +11,9 @@ import MarketNews from "./HeaderPages/MarketNews/MarketNews";
 import MarketReport from "./HeaderPages/MarketReport/MarketReport";
 
 const Trademate = () => {
-  const [activeTab, setActiveTab] = useState("Market Screener");
+  const [activeTab, setActiveTab] = useState(() => {
+    return localStorage.getItem("trademateActiveTab") || "Market Screener";
+  });
 
   const renderTabContent = () => {
     switch (activeTab) {
@@ -29,7 +31,7 @@ const Trademate = () => {
   };
 
   const tabItems = [
-    { label: "Market Screener ", key: "Market Screener" },
+    { label: "Market Screener", key: "Market Screener" },
     { label: "Economic Calender", key: "Economic Calender" },
     { label: "Market News", key: "Market News" },
     { label: "Market Report", key: "Market Report" },
@@ -42,7 +44,10 @@ const Trademate = () => {
           items={tabItems}
           breakpoint={738}
           activeKey={activeTab}
-          onChange={(key) => setActiveTab(key)}
+          onChange={(key) => {
+            setActiveTab(key);
+            localStorage.setItem("trademateActiveTab", key);
+          }}
         />
         <NormalButton text="Share" prefixIcon={<ShareIcon />} width="119px" />
       </Flex>

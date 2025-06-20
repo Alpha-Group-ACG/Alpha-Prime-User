@@ -15,7 +15,6 @@ import LoaderOverlay from "../../ReusableComponents/LoaderOverlay/LoaderOverlay"
 import { getAccountAnalysis } from "../../utils/apis/accountAnalysis";
 
 const AccountMetrics = () => {
-  const [activeTab, setActiveTab] = useState("Program Objectives");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [linkGenerated, setLinkGenerated] = useState(false);
   const [generateClickedOnce, setGenerateClickedOnce] = useState(false);
@@ -26,6 +25,12 @@ const AccountMetrics = () => {
 
   const [accountMetrics, setAccountMetrics] = useState([]);
   const [accountInsights, setAccountInsights] = useState([]);
+
+  const [activeTab, setActiveTab] = useState(() => {
+    return (
+      localStorage.getItem("accountMetricsActiveTab") || "Program Objectives"
+    );
+  });
 
   const fetchAccountMetrics = async () => {
     try {
@@ -134,7 +139,10 @@ const AccountMetrics = () => {
             items={tabItems}
             breakpoint={630}
             activeKey={activeTab}
-            onChange={(key) => setActiveTab(key)}
+            onChange={(key) => {
+              setActiveTab(key);
+              localStorage.setItem("accountMetricsActiveTab", key);
+            }}
           />
 
           <NormalButton

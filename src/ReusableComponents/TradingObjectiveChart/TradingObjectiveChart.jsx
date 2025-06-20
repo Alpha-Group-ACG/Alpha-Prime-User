@@ -11,7 +11,10 @@ const TradingObjectiveChart = () => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
-  const [selectedSegment, setSelectedSegment] = useState("Profit");
+  const [selectedSegment, setSelectedSegment] = useState(() => {
+    return localStorage.getItem("tradingObjectiveSegment") || "Profit";
+  });
+
   const [activeSeries, setActiveSeries] = useState({
     Balance: true,
     Equity: true,
@@ -159,7 +162,6 @@ const TradingObjectiveChart = () => {
       borderColor: isDark ? "#17150f" : "#a8a8a8",
     },
   };
-  
 
   const profitCategories = timeLabels;
 
@@ -254,9 +256,12 @@ const TradingObjectiveChart = () => {
       <div className="legend-and-segmented">
         <SegmentedControl
           options={["Profit", "Balance"]}
-          defaultValue="Profit"
+          value={selectedSegment} // controlled value instead of defaultValue
+          onChange={(val) => {
+            setSelectedSegment(val);
+            localStorage.setItem("tradingObjectiveSegment", val);
+          }}
           innerWidth="1000px"
-          onChange={(val) => setSelectedSegment(val)}
           newClassName="round"
           className="lsb-segmented"
         />

@@ -89,9 +89,14 @@ const GeneralStatistics = ({ accountAnalysis, accountMetrics }) => {
   const [modalKey, setModalKey] = useState(0);
 
   const chart = accountAnalysis?.chart;
-  console.log(chart, "charchart");
 
-  console.log(accountMetrics, "fffffffacccount");
+  const [balanceSegment, setBalanceSegment] = useState(() => {
+    return localStorage.getItem("gs_balance_segment") || "Balance";
+  });
+
+  const [winLossSegment, setWinLossSegment] = useState(() => {
+    return localStorage.getItem("gs_win_loss_segment") || "Win";
+  });
 
   return (
     <Flex className="general-statistics-container">
@@ -117,10 +122,12 @@ const GeneralStatistics = ({ accountAnalysis, accountMetrics }) => {
             <h1 className="gs-container-label">Balance Curve</h1>
             <SegmentedControl
               options={["Balance", "No. of Trades"]}
-              defaultValue="Balance"
+              value={balanceSegment}
+              onChange={(val) => {
+                setBalanceSegment(val);
+                localStorage.setItem("gs_balance_segment", val);
+              }}
               innerWidth="91"
-              // onChange={handleSegmentChange}
-              // borderRadiusSM={6}
               newClassName="round"
               className="gs-segmented"
             />
@@ -139,10 +146,11 @@ const GeneralStatistics = ({ accountAnalysis, accountMetrics }) => {
             </h1>
             <SegmentedControl
               options={["Win", "Loss"]}
-              defaultValue="Win"
-              // innerWidth="91"
-              // onChange={handleSegmentChange}
-              // borderRadiusSM={6}
+              value={winLossSegment}
+              onChange={(val) => {
+                setWinLossSegment(val);
+                localStorage.setItem("gs_win_loss_segment", val);
+              }}
               newClassName="round"
               className="gs-segmented"
             />

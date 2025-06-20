@@ -9,7 +9,11 @@ import { useSelector } from "react-redux";
 import { getAccountMetrics } from "../../utils/apis/metrics";
 
 const AccountAnalysis = () => {
-  const [activeTab, setActiveTab] = useState("General Statistics");
+  const [activeTab, setActiveTab] = useState(() => {
+    return (
+      localStorage.getItem("accountAnalysisActiveTab") || "General Statistics"
+    );
+  });
   const tabItems = [
     { label: "General Statistics", key: "General Statistics" },
     { label: "Account Analysis", key: "Account Analysis" },
@@ -92,7 +96,10 @@ const AccountAnalysis = () => {
           items={tabItems}
           breakpoint={1050}
           activeKey={activeTab}
-          onChange={(key) => setActiveTab(key)}
+          onChange={(key) => {
+            setActiveTab(key);
+            localStorage.setItem("accountAnalysisActiveTab", key);
+          }}
         />
       </Flex>
 

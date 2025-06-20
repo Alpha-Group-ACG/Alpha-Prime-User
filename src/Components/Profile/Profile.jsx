@@ -7,7 +7,9 @@ import Verification from "./Verification/Verification";
 import Achievements from "./Achievements/Achievements";
 
 const Profile = () => {
-  const [activeTab, setActiveTab] = useState("General Information");
+  const [activeTab, setActiveTab] = useState(() => {
+    return localStorage.getItem("profileActiveTab") || "General Information";
+  });
 
   const tabItems = [
     { label: "General Information", key: "General Information" },
@@ -35,7 +37,10 @@ const Profile = () => {
           items={tabItems}
           breakpoint={450}
           activeKey={activeTab}
-          onChange={(key) => setActiveTab(key)}
+          onChange={(key) => {
+            setActiveTab(key);
+            localStorage.setItem("profileActiveTab", key);
+          }}
         />
       </Flex>
       <div className="tab-content">{renderTabContent()}</div>

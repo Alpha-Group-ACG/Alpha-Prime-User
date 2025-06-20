@@ -5,28 +5,28 @@ import { useTheme } from "../../Context/ThemeContext";
 
 const SegmentedControl = ({
   options = [],
-  defaultValue,
+  value,
   onChange = () => {},
   cardStyle = {},
   segmentedProps = {},
   borderRadiusSM = 0,
   borderRadius = 6,
   selectBorderRadius = 0,
-  breakpoint = {}, // ✅ NEW PROP: customizable breakpoint
+  breakpoint = 768, // default value if none provided
   newClassName,
 }) => {
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= breakpoint); // ✅ use prop
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= breakpoint);
   const { darkMode } = useTheme();
-    const isDark = darkMode === "dark-mode";
+  const isDark = darkMode === "dark-mode";
 
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth <= breakpoint); // ✅ use prop
+      setIsMobile(window.innerWidth <= breakpoint);
     };
 
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, [breakpoint]); // ✅ react to prop changes
+  }, [breakpoint]);
 
   const formattedOptions =
     typeof options[0] === "string"
@@ -39,13 +39,13 @@ const SegmentedControl = ({
         theme={{
           components: {
             Segmented: {
-              trackBg: "Transparent",
-              itemSelectedBg: isDark ? "#B38A2B" :"#6E4E02" ,
+              trackBg: "transparent",
+              itemSelectedBg: isDark ? "#B38A2B" : "#6E4E02",
               itemColor: "#fff",
               itemSelectedColor: "black",
-              itemHoverBg: isDark ? "#120E04" :"#fdfbee" ,
-              itemActiveBg:isDark ? "#120E04" :"#fdfbee",
-              itemHoverColor: isDark ? "#fff" :"#000" ,
+              itemHoverBg: isDark ? "#120E04" : "#fdfbee",
+              itemActiveBg: isDark ? "#120E04" : "#fdfbee",
+              itemHoverColor: isDark ? "#fff" : "#000",
               borderRadius: borderRadius,
               borderRadiusSM: borderRadiusSM,
               fontSize: 14,
@@ -57,7 +57,7 @@ const SegmentedControl = ({
         <Flex className={`Mob-selector ${newClassName}`} style={cardStyle}>
           {isMobile ? (
             <Select
-              defaultValue={defaultValue}
+              value={value}
               onChange={onChange}
               options={formattedOptions}
               style={{
@@ -68,7 +68,7 @@ const SegmentedControl = ({
           ) : (
             <Segmented
               options={options}
-              defaultValue={defaultValue}
+              value={value}
               onChange={onChange}
               {...segmentedProps}
             />

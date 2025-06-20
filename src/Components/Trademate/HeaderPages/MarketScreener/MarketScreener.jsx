@@ -11,7 +11,11 @@ import TickerTape from "../../SubHeaderPages/TickerTape/TickerTape";
 import MarketOverview from "../../SubHeaderPages/MarketOverview/MarketOverview";
 
 const MarketScreener = () => {
-  const [activeTab, setActiveTab] = useState("Trading Opportunity");
+  const [activeTab, setActiveTab] = useState(() => {
+    return (
+      localStorage.getItem("marketScreenerActiveTab") || "Trading Opportunity"
+    );
+  });
 
   const renderTabContent = () => {
     switch (activeTab) {
@@ -22,7 +26,7 @@ const MarketScreener = () => {
       case "Screener":
         return <Screener />;
       case "Market Overview":
-        return <MarketOverview/>;
+        return <MarketOverview />;
       case "Forex Matrix":
         return <ForexMatrix />;
       case "Ticker Tape":
@@ -48,7 +52,10 @@ const MarketScreener = () => {
           items={SecondTabItems}
           breakpoint={888}
           activeKey={activeTab}
-          onChange={(key) => setActiveTab(key)}
+          onChange={(key) => {
+            setActiveTab(key);
+            localStorage.setItem("marketScreenerActiveTab", key);
+          }}
         />
       </Flex>
       <Flex className="tab-content">{renderTabContent()}</Flex>
