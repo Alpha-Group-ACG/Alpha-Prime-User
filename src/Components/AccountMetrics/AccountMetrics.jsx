@@ -13,6 +13,17 @@ import { getAccountMetrics } from "../../utils/apis/metrics";
 import { useSelector } from "react-redux";
 import LoaderOverlay from "../../ReusableComponents/LoaderOverlay/LoaderOverlay";
 import { getAccountAnalysis } from "../../utils/apis/accountAnalysis";
+import { useDispatch } from "react-redux";
+import {
+  fetchAccountMetrics,
+  selectAccountMetrics,
+  selectAccountMetricsBusy,
+} from "../../utils/redux/reducers/accountMetricsSlice";
+import {
+  fetchAccountAnalysis,
+  selectAccountAnalysis,
+  selectAccountAnalysisLoading,
+} from "../../utils/redux/reducers/accountAnalysisSlice";
 
 const AccountMetrics = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -23,8 +34,24 @@ const AccountMetrics = () => {
   const { idToken } = useSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(false);
 
+  const dispatch = useDispatch();
+
+  // Pull values from the store for metric
+  const metrics = useSelector(selectAccountMetrics);
+  const loading = useSelector(selectAccountMetricsBusy);
+  //Pull value from store For Analysis
+  const analysis = useSelector(selectAccountAnalysis);
+  const loadingAnalysis = useSelector(selectAccountAnalysisLoading);
+
   const [accountMetrics, setAccountMetrics] = useState([]);
   const [accountInsights, setAccountInsights] = useState([]);
+
+  // useEffect(() => {
+  //     // Set local state when analysis data becomes available
+  //     if (analysis) {
+  //         setAccountInsights(analysis?.account_data_insights);
+  //     }
+  // }, [analysis]);
 
   const [activeTab, setActiveTab] = useState(() => {
     return (
@@ -32,45 +59,61 @@ const AccountMetrics = () => {
     );
   });
 
-  const fetchAccountMetrics = async () => {
-    try {
-      setIsLoading(true);
-      const userData = await getAccountMetrics(idToken, "292652");
-      setAccountMetrics(userData?.data?.data);
-    } catch (error) {
-      console.error("Error fetching account metrics", error);
-      setAccountMetrics({ results: [], count: 0 });
-    } finally {
-      setIsLoading(false);
+  useEffect(() => {
+    if (idToken && !metrics) {
+      dispatch(fetchAccountMetrics({ idToken, id: "292652" }));
+      // console.log("Matric data is 123: ", metrics.data);
+      setAccountMetrics(metrics);
     }
-  };
+  }, [dispatch, idToken, metrics]);
 
   useEffect(() => {
-    fetchAccountMetrics();
-  }, []);
-
-  const fetchAccountInsights = async () => {
-    try {
-      setIsLoading(true);
-      const userData = await getAccountAnalysis(idToken, "292652");
-      // Validate API response
-
-      setAccountInsights(userData?.data?.data?.account_data_insights);
-      console.log(
-        "Account Insights data: Account Insights data:",
-        userData?.data?.data?.account_data_insights
-      );
-    } catch (error) {
-      console.error("Error Fetching Account Insights:", error);
-      setAccountInsights({ results: [], count: 0 });
-    } finally {
-      setIsLoading(false);
+    // console.log("analysis is : ", analysis.account_data_insights);
+    if (idToken && !analysis) {
+      dispatch(fetchAccountAnalysis({ idToken, id: "292652" }));
+      setAccountInsights(analysis?.account_data_insights);
     }
-  };
+  }, [dispatch, idToken, analysis]);
 
-  useEffect(() => {
-    fetchAccountInsights();
-  }, []);
+  // const fetchAccountMetrics = async () => {
+  //     try {
+  //         //   setIsLoading(true);
+  //         //   const userData = await getAccountMetrics(idToken, "292652");
+  //         //   setAccountMetrics(userData?.data?.data);
+  //     } catch (error) {
+  //         //   console.error("Error fetching account metrics", error);
+  //         setAccountMetrics({ results: [], count: 0 });
+  //     } finally {
+  //         //   setIsLoading(false);
+  //     }
+  // };
+
+  // useEffect(() => {
+  //     fetchAccountMetrics();
+  // }, []);
+
+  // const fetchAccountInsights = async () => {
+  //     try {
+  //         setIsLoading(true);
+  //         const userData = await getAccountAnalysis(idToken, "292652");
+  //         // Validate API response
+
+  //         setAccountInsights(userData?.data?.data?.account_data_insights);
+  //         console.log(
+  //             "Account Insights data: Account Insights data:",
+  //             userData?.data?.data?.account_data_insights
+  //         );
+  //     } catch (error) {
+  //         console.error("Error Fetching Account Insights:", error);
+  //         setAccountInsights({ results: [], count: 0 });
+  //     } finally {
+  //         setIsLoading(false);
+  //     }
+  // };
+
+  // useEffect(() => {
+  //     fetchAccountInsights();
+  // }, []);
 
   const handleGenerate = () => {
     if (!linkGenerated) {
@@ -113,26 +156,30 @@ const AccountMetrics = () => {
       case "Program Objectives":
         return (
           <ProgramObjectives
-            accountMetrics={accountMetrics}
-            acmetrics={accountMetrics?.account_metrics}
+            accountMetrics={metrics || accountMetrics}
+            acmetrics={
+              metrics?.account_metrics || accountMetrics?.account_metrics
+            }
           />
         );
       case "Advanced Insights":
         return (
           <AdvancedInsights
-            accountInsights={accountInsights}
-            acmetrics={accountMetrics?.account_metrics}
+            accountInsights={analysis?.account_data_insights || accountInsights}
+            acmetrics={
+              metrics?.account_metrics || accountMetrics?.account_metrics
+            }
           />
         );
       case "Account Info":
-        return <AccountInfo accountMetrics={accountMetrics} />;
+        return <AccountInfo accountMetrics={metrics || accountMetrics} />;
       default:
         return null;
     }
   };
   return (
     <>
-      <LoaderOverlay isLoading={isLoading} />
+      <LoaderOverlay isLoading={loading} />
       <Flex className="account-metrics" vertical>
         <Flex className="header-container">
           <CustomTabs

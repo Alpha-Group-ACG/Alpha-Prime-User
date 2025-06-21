@@ -4,35 +4,54 @@ import { Flex, Spin } from "antd";
 import MiniGraph from "../../../ReusableComponents/Graph/MiniGraph/MiniGraph";
 import { ReactComponent as DownIcon } from "../../../Assets/Icons/DownArrow.svg";
 import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { getAccountMetrics } from "../../../utils/apis/metrics";
+import {
+  fetchAccountMetrics,
+  selectAccountMetrics,
+  selectAccountMetricsBusy,
+} from "../../../utils/redux/reducers/accountMetricsSlice";
 
 const TradingHistoryTable = () => {
   const sampleData = [80, 60, 40, 50, 55, 30];
   const { idToken } = useSelector((state) => state.auth);
-  const [isLoading, setIsLoading] = useState(false);
+  const metrics = useSelector(selectAccountMetrics);
+  const loading = useSelector(selectAccountMetricsBusy);
+  const [isLoading, setIsLoading] = useState(loading || false);
 
-  const [accountMetrics, setAccountMetrics] = useState({
+  // const [accountMetrics, setAccountMetrics] = useState({
+  //     results: {},
+  //     count: 0,
+  // });
+  const dispatch = useDispatch();
+  const accountMetrics = metrics?.account_metrics || {
     results: {},
     count: 0,
-  });
-
-  const fetchAccountMetrics = async () => {
-    try {
-      setIsLoading(true);
-      const userData = await getAccountMetrics(idToken, "292652");
-      setAccountMetrics(userData?.data?.data?.account_metrics);
-    } catch (error) {
-      console.error("Error fetching account metrics", error);
-      setAccountMetrics({ results: {}, count: 0 });
-    } finally {
-      setIsLoading(false);
-    }
   };
 
   useEffect(() => {
-    fetchAccountMetrics();
-  }, [idToken]);
+    if (idToken && !metrics) {
+      dispatch(fetchAccountMetrics({ idToken, id: "292652" }));
+      console.log("Matric data is 123: ", metrics?.account_metrics);
+    }
+  }, [dispatch, idToken, metrics]);
+
+  //   const fetchAccountMetrics = async () => {
+  //     try {
+  //       setIsLoading(true);
+  //       const userData = await getAccountMetrics(idToken, "292652");
+  //       setAccountMetrics(userData?.data?.data?.account_metrics);
+  //     } catch (error) {
+  //       console.error("Error fetching account metrics", error);
+  //       setAccountMetrics({ results: {}, count: 0 });
+  //     } finally {
+  //       setIsLoading(false);
+  //     }
+  //   };
+
+  //   useEffect(() => {
+  //     fetchAccountMetrics();
+  //   }, [idToken]);
 
   const columns = [
     {
@@ -201,7 +220,7 @@ const TradingHistoryTable = () => {
           pageSize={10}
           CurrentPageNo={1}
           setPageSize={() => {}}
-          triggerChange={() => {}}  
+          triggerChange={() => {}}
           rowId="key"
           showTotalRow={false}
         />

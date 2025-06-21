@@ -8,15 +8,15 @@ export const getAccountAnalysis = async (idToken, id) => {
   };
 
   try {
-    const response = await axiosInstance.get(
+    const { data } = await axiosInstance.get(
       `account/admin/insight-analysis/${id}`,
       config
     );
-    return response;
+    return data;
   } catch (error) {
     console.error(
       "Error fetching Account List ",
-      error.response?.data || error.message
+      error?.response?.data || error.message
     );
     throw error;
   }
