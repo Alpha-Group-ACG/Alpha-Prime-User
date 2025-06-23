@@ -161,7 +161,7 @@ const AccountTrackerTable = ({ accountList = [] }) => {
       title: "Started",
       dataIndex: "created_at",
       key: "created_at",
-      width: 140,
+      width: 160,
       render: (created_at) => {
         if (!created_at) return <p>-</p>;
         const momentDate = moment(created_at).local();
