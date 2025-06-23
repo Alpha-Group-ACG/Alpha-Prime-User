@@ -26,7 +26,7 @@ const AppRoutes = () => {
         {/* Private Routes */}
         <Route element={<PrivateRoutes />}>
           <Route
-            path="/"
+            path="/*"
             element={
               <PageLayout headerName="Account Metrics">
                 <AccountMetrics />
@@ -34,7 +34,7 @@ const AppRoutes = () => {
             }
           />
           <Route
-            path="/account-metrics"
+            path="/account-metrics/*"
             element={
               <PageLayout headerName="Account Metrics">
                 <AccountMetrics />
@@ -42,21 +42,21 @@ const AppRoutes = () => {
             }
           />
           <Route
-            path="/account-analysis"
+            path="/account-analysis/*"
             element={
               <PageLayout headerName="Account Analysis">
                 <AccountAnalysis />
               </PageLayout>
             }
           />
-          <Route
+          {/* <Route
             path="/trading-view-chart"
             element={
               <PageLayout headerName="Trading View Chart">
                 <TradingViewChart />
               </PageLayout>
             }
-          />
+          /> */}
           <Route
             path="/journaling"
             element={
@@ -73,14 +73,14 @@ const AppRoutes = () => {
               </PageLayout>
             }
           /> */}
-          <Route
+          {/* <Route
             path="/trading-history"
             element={
               <PageLayout headerName="Trading History">
                 <TradingHistory />
               </PageLayout>
             }
-          />
+          /> */}
           <Route
             path="/payout-request"
             element={
@@ -98,7 +98,7 @@ const AppRoutes = () => {
             }
           />
           <Route
-            path="/trademate"
+            path="/trademate/*"
             element={
               <PageLayout headerName="Trademate">
                 <Trademate />

@@ -5,10 +5,7 @@ import "./Sidebar.scss";
 import logo from "../../Assets/Images/Logo.png";
 import AccountMetrics from "../../Assets/Icons/Account-Matrix.svg";
 import AccountAnalysis from "../../Assets/Icons/Account-Analysis.svg";
-import TradingViewChart from "../../Assets/Icons/Trading-View-Chart.svg";
 import Journaling from "../../Assets/Icons/Journaling.svg";
-import TradingObjective from "../../Assets/Icons/Trading-Objective.svg";
-import TradingHistory from "../../Assets/Icons/Trading-History.svg";
 import PayoutRequest from "../../Assets/Icons/Payout-Request.svg";
 import Trademate from "../../Assets/Icons/Trademate.svg";
 import AccountTracker from "../../Assets/Icons/Account-Tracker.svg";
@@ -30,28 +27,10 @@ const sidebarItems = [
     activeIcon: AccountAnalysis,
   },
   {
-    to: "/trading-view-chart",
-    label: "Trading View Chart",
-    icon: TradingViewChart,
-    activeIcon: TradingViewChart,
-  },
-  {
     to: "/journaling",
     label: "Journaling",
     icon: Journaling,
     activeIcon: Journaling,
-  },
-  // {
-  //   to: "/trading-objective",
-  //   label: "Trading Objective",
-  //   icon: TradingObjective,
-  //   activeIcon: TradingObjective,
-  // },
-  {
-    to: "/trading-history",
-    label: "Trading History",
-    icon: TradingHistory,
-    activeIcon: TradingHistory,
   },
   {
     to: "/payout-request",
@@ -78,10 +57,10 @@ const sidebarItems = [
     activeIcon: AccountTracker,
   },
 ];
+
 function Sidebar({ isCollapsed }) {
   const location = useLocation();
-const dispatch = useDispatch();
-
+  const dispatch = useDispatch();
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
   const isActive = (path) => {
@@ -110,19 +89,18 @@ const dispatch = useDispatch();
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
             >
-              <Tooltip title={isCollapsed ? item.label : ""} placement="right">
+              {isCollapsed ? (
+                <Tooltip title={item.label} placement="right">
+                  <div className={`sidebar-item ${active ? "active" : ""}`}>
+                    <img src={item.icon} alt={item.label} />
+                  </div>
+                </Tooltip>
+              ) : (
                 <div className={`sidebar-item ${active ? "active" : ""}`}>
-                  <img
-                    src={
-                      // active || hoveredIndex === index
-                      // ? item.activeIcon
-                      item.icon
-                    }
-                    alt={item.label}
-                  />
-                  {!isCollapsed && <p className="items-list">{item.label}</p>}
+                  <img src={item.icon} alt={item.label} />
+                  <p className="items-list">{item.label}</p>
                 </div>
-              </Tooltip>
+              )}
             </Link>
           );
         })}

@@ -1,19 +1,20 @@
 import { useEffect, useState } from "react";
 import { Flex, Modal, message } from "antd";
+import { useNavigate, useLocation, Routes, Route, Navigate } from "react-router-dom";
+import { CloseOutlined } from "@ant-design/icons";
+import { useDispatch, useSelector } from "react-redux";
+
+import "./AccountMetrics.scss";
 import NormalButton from "../../ReusableComponents/Button/NormalButton/NormalButton";
 import CustomTabs from "../../ReusableComponents/CustomTabs/CustomTabs";
+import LoaderOverlay from "../../ReusableComponents/LoaderOverlay/LoaderOverlay";
 import { ReactComponent as ShareIcon } from "../../Assets/Icons/ShareIcon.svg";
-import "./AccountMetrics.scss";
+import { ReactComponent as CheckedIcon } from "../../Assets/Icons/CheckedIcon.svg";
+
 import ProgramObjectives from "./ProgramObjectives/ProgramObjectives";
 import AccountInfo from "./AccountInfo/AccountInfo";
 import AdvancedInsights from "./AdvancedInsights/AdvancedInsights";
-import { CloseOutlined } from "@ant-design/icons";
-import { ReactComponent as CheckedIcon } from "../../Assets/Icons/CheckedIcon.svg";
-import { getAccountMetrics } from "../../utils/apis/metrics";
-import { useSelector } from "react-redux";
-import LoaderOverlay from "../../ReusableComponents/LoaderOverlay/LoaderOverlay";
-import { getAccountAnalysis } from "../../utils/apis/accountAnalysis";
-import { useDispatch } from "react-redux";
+
 import {
   fetchAccountMetrics,
   selectAccountMetrics,
@@ -24,103 +25,61 @@ import {
   selectAccountAnalysis,
   selectAccountAnalysisLoading,
 } from "../../utils/redux/reducers/accountAnalysisSlice";
+import TradingHistory from "../TradingHistory/TradingHistory";
 
 const AccountMetrics = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [linkGenerated, setLinkGenerated] = useState(false);
-  const [generateClickedOnce, setGenerateClickedOnce] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [showCalendar, setShowCalendar] = useState(true);
-  const { idToken } = useSelector((state) => state.auth);
-  const [isLoading, setIsLoading] = useState(false);
-
+  const navigate = useNavigate();
+  const location = useLocation();
   const dispatch = useDispatch();
 
-  // Pull values from the store for metric
+  const { idToken } = useSelector((state) => state.auth);
   const metrics = useSelector(selectAccountMetrics);
   const loading = useSelector(selectAccountMetricsBusy);
-  //Pull value from store For Analysis
   const analysis = useSelector(selectAccountAnalysis);
   const loadingAnalysis = useSelector(selectAccountAnalysisLoading);
 
   const [accountMetrics, setAccountMetrics] = useState([]);
   const [accountInsights, setAccountInsights] = useState([]);
 
-  // useEffect(() => {
-  //     // Set local state when analysis data becomes available
-  //     if (analysis) {
-  //         setAccountInsights(analysis?.account_data_insights);
-  //     }
-  // }, [analysis]);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [linkGenerated, setLinkGenerated] = useState(false);
+  const [generateClickedOnce, setGenerateClickedOnce] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const [activeTab, setActiveTab] = useState(() => {
-    return (
-      localStorage.getItem("accountMetricsActiveTab") || "Program Objectives"
-    );
-  });
+  const tabMap = {
+    "program-objectives": "Program Objectives",
+    "advanced-insights": "Advanced Insights",
+    "account-info": "Account Info",
+    "trading-history": "Trading History",
+  };
+
+  const reverseTabMap = Object.entries(tabMap).reduce((acc, [path, label]) => {
+    acc[label] = path;
+    return acc;
+  }, {});
+
+  const currentPath = location.pathname.split("/").pop();
+  const activeTab = tabMap[currentPath] || "Program Objectives";
+
+  const tabItems = Object.values(tabMap).map((label) => ({
+    label,
+    key: label,
+  }));
 
   useEffect(() => {
     if (idToken && !metrics) {
       dispatch(fetchAccountMetrics({ idToken, id: "292652" }));
-      // console.log("Matric data is 123: ", metrics.data);
       setAccountMetrics(metrics);
     }
-  }, [dispatch, idToken, metrics]);
-
-  useEffect(() => {
-    // console.log("analysis is : ", analysis.account_data_insights);
     if (idToken && !analysis) {
       dispatch(fetchAccountAnalysis({ idToken, id: "292652" }));
       setAccountInsights(analysis?.account_data_insights);
     }
-  }, [dispatch, idToken, analysis]);
+  }, [dispatch, idToken, metrics, analysis]);
 
-  // const fetchAccountMetrics = async () => {
-  //     try {
-  //         //   setIsLoading(true);
-  //         //   const userData = await getAccountMetrics(idToken, "292652");
-  //         //   setAccountMetrics(userData?.data?.data);
-  //     } catch (error) {
-  //         //   console.error("Error fetching account metrics", error);
-  //         setAccountMetrics({ results: [], count: 0 });
-  //     } finally {
-  //         //   setIsLoading(false);
-  //     }
-  // };
-
-  // useEffect(() => {
-  //     fetchAccountMetrics();
-  // }, []);
-
-  // const fetchAccountInsights = async () => {
-  //     try {
-  //         setIsLoading(true);
-  //         const userData = await getAccountAnalysis(idToken, "292652");
-  //         // Validate API response
-
-  //         setAccountInsights(userData?.data?.data?.account_data_insights);
-  //         console.log(
-  //             "Account Insights data: Account Insights data:",
-  //             userData?.data?.data?.account_data_insights
-  //         );
-  //     } catch (error) {
-  //         console.error("Error Fetching Account Insights:", error);
-  //         setAccountInsights({ results: [], count: 0 });
-  //     } finally {
-  //         setIsLoading(false);
-  //     }
-  // };
-
-  // useEffect(() => {
-  //     fetchAccountInsights();
-  // }, []);
-
-  const handleGenerate = () => {
-    if (!linkGenerated) {
-      setLinkGenerated(true);
-    } else {
-      setGenerateClickedOnce(true);
-    }
+  const handleTabChange = (key) => {
+    const route = reverseTabMap[key];
+    if (route) navigate(`/account-metrics/${route}`);
   };
 
   const handleCopy = async () => {
@@ -128,7 +87,7 @@ const AccountMetrics = () => {
       await navigator.clipboard.writeText("https://www.figma.com/design");
       setCopied(true);
       message.success("Link copied to clipboard!");
-      setTimeout(() => setCopied(false), 2000); // 2 seconds
+      setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       message.error("Failed to copy.");
     }
@@ -145,51 +104,16 @@ const AccountMetrics = () => {
     setIsModalOpen(false);
   };
 
-  const tabItems = [
-    { label: "Program Objectives", key: "Program Objectives" },
-    { label: "Advanced Insights", key: "Advanced Insights" },
-    { label: "Account Info", key: "Account Info" },
-  ];
-
-  const renderTabContent = () => {
-    switch (activeTab) {
-      case "Program Objectives":
-        return (
-          <ProgramObjectives
-            accountMetrics={metrics || accountMetrics}
-            acmetrics={
-              metrics?.account_metrics || accountMetrics?.account_metrics
-            }
-          />
-        );
-      case "Advanced Insights":
-        return (
-          <AdvancedInsights
-            accountInsights={analysis?.account_data_insights || accountInsights}
-            acmetrics={
-              metrics?.account_metrics || accountMetrics?.account_metrics
-            }
-          />
-        );
-      case "Account Info":
-        return <AccountInfo accountMetrics={metrics || accountMetrics} />;
-      default:
-        return null;
-    }
-  };
   return (
     <>
-      <LoaderOverlay isLoading={loading} />
+      <LoaderOverlay isLoading={loading || loadingAnalysis} />
       <Flex className="account-metrics" vertical>
         <Flex className="header-container">
           <CustomTabs
             items={tabItems}
             breakpoint={630}
             activeKey={activeTab}
-            onChange={(key) => {
-              setActiveTab(key);
-              localStorage.setItem("accountMetricsActiveTab", key);
-            }}
+            onChange={handleTabChange}
           />
 
           <NormalButton
@@ -228,13 +152,11 @@ const AccountMetrics = () => {
                 <NormalButton
                   text="Generate"
                   width="120px"
-                  onClick={() => {
-                    if (!linkGenerated) {
-                      setLinkGenerated(true);
-                    } else {
-                      setGenerateClickedOnce(true);
-                    }
-                  }}
+                  onClick={() =>
+                    !linkGenerated
+                      ? setLinkGenerated(true)
+                      : setGenerateClickedOnce(true)
+                  }
                 />
               </Flex>
             )}
@@ -252,7 +174,49 @@ const AccountMetrics = () => {
           </Modal>
         </Flex>
 
-        <Flex className="tab-content">{renderTabContent()}</Flex>
+        <div className="tab-content">
+          <Routes>
+            <Route path="/" element={<Navigate to="program-objectives" replace />} />
+            <Route
+              path="program-objectives"
+              element={
+                <ProgramObjectives
+                  accountMetrics={metrics || accountMetrics}
+                  acmetrics={
+                    metrics?.account_metrics ||
+                    accountMetrics?.account_metrics
+                  }
+                />
+              }
+            />
+            <Route
+              path="advanced-insights"
+              element={
+                <AdvancedInsights
+                  accountInsights={
+                    analysis?.account_data_insights || accountInsights
+                  }
+                  acmetrics={
+                    metrics?.account_metrics ||
+                    accountMetrics?.account_metrics
+                  }
+                />
+              }
+            />
+            <Route
+              path="account-info"
+              element={
+                <AccountInfo accountMetrics={metrics || accountMetrics} />
+              }
+            />
+            <Route
+              path="trading-history"
+              element={
+                <TradingHistory accountMetrics={metrics || accountMetrics}/>
+              }
+            />
+          </Routes>
+        </div>
       </Flex>
     </>
   );

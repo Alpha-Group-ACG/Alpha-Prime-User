@@ -136,6 +136,7 @@
 }
 
 .custom-verification-modal {
+  width: 100%;
   .ant-modal-content {
     border-radius: 10px;
     border: 1px solid var(--Stroke, #2f2820);
@@ -154,7 +155,7 @@
     background: transparent;
     .ant-modal-title {
       color: var(--Text, #fff);
-      font-family: "TT Norms Pro";
+      font-family: "TT Norms Pro Regular";
       font-size: 18px;
       font-style: normal;
       font-weight: 700;
@@ -200,6 +201,9 @@
   .modal-input {
     gap: 16px;
   }
+}
+body.ant-scrolling-effect {
+  margin-right: 0 !important;
 }
 
 .light-mode {

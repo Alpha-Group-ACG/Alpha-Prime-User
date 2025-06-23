@@ -24,7 +24,7 @@
 
   .graph-container-label {
     color: var(--Text, #fff);
-    font-family: "TT Norms Pro";
+    font-family: "TT Norms Pro Regular";
     font-size: 16px;
     font-style: normal;
     font-weight: 700;
@@ -43,7 +43,7 @@
 
 .negative_value {
   color: var(--Red, #cb2f2e);
-  font-family: "TT Norms Pro";
+  font-family: "TT Norms Pro Regular";
   font-size: 14px;
   font-style: normal;
   font-weight: 700;
@@ -52,7 +52,7 @@
 
 .positive_value {
   color: var(--Green, #39912f);
-  font-family: "TT Norms Pro";
+  font-family: "TT Norms Pro Regular";
   font-size: 14px;
   font-style: normal;
   font-weight: 700;
@@ -62,6 +62,7 @@
 .long-short-comp-table {
   width: 100%;
   flex-direction: column;
+  
 
   .ant-table-thead {
     .long-trades-header {
@@ -89,7 +90,7 @@
 
 .alpha-prime-header {
   color: var(--Text, #fff);
-  font-family: "TT Norms Pro";
+  font-family: "TT Norms Pro Regular";
   font-size: 16px;
   font-style: normal;
   font-weight: 700;
@@ -100,6 +101,7 @@
   align-items: flex-start;
   gap: 20px;
   align-self: stretch;
+  
 }
 
 .light-mode {

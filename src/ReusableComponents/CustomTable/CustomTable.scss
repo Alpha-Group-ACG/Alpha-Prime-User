@@ -47,7 +47,7 @@
   }
   .ant-select-selection-item {
     color: var(--White, #fff);
-    font-family: TT Norms Pro Regular;
+    font-family: "TT Norms Pro Regular";
     font-size: 12px !important;
     font-style: normal;
     font-weight: 400 !important;
@@ -108,6 +108,7 @@
     background-color: transparent !important;
     color: #fff;
     border-radius: none !important;
+    font-family: "TT Norms Pro Regular";
   }
 
   .ant-table-tbody > tr:hover > td {
@@ -207,7 +208,7 @@
 
   .ant-pagination-total-text {
     color: #fff;
-    font-family: TT Norms Pro Regular;
+    font-family: "TT Norms Pro Regular";
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
@@ -302,6 +303,7 @@
       .ant-table-cell {
         padding: 15px 30px !important;
         height: 50px;
+        font-family: "TT Norms Pro Regular";
         // text-wrap: nowrap;
         width: 100px;
         .ant-table-column-sorters {
@@ -475,7 +477,7 @@
 
   .custom-pagination-wrapper {
     color: var(--Text, #1b1b1b) !important;
-    font-family: "TT Norms Pro";
+    font-family: "TT Norms Pro Regular";
     font-size: 14px;
     font-style: normal;
     font-weight: 500 !important;

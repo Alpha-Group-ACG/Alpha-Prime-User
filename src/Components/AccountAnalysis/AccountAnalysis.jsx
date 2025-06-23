@@ -1,12 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import "./AccountAnalysis.scss";
 import { Flex } from "antd";
+import { useNavigate, useLocation, Routes, Route, Navigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+
 import CustomTabs from "../../ReusableComponents/CustomTabs/CustomTabs";
 import GeneralStatistics from "./GeneralStatistics/GeneralStatistics";
 import AcAnalysis from "./AcAnalysis/AcAnalysis";
-import { getAccountAnalysis } from "../../utils/apis/accountAnalysis";
-import { useDispatch, useSelector } from "react-redux";
-import { getAccountMetrics } from "../../utils/apis/metrics";
+
 import {
   fetchAccountMetrics,
   selectAccountMetrics,
@@ -18,108 +19,49 @@ import {
 } from "../../utils/redux/reducers/accountAnalysisSlice";
 
 const AccountAnalysis = () => {
-  const [activeTab, setActiveTab] = useState(() => {
-    return (
-      localStorage.getItem("accountAnalysisActiveTab") || "General Statistics"
-    );
-  });
-  const tabItems = [
-    { label: "General Statistics", key: "General Statistics" },
-    { label: "Account Analysis", key: "Account Analysis" },
-  ];
+  const navigate = useNavigate();
+  const location = useLocation();
+  const dispatch = useDispatch();
 
   const { idToken } = useSelector((state) => state.auth);
-  // const [accountAnalysis, setAccountAnalysis] = useState({
-  //     data: [],
-  //     chart_data: {
-  //         duration: [],
-  //         average_profit_loss: [],
-  //     },
-  // });
-  const [isLoading, setIsLoading] = useState(false);
-
-  //   const [accountMetrics, setAccountMetrics] = useState([]);
-
-  const dispatch = useDispatch();
   const metrics = useSelector(selectAccountMetrics);
-  const accountMetrics = metrics;
-
   const analysis = useSelector(selectAccountAnalysis);
   const loadingAnalysis = useSelector(selectAccountAnalysisLoading);
+
+  const accountMetrics = metrics?.account_metrics;
   const accountAnalysis = analysis?.account_data_analysis;
+
+  const tabMap = {
+    general: "General Statistics",
+    analysis: "Account Analysis",
+  };
+
+  const reverseTabMap = Object.entries(tabMap).reduce((acc, [path, label]) => {
+    acc[label] = path;
+    return acc;
+  }, {});
+
+  const currentPath = location.pathname.split("/").pop();
+  const activeTab = tabMap[currentPath] || "General Statistics";
+
+  const tabItems = Object.values(tabMap).map((label) => ({
+    label,
+    key: label,
+  }));
 
   useEffect(() => {
     if (idToken && !metrics) {
       dispatch(fetchAccountMetrics({ idToken, id: "292652" }));
     }
-  }, [dispatch, idToken, metrics]);
-
-  useEffect(() => {
     if (idToken && !analysis) {
       dispatch(fetchAccountAnalysis({ idToken, id: "292652" }));
-      // setAccountAnalysis(analysis?.account_data_analysis);
     }
-  }, [dispatch, idToken, analysis]);
+  }, [dispatch, idToken, metrics, analysis]);
 
-  // const fetchAccountMetrics = async () => {
-  //     try {
-  //         setIsLoading(true);
-  //         const userData = await getAccountMetrics(idToken, "292652");
-  //         setAccountMetrics(userData?.data?.data);
-  //     } catch (error) {
-  //         console.error("Error fetching account metrics", error);
-  //         setAccountMetrics({ results: [], count: 0 });
-  //     } finally {
-  //         setIsLoading(false);
-  //     }
-  // };
-
-  // useEffect(() => {
-  //     fetchAccountMetrics();
-  // }, []);
-
-  // const fetchAccountAnalysis = async () => {
-  //     try {
-  //         setIsLoading(true);
-  //         const userData = await getAccountAnalysis(idToken, "292652");
-  //         // Validate API response
-
-  //         setAccountAnalysis(userData?.data?.data?.account_data_analysis);
-  //         console.log(
-  //             "Account analysis data: Account analysis data:",
-  //             userData?.data?.data?.account_data_analysis
-  //         );
-  //     } catch (error) {
-  //         console.error("Error fetching Open Hour:", error);
-  //         setAccountAnalysis({ results: [], count: 0 });
-  //     } finally {
-  //         setIsLoading(false);
-  //     }
-  // };
-
-  // useEffect(() => {
-  //     fetchAccountAnalysis();
-  // }, []);
-
-  console.log(accountMetrics, "accountmetricsaccountmetrics");
-
-  const renderTabContent = () => {
-    switch (activeTab) {
-      case "General Statistics":
-        return (
-          <GeneralStatistics
-            accountAnalysis={analysis?.account_data_analysis || accountAnalysis}
-            accountMetrics={accountMetrics?.account_metrics?.program_objectives}
-          />
-        );
-      case "Account Analysis":
-        return (
-          <AcAnalysis
-            accountAnalysis={analysis?.account_data_analysis || accountAnalysis}
-          />
-        );
-      default:
-        return null;
+  const handleTabChange = (key) => {
+    const route = reverseTabMap[key];
+    if (route) {
+      navigate(`/account-analysis/${route}`);
     }
   };
 
@@ -130,14 +72,30 @@ const AccountAnalysis = () => {
           items={tabItems}
           breakpoint={1050}
           activeKey={activeTab}
-          onChange={(key) => {
-            setActiveTab(key);
-            localStorage.setItem("accountAnalysisActiveTab", key);
-          }}
+          onChange={handleTabChange}
         />
       </Flex>
 
-      <Flex className="analysis-tab-content">{renderTabContent()}</Flex>
+      <Flex className="analysis-tab-content">
+        <Routes>
+          <Route path="/" element={<Navigate to="general" replace />} />
+          <Route
+            path="general"
+            element={
+              <GeneralStatistics
+                accountAnalysis={accountAnalysis}
+                accountMetrics={accountMetrics?.program_objectives}
+              />
+            }
+          />
+          <Route
+            path="analysis"
+            element={
+              <AcAnalysis accountAnalysis={accountAnalysis} />
+            }
+          />
+        </Routes>
+      </Flex>
     </Flex>
   );
 };

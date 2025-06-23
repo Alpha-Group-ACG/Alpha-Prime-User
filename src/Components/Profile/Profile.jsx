@@ -5,7 +5,13 @@ import CustomTabs from "../../ReusableComponents/CustomTabs/CustomTabs";
 import GeneralInformation from "./GeneralInformation/GeneralInformation";
 import Verification from "./Verification/Verification";
 import Achievements from "./Achievements/Achievements";
-import { Routes, Route, useLocation, useNavigate, Navigate } from "react-router-dom";
+import {
+  Routes,
+  Route,
+  useLocation,
+  useNavigate,
+  Navigate,
+} from "react-router-dom";
 
 const Profile = () => {
   const navigate = useNavigate();

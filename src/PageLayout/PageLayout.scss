@@ -1,91 +1,102 @@
 .page-layout {
-  .page-layout__sider {
-    transition: width 0.3s ease !important;
-  }
-  .page-layout__content {
-    background-color: #0e0a00 !important;
-    gap: 20px;
-    display: flex;
-    flex-direction: column;
-
-    @media only screen and (max-width: 800px) {
-      // padding: 40px 20px;
-    }
-  }
-  .ant-layout-sider-trigger {
-    display: flex;
-    width: 84px !important;
-    align-items: center;
-    justify-content: center;
-    background-color: #171717 !important;
-    transition: width 0.3s ease;
-
-    &.collapsed {
-      width: 80px !important;
-    }
-
-    &.expanded {
-      width: 220px !important;
-    }
-  }
+  height: 100vh;
+  overflow: hidden;
 
   .page-layout__sider {
-    background-color: #0e0a00 ;
-
-    @media only screen and (max-width: 800px) {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    height: 100vh;
+    @media screen and (max-width: 800px) {
       display: none;
     }
   }
 
-  .ant-layout-sider-children {
-    background-color: #0e0a00 !important;
-  }
-
-  &.collapsed {
-    .sidebar-logo-img {
-      opacity: 0;
-      transform: scale(0.8);
+  .ant-layout {
+    margin-left: 80px; // collapsed width
+    transition: margin-left 0.3s ease;
+    background:#0e0a00 !important ;
+    @media screen and (max-width: 800px) {
+      margin-left: 0px; 
     }
 
-    .ant-layout-sider-children {
-      opacity: 0.5;
+    &.exp {
+      margin-left: 220px; // expanded width
     }
   }
 
-  &.expanded {
-    .sidebar-logo-img {
-      opacity: 1;
-      transform: scale(1);
+  .page-layout__header {
+    position: fixed;
+    top: 0;
+    left: 80px;
+    right: 0;
+    z-index: 99;
+    height: 64px;
+    background: #0E0A00; // or white in light mode
+    display: flex;
+    align-items: center;
+    // padding: 0 24px;
+    transition: left 0.3s ease;
+    @media screen and (max-width: 800px) {
+      left: 0px;
     }
 
-    .ant-layout-sider-children {
-      opacity: 1;
+    &.exp {
+      left: 220px;
     }
   }
-  .sidebar-logo-img {
-    transition: opacity 0.3s ease, transform 0.3s ease;
-  }
-  .ant-layout-sider-children {
-    transition: opacity 0.3s ease;
+
+  .page-layout__content {
+    margin-top: 64px;
+    // padding: 20px;
+    background: #0E0A00; 
+    height: calc(100vh - 64px);
+    overflow-y: auto;
   }
 
-  .ant-card-body {
-    padding: 0px !important;
+  &.col {
+    .page-layout__header {
+      // left: 80px;
+    }
+
+    .ant-layout {
+      // margin-left: 80px;
+    }
   }
-  
+
+  &.exp {
+    .page-layout__header {
+      left: 220px;
+    }
+
+    .ant-layout {
+      margin-left: 220px;
+    }
+  }
 }
 
 .page-layout {
+  background: #2F2820 !important;
   &.col {
     .ant-layout-sider-trigger {
       width: 80px !important;
+      background: #2F2820 !important;
     }
   }
   &.exp {
     .ant-layout-sider-trigger {
       width: 220px !important;
+      background: #2F2820 !important;
     }
   }
+}
+.page-layout__sider {
+  background: #0e0a00 !important;
+}
+.ant-layout-sider-children{
+background: #0e0a00 !important;
 }
 .light-mode {
   .ant-layout-sider-trigger {
@@ -111,6 +122,21 @@
 
   .ant-layout-sider-children {
     background-color: #fff !important;
+  }
+  .page-layout {
+    background: #F4F0E6  !important;
+    &.col {
+      .ant-layout-sider-trigger {
+        width: 80px !important;
+        background: #F4F0E6 !important;
+      }
+    }
+    &.exp {
+      .ant-layout-sider-trigger {
+        width: 220px !important;
+        background: #F4F0E6 !important;
+      }
+    }
   }
 
 }

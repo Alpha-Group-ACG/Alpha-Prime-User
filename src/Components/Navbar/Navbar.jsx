@@ -4,10 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 
 import AccountMetrics from "../../Assets/Icons/Account-Matrix.svg";
 import AccountAnalysis from "../../Assets/Icons/Account-Analysis.svg";
-import TradingViewChart from "../../Assets/Icons/Trading-View-Chart.svg";
 import Journaling from "../../Assets/Icons/Journaling.svg";
-import TradingObjective from "../../Assets/Icons/Trading-Objective.svg";
-import TradingHistory from "../../Assets/Icons/Trading-History.svg";
 import PayoutRequest from "../../Assets/Icons/Payout-Request.svg";
 import Trademate from "../../Assets/Icons/Trademate.svg";
 import AccountTracker from "../../Assets/Icons/Account-Tracker.svg";
@@ -42,28 +39,10 @@ const Navbar = ({ headerName }) => {
       activeIcon: AccountAnalysis,
     },
     {
-      to: "/trading-view-chart",
-      label: "Trading View Chart",
-      icon: TradingViewChart,
-      activeIcon: TradingViewChart,
-    },
-    {
       to: "/journaling",
       label: "Journaling",
       icon: Journaling,
       activeIcon: Journaling,
-    },
-    // {
-    //   to: "/trading-objective",
-    //   label: "Trading Objective",
-    //   icon: TradingObjective,
-    //   activeIcon: TradingObjective,
-    // },
-    {
-      to: "/trading-history",
-      label: "Trading History",
-      icon: TradingHistory,
-      activeIcon: TradingHistory,
     },
     {
       to: "/payout-request",

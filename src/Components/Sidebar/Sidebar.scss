@@ -3,7 +3,7 @@
   display: flex;
   width: 220px;
   height: 100%;
-  min-height: 1024px !important;
+  // min-height: 1024px !important;
   padding: 50px 0px;
   flex-direction: column;
   justify-content: space-between;
@@ -44,7 +44,7 @@
 
     .items-list {
       color: var(--White, #fff);
-      font-family: Manrope;
+      font-family: FK Grotesk Neue Trial Light;
       font-size: 14px;
       font-weight: 700;
       white-space: nowrap;
@@ -56,11 +56,12 @@
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    padding: 10px 15px;
+    padding: 20px 15PX 15PX 15px;
     width: 188.84px;
     gap: 10px;
     transition: padding 0.3s ease;
     cursor: pointer;
+   
 
     &.collapsed {
       width: 54px;
@@ -73,7 +74,7 @@
 
     .items-list2 {
       color: var(--White, #fff);
-      font-family: Manrope;
+      font-family: FK Grotesk Neue Trial Light;
       font-size: 14px;
       font-weight: 700;
       white-space: nowrap;
@@ -113,6 +114,7 @@ a {
 .ant-tooltip-inner{
     border: 1px solid var(--Stroke, #2f2820);
     background-color: #120e04;
+    font-family: "TT Norms Pro Regular";
 
 }
 .light-mode {
@@ -149,6 +151,11 @@ a {
       .items-list {
         color: #fff !important;
       }
+    }
+  }
+  .sidebar-item2{
+    img{
+      filter: brightness(0.5) !important;
     }
   }
 }
