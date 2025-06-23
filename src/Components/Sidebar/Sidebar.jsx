@@ -15,6 +15,12 @@ import { useDispatch } from "react-redux";
 
 const sidebarItems = [
   {
+    to: "/",
+    label: "Account List",
+    icon: AccountMetrics,
+    activeIcon: AccountMetrics,
+  },
+  {
     to: "/account-metrics",
     label: "Account Metrics",
     icon: AccountMetrics,
@@ -64,7 +70,7 @@ function Sidebar({ isCollapsed }) {
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
   const isActive = (path) => {
-    if (location.pathname === "/" && path === "/account-metrics") return true;
+    if (location.pathname === "/" && path === "/account-list") return true;
     return (
       location.pathname === path || location.pathname.startsWith(`${path}/`)
     );

@@ -1,7 +1,6 @@
 import React from "react";
 import { Routes, Route } from "react-router-dom";
 import PageLayout from "../PageLayout/PageLayout";
-import AccountMetrics from "../Pages/AccountMetricsPage/AccountMetricsPage";
 import AccountAnalysis from "../Pages/AccountAnalysisPage/AccountAnalysisPage";
 import TradingViewChart from "../Pages/TradingViewChartPage/TradingViewChartPage";
 import Journaling from "../Pages/JournalingPage/JournalingPage";
@@ -15,6 +14,8 @@ import PublicRoutes from "./PublicRoutes";
 import Signin from "../Components/Signin/Signin";
 import PrivateRoutes from "./PrivateRoutes";
 import ProfilePage from "../Pages/ProfilePage/ProfilePage";
+import AccountList from "../Pages/AccountList/AccountList";
+import AccountMetrics from "../Pages/AccountMetricsPage/AccountMetrics";
 
 const AppRoutes = () => {
   return (
@@ -26,10 +27,10 @@ const AppRoutes = () => {
         {/* Private Routes */}
         <Route element={<PrivateRoutes />}>
           <Route
-            path="/*"
+            path="/"
             element={
-              <PageLayout headerName="Account Metrics">
-                <AccountMetrics />
+              <PageLayout headerName="Account List">
+                <AccountList />
               </PageLayout>
             }
           />
@@ -117,7 +118,7 @@ const AppRoutes = () => {
             path="/profile/*"
             element={
               <PageLayout headerName="Profile">
-                <ProfilePage/>
+                <ProfilePage />
               </PageLayout>
             }
           />

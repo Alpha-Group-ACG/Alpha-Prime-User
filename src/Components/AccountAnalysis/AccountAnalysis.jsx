@@ -1,17 +1,20 @@
 import React, { useEffect } from "react";
 import "./AccountAnalysis.scss";
 import { Flex } from "antd";
-import { useNavigate, useLocation, Routes, Route, Navigate } from "react-router-dom";
+import {
+  useNavigate,
+  useLocation,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
 import CustomTabs from "../../ReusableComponents/CustomTabs/CustomTabs";
 import GeneralStatistics from "./GeneralStatistics/GeneralStatistics";
 import AcAnalysis from "./AcAnalysis/AcAnalysis";
 
-import {
-  fetchAccountMetrics,
-  selectAccountMetrics,
-} from "../../utils/redux/reducers/accountMetricsSlice";
+import { fetchAccountMetrics } from "../../utils/redux/reducers/accountMetricsSlice";
 import {
   fetchAccountAnalysis,
   selectAccountAnalysis,
@@ -24,9 +27,9 @@ const AccountAnalysis = () => {
   const dispatch = useDispatch();
 
   const { idToken } = useSelector((state) => state.auth);
-  const metrics = useSelector(selectAccountMetrics);
+  const metrics = {}
   const analysis = useSelector(selectAccountAnalysis);
-  const loadingAnalysis = useSelector(selectAccountAnalysisLoading);
+  const loadingAnalysis = {}
 
   const accountMetrics = metrics?.account_metrics;
   const accountAnalysis = analysis?.account_data_analysis;
@@ -90,9 +93,7 @@ const AccountAnalysis = () => {
           />
           <Route
             path="analysis"
-            element={
-              <AcAnalysis accountAnalysis={accountAnalysis} />
-            }
+            element={<AcAnalysis accountAnalysis={accountAnalysis} />}
           />
         </Routes>
       </Flex>

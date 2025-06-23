@@ -1,11 +1,6 @@
 import axiosInstance from "../axiosInstance";
 
 export const getAccountMetrics = async (idToken, id) => {
-  if (!idToken) {
-    console.error("Missing ID Token — cannot fetch account metrics.");
-    return;
-  }
-
   const config = {
     headers: {
       Authorization: `Bearer ${idToken}`,
@@ -17,7 +12,7 @@ export const getAccountMetrics = async (idToken, id) => {
     return data;
   } catch (error) {
     console.error(
-      "Error fetching Account Metrics:",
+      "Error fetching account metrics:",
       error.response?.data || error.message
     );
     throw error;
@@ -32,16 +27,36 @@ export const getBalanceEquity = async (idToken, id) => {
   };
 
   try {
-    console.log("Fetching account metrics with config:", config);
-
-    const response = await axiosInstance.get(
-      `/account/balance-equity/${id}/`,
+    const { data } = await axiosInstance.get(
+      `/account/balance-equity/${id}`,
       config
     );
-    return response;
+    return data;
   } catch (error) {
     console.error(
-      "Error fetching Account Metrics:",
+      "Error fetching balance equity:",
+      error.response?.data || error.message
+    );
+    throw error;
+  }
+};
+
+export const getAccountAnalysis = async (idToken, id) => {
+  const config = {
+    headers: {
+      Authorization: `Bearer ${idToken}`,
+    },
+  };
+
+  try {
+    const { data } = await axiosInstance.get(
+      `/account/admin/insight-analysis/${id}`,
+      config
+    );
+    return data;
+  } catch (error) {
+    console.error(
+      "Error fetching account analysis:",
       error.response?.data || error.message
     );
     throw error;

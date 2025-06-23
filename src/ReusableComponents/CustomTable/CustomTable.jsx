@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { ConfigProvider, Table, Flex, Pagination, Select } from "antd";
+import { ConfigProvider, Table, Flex, Pagination, Select, Spin } from "antd";
 import "./CustomTable.scss";
 import prev from "../../Assets/Icons/previous-arrow.svg";
 import next from "../../Assets/Icons/next arrow.svg";
@@ -14,9 +14,9 @@ const CustomTable = ({
   triggerChange = () => {},
   data = [],
   columns = [],
-  totalItems,
+  totalItems = 0,
   pageSize: propPageSize,
-  setPageSize: propSetPageSize = () => {},
+  setPageSize = () => {},
   CurrentPageNo: propCurrentPageNo,
   rowId = "key",
   onRowSelectionChange,
@@ -28,15 +28,15 @@ const CustomTable = ({
   expandedRowRender = null,
   defaultExpandedRowKeys = [],
   rowClassName,
+  loading = false,
+  onSortChange = () => {},
 }) => {
   const [pagination, setPagination] = useState({
     current: propCurrentPageNo || 1,
     pageSize: propPageSize || 10,
     total: serverSide ? totalItems : Array.isArray(data) ? data.length : 0,
   });
-
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
-
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
@@ -44,19 +44,12 @@ const CustomTable = ({
   const validData = Array.isArray(data) ? data : [];
 
   useEffect(() => {
-    if (serverSide) {
-      setPagination((prev) => ({
-        ...prev,
-        current: propCurrentPageNo || 1,
-        pageSize: propPageSize || 10,
-        total: totalItems,
-      }));
-    } else {
-      setPagination((prev) => ({
-        ...prev,
-        total: validData.length,
-      }));
-    }
+    setPagination((prev) => ({
+      ...prev,
+      current: propCurrentPageNo || 1,
+      pageSize: propPageSize || 10,
+      total: serverSide ? totalItems : validData.length,
+    }));
   }, [
     serverSide,
     validData.length,
@@ -65,15 +58,20 @@ const CustomTable = ({
     propCurrentPageNo,
   ]);
 
-  const handlePageChange = (page, pageSize) => {
+  const handleTableChange = (pagination, filters, sorter) => {
+    if (serverSide && sorter && sorter.field && sorter.order) {
+      const sortOrder = sorter.order === "ascend" ? "asc" : "desc";
+      onSortChange(sorter.field, sortOrder);
+    }
+  };
+
+  const handlePageOrSizeChange = (page, pageSize) => {
     setPagination((prev) => ({
       ...prev,
       current: page,
       pageSize,
     }));
-
     if (serverSide) {
-      propSetPageSize(pageSize);
       triggerChange(page, pageSize);
     }
   };
@@ -85,78 +83,110 @@ const CustomTable = ({
         pagination.current * pagination.pageSize
       );
 
+  // Append total row if enabled
+  const dataSource = showTotalRow
+    ? [
+        ...paginatedData,
+        {
+          [rowId]: "total",
+          ...totalColumns.reduce(
+            (acc, col) => ({
+              ...acc,
+              [col.dataIndex]: col.render
+                ? col.render(null, { [rowId]: "total" })
+                : null,
+            }),
+            {}
+          ),
+        },
+      ]
+    : paginatedData;
+
   return (
     <Flex className="allTablesContainer" vertical>
       <ConfigProvider
         theme={{
           token: {
-            colorText: "#fff",
-            bodySortBg: "#000",
+            colorText: isDark ? "#fff" : "#333",
+            bodySortBg: isDark ? "#0e0a00" : "#fff",
           },
           components: {
             Table: {
-              headerBg: "#0e0a00",
+              headerBg: isDark ? "#0e0a00" : "#f5f5f5",
               headerSplitColor: "transparent",
-              bodySortBg: "#0e0a00",
+              bodySortBg: isDark ? "transparent" : "#fff",
             },
           },
         }}
       >
-        <Table
-          {...(enableRowSelection && {
-            rowSelection: {
-              selectedRowKeys: selectedRowKeys.filter((key) => key !== "total"),
-              onChange: (selectedKeys, selectedRows) => {
-                setSelectedRowKeys(selectedKeys);
-                if (onRowSelectionChange) {
-                  onRowSelectionChange(selectedKeys, selectedRows);
-                }
+        <Spin spinning={loading}>
+          <Table
+            {...(enableRowSelection && {
+              rowSelection: {
+                selectedRowKeys: selectedRowKeys.filter(
+                  (key) => key !== "total"
+                ),
+                onChange: (selectedKeys, selectedRows) => {
+                  setSelectedRowKeys(selectedKeys);
+                  if (onRowSelectionChange) {
+                    onRowSelectionChange(selectedKeys, selectedRows);
+                  }
+                },
+                getCheckboxProps: (record) => ({
+                  disabled: record[rowId] === "total",
+                }),
               },
-              getCheckboxProps: (record) => ({
-                disabled: record.key === "total",
-              }),
-            },
-          })}
-          {...(expandedRowRender && {
-            expandable: {
-              expandedRowRender,
-              defaultExpandedRowKeys,
-              expandedRowClassName: () => "custom-expand-row",
-              expandIcon: ({ expanded, onExpand, record }) => (
-                <span
-                  onClick={(e) => onExpand(record, e)}
-                  className={`custom-expand-icon ${expanded ? "expanded" : ""}`}
-                >
-                  {expanded ? (
-                    isDark ? (
-                      <Up />
+            })}
+            {...(expandedRowRender && {
+              expandable: {
+                expandedRowRender,
+                defaultExpandedRowKeys,
+                expandedRowClassName: () => "custom-expanded-row",
+                expandIcon: ({ expanded, onExpand, record }) => (
+                  <span
+                    onClick={(e) => onExpand(record, e)}
+                    className={`custom-expand-icon ${
+                      expanded ? "expanded" : ""
+                    }`}
+                  >
+                    {expanded ? (
+                      isDark ? (
+                        <Up />
+                      ) : (
+                        <UpBlack />
+                      )
+                    ) : isDark ? (
+                      <Down />
                     ) : (
-                      <UpBlack />
-                    )
-                  ) : isDark ? (
-                    <Down />
-                  ) : (
-                    <DownBlack />
-                  )}
-                </span>
-              ),
-            },
-          })}
-          columns={columns}
-          dataSource={paginatedData}
-          rowClassName={(record) => (rowClassName ? rowClassName(record) : "")}
-          pagination={false}
-          scroll={{
-            y: "100%",
-            x: "max-content",
-          }}
-          rowKey={rowId}
-          size="large"
-          scrollToFirstRowOnChange={true}
-        />
+                      <DownBlack />
+                    )}
+                  </span>
+                ),
+              },
+            })}
+            columns={columns}
+            dataSource={dataSource}
+            rowClassName={(record) =>
+              record[rowId] === "total"
+                ? "total-row"
+                : rowClassName
+                ? rowClassName(record)
+                : ""
+            }
+            pagination={false}
+            scroll={{
+              y: "calc(100vh - 300px)",
+              x: "max-content",
+            }}
+            rowKey={rowId}
+            size="large"
+            onChange={handleTableChange}
+            scrollToFirstRowOnChange={true}
+          />
+        </Spin>
       </ConfigProvider>
 
-      {enablePagination && (
+      {enablePagination && pagination.total > 0 && (
         <Flex
           className="custom-pagination-wrapper"
           justify="space-between"
@@ -175,7 +205,7 @@ const CustomTable = ({
             total={pagination.total}
             showSizeChanger={false}
             showQuickJumper={false}
-            onChange={handlePageChange}
+            onChange={handlePageOrSizeChange}
             itemRender={(page, type, originalElement) => {
               if (type === "prev") {
                 return (
@@ -198,7 +228,7 @@ const CustomTable = ({
           />
           <Select
             value={pagination.pageSize}
-            onChange={(size) => handlePageChange(1, size)}
+            onChange={(size) => handlePageOrSizeChange(1, size)}
             className="custom-page-size-select"
             options={[
               { value: 10, label: "10 / page" },

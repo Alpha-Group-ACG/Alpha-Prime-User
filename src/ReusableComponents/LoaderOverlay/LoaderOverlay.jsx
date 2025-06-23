@@ -16,7 +16,7 @@ function LoaderOverlay({ desc = "Loading...", isLoading }) {
   return (
     <div className="custom-loader-overlay">
       <div className="custom-loader-container">
-        <Bouncy size="70" speed="1.75" color="#B38A2B"/>
+        <Bouncy size="70" speed="1.75" color="#B38A2B" />
         <h1>{desc}</h1>
       </div>
     </div>

@@ -2,10 +2,8 @@ import { combineReducers } from "redux";
 import { configureStore } from "@reduxjs/toolkit";
 import { persistReducer, persistStore } from "redux-persist";
 import storage from "redux-persist/lib/storage";
-import authSlice from "./reducers/authSlice";
 import userData from "./reducers/authSlice";
-import accountMetricsReducer from "./reducers/accountMetricsSlice";
-import accountAnalysisReducer from "./reducers/accountAnalysisSlice";
+import accountMetricsSlice from "./reducers/accountMetricsSlice";
 
 const persistConfig = {
   key: "acg-prime-user-root",
@@ -14,8 +12,7 @@ const persistConfig = {
 
 const rootReducer = combineReducers({
   auth: userData,
-  accountMetrics: accountMetricsReducer,
-  accountAnalysis: accountAnalysisReducer,
+  accountMetrics: accountMetricsSlice,
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

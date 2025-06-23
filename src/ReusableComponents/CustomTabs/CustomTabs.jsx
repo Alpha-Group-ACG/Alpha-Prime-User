@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from "react";
 import { Tabs, ConfigProvider, Select } from "antd";
 import "./CustomTabs.scss";
-
 const CustomTabs = ({
   items = [],
   activeKey,
   onChange,
   className = "",
-  breakpoint = 768, // Customize screen width threshold
+  breakpoint = 768,
   ...restProps
 }) => {
-  const [isMobileView, setIsMobileView] = useState(window.innerWidth < breakpoint);
+  const [isMobileView, setIsMobileView] = useState(
+    window.innerWidth < breakpoint
+  );
 
   useEffect(() => {
     const handleResize = () => {
@@ -39,7 +40,10 @@ const CustomTabs = ({
           className={`custom-tabs-dropdown ${className}`}
           value={activeKey}
           onChange={onChange}
-          options={items.map((item) => ({ label: item.label, value: item.key }))}
+          options={items.map((item) => ({
+            label: item.label,
+            value: item.key,
+          }))}
         />
       ) : (
         <Tabs
@@ -55,23 +59,3 @@ const CustomTabs = ({
 };
 
 export default CustomTabs;
-
-
-//to use
-
-// const tabItems = [
-//   { label: 'All', key: 'all' },
-//   { label: 'New', key: 'new' },
-//   { label: 'Approved', key: 'approved' },
-//   { label: 'Rejected', key: 'rejected' },
-//   { label: 'Flagged', key: 'flagged' },
-// ];
-
-// const [activeTab, setActiveTab] = useState("all");
-
-{/* <CustomTabs
-  items={tabItems}
-  activeKey={activeTab}
-  onChange={(key) => setActiveTab(key)}
-/>; */}
-

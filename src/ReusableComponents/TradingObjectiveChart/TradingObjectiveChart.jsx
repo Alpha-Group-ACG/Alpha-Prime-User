@@ -37,9 +37,9 @@ const TradingObjectiveChart = () => {
     }
   };
 
-  useEffect(() => {
-    fetchBalanceEquity();
-  }, []);
+  // useEffect(() => {
+  //   fetchBalanceEquity();
+  // }, []);
 
   const balanceData = Array.isArray(balanceEquity)
     ? balanceEquity.map((item) => item.balance)

@@ -5,18 +5,16 @@ import MiniGraph from "../../../ReusableComponents/Graph/MiniGraph/MiniGraph";
 import { ReactComponent as DownIcon } from "../../../Assets/Icons/DownArrow.svg";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getAccountMetrics } from "../../../utils/apis/metrics";
 import {
   fetchAccountMetrics,
   selectAccountMetrics,
-  selectAccountMetricsBusy,
 } from "../../../utils/redux/reducers/accountMetricsSlice";
 
 const TradingHistoryTable = () => {
   const sampleData = [80, 60, 40, 50, 55, 30];
   const { idToken } = useSelector((state) => state.auth);
-  const metrics = useSelector(selectAccountMetrics);
-  const loading = useSelector(selectAccountMetricsBusy);
+  const metrics = {}
+  const loading = useSelector();
   const [isLoading, setIsLoading] = useState(loading || false);
 
   // const [accountMetrics, setAccountMetrics] = useState({

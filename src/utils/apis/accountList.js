@@ -12,7 +12,7 @@ export const getAccountList = async (idToken, params = {}) => {
     console.log("Fetching account list with config:", config);
 
     const response = await axiosInstance.get(`/account/list/`, config);
-    return response;
+    return response?.data;
   } catch (error) {
     console.error(
       "Error fetching Account Lists:",
