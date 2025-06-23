@@ -101,26 +101,26 @@
 }
 .apexcharts-tooltip {
   border-radius: 6px;
-    border: 1px solid var(--L-stroke, #9b948c) !important;
-    background: #585346 !important; 
-    display: inline-flex;
-    padding: 8px !important;
-    // width: 89px !important;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-    color: #fff;
+  border: 1px solid var(--L-stroke, #9b948c) !important;
+  background: #585346 !important;
+  display: inline-flex;
+  padding: 8px !important;
+  // width: 89px !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  color: #fff;
   // .apexcharts-theme-light {
-    
+
   // }
 }
-.apexcharts-tooltip-series-group{
-padding: 0px !important;
+.apexcharts-tooltip-series-group {
+  padding: 0px !important;
 }
-.apexcharts-tooltip-marker{
-text-align: start !important;
+.apexcharts-tooltip-marker {
+  text-align: start !important;
 }
-.apexcharts-xaxistooltip{
+.apexcharts-xaxistooltip {
   display: none !important;
 }
 .legend-item {
@@ -129,4 +129,14 @@ text-align: start !important;
 }
 .legend-item.inactive {
   opacity: 0.4;
-} 
+}
+.apexcharts-yaxis-texts-g {
+  tspan {
+    font-family: "TT Norms Pro Regular" !important;
+  }
+}
+.apexcharts-xaxis-texts-g{
+  tspan {
+    font-family: "TT Norms Pro Regular" !important;
+  }
+}
