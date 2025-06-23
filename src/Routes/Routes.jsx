@@ -114,7 +114,7 @@ const AppRoutes = () => {
             }
           />
           <Route
-            path="/profile"
+            path="/profile/*"
             element={
               <PageLayout headerName="Profile">
                 <ProfilePage/>

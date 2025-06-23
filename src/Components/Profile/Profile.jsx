@@ -1,34 +1,23 @@
 import { Flex } from "antd";
-import React, { useState } from "react";
+import React from "react";
 import "./Profile.scss";
 import CustomTabs from "../../ReusableComponents/CustomTabs/CustomTabs";
 import GeneralInformation from "./GeneralInformation/GeneralInformation";
 import Verification from "./Verification/Verification";
 import Achievements from "./Achievements/Achievements";
+import { Routes, Route, useLocation, useNavigate, Navigate } from "react-router-dom";
 
 const Profile = () => {
-  const [activeTab, setActiveTab] = useState(() => {
-    return localStorage.getItem("profileActiveTab") || "General Information";
-  });
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const tabItems = [
-    { label: "General Information", key: "General Information" },
-    { label: "Verification", key: "Verification" },
-    { label: "Achievements", key: "Achievements" },
+    { label: "General Information", key: "general" },
+    { label: "Verification", key: "verification" },
+    { label: "Achievements", key: "achievements" },
   ];
 
-  const renderTabContent = () => {
-    switch (activeTab) {
-      case "General Information":
-        return <GeneralInformation />;
-      case "Verification":
-        return <Verification />;
-      case "Achievements":
-        return <Achievements />;
-      default:
-        return <div>No content available</div>;
-    }
-  };
+  const activeTabKey = location.pathname.split("/").pop();
 
   return (
     <Flex className="Profile-main" vertical>
@@ -36,14 +25,21 @@ const Profile = () => {
         <CustomTabs
           items={tabItems}
           breakpoint={450}
-          activeKey={activeTab}
+          activeKey={activeTabKey}
           onChange={(key) => {
-            setActiveTab(key);
+            navigate(`/profile/${key}`);
             localStorage.setItem("profileActiveTab", key);
           }}
         />
       </Flex>
-      <div className="tab-content">{renderTabContent()}</div>
+      <div className="tab-content">
+        <Routes>
+          <Route path="/" element={<Navigate to={`general`} replace />} />
+          <Route path="general" element={<GeneralInformation />} />
+          <Route path="verification" element={<Verification />} />
+          <Route path="achievements" element={<Achievements />} />
+        </Routes>
+      </div>
     </Flex>
   );
 };
