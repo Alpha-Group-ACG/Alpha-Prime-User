@@ -13,10 +13,8 @@ export const getAccountMetrics = async (idToken, id) => {
   };
 
   try {
-    console.log("Fetching account metrics with config:", config);
-
-    const response = await axiosInstance.get(`/account/metrics/${id}`, config);
-    return response;
+    const { data } = await axiosInstance.get(`/account/metrics/${id}`, config);
+    return data;
   } catch (error) {
     console.error(
       "Error fetching Account Metrics:",
