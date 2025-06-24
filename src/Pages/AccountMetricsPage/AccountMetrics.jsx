@@ -86,6 +86,9 @@ const AccountMetrics = () => {
   const handleShare = () => {
     console.log("Share button clicked");
   };
+  console.log(accountAnalysis, "accountAnalysisaccountAnalysis");
+
+  console.log(metrics, "metricsmetrics");
 
   return (
     <Flex className="account-metrics" vertical>

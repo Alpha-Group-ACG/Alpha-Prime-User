@@ -7,63 +7,64 @@ import CustomTable from "../../../../ReusableComponents/CustomTable/CustomTable"
 import JournalingFilterButton from "../../../Journaling/JournalingFilterButton/JournalingFilterButton";
 import MiniGraph from "../../../../ReusableComponents/Graph/MiniGraph/MiniGraph";
 import { ReactComponent as DownIcon } from "../../../../Assets/Icons/DownArrow.svg";
+import { FormatUSD } from "../../../../utils/helpers/string";
+import moment from "moment";
 
-const AdvancedStatistics = ({ accountInsights, acmetrics }) => {
+const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
   const sampleData = [80, 60, 40, 50, 55, 30];
+
+  const accountInsights = accountAnalysis?.account_data_insights;
+  const acmetrics = metrics?.account_metrics;
+  const daystats = metrics?.account_metrics?.day_wise_data?.day_stats ?? [];
 
   const columns = [
     {
       title: "Id",
       dataIndex: "account_id",
       key: "account_id",
-      width: 125,
-      render: (account_id) => (
-        <Flex className="id-trade-history" vertical>
-          <p>{account_id}</p>
-        </Flex>
-      ),
+      width: 158.625,
+      render: (id) => id ?? "N/A",
     },
     {
       title: "Open Time",
       dataIndex: "open_time",
       key: "open_time",
-      width: 140,
-      render: (openTime) => {
-        if (!openTime) return <p>--</p>;
-        const [date, time] = openTime.split("T");
-        return (
-          <div>
-            <p>{date}</p>
-            <p>{time?.slice(0, 8)}</p>
-          </div>
-        );
-      },
+      width: 158.625,
+      render: (time) =>
+        time ? (
+          <>
+            <div>{moment(time).format("DD MMM YYYY")}</div>
+            <div>{moment(time).format("HH:mm:ss")}</div>
+          </>
+        ) : (
+          "N/A"
+        ),
     },
     {
       title: "Close Time",
       dataIndex: "close_time",
       key: "close_time",
-      width: 140,
-      render: (closeTime) => {
-        if (!closeTime) return <p>--</p>;
-        const [date, time] = closeTime.split("T");
-        return (
-          <div>
-            <p>{date}</p>
-            <p>{time?.slice(0, 8)}</p>
-          </div>
-        );
-      },
+      width: 158.625,
+      render: (time) =>
+        time ? (
+          <>
+            <div>{moment(time).format("DD MMM YYYY")}</div>
+            <div>{moment(time).format("HH:mm:ss")}</div>
+          </>
+        ) : (
+          "N/A"
+        ),
     },
     {
       title: (
         <div className="icon">
-          Symbol <DownIcon />
+          Symbol
+          <DownIcon />
         </div>
       ),
       dataIndex: "symbol",
       key: "symbol",
-      width: 110,
+      width: 150,
     },
     {
       title: (
@@ -71,9 +72,9 @@ const AdvancedStatistics = ({ accountInsights, acmetrics }) => {
           Action <DownIcon />
         </div>
       ),
-      dataIndex: "out_action",
-      key: "out_action",
-      width: 110,
+      dataIndex: "in_action",
+      key: "in_action",
+      width: 150,
       render: (action) => (
         <span style={{ color: action === "BUY" ? "#39912F" : "#CB2F2E" }}>
           {action}
@@ -109,12 +110,14 @@ const AdvancedStatistics = ({ accountInsights, acmetrics }) => {
       dataIndex: "open_price",
       key: "open_price",
       width: 130,
+      render: (val) => FormatUSD(val),
     },
     {
       title: "Close Price",
       dataIndex: "close_price",
       key: "close_price",
       width: 130,
+      render: (val) => FormatUSD(val),
     },
     {
       title: "Pips",
@@ -137,15 +140,31 @@ const AdvancedStatistics = ({ accountInsights, acmetrics }) => {
       width: 110,
       render: (pnl) => (
         <span style={{ color: parseFloat(pnl) < 0 ? "#CB2F2E" : "#39912F" }}>
-          {pnl}
+          {FormatUSD(pnl)}
         </span>
       ),
     },
     {
-      title: "Duration",
+      title: "Trade Duration",
       dataIndex: "trade_duration",
       key: "trade_duration",
-      width: 120,
+      width: 158.625,
+      render: (duration) => {
+        if (!duration) return "N/A";
+
+        const regex = /(\d+)\s+days\s+(\d{2}):(\d{2}):(\d{2})/;
+        const match = duration.match(regex);
+        if (!match) return duration;
+
+        const [, days, hours, minutes] = match.map(Number);
+
+        if (days > 0) return `${days}d`;
+        if (hours > 0 && minutes > 0) return `${hours}h ${minutes}m`;
+        if (hours > 0) return `${hours}h`;
+        if (minutes > 0) return `${minutes}m`;
+
+        return "0m";
+      },
     },
     {
       title: "Gain",
@@ -165,6 +184,25 @@ const AdvancedStatistics = ({ accountInsights, acmetrics }) => {
       width: 110,
       render: () => <MiniGraph data={sampleData} />,
     },
+  ];
+
+  const metricConfig = [
+    { key: "volume", label: "Total Trades", fmt: (v) => v?.toLocaleString() },
+    { key: "pnl", label: "Gross P&L", fmt: FormatUSD },
+    { key: "volume", label: "Volume", fmt: (v) => v?.toLocaleString() },
+    {
+      key: "winners",
+      label: "Winners",
+      color: "Green-text",
+      fmt: (v) => v?.toLocaleString(),
+    },
+    {
+      key: "losers",
+      label: "Losers",
+      color: "Red-Text",
+      fmt: (v) => v?.toLocaleString(),
+    },
+    { key: "commission", label: "Commissions", fmt: FormatUSD },
   ];
 
   return (
@@ -333,79 +371,7 @@ const AdvancedStatistics = ({ accountInsights, acmetrics }) => {
             </Flex>
           </Flex>
         </Flex>
-        {/* <Flex className="advanced-statistics">
-          <Flex className="headline">Advanced Statistics</Flex>
-          <Flex className="statistics-details-box">
-            <Flex className="box-one">
-              <p>Trades</p>
-              <p>{accountInsights?.number_of_trades}</p>
-            </Flex>
-            <Flex className="box-two">
-              <p>Longs Won : (641/921) 69%</p>
-              <p>Profit Factor : 1.72</p>
-            </Flex>
-          </Flex>
-          <Flex className="statistics-details-box">
-            <Flex className="box-one">
-              <p>Profitability</p>
-              <p>-</p>
-            </Flex>
-            <Flex className="box-two">
-              <p>Shorts Won: (506/812) 62%</p>
-              <p>Standard Deviation : $160.96</p>
-            </Flex>
-          </Flex>
-          <Flex className="statistics-details-box">
-            <Flex className="box-one">
-              <p>Pips</p>
-              <p>-10,117.0</p>
-            </Flex>
-            <Flex className="box-two">
-              <p>Best Trade: 2,880.00</p>
-              <p>Sharpe Ratio: 0.06</p>
-            </Flex>
-          </Flex>
-          <Flex className="statistics-details-box">
-            <Flex className="box-one">
-              <p className="Green-text">Average Win</p>
-              <p>147.10 pips / $32.05</p>
-            </Flex>
-            <Flex className="box-two">
-              <p>Worst Trade: -1,985.28</p>
-              <p>Z-Score (Probability): -14.94 (99.99%)</p>
-            </Flex>
-          </Flex>
-          <Flex className="statistics-details-box">
-            <Flex className="box-one">
-              <p className="Red-Text">Average Loss</p>
-              <p>-305.19 pips / -$36.47</p>
-            </Flex>
-            <Flex className="box-two">
-              <p>Best Trade (Pips): 550.0</p>
-              <p>Expectancy: -5.8 Pips / $8.88</p>
-            </Flex>
-          </Flex>
-          <Flex className="statistics-details-box">
-            <Flex className="box-one">
-              <p>Lots</p>
-              <p>327.54</p>
-            </Flex>
-            <Flex className="box-two">
-              <p>Worst Trade (Pips): -3,651.0</p>
-              <p>AHPR: -0.01%</p>
-            </Flex>
-          </Flex>
-          <Flex className="statistics-details-box">
-            <Flex className="box-one">
-              <p>Commissions</p>
-              <p>327.54</p>
-            </Flex>
-            <Flex className="box-two">
-              <p>Avg. Trade Length: -1h 56m</p>
-              <p>GHPR: -0.01%</p>
-            </Flex>
-          </Flex>
-        </Flex> */}
+
         <Flex className="advanced-statistics">
           <Flex className="headline">Advanced Statistics</Flex>
 
@@ -424,7 +390,7 @@ const AdvancedStatistics = ({ accountInsights, acmetrics }) => {
                       (accountInsights.long_won / accountInsights.long_trade) *
                       100
                     ).toFixed(0)}%`
-                  : "-"}
+                  : "N/A"}
               </p>
               <p>
                 Profit Factor:{" "}
@@ -434,7 +400,7 @@ const AdvancedStatistics = ({ accountInsights, acmetrics }) => {
                       accountInsights.total_profit /
                       Math.abs(accountInsights.total_loss)
                     ).toFixed(2)
-                  : "-"}
+                  : "N/A"}
               </p>
             </Flex>
           </Flex>
@@ -442,7 +408,7 @@ const AdvancedStatistics = ({ accountInsights, acmetrics }) => {
           <Flex className="statistics-details-box">
             <Flex className="box-one">
               <p>Profitability</p>
-              <p>N/A</p> {/* Static fallback */}
+              <p>N/A</p>
             </Flex>
             <Flex className="box-two">
               <p>
@@ -455,9 +421,9 @@ const AdvancedStatistics = ({ accountInsights, acmetrics }) => {
                         accountInsights.short_trade) *
                       100
                     ).toFixed(0)}%`
-                  : "-"}
+                  : "N/A"}
               </p>
-              <p>Standard Deviation: N/A</p> {/* Static fallback */}
+              <p>Standard Deviation: N/A</p>
             </Flex>
           </Flex>
 
@@ -467,7 +433,7 @@ const AdvancedStatistics = ({ accountInsights, acmetrics }) => {
               <p>N/A</p>
             </Flex>
             <Flex className="box-two">
-              <p>Best Trade: ${accountInsights?.best_trade ?? "-"}</p>
+              <p>Best Trade: {FormatUSD(accountInsights?.best_trade)}</p>
               <p>Sharpe Ratio: N/A</p>
             </Flex>
           </Flex>
@@ -475,10 +441,10 @@ const AdvancedStatistics = ({ accountInsights, acmetrics }) => {
           <Flex className="statistics-details-box">
             <Flex className="box-one">
               <p className="Green-text">Average Win</p>
-              <p>${accountInsights?.average_win ?? "-"}</p>
+              <p>{FormatUSD(accountInsights?.average_win)}</p>
             </Flex>
             <Flex className="box-two">
-              <p>Worst Trade: ${accountInsights?.worst_trade ?? "-"}</p>
+              <p>Worst Trade: {FormatUSD(accountInsights?.worst_trade)}</p>
               <p>Z-Score (Probability): N/A</p>
             </Flex>
           </Flex>
@@ -486,7 +452,7 @@ const AdvancedStatistics = ({ accountInsights, acmetrics }) => {
           <Flex className="statistics-details-box">
             <Flex className="box-one">
               <p className="Red-Text">Average Loss</p>
-              <p>${accountInsights?.average_loss ?? "-"}</p>
+              <p>{FormatUSD(accountInsights?.average_loss)}</p>
             </Flex>
             <Flex className="box-two">
               <p>Best Trade (Pips): N/A</p>
@@ -510,7 +476,7 @@ const AdvancedStatistics = ({ accountInsights, acmetrics }) => {
               <p>Commissions</p>
               <p>
                 {accountInsights?.commission != null
-                  ? `$${accountInsights.commission.toFixed(2)}`
+                  ? FormatUSD(accountInsights.commission)
                   : "-"}
               </p>
             </Flex>
@@ -521,6 +487,7 @@ const AdvancedStatistics = ({ accountInsights, acmetrics }) => {
           </Flex>
         </Flex>
       </Flex>
+
       <Flex className="statistics-second-component">
         <Flex className="statistics-calendar">
           <Flex className="months">
@@ -555,31 +522,22 @@ const AdvancedStatistics = ({ accountInsights, acmetrics }) => {
                 <p>06</p>
               </Flex>
             </Flex>
+
             <Flex className="description">
-              <Flex className="inner-box">
-                <p>Total Trades</p>
-                <p>12,000</p>
-              </Flex>
-              <Flex className="inner-box">
-                <p>Gross P&L</p>
-                <p>$3,110,320</p>
-              </Flex>
-              <Flex className="inner-box">
-                <p>Volume</p>
-                <p>30,21,980</p>
-              </Flex>
-              <Flex className="inner-box">
-                <p className="Green-text">Winners</p>
-                <p>30,000</p>
-              </Flex>
-              <Flex className="inner-box">
-                <p className="Red-Text">Losers</p>
-                <p>30,21,980</p>
-              </Flex>
-              <Flex className="inner-box">
-                <p>Commissions</p>
-                <p>$0</p>
-              </Flex>
+              {daystats.map((day) => (
+                <React.Fragment key={day.date}>
+                  {metricConfig.map(({ key, label, fmt, color }) => {
+                    const raw = day[key];
+                    const value = raw == null ? "N/A" : fmt ? fmt(raw) : raw;
+                    return (
+                      <Flex key={label} className="inner-box">
+                        <p className={color}>{label}</p>
+                        <p>{value}</p>
+                      </Flex>
+                    );
+                  })}
+                </React.Fragment>
+              ))}
             </Flex>
           </Flex>
         </Flex>
