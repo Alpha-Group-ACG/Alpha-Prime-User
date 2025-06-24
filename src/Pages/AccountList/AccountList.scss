@@ -1,0 +1,86 @@
+.account-list-container {
+  width: 100%;
+  flex-direction: column;
+  .account-list-header {
+    display: flex;
+    padding: 20px 30px;
+    justify-content: flex-end;
+    align-items: center !important;
+    gap: 10px;
+    align-self: stretch;
+  }
+
+  .accountlist-card-container {
+    width: 100% !important;
+    flex-wrap: wrap;
+
+    .accountlist-card {
+      width: 100% !important;
+      flex: 0 0 calc(100% / 3);
+      display: flex;
+      padding: 20px 20px 20px 30px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+      border-right: 1px solid var(--Stroke, #2f2820);
+
+      .card-content {
+        width: 100%;
+        display: flex;
+        padding: 15px;
+        gap: 10px;
+        flex-direction: column;
+        align-self: stretch;
+        border-radius: 6px;
+        border: 1px solid var(--Stroke, #2f2820);
+
+        .card-content-wrapper {
+          justify-content: space-between;
+          align-items: center;
+          gap: 20px;
+          .card-items {
+            color: var(--Text, #fff);
+            font-family: "TT Norms Pro";
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+          }
+
+          .items-value {
+            color: var(--Text, #fff);
+            font-family: "TT Norms Pro";
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: normal;
+          }
+        }
+      }
+
+      .card-button {
+        width: 100% !important;
+        display: flex;
+        gap: 10px;
+
+        .ant-btn {
+          width: 100% !important;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .accountlist-card {
+      flex: 0 0 50% !important;
+      max-width: 50%;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .accountlist-card {
+      flex: 0 0 100% !important;
+      max-width: 100%;
+    }
+  }
+}

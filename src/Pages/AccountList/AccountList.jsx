@@ -1,96 +1,31 @@
 import React, { useEffect, useState } from "react";
+import "./AccountList.scss";
 import { cleanObject, FormatUSD } from "../../utils/helpers/string";
 import { getAccountList } from "../../utils/apis/accountList";
-import { useDispatch, useSelector } from "react-redux";
 import { Flex, Spin, Tag } from "antd";
-import CustomTable from "../../ReusableComponents/CustomTable/CustomTable";
 import moment from "moment/moment";
-import { useNavigate } from "react-router-dom";
-import { setActiveMeticsId } from "../../utils/redux/reducers/accountMetricsSlice";
+import filter from "../../Assets/Icons/filter.svg";
+import blackFilter from "../../Assets/Icons/blackFilterButton.svg";
+import { useTheme } from "../../Context/ThemeContext";
+import FilterButton from "../../ReusableComponents/Button/FilterButton/FilterButton";
+import AccountCard from "./AccountCard/AccountCard";
+import LoaderOverlay from "../../ReusableComponents/LoaderOverlay/LoaderOverlay";
 
 const AccountList = () => {
   const [accountList, setAccountList] = useState({ results: [], count: 0 });
   const [isLoading, setIsLoading] = useState(false);
+
+  const { darkMode } = useTheme();
+  const isDark = darkMode === "dark-mode";
+  const [selectedFilters, setSelectedFilters] = useState(["All"]);
+
   const { idToken } = useSelector((state) => state.auth);
-  const navigate = useNavigate();
-  const dispatch = useDispatch();
   const [params, setParams] = useState({
     page: 1,
     page_size: 10,
     sort_by: null,
     sort_order: null,
   });
-
-  const columns = [
-    {
-      title: "Account Name",
-      dataIndex: "account_name",
-      key: "account_name",
-      // sorter: true,
-    },
-    {
-      title: "Login ID",
-      dataIndex: "login_id",
-      key: "login_id",
-      render: (login_id) => `${login_id || "N/A"}`,
-    },
-    {
-      title: "Phase",
-      dataIndex: "phase",
-      key: "phase",
-      render: (phase) => (
-        <Tag color={phase === "funded" ? "green" : "blue"}>{phase}</Tag>
-      ),
-    },
-    {
-      title: "Status",
-      dataIndex: "status",
-      key: "status",
-      render: (status) => (
-        <Tag color={status === "In Progress" ? "blue" : "red"}>{status}</Tag>
-      ),
-    },
-    {
-      title: "Balance",
-      dataIndex: ["account_balance_equity", "balance"],
-      key: "balance",
-      render: (balance) => `${FormatUSD(balance) ?? 0}`,
-    },
-    {
-      title: "Equity",
-      dataIndex: ["account_balance_equity", "equity"],
-      key: "equity",
-      render: (equity) => `${FormatUSD(equity) ?? 0}`,
-    },
-    {
-      title: "Profit Split",
-      dataIndex: "profit_split",
-      key: "profit_split",
-      render: (split) => `${split}%`,
-    },
-    {
-      title: "Created At",
-      dataIndex: "created_at",
-      key: "created_at",
-      render: (date) => moment(date).format("DD/MMM/YYYY"),
-    },
-    {
-      title: "Metrics",
-      dataIndex: "id",
-      key: "id",
-      render: (id, row) => (
-        <p
-          // row.login_id
-          onClick={() => {
-            dispatch(setActiveMeticsId(row.login_id));
-            navigate("/account-metrics");
-          }}
-        >
-          Check Metrics
-        </p>
-      ),
-    },
-  ];
 
   const fetchAccountList = async () => {
     try {
@@ -119,29 +54,44 @@ const AccountList = () => {
     fetchAccountList();
   }, [params]);
 
+  const options = [
+    { label: "All", value: "All" },
+    { label: "Active", value: "Active" },
+    { label: "Failed", value: "Failed" },
+    { label: "In Progress", value: "In Progress" },
+  ];
+
+  const accounts = (accountList?.results || []).map((item) => ({
+    loginId: item.login_id || "-",
+    status: item.status,
+    accountSize: FormatUSD(item?.challenge_details?.starting_balance) || "-",
+    balance: FormatUSD(item?.account_balance_equity?.balance) || "-",
+    pnl: item.pnl || "N/A",
+    purchaseDate: moment(item.created_at).format("D MMM, YYYY") || "-",
+  }));
+
   return (
-    <Spin spinning={isLoading}>
-      <Flex className="journaling-table">
-        <CustomTable
-          columns={columns}
-          data={accountList.results || []}
-          totalItems={accountList.count || 0}
-          serverSide={true}
-          pageSize={params.page_size}
-          CurrentPageNo={params.page}
-          setPageSize={(size) =>
-            setParams((prev) => ({ ...prev, page_size: size, page: 1 }))
-          }
-          triggerChange={(page, pageSize) =>
-            setParams((prev) => ({ ...prev, page, page_size: pageSize }))
-          }
-          rowId="id"
-          showTotalRow={false}
-          loading={isLoading}
-          onSortChange={handleSortChange}
-        />
+    <>
+      <Flex className="account-list-container">
+        <LoaderOverlay isLoading={isLoading} />
+        <Flex className="account-list-header bb-generic">
+          <FilterButton
+            options={options}
+            selectedValues={selectedFilters}
+            onChange={setSelectedFilters}
+            buttonText="Filter"
+            leftIcon={<img src={isDark ? filter : blackFilter} alt="filter" />}
+            darkMode={isDark}
+          />
+        </Flex>
+
+        <Flex className="accountlist-card-container">
+          {accounts.map((acc, idx) => (
+            <AccountCard key={acc.uniqueId ?? idx} account={acc} />
+          ))}
+        </Flex>
       </Flex>
-    </Spin>
+    </>
   );
 };
 

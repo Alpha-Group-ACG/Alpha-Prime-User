@@ -4,6 +4,7 @@ import { Tooltip } from "antd";
 import "./Sidebar.scss";
 import logo from "../../Assets/Images/Logo.png";
 import AccountMetrics from "../../Assets/Icons/Account-Matrix.svg";
+import AccountList from "../../Assets/Icons/Account-List.svg";
 import AccountAnalysis from "../../Assets/Icons/Account-Analysis.svg";
 import Journaling from "../../Assets/Icons/Journaling.svg";
 import PayoutRequest from "../../Assets/Icons/Payout-Request.svg";
@@ -17,8 +18,8 @@ const sidebarItems = [
   {
     to: "/",
     label: "Account List",
-    icon: AccountMetrics,
-    activeIcon: AccountMetrics,
+    icon: AccountList,
+    activeIcon: AccountList,
   },
   {
     to: "/account-metrics",
