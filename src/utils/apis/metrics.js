@@ -28,7 +28,7 @@ export const getBalanceEquity = async (idToken, id) => {
 
   try {
     const { data } = await axiosInstance.get(
-      `/account/balance-equity/${id}`,
+      `/account/balance-equity/${id}/`,
       config
     );
     return data;

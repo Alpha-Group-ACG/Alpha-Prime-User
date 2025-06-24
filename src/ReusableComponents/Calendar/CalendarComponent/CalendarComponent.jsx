@@ -6,33 +6,71 @@ import CurveGraph from "../../Graph/CurveGraph/CurveGraph";
 import NormalButton from "../../Button/NormalButton/NormalButton";
 import { ReactComponent as RightArrow } from "../../../Assets/Icons/RightArrow.svg";
 import { ReactComponent as LeftArrow } from "../../../Assets/Icons/LeftArrow.svg";
+import { FormatUSD } from "../../../utils/helpers/string";
+import moment from "moment";
 
-const CalendarComponent = ({ isDark }) => {
+const CalendarComponent = ({ selectedDateValue, setSelectedDateValue }) => {
+  const data = selectedDateValue;
+
+  const stats = {
+    total_trades: data.length,
+    total_volume: data.reduce((sum, item) => sum + item.volume, 0),
+    total_pnl: data.reduce((sum, item) => sum + item.pnl, 0),
+    total_commissions: data.reduce((sum, item) => sum + item.commission, 0),
+    winners: data.filter((item) => item.pnl > 0).length,
+    losers: data.filter((item) => item.pnl < 0).length,
+    winrate:
+      (
+        (data.filter((item) => item.pnl > 0).length / data.length) *
+        100
+      ).toFixed(2) + "%",
+    gross_pnl: data.reduce((sum, item) => sum + item.pnl, 0),
+    profit_factor: (() => {
+      const grossProfits = data
+        .filter((item) => item.pnl > 0)
+        .reduce((sum, item) => sum + item.pnl, 0);
+      const grossLosses = Math.abs(
+        data
+          .filter((item) => item.pnl < 0)
+          .reduce((sum, item) => sum + item.pnl, 0)
+      );
+      return grossLosses > 0 ? (grossProfits / grossLosses).toFixed(2) : "-";
+    })(),
+  };
   const dummySeries = [
     {
       name: "Long Balance",
-      data: [50000, 100000, 120000],
+      data: data
+        .sort((a, b) => new Date(a.open_time) - new Date(b.open_time)) // Sort by open_time
+        .reduce((acc, item, index) => {
+          const prevPnl = index > 0 ? acc[index - 1] : 0;
+          acc.push(prevPnl + item.pnl);
+          return acc;
+        }, []),
     },
   ];
-  const dummyCategories = ["11:23AM", "12:43PM", "01:23PM", "02:23PM"];
+
+  const categories = data
+    .sort((a, b) => new Date(a.open_time) - new Date(b.open_time))
+    .map((item) => moment(item.open_time).format("HH:MM a"));
   const columns = [
     {
       title: "Open Time",
-      dataIndex: "open_Time",
-      key: "open_Time",
+      dataIndex: "open_time",
+      key: "open_time",
       width: 158.625,
       render: (id) => id ?? "N/A",
     },
     {
-      title: "Ticker",
-      dataIndex: "ticker",
-      key: "ticker",
+      title: "Symbol",
+      dataIndex: "symbol",
+      key: "symbol",
       width: 158.625,
     },
     {
       title: "Action",
-      dataIndex: "action",
-      key: "action",
+      dataIndex: "in_action",
+      key: "in_action",
       width: 158.625,
       render: (action) => (
         <span style={{ color: action === "BUY" ? "#39912F" : "#CB2F2E" }}>
@@ -41,9 +79,9 @@ const CalendarComponent = ({ isDark }) => {
       ),
     },
     {
-      title: "Instrument",
-      dataIndex: "instrument",
-      key: "instrument",
+      title: "Product",
+      dataIndex: "product_name",
+      key: "product_name",
       width: 158.625,
     },
     {
@@ -54,20 +92,14 @@ const CalendarComponent = ({ isDark }) => {
     },
     {
       title: "Net P&L",
-      dataIndex: "net_profit_loss",
-      key: "net_profit_loss",
+      dataIndex: "pnl",
+      key: "pnl",
       width: 158.625,
       render: (val) => (
         <span style={{ color: parseFloat(val) >= 0 ? "#39912F" : "#CB2F2E" }}>
-          {val}
+          {FormatUSD(val)}
         </span>
       ),
-    },
-    {
-      title: "N ROI",
-      dataIndex: "n_roi",
-      key: "n_roi",
-      width: 158.625,
     },
     {
       title: "Commission",
@@ -81,66 +113,65 @@ const CalendarComponent = ({ isDark }) => {
       key: "trade_duration",
       width: 158.625,
     },
+    {
+      title: "Open Price",
+      dataIndex: "open_price",
+      key: "open_price",
+      width: 158.625,
+      render: (val) => FormatUSD(val),
+    },
+    {
+      title: "Close Price",
+      dataIndex: "close_price",
+      key: "close_price",
+      width: 158.625,
+      render: (val) => FormatUSD(val),
+    },
   ];
 
-  const data = Array.from({ length: 100 }, (_, i) => {
-    const isBuy = i % 2 === 0;
-    const profit = isBuy ? `+${100 + i}` : `-${50 + i}`;
-    return {
-      id: i + 1,
-      open_Time: "16:25:02",
-      ticker: "NAS100",
-      action: isBuy ? "BUY" : "SELL",
-      instrument: "NASDAQ CFD",
-      volume: "10",
-      net_profit_loss: profit,
-      n_roi: `${(Math.random() * 5).toFixed(2)}%`,
-      commission: `$${(Math.random() * 5).toFixed(2)}`,
-      trade_duration: `${Math.floor(Math.random() * 60)} min`,
-    };
-  });
   const dataInfo = [
     {
       title: "Total Trades",
-      value: "12,000",
+      value: stats.total_trades.toLocaleString(),
     },
     {
       title: "Winners",
-      value: "$100",
+      value: stats.winners.toLocaleString(),
     },
     {
       title: "Symbol",
-      value: "EUR/USD",
+      value: data[0]?.symbol || "N/A", // Use the first trade's symbol or fallback
     },
     {
       title: "Gross P&L",
-      value: "$3,110,320",
+      value: FormatUSD(stats.gross_pnl),
     },
     {
       title: "Commissions",
-      value: "$0",
+      value: FormatUSD(stats.total_commissions),
     },
   ];
+
   const dataInfo2 = [
     {
       title: "Winrate",
-      value: "12%",
+      value: stats.winrate,
     },
     {
       title: "Losers",
-      value: "$23",
+      value: stats.losers.toLocaleString(),
     },
     {
       title: "Trade Type",
-      value: "Sell",
+      value: data[0]?.in_action || "N/A", // Use the first trade's action or fallback
     },
     {
       title: "Volume",
-      value: "20",
+      value: stats.total_volume.toLocaleString(),
     },
     {
       title: "Profit Factor",
-      value: "-",
+      value: stats.profit_factor,
     },
   ];
   return (
@@ -148,7 +179,7 @@ const CalendarComponent = ({ isDark }) => {
       <Flex className="component-header">
         <Flex className="chose-date">
           <LeftArrow />
-          <p>Tuesday,August 2023</p>
+          <p>Tuesday, August 2023</p>
           <RightArrow />
         </Flex>
         <NormalButton text="View Note" controlHeight={30} />
@@ -158,16 +189,16 @@ const CalendarComponent = ({ isDark }) => {
           <p>Net P & L $10,000</p>
           <CurveGraph
             series={dummySeries}
-            categories={dummyCategories}
+            categories={categories}
             graphType="Balance"
             barType="area"
-            height={155}
+            height={200}
           />
         </Flex>
         <Flex className="data-info-box">
           <Flex className="row-data">
             {dataInfo.map((item, index) => (
-              <Flex className="inner-data">
+              <Flex className="inner-data" key={index}>
                 <p>{item.title}</p>
                 <p>{item.value}</p>
               </Flex>
@@ -175,7 +206,7 @@ const CalendarComponent = ({ isDark }) => {
           </Flex>
           <Flex className="row-data">
             {dataInfo2.map((item, index) => (
-              <Flex className="inner-data">
+              <Flex className="inner-data" key={index}>
                 <p>{item.title}</p>
                 <p>{item.value}</p>
               </Flex>
@@ -190,7 +221,7 @@ const CalendarComponent = ({ isDark }) => {
           data={data}
           serverSide={false}
           pageSize={10}
-          totalItems={data.length}
+          totalItems={data?.length}
           CurrentPageNo={1}
           setPageSize={() => {}}
           triggerChange={() => {}}

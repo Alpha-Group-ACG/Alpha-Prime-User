@@ -16,7 +16,6 @@ import RedCrossIcon from "../../../Assets/Icons/RedCrossIcon.svg";
 import moment from "moment";
 
 const AccountInfo = ({ accountMetrics }) => {
-  console.log(accountMetrics, "acmetricsacmetricsA");
   const [formData, setFormData] = useState({});
 
   const handleChange = (field, value) => {

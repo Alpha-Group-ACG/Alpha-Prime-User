@@ -6,7 +6,7 @@ import TradesbyLots from "./TradesbyLots/TradesbyLots";
 import "./AdvancedInsights.scss";
 import { Flex } from "antd";
 
-const AdvancedInsights = ({ accountInsights, acmetrics }) => {
+const AdvancedInsights = ({ accountAnalysis, metrics }) => {
   const [selectedSegment, setSelectedSegment] = useState(() => {
     return localStorage.getItem("advancedInsightsTab") || "Advanced Statistics";
   });
@@ -28,8 +28,8 @@ const AdvancedInsights = ({ accountInsights, acmetrics }) => {
       <Flex className="pages">
         {selectedSegment === "Advanced Statistics" && (
           <AdvancedStatistics
-            accountInsights={accountInsights}
-            acmetrics={acmetrics}
+            accountAnalysis={accountAnalysis}
+            metrics={metrics}
           />
         )}
         {selectedSegment === "Trades by Lots" && <TradesbyLots />}

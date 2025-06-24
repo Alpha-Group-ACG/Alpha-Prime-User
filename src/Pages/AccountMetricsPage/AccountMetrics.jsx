@@ -40,28 +40,37 @@ const AccountMetrics = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const location = useLocation();
-  const [activeTab, setActiveTab] = useState("program-objectives");
+
+  // Initialize activeTab based on current path
+  const getInitialTab = () => {
+    const currentPath = location.pathname.split("/").pop();
+    const selectedTab = tabItems.find((tab) => tab.path === currentPath);
+    return selectedTab ? selectedTab.key : "program-objectives";
+  };
+
+  const [activeTab, setActiveTab] = useState(getInitialTab);
 
   const { idToken } = useSelector((state) => state.auth);
-  const { activeMetricsId, isLoading, metrics } = useSelector(
-    (state) => state.accountMetrics
-  );
+  const {
+    activeMetricsId,
+    isLoading,
+    data: { metrics, balanceEquity, accountAnalysis },
+  } = useSelector((state) => state.accountMetrics);
 
-  // Set active tab based on current route
+  // Update activeTab when location changes
   useEffect(() => {
     const currentPath = location.pathname.split("/").pop();
     const selectedTab = tabItems.find((tab) => tab.path === currentPath);
-    setActiveTab(selectedTab ? selectedTab.key : "program-objectives");
-  }, [location]);
+    if (selectedTab && selectedTab.key !== activeTab) {
+      setActiveTab(selectedTab.key);
+    }
+  }, [location, activeTab]);
 
   // Fetch metrics when activeMetricsId changes
   useEffect(() => {
-    setActiveTab((state) => {
-      if (activeMetricsId && idToken) {
-        dispatch(fetchAccountMetrics({ idToken, id: activeMetricsId }));
-      }
-      return null;
-    });
+    if (activeMetricsId && idToken) {
+      dispatch(fetchAccountMetrics({ idToken, id: "292652" }));
+    }
   }, [activeMetricsId, idToken, dispatch]);
 
   // Handle tab change
@@ -107,7 +116,7 @@ const AccountMetrics = () => {
             element={
               <ProgramObjectives
                 accountMetrics={metrics}
-                acmetrics={metrics?.account_metrics}
+                balanceEquity={balanceEquity}
               />
             }
           />
@@ -115,8 +124,8 @@ const AccountMetrics = () => {
             path="advanced-insights"
             element={
               <AdvancedInsights
-                accountInsights={[]}
-                acmetrics={metrics?.account_metrics}
+                accountAnalysis={accountAnalysis}
+                metrics={metrics}
               />
             }
           />
@@ -126,7 +135,11 @@ const AccountMetrics = () => {
           />
           <Route
             path="trading-history"
-            element={<TradingHistory accountMetrics={metrics} />}
+            element={
+              <TradingHistory
+                trading_history={metrics?.account_metrics?.trade_history}
+              />
+            }
           />
           <Route
             path="*"

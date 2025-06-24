@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import "./AccountAnalysis.scss";
 import { Flex } from "antd";
 import {
@@ -8,63 +8,51 @@ import {
   Route,
   Navigate,
 } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
 
 import CustomTabs from "../../ReusableComponents/CustomTabs/CustomTabs";
 import GeneralStatistics from "./GeneralStatistics/GeneralStatistics";
 import AcAnalysis from "./AcAnalysis/AcAnalysis";
-
-import { fetchAccountMetrics } from "../../utils/redux/reducers/accountMetricsSlice";
-import {
-  fetchAccountAnalysis,
-  selectAccountAnalysis,
-  selectAccountAnalysisLoading,
-} from "../../utils/redux/reducers/accountAnalysisSlice";
+import { useSelector } from "react-redux";
 
 const AccountAnalysis = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const dispatch = useDispatch();
 
-  const { idToken } = useSelector((state) => state.auth);
-  const metrics = {}
-  const analysis = useSelector(selectAccountAnalysis);
-  const loadingAnalysis = {}
+  const {
+    isLoading,
+    data: { metrics, accountAnalysis },
+  } = useSelector((state) => state.accountMetrics);
 
   const accountMetrics = metrics?.account_metrics;
-  const accountAnalysis = analysis?.account_data_analysis;
 
-  const tabMap = {
-    general: "General Statistics",
-    analysis: "Account Analysis",
+  const tabItems = [
+    { key: "general", path: "general", label: "General Statistics" },
+    { key: "analysis", path: "analysis", label: "Account Analysis" },
+  ];
+
+  const getTabKeyFromPath = (pathname) => {
+    const lastSegment = pathname.split("/").pop();
+    const found = tabItems.find((tab) => tab.path === lastSegment);
+    return found ? found.key : "general";
   };
 
-  const reverseTabMap = Object.entries(tabMap).reduce((acc, [path, label]) => {
-    acc[label] = path;
-    return acc;
-  }, {});
+  const [activeTab, setActiveTab] = useState(
+    getTabKeyFromPath(location.pathname)
+  );
 
-  const currentPath = location.pathname.split("/").pop();
-  const activeTab = tabMap[currentPath] || "General Statistics";
-
-  const tabItems = Object.values(tabMap).map((label) => ({
-    label,
-    key: label,
-  }));
-
+  // Sync tab with location
   useEffect(() => {
-    if (idToken && !metrics) {
-      dispatch(fetchAccountMetrics({ idToken, id: "292652" }));
+    const newActiveKey = getTabKeyFromPath(location.pathname);
+    if (newActiveKey !== activeTab) {
+      setActiveTab(newActiveKey);
     }
-    if (idToken && !analysis) {
-      dispatch(fetchAccountAnalysis({ idToken, id: "292652" }));
-    }
-  }, [dispatch, idToken, metrics, analysis]);
+  }, [location.pathname]);
 
   const handleTabChange = (key) => {
-    const route = reverseTabMap[key];
-    if (route) {
-      navigate(`/account-analysis/${route}`);
+    const selected = tabItems.find((tab) => tab.key === key);
+    if (selected) {
+      setActiveTab(key);
+      navigate(`/account-analysis/${selected.path}`);
     }
   };
 
@@ -86,14 +74,18 @@ const AccountAnalysis = () => {
             path="general"
             element={
               <GeneralStatistics
-                accountAnalysis={accountAnalysis}
+                accountAnalysis={accountAnalysis?.account_data_analysis}
                 accountMetrics={accountMetrics?.program_objectives}
               />
             }
           />
           <Route
-            path="analysis"
-            element={<AcAnalysis accountAnalysis={accountAnalysis} />}
+            path="analysis" 
+            element={
+              <AcAnalysis
+                accountAnalysis={accountAnalysis?.account_data_analysis}
+              />
+            }
           />
         </Routes>
       </Flex>

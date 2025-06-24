@@ -1,6 +1,9 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { getAccountMetrics, getBalanceEquity } from "../../apis/metrics.js";
-import { getAccountAnalysis } from "../../apis/accountAnalysis.js";
+import {
+  getAccountAnalysis,
+  getAccountMetrics,
+  getBalanceEquity,
+} from "../../apis/metrics.js";
 
 export const fetchAccountMetrics = createAsyncThunk(
   "accountMetrics/fetch",
@@ -13,10 +16,11 @@ export const fetchAccountMetrics = createAsyncThunk(
         getBalanceEquity(idToken, id),
         getAccountAnalysis(idToken, id),
       ]);
+
       // Return structured data object
       return {
         metrics: metrics?.data,
-        balanceEquity: balanceEquity?.data,
+        balanceEquity: balanceEquity,
         accountAnalysis: accountAnalysis?.data,
       };
     } catch (err) {

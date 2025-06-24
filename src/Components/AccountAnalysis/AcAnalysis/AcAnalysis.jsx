@@ -13,7 +13,7 @@ import ResultsByOpenHour from "./ResultsByOpenHour/ResultsByOpenHour";
 
 const AcAnalysis = ({ accountAnalysis }) => {
   const [activeTab, setActiveTab] = useState(() => {
-    return localStorage.getItem("acAnalysisActiveTab") || "Long/Short Balance";
+    "Long/Short Balance";
   });
 
   const renderTabContent = () => {
@@ -68,8 +68,6 @@ const AcAnalysis = ({ accountAnalysis }) => {
         return null;
     }
   };
-
-  console.log(accountAnalysis, "accountAnalysisaccountAnalysis");
 
   return (
     <Flex className="ac-analysis-container">

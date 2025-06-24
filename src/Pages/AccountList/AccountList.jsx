@@ -26,7 +26,7 @@ const AccountList = () => {
       title: "Account Name",
       dataIndex: "account_name",
       key: "account_name",
-      sorter: true,
+      // sorter: true,
     },
     {
       title: "Login ID",
