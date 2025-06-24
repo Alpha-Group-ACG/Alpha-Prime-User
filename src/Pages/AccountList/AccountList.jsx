@@ -10,6 +10,7 @@ import { useTheme } from "../../Context/ThemeContext";
 import FilterButton from "../../ReusableComponents/Button/FilterButton/FilterButton";
 import AccountCard from "./AccountCard/AccountCard";
 import LoaderOverlay from "../../ReusableComponents/LoaderOverlay/LoaderOverlay";
+import { useSelector } from "react-redux";
 
 const AccountList = () => {
   const [accountList, setAccountList] = useState({ results: [], count: 0 });
