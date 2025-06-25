@@ -1,0 +1,157 @@
+.single-pagination {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  padding: 20px;
+  border-bottom: 1px solid var(--Stroke, #2f2820);
+  border-top: 1px solid var(--Stroke, #2f2820);
+
+  .pagination-total-text {
+    color: #fff;
+    font-family: "TT Norms Pro Regular";
+    font-size: 12px;
+    font-weight: 400;
+    padding: 0 10px;
+  }
+
+  .ant-pagination {
+    display: flex;
+    align-items: center;
+    background-color: transparent;
+
+    .ant-pagination-item {
+      background-color: transparent;
+      color: white;
+
+      a {
+        color: white;
+      }
+    }
+
+    .ant-pagination-item-active {
+      background-color: #b38a2b;
+      border-color: #b38a2b;
+
+      a {
+        color: white;
+      }
+    }
+
+    .ant-pagination-prev,
+    .ant-pagination-next {
+      .ant-pagination-item-link {
+        background-color: transparent;
+        color: white;
+        border-color: transparent;
+      }
+
+      .next,
+      .previous {
+        display: grid !important;
+        place-items: center !important;
+        height: 100%;
+        margin: 0 !important;
+      }
+    }
+  }
+
+  .prev-next {
+    display: flex;
+    align-items: center;
+    margin: 0 10px;
+
+    @media screen and (max-width: 421px) {
+      margin: 0 !important;
+    }
+
+    .text {
+      @media screen and (max-width: 421px) {
+        display: none;
+      }
+    }
+
+    img {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .custom-page-size-select {
+    width: 140px;
+    height: 38px !important;
+    border: 1px solid #2f2820 !important;
+    background: transparent !important;
+    border-radius: 8px;
+    color: white;
+
+    .ant-select-selector {
+      background: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: white !important;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ant-select-arrow {
+      color: #fff !important;
+    }
+
+    @media screen and (max-width: 748px) {
+      margin-bottom: 20px;
+    }
+  }
+
+  // Light Mode Overrides
+  .light-mode & {
+    color: #1b1b1b;
+    border-top: 1px solid var(--Stroke, #cfd0cb);
+    border-bottom: 1px solid var(--Stroke, #cfd0cb);
+
+    .pagination-total-text {
+      color: #1b1b1b;
+    }
+
+    .ant-pagination {
+      .ant-pagination-item {
+        color: #1b1b1b;
+
+        a {
+          color: #1b1b1b;
+        }
+      }
+
+      .ant-pagination-item-active {
+        background-color: #6e4e02;
+        border-color: #6e4e02;
+
+        a {
+          color: white;
+        }
+      }
+
+      .ant-pagination-prev,
+      .ant-pagination-next {
+        .ant-pagination-item-link {
+          color: #1b1b1b;
+        }
+      }
+    }
+
+    .custom-page-size-select {
+      border: 1px solid var(--Stroke, #cfd0cb) !important;
+
+      .ant-select-selector {
+        color: #1b1b1b !important;
+      }
+
+      .ant-select-arrow {
+        color: #1b1b1b !important;
+      }
+    }
+  }
+}

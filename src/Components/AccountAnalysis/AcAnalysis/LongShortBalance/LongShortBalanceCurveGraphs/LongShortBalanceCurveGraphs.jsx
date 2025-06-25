@@ -10,7 +10,7 @@ const LongShortBalanceCurveGraph = ({ data }) => {
 
   const longChartSeries = [
     {
-      name: longSelectedGraph === "balance" ? "Balance" : "No. of Trades",
+      name: longSelectedGraph === "static" ? "Balance" : "No. of Trades",
       data: Array.isArray(
         longSelectedGraph === "balance"
           ? data.Long_chart?.balance
@@ -22,6 +22,7 @@ const LongShortBalanceCurveGraph = ({ data }) => {
         : [],
     },
   ];
+  
 
   const shortChartSeries = [
     {

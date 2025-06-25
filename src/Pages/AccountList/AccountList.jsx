@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import "./AccountList.scss";
 import { cleanObject, FormatUSD } from "../../utils/helpers/string";
 import { getAccountList } from "../../utils/apis/accountList";
-import { Flex, Spin, Tag } from "antd";
+import { Flex } from "antd";
 import moment from "moment/moment";
 import filter from "../../Assets/Icons/filter.svg";
 import blackFilter from "../../Assets/Icons/blackFilterButton.svg";
@@ -11,6 +11,7 @@ import FilterButton from "../../ReusableComponents/Button/FilterButton/FilterBut
 import AccountCard from "./AccountCard/AccountCard";
 import LoaderOverlay from "../../ReusableComponents/LoaderOverlay/LoaderOverlay";
 import { useSelector } from "react-redux";
+import PaginationContainer from "../../ReusableComponents/Pagination/Pagination";
 
 const AccountList = () => {
   const [accountList, setAccountList] = useState({ results: [], count: 0 });
@@ -24,8 +25,6 @@ const AccountList = () => {
   const [params, setParams] = useState({
     page: 1,
     page_size: 10,
-    sort_by: null,
-    sort_order: null,
   });
 
   const fetchAccountList = async () => {
@@ -40,15 +39,6 @@ const AccountList = () => {
     } finally {
       setIsLoading(false);
     }
-  };
-
-  const handleSortChange = (field, order) => {
-    setParams((prev) => ({
-      ...prev,
-      sort_by: field,
-      sort_order: order,
-      page: 1, // Reset to first page on sort
-    }));
   };
 
   useEffect(() => {
@@ -92,6 +82,11 @@ const AccountList = () => {
           ))}
         </Flex>
       </Flex>
+      <PaginationContainer
+        params={params}
+        setParams={setParams}
+        count={accountList.count}
+      />
     </>
   );
 };

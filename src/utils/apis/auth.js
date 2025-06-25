@@ -68,6 +68,20 @@ export const changePass = async (idToken, data) => {
   }
 };
 
+export const getProfile = async (idToken) => {
+  try {
+    const config = {
+      headers: {
+        Authorization: `Bearer ${idToken}`,
+      },
+    };
+    const response = await axiosInstance.get("/auth/profile/", config);
+    return response;
+  } catch (error) {
+    console.error("Error updating profile:", error);
+    throw error;
+  }
+};
 export const updateProfile = async (idToken, data) => {
   try {
     const config = {

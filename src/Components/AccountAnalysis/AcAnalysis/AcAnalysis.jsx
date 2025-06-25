@@ -11,10 +11,23 @@ import ResultsByPositionSize from "./ResultsByPositionSize/ResultsByPositionSize
 import ResultsByTradeDuration from "./ResultsByTradeDuration/ResultsByTradeDuration";
 import ResultsByOpenHour from "./ResultsByOpenHour/ResultsByOpenHour";
 
+// Tab configuration for maintainability
+const TAB_CONFIG = [
+  { label: "Long/Short Balance", value: 1, key: "longShortBalance" },
+  { label: "Result by days", value: 2, key: "resultByDays" },
+  { label: "Long / Short Comparison", value: 3, key: "longShortComparison" },
+  { label: "Trading days Analysis", value: 4, key: "tradingDaysAnalysis" },
+  { label: "Results by Position size", value: 5, key: "resultsByPositionSize" },
+  {
+    label: "Results by Trade Duration",
+    value: 6,
+    key: "resultsByTradeDuration",
+  },
+  { label: "Results by Open Hour", value: 7, key: "resultsByOpenHour" },
+];
+
 const AcAnalysis = ({ accountAnalysis }) => {
-  const [activeTab, setActiveTab] = useState(() => {
-    "Long/Short Balance";
-  });
+  const [activeTab, setActiveTab] = useState(TAB_CONFIG[0].value);
 
   const renderTabContent = () => {
     if (!accountAnalysis || Object.keys(accountAnalysis).length === 0) {
@@ -22,27 +35,27 @@ const AcAnalysis = ({ accountAnalysis }) => {
     }
 
     switch (activeTab) {
-      case "Long/Short Balance":
-        return (
+      case 1:
+        return (  
           <LongShortBalance
             longShortBal={accountAnalysis?.long_short_comp || {}}
           />
         );
-      case "Result by days":
+      case 2:
         return <ResultByDays data={accountAnalysis?.day_wise_data || {}} />;
-      case "Long / Short Comparison":
+      case 3:
         return (
           <LongShortComparison
             longShortComp={accountAnalysis?.result_by_instruments || []}
           />
         );
-      case "Trading days Analysis":
+      case 4:
         return (
           <TradingDaysAnalysis
             tradingDayAnalysis={accountAnalysis?.trading_days_stats || {}}
           />
         );
-      case "Results by Position size":
+      case 5:
         return (
           <ResultsByPositionSize
             resultsPositionSize={
@@ -50,7 +63,7 @@ const AcAnalysis = ({ accountAnalysis }) => {
             }
           />
         );
-      case "Results by Trade Duration":
+      case 6:
         return (
           <ResultsByTradeDuration
             resultsTradeDuration={
@@ -58,7 +71,7 @@ const AcAnalysis = ({ accountAnalysis }) => {
             }
           />
         );
-      case "Results by Open Hour":
+      case 7:
         return (
           <ResultsByOpenHour
             resultsOpenHour={accountAnalysis?.result_by_open_hour || {}}
@@ -73,20 +86,9 @@ const AcAnalysis = ({ accountAnalysis }) => {
     <Flex className="ac-analysis-container">
       <Flex className="ac-analysis-segmented bb-generic">
         <SegmentedControl
-          options={[
-            "Long/Short Balance",
-            "Result by days",
-            "Long / Short Comparison",
-            "Trading days Analysis",
-            "Results by Position size",
-            "Results by Trade Duration",
-            "Results by Open Hour",
-          ]}
+          options={TAB_CONFIG.map(({ label, value }) => ({ label, value }))}
           value={activeTab}
-          onChange={(val) => {
-            setActiveTab(val);
-            localStorage.setItem("acAnalysisActiveTab", val);
-          }}
+          onChange={setActiveTab}
           breakpoint={1362}
           newClassName="round"
           className="ac-analysis-segmented bb-generic"
