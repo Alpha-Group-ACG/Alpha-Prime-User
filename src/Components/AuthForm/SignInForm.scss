@@ -206,3 +206,82 @@
 form {
   width: 100%;
 }
+.light-mode {
+  .sign-in-form-inner {
+    .ant-input {
+      color: #fff !important;
+    }
+    .ant-checkbox-label {
+      color: #fff !important;
+    }
+    .ant-input-outlined {
+      border: 1px solid var(--Stroke, #2f2820) !important;
+      background: var(--Header-Bg, #120e04) !important;
+      color: #fff !important;
+    }
+    .input-label {
+      color: #fff !important;
+    }
+
+    .forgot-password {
+      .input-text {
+        input {
+          color: #fff !important;
+          &::placeholder{
+            color: #fff !important;
+          }
+        }
+      }
+    }
+
+    .inputfield-contaier {
+      // Regular autofill (normal background)
+      &.hovering .input-text {
+        border: 1px solid var(--Stroke, #2f2820) !important;
+        background: var(--Header-Bg, #120e04) !important;
+      }
+
+      input:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 1000px #120e04 inset !important;
+        -webkit-text-fill-color: #fff !important;
+      }
+
+      // When hovering on the container, make autofill background black
+      &.hovering input:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 1000px #120e04 inset !important;
+        -webkit-text-fill-color: #fff !important;
+      }
+    }
+
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 1000px #120e04 inset !important;
+      -webkit-text-fill-color: #fff !important;
+      transition: background-color 5000s ease-in-out 0s !important;
+      caret-color: #fff !important;
+      // border: 1px solid #01ffff !important;
+    }
+
+    .input-text::placeholder {
+      color: var(--Paragraph-text-colour, #fff) !important;
+    }
+
+    .input-text {
+      &.hovering input:-webkit-autofill,
+      &.focused input:-webkit-autofill,
+      &.active input:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 1000px #120e04 inset !important;
+        -webkit-text-fill-color: #fff !important;
+      }
+
+      &:hover,
+      &:focus {
+        border: 1px solid var(--Brand, #2f2820) !important;
+        background: var(--Header-Bg, #120e04) !important;
+        color: #fff !important;
+      }
+    }
+  }
+}
