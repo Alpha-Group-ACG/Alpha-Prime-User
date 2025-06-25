@@ -57,9 +57,7 @@ const SignInForm = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const onChange = (e) => {
-    console.log(`checked = ${e.target.checked}`);
-  };
+  const onChange = (e) => {};
 
   return (
     <Flex className="signin-container">
@@ -72,7 +70,11 @@ const SignInForm = () => {
             <Flex className="sign-in-details">
               <Flex className="sign-in-headline">
                 <h3>{showForgot ? "Forgot Password" : "Sign in"}</h3>
-                <p>{showForgot ? "" : "Please login to continue to your account."}</p>
+                <p>
+                  {showForgot
+                    ? ""
+                    : "Please login to continue to your account."}
+                </p>
               </Flex>
               <form onSubmit={handleSubmit}>
                 <Flex className="inputs">
@@ -94,11 +96,10 @@ const SignInForm = () => {
                         onChange={handleChange}
                       />
                       <Flex className="check-box-component">
-                        <Checkbox onChange={onChange}>Keep me logged in</Checkbox>
-                        <p
-                          onClick={() => setShowForgot(true)}
-                          
-                        >
+                        <Checkbox onChange={onChange}>
+                          Keep me logged in
+                        </Checkbox>
+                        <p onClick={() => setShowForgot(true)}>
                           Forgot Password
                         </p>
                       </Flex>

@@ -10,8 +10,6 @@ const ResultsByPositionSize = ({ resultsPositionSize }) => {
     })),
   };
 
-  console.log(resultsPositionSize, "resultsPositionSizeresultsPositionSize");
-
   return (
     // <Flex className="position-size-container">
     <Flex className="candle-graph-main-container ">

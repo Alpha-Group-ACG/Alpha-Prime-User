@@ -14,7 +14,6 @@ export const login = createAsyncThunk(
         `/auth/login/`,
         credentials.loginData
       );
-      console.log(response, "LOGIN RESPONSE");
 
       return {
         data: response.data?.data,
@@ -34,7 +33,6 @@ export const register = createAsyncThunk(
         `/auth/register/`,
         credentials.registerData
       );
-      console.log(response, "REGISTER RESPONSE");
 
       return {
         data: response.data?.data,

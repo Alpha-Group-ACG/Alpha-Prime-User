@@ -57,81 +57,6 @@ const CalendarComponent = ({ selectedDateValue, setSelectedDateValue }) => {
   const categories = data
     .sort((a, b) => new Date(a.open_time) - new Date(b.open_time))
     .map((item) => moment(item.open_time).format("HH:MM a"));
-  // const columns = [
-  //   {
-  //     title: "Open Time",
-  //     dataIndex: "open_time",
-  //     key: "open_time",
-  //     width: 158.625,
-  //     render: (id) => id ?? "N/A",
-  //   },
-  //   {
-  //     title: "Symbol",
-  //     dataIndex: "symbol",
-  //     key: "symbol",
-  //     width: 158.625,
-  //   },
-  //   {
-  //     title: "Action",
-  //     dataIndex: "in_action",
-  //     key: "in_action",
-  //     width: 158.625,
-  //     render: (action) => (
-  //       <span style={{ color: action === "BUY" ? "#39912F" : "#CB2F2E" }}>
-  //         {action}
-  //       </span>
-  //     ),
-  //   },
-  //   {
-  //     title: "Product",
-  //     dataIndex: "product_name",
-  //     key: "product_name",
-  //     width: 158.625,
-  //   },
-  //   {
-  //     title: "Volume",
-  //     dataIndex: "volume",
-  //     key: "volume",
-  //     width: 120,
-  //   },
-  //   {
-  //     title: "Net P&L",
-  //     dataIndex: "pnl",
-  //     key: "pnl",
-  //     width: 158.625,
-  //     render: (val) => (
-  //       <span style={{ color: parseFloat(val) >= 0 ? "#39912F" : "#CB2F2E" }}>
-  //         {FormatUSD(val)}
-  //       </span>
-  //     ),
-  //   },
-  //   {
-  //     title: "Commission",
-  //     dataIndex: "commission",
-  //     key: "commission",
-  //     width: 158.625,
-  //   },
-  //   {
-  //     title: "Trade Duration",
-  //     dataIndex: "trade_duration",
-  //     key: "trade_duration",
-  //     width: 158.625,
-  //   },
-  //   {
-  //     title: "Open Price",
-  //     dataIndex: "open_price",
-  //     key: "open_price",
-  //     width: 158.625,
-  //     render: (val) => FormatUSD(val),
-  //   },
-  //   {
-  //     title: "Close Price",
-  //     dataIndex: "close_price",
-  //     key: "close_price",
-  //     width: 158.625,
-  //     render: (val) => FormatUSD(val),
-  //   },
-  // ];
 
   const columns = [
     {
@@ -351,7 +276,7 @@ const CalendarComponent = ({ selectedDateValue, setSelectedDateValue }) => {
       <Flex className="component-header">
         <Flex className="chose-date">
           <LeftArrow />
-          <p>Tuesday, August 2023</p>
+          <p>{moment(selectedDateValue[0].date).format("dddd MMMM YYYY")}</p>
           <RightArrow />
         </Flex>
         <NormalButton text="View Note" controlHeight={30} />

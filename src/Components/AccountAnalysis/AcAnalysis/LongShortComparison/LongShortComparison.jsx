@@ -123,8 +123,6 @@ const LongShortComparison = ({ longShortComp }) => {
     time: longShortComp.map(([instrument]) => instrument),
     data: longShortComp.map(([, metrics]) => metrics.results),
   };
-  console.log(" ", longShortComp);
-  console.log("chartData", chartData);
 
   return (
     <Flex className="longshort-comparison-container">

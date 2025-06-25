@@ -7,8 +7,6 @@ import { getAccountAnalysis } from "../../../../utils/apis/accountAnalysis";
 import moment from "moment";
 
 const StatisticsData = ({ accountAnalysis, accountMetrics }) => {
-  console.log(accountMetrics, "divtmax_daily_lossmax_daily_loss");
-
   return (
     <Flex className="statistics-data-container">
       <Flex className="statistics-info-evaluation-wrapper">

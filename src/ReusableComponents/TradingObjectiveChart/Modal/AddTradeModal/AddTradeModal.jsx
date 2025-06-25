@@ -30,7 +30,6 @@ const AddTradeModal = ({ open, onClose }) => {
 
   const handleSubmit = () => {
     form.validateFields().then((values) => {
-      console.log("Form Values:", values);
       onClose();
       form.resetFields();
     });

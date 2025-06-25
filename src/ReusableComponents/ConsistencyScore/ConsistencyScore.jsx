@@ -1,9 +1,7 @@
 import React from "react";
 import "./ConsistencyScore.scss";
 
-const ConsistencyScore = ({ score = 60 }) => {
-  const passed = score >= 50;
-
+const ConsistencyScore = ({ score = null }) => {
   return (
     <div className="consistency-score-container">
       {/* <div className="consistency-score-header">

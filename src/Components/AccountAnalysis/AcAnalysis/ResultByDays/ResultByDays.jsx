@@ -24,8 +24,6 @@ const ResultsByDays = ({ data }) => {
     time: categories,
   };
 
-  console.log(data, "Daatadata");
-
   return (
     <Flex className="resultsby-days-container">
       <p className="alpha-prime-header bb-generic">Result by Close</p>
@@ -58,7 +56,7 @@ const ResultsByDays = ({ data }) => {
         </Flex>
       </Flex>
 
-      <ResultsByDaysTable data={data}/>
+      <ResultsByDaysTable data={data} />
     </Flex>
   );
 };

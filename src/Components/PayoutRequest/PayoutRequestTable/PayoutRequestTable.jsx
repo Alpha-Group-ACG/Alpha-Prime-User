@@ -36,7 +36,6 @@ const PayoutRequestTable = () => {
         category: params.category || undefined,
       });
       setPayoutList(userData?.data?.data || { results: [], count: 0 });
-      console.log(userData?.data?.data, "fetching list jjjjpah");
     } catch (error) {
       console.error("Error fetching Payout list:", error);
       setPayoutList({ results: [], count: 0 });

@@ -7,7 +7,6 @@ import { Flex, Spin } from "antd";
 import moment from "moment";
 
 const TradingHistoryTable = ({ trading_history }) => {
-  console.log(trading_history, "trading_historytrading_history");
   const sampleData = [80, 60, 40, 50, 55, 30];
 
   const columns = [

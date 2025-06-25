@@ -3,8 +3,6 @@ import "./ResultByDaysTable.scss";
 import CustomTable from "../../../../../ReusableComponents/CustomTable/CustomTable";
 
 const ResultsByDaysTable = ({ data }) => {
-  console.log(data, "resultbydaysresultbydays");
-
   const tableData = Object.entries(data || {}).map(([day, values], index) => ({
     key: index,
     day,

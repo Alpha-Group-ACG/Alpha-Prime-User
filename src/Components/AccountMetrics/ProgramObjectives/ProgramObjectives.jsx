@@ -11,10 +11,13 @@ import { ReactComponent as UpArrow } from "../../../Assets/Icons/UpArrow.svg";
 import { ReactComponent as DownArrow } from "../../../Assets/Icons/DownArrow.svg";
 import moment from "moment";
 import CalendarComponent from "../../../ReusableComponents/Calendar/CalendarComponent/CalendarComponent";
+import { FormatUSD } from "../../../utils/helpers/string";
 
 const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
   const [showCalendar, setShowCalendar] = useState(true);
   const [selectedDateValue, setSelectedDateValue] = useState([]);
+  const calculateData = accountMetrics?.account_metrics?.calculated_data;
+  const objectiveData = accountMetrics?.account_metrics?.program_objectives;
 
   useEffect(() => {
     if (window.scrollY > 0) {
@@ -36,7 +39,7 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
                 <p className="data">Start Date</p>
                 <p className="data-status">
                   {accountMetrics?.created_at
-                    ? moment(accountMetrics.created_at).format("D MMM, YYYY")
+                    ? moment(accountMetrics?.created_at).format("D MMM, YYYY")
                     : "-"}
                 </p>
               </Flex>
@@ -47,18 +50,16 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
               <Flex className="date-box">
                 <p className="data">Account Size</p>
                 <p className="data-status">
-                  {`$${accountMetrics?.initial_deposit}` || "-"}
+                  {`$${accountMetrics?.initial_deposit}`}
                 </p>
               </Flex>
               <Flex className="date-box">
                 <p className="data">Login Id</p>
-                <p className="data-status">
-                  {accountMetrics?.login_id || "-"}{" "}
-                </p>
+                <p className="data-status">{accountMetrics?.login_id} </p>
               </Flex>
               <Flex className="date-box">
                 <p className="data">Status</p>
-                <StatusButton text="In progress" />
+                <StatusButton text="N/A" />
               </Flex>
             </Flex>
           </Flex>
@@ -71,66 +72,48 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
               <Flex className="objective-description">
                 <Flex className="description">
                   <p>
-                    Max Trading Days:{" "}
-                    {accountMetrics?.account_metrics?.program_objectives
-                      ?.trading_days || "-"}
+                    Max Trading Days:&nbsp;
+                    {objectiveData?.trading_days}
                   </p>
                   <p>
-                    Results :{" "}
-                    {accountMetrics?.account_metrics?.program_objectives
-                      ?.trading_days || "-"}
+                    Results:&nbsp;
+                    {objectiveData?.trading_days}
                   </p>
                 </Flex>
-                <StatusButton
-                  text={
-                    accountMetrics?.account_metrics?.program_objectives
-                      ?.trading_days_status
-                  }
-                />
+                <StatusButton text={objectiveData?.trading_days_status} />
               </Flex>
               <Flex className="objective-description">
                 <Flex className="description">
                   <p>
-                    Max Loss:{" "}
-                    {accountMetrics?.account_metrics?.program_objectives
-                      ?.max_loss || "-"}
+                    Max Loss:&nbsp;
+                    {objectiveData?.max_loss}
                   </p>
                   <p>
-                    Results :{" "}
-                    {accountMetrics?.account_metrics?.program_objectives
-                      ?.max_loss || "-"}
+                    Results:&nbsp;
+                    {objectiveData?.max_loss}
                   </p>
                 </Flex>
-                <StatusButton
-                  text={
-                    accountMetrics?.account_metrics?.program_objectives
-                      ?.max_loss_status
-                  }
-                />
+                <StatusButton text={objectiveData?.max_loss_status} />
               </Flex>
               <Flex className="objective-description">
                 <Flex className="slider-box">
                   <Flex className="slider">
                     <Flex className="description">
                       <p>
-                        Max Daily Loss:{" "}
-                        {accountMetrics?.account_metrics?.program_objectives
-                          ?.max_daily_loss || "-"}
+                        Max Daily Loss:&nbsp;
+                        {objectiveData?.max_daily_loss}
                       </p>
                       <p>
-                        Results :{" "}
-                        {accountMetrics?.account_metrics?.program_objectives
-                          ?.max_daily_loss || "-"}
+                        Results:&nbsp;
+                        {objectiveData?.max_daily_loss}
                       </p>
                     </Flex>
-                    <StatusButton
-                      text={
-                        accountMetrics?.account_metrics?.program_objectives
-                          ?.max_daily_loss_status
-                      }
-                    />
+                    <StatusButton text={objectiveData?.max_daily_loss_status} />
                   </Flex>
-                  <AccountProgress />
+                  <AccountProgress
+                    current={objectiveData?.max_daily_loss}
+                    target={objectiveData?.max_daily_loss_target || 0}
+                  />
                 </Flex>
               </Flex>
               <Flex className="objective-description">
@@ -139,20 +122,14 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
                     <Flex className="description">
                       <p>Consistency Score</p>
                       <p>
-                        Results :
-                        {
-                          accountMetrics?.account_metrics?.program_objectives
-                            ?.maximum_consistency
-                        }
+                        Results :&nbsp;
+                        {objectiveData?.maximum_consistency || "N/A"}
                       </p>
                     </Flex>
-                    <StatusButton text="Passed" />
+                    <StatusButton text={objectiveData?.status || "N/A"} />
                   </Flex>
                   <ConsistencyScore
-                    score={
-                      accountMetrics?.account_metrics?.program_objectives
-                        ?.maximum_consistency
-                    }
+                    score={objectiveData?.maximum_consistency || "N/A"}
                   />
                 </Flex>
               </Flex>
@@ -164,7 +141,7 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
                     <p>Equity</p>
                     <h3>
                       {accountMetrics?.account_balance_equity?.equity != null
-                        ? `$${accountMetrics.account_balance_equity.equity}`
+                        ? `$${accountMetrics?.account_balance_equity.equity}`
                         : "-"}
                     </h3>
                   </Flex>
@@ -172,23 +149,17 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
                     <p>Balance</p>
                     <h3>
                       {accountMetrics?.account_balance_equity?.balance != null
-                        ? `$${accountMetrics.account_balance_equity.balance}`
+                        ? `$${accountMetrics?.account_balance_equity.balance}`
                         : "-"}
                     </h3>
                   </Flex>
                   <Flex className="date-container">
                     <p>No. of trades</p>
-                    <h3>
-                      {accountMetrics?.account_metrics?.calculated_data
-                        ?.total_trades ?? "-"}
-                    </h3>
+                    <h3>{calculateData?.total_trades ?? "-"}</h3>
                   </Flex>
                   <Flex className="date-container">
                     <p>Lots</p>
-                    <h3>
-                      {accountMetrics?.account_metrics?.calculated_data?.lots ??
-                        "-"}
-                    </h3>
+                    <h3>{calculateData?.lots ?? "-"}</h3>
                   </Flex>
                 </Flex>
 
@@ -196,38 +167,32 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
                   <Flex className="date-container">
                     <p>Win rate</p>
                     <h3>
-                      {accountMetrics?.account_metrics?.calculated_data
-                        ?.win_rate != null
-                        ? `${accountMetrics?.account_metrics.calculated_data.win_rate.toFixed(
-                            2
-                          )}%`
+                      {calculateData?.win_rate != null
+                        ? `${calculateData.win_rate.toFixed(2)}%`
                         : "-"}
                     </h3>
                   </Flex>
                   <Flex className="date-container">
                     <p>Highest</p>
                     <h3>
-                      {accountMetrics?.account_metrics?.calculated_data
-                        ?.highest != null
-                        ? `$${accountMetrics?.account_metrics.calculated_data.highest}`
+                      {calculateData?.highest != null
+                        ? FormatUSD(calculateData.highest)
                         : "-"}
                     </h3>
                   </Flex>
                   <Flex className="date-container">
                     <p>Average profit</p>
                     <h3 className="gold-color">
-                      {accountMetrics?.account_metrics?.calculated_data
-                        ?.average_profit != null
-                        ? `$${accountMetrics?.account_metrics.calculated_data.average_profit}`
+                      {calculateData?.average_profit != null
+                        ? FormatUSD(calculateData.average_profit)
                         : "-"}
                     </h3>
                   </Flex>
                   <Flex className="date-container">
                     <p>Average loss</p>
                     <h3>
-                      {accountMetrics?.account_metrics?.calculated_data
-                        ?.average_loss != null
-                        ? `$${accountMetrics?.account_metrics.calculated_data.average_loss}`
+                      {calculateData?.average_loss != null
+                        ? FormatUSD(calculateData.average_loss)
                         : "-"}
                     </h3>
                   </Flex>
@@ -236,26 +201,21 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
                 <Flex className="inner-container">
                   <Flex className="date-container">
                     <p>Average RRR</p>
-                    <h3>
-                      {accountMetrics?.account_metrics?.calculated_data
-                        ?.average_rrr ?? "-"}
-                    </h3>
+                    <h3>{calculateData?.average_rrr ?? "-"}</h3>
                   </Flex>
                   <Flex className="date-container">
                     <p>Expectancy</p>
                     <h3>
-                      {accountMetrics?.account_metrics?.calculated_data
-                        ?.expectancy_ratio != null
-                        ? `$${accountMetrics?.account_metrics.calculated_data.expectancy_ratio}`
+                      {calculateData?.expectancy_ratio != null
+                        ? FormatUSD(calculateData.expectancy_ratio)
                         : "-"}
                     </h3>
                   </Flex>
                   <Flex className="date-container">
                     <p>Profit factor</p>
                     <h3>
-                      {accountMetrics?.account_metrics?.calculated_data
-                        ?.profit_factor != null
-                        ? `$${accountMetrics?.account_metrics.calculated_data.profit_factor}`
+                      {calculateData?.profit_factor != null
+                        ? FormatUSD(calculateData.profit_factor)
                         : "-"}
                     </h3>
                   </Flex>

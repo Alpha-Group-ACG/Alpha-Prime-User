@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import "./AdvancedStatistics.scss";
 import { Flex } from "antd";
 import SmallCalendar from "../../../../ReusableComponents/SmallCalendar/SmallCalendar";
@@ -12,18 +12,25 @@ import moment from "moment";
 
 const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
   const sampleData = [80, 60, 40, 50, 55, 30];
+  const [selectedDateValue, setSelectedDateValue] = useState([]);
+  const [selectedDay, setSelectedDay] = useState(Date.now());
 
   const accountInsights = accountAnalysis?.account_data_insights;
-  const acmetrics = metrics?.account_metrics;
-  const daystats = metrics?.account_metrics?.day_wise_data?.day_stats ?? [];
 
   const columns = [
     {
-      title: "Id",
-      dataIndex: "account_id",
-      key: "account_id",
+      title: "Account Name",
+      dataIndex: "account_name",
+      key: "account_name",
       width: 158.625,
-      render: (id) => id ?? "N/A",
+      render: (account_name) => account_name ?? "N/A",
+    },
+    {
+      title: "Position",
+      dataIndex: "position",
+      key: "position",
+      width: 158.625,
+      render: (position) => position ?? "N/A",
     },
     {
       title: "Open Time",
@@ -58,13 +65,24 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
     {
       title: (
         <div className="icon">
-          Symbol
-          <DownIcon />
+          Symbol <DownIcon />
         </div>
       ),
       dataIndex: "symbol",
       key: "symbol",
-      width: 150,
+      width: 140,
+      render: (symbol) => symbol ?? "N/A",
+    },
+    {
+      title: (
+        <div className="icon">
+          Product <DownIcon />
+        </div>
+      ),
+      dataIndex: "product_name",
+      key: "product_name",
+      width: 140,
+      render: (product_name) => product_name ?? "N/A",
     },
     {
       title: (
@@ -74,10 +92,10 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
       ),
       dataIndex: "in_action",
       key: "in_action",
-      width: 150,
+      width: 130,
       render: (action) => (
         <span style={{ color: action === "BUY" ? "#39912F" : "#CB2F2E" }}>
-          {action}
+          {action ?? "N/A"}
         </span>
       ),
     },
@@ -90,34 +108,21 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
       dataIndex: "volume",
       key: "volume",
       width: 110,
-    },
-    {
-      title: "SL(pips)",
-      dataIndex: "sl",
-      key: "sl",
-      width: 120,
-      render: (sl) => sl ?? "NA",
-    },
-    {
-      title: "TP(pips)",
-      dataIndex: "tp",
-      key: "tp",
-      width: 120,
-      render: (tp) => tp ?? "NA",
+      render: (volume) => volume ?? "N/A",
     },
     {
       title: "Open Price",
       dataIndex: "open_price",
       key: "open_price",
       width: 130,
-      render: (val) => FormatUSD(val),
+      render: (val) => (val != null ? FormatUSD(val) : "N/A"),
     },
     {
       title: "Close Price",
       dataIndex: "close_price",
       key: "close_price",
       width: 130,
-      render: (val) => FormatUSD(val),
+      render: (val) => (val != null ? FormatUSD(val) : "N/A"),
     },
     {
       title: "Pips",
@@ -125,7 +130,10 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
       key: "pips",
       width: 110,
       render: (_, row) => {
-        const pips = (row.close_price - row.open_price).toFixed(2);
+        const pips =
+          row.close_price && row.open_price
+            ? (row.close_price - row.open_price).toFixed(2)
+            : "N/A";
         return (
           <span style={{ color: parseFloat(pips) < 0 ? "#CB2F2E" : "#39912F" }}>
             {pips}
@@ -140,42 +148,84 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
       width: 110,
       render: (pnl) => (
         <span style={{ color: parseFloat(pnl) < 0 ? "#CB2F2E" : "#39912F" }}>
-          {FormatUSD(pnl)}
+          {pnl != null ? FormatUSD(pnl) : "N/A"}
         </span>
       ),
+    },
+    {
+      title: "Commission",
+      dataIndex: "commission",
+      key: "commission",
+      width: 150,
+      render: (commission) =>
+        commission != null ? FormatUSD(commission) : "N/A",
+    },
+    {
+      title: "Fee",
+      dataIndex: "fee",
+      key: "fee",
+      width: 110,
+      render: (fee) => (fee != null ? FormatUSD(fee) : "N/A"),
+    },
+    {
+      title: "NFA Fee",
+      dataIndex: "nfaFee",
+      key: "nfaFee",
+      width: 110,
+      render: (nfaFee) => (nfaFee != null ? FormatUSD(nfaFee) : "N/A"),
+    },
+    {
+      title: "Exchange Fee",
+      dataIndex: "exchangeFee",
+      key: "exchangeFee",
+      width: 130,
+      render: (exchangeFee) =>
+        exchangeFee != null ? FormatUSD(exchangeFee) : "N/A",
+    },
+    {
+      title: "Clearing Fee",
+      dataIndex: "clearingFee",
+      key: "clearingFee",
+      width: 110,
+      render: (clearingFee) =>
+        clearingFee != null ? FormatUSD(clearingFee) : "N/A",
     },
     {
       title: "Trade Duration",
       dataIndex: "trade_duration",
       key: "trade_duration",
       width: 158.625,
-      render: (duration) => {
-        if (!duration) return "N/A";
+      // render: (duration) => {
+      //   if (!duration) return "N/A";
 
-        const regex = /(\d+)\s+days\s+(\d{2}):(\d{2}):(\d{2})/;
-        const match = duration.match(regex);
-        if (!match) return duration;
+      //   const regex = /(\d+)\s+days\s+(\d{2}):(\d{2}):(\d{2})/;
+      //   const match = duration.match(regex);
+      //   if (!match) return duration;
 
-        const [, days, hours, minutes] = match.map(Number);
+      //   const [, days, hours, minutes] = match.map(Number);
 
-        if (days > 0) return `${days}d`;
-        if (hours > 0 && minutes > 0) return `${hours}h ${minutes}m`;
-        if (hours > 0) return `${hours}h`;
-        if (minutes > 0) return `${minutes}m`;
+      //   if (days > 0) return `${days}d`;
+      //   if (hours > 0 && minutes > 0) return `${hours}h ${minutes}m`;
+      //   if (hours > 0) return `${hours}h`;
+      //   if (minutes > 0) return `${minutes}m`;
 
-        return "0m";
-      },
+      //   return "0m";
+      // },
     },
     {
-      title: "Gain",
-      dataIndex: "pnl",
-      key: "gain",
-      width: 110,
-      render: (gain) => (
-        <span style={{ color: parseFloat(gain) < 0 ? "#CB2F2E" : "#39912F" }}>
-          {gain}
-        </span>
-      ),
+      title: "Trade Date",
+      dataIndex: "trade_date",
+      key: "trade_date",
+      width: 158.625,
+      render: (time) =>
+        time ? (
+          <>
+            <div>{moment(time).format("DD MMM YYYY")}</div>
+            <div>{moment(time).format("HH:mm:ss")}</div>
+          </>
+        ) : (
+          "N/A"
+        ),
     },
     {
       title: "Graph",
@@ -205,33 +255,50 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
     { key: "commission", label: "Commissions", fmt: FormatUSD },
   ];
 
+  // Use selectedDay from state, default to today if not set
+  const selectedMoment = moment(selectedDay || Date.now());
+
+  // Get the start and end of the month for the selected date
+  const endOfMonth = selectedMoment.clone().endOf("month");
+
+  // Calculate the window: 3 before, selected, 2 after
+  let windowDates = [];
+  let startIdx = -3;
+  let endIdx = 2;
+
+  // Adjust window if near start of month
+  if (selectedMoment.date() <= 3) {
+    startIdx = 0;
+    endIdx = 5;
+  }
+  // Adjust window if near end of month
+  if (selectedMoment.date() >= endOfMonth.date() - 2) {
+    startIdx = -5;
+    endIdx = 0;
+  }
+
+  for (let i = startIdx; i <= endIdx; i++) {
+    let d = selectedMoment.clone().add(i, "days");
+    // Only include dates within the current month
+    if (d.isSame(selectedMoment, "month")) {
+      windowDates.push(d);
+    }
+  }
+
+  // For each date, find the stats or use empty
+  const dayStats = metrics?.account_metrics?.day_wise_data?.day_stats || [];
+  const windowStats = windowDates.map((dateMoment) => {
+    const stat = dayStats.find((s) => moment(s.date).isSame(dateMoment, "day"));
+    return {
+      date: dateMoment,
+      ...(stat || {}),
+    };
+  });
+
   return (
     <Flex className="advanced-statistics-data-component">
       <Flex className="statistics-first-component">
         <Flex className="scroller-component">
-          <Flex className="countries-container">
-            <Flex className="left-info">
-              <Flex className="countries-flag">
-                <img
-                  src="https://flagcdn.com/w40/us.png"
-                  alt="usd"
-                  className="flag-icon"
-                />
-                <span className="currency-code">USD /</span>
-                <img
-                  src="https://flagcdn.com/w40/jp.png"
-                  alt="jpy"
-                  className="flag-icon"
-                />
-                <span className="currency-code">JPY</span>
-              </Flex>
-              <Flex className="currency-names">U.D DOLLOR / JAPANESE YEN</Flex>
-            </Flex>
-            <Flex className="right-info">
-              <div className="price">115.451</div>
-              <div className="change">+0.00177 (+0.13%)</div>
-            </Flex>
-          </Flex>
           <Flex className="countries-container">
             <Flex className="left-info">
               <Flex className="countries-flag">
@@ -495,49 +562,80 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
             <p>August 2024</p>
             <DownArrow />
           </Flex>
-          <SmallCalendar />
+          <SmallCalendar
+            data={metrics?.account_metrics}
+            selectedDateValue={selectedDateValue}
+            setSelectedDateValue={setSelectedDateValue}
+            setSelectedDay={setSelectedDay}
+            selectedDay={selectedDay}
+          />
         </Flex>
         <Flex className="calendar-description">
           <Flex className="month-with-year">
-            <p>Thursday, 2025</p>
+            <p>
+              {windowStats.length > 0 && windowStats[0]?.date
+                ? moment.isMoment(windowStats[0].date)
+                  ? windowStats[0].date.format("dddd, YYYY")
+                  : moment(windowStats[0].date).format("dddd, YYYY")
+                : "No Date Available"}
+            </p>
           </Flex>
           <Flex className="date-and-description">
             <Flex className="dates">
-              <Flex className="date-box">
-                <p>01</p>
-              </Flex>
-              <Flex className="date-box">
-                <p>02</p>
-              </Flex>
-              <Flex className="date-box">
-                <p>03</p>
-              </Flex>
-              <Flex className="date-box">
-                <p>04</p>
-              </Flex>
-              <Flex className="date-box">
-                <p>05</p>
-              </Flex>
-              <Flex className="date-box">
-                <p>06</p>
-              </Flex>
-            </Flex>
-
-            <Flex className="description">
-              {daystats.map((day) => (
-                <React.Fragment key={day.date}>
-                  {metricConfig.map(({ key, label, fmt, color }) => {
-                    const raw = day[key];
-                    const value = raw == null ? "N/A" : fmt ? fmt(raw) : raw;
-                    return (
-                      <Flex key={label} className="inner-box">
-                        <p className={color}>{label}</p>
-                        <p>{value}</p>
-                      </Flex>
-                    );
-                  })}
-                </React.Fragment>
+              {windowStats.map((item, idx) => (
+                <Flex
+                  className={`date-box ${
+                    item?.pnl > 0
+                      ? "profit-event"
+                      : item?.pnl < 0
+                      ? "loss-event"
+                      : ""
+                  } ${
+                    item.date && moment(item.date).isSame(selectedDay, "day")
+                      ? "date-selected"
+                      : null
+                  }`}
+                  key={idx}
+                  onClick={() => setSelectedDay(item.date)}
+                >
+                  <span className="months-label">
+                    {item.date
+                      ? moment.isMoment(item.date)
+                        ? item.date.format("DD")
+                        : moment(item.date).format("DD")
+                      : "-"}
+                  </span>
+                  {item.pnl && (
+                    <div className="event-title">
+                      <span>{FormatUSD(item.pnl)} P&L</span>
+                      <span>&nbsp;{item?.volume} Trades</span>
+                    </div>
+                  )}
+                </Flex>
               ))}
+            </Flex>
+            <Flex className="description">
+              {windowStats.map((item, idx) => {
+                if (item.date && moment(item.date).isSame(selectedDay, "day")) {
+                  return (
+                    <React.Fragment key={idx}>
+                      {metricConfig.map(({ key, label, fmt, color }) => (
+                        <Flex key={label} className="inner-box">
+                          <p className={color}>{label}</p>
+                          <p>
+                            {item[key] == null || item[key] === ""
+                              ? "N/A"
+                              : fmt
+                              ? fmt(item[key])
+                              : item[key]}
+                          </p>
+                        </Flex>
+                      ))}
+                    </React.Fragment>
+                  );
+                }
+                return null;
+              })}
             </Flex>
           </Flex>
         </Flex>
@@ -549,8 +647,8 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
         </Flex>
         <CustomTable
           columns={columns}
-          data={acmetrics?.trade_history}
-          totalItems={acmetrics?.trade_history?.length}
+          data={selectedDateValue}
+          totalItems={selectedDateValue?.length}
           serverSide={false}
           pageSize={10}
           CurrentPageNo={1}

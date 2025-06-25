@@ -34,7 +34,6 @@ const AccountTracker = () => {
     page_size: 10,
     search: "",
   });
-  console.log(accountList, "accountlistaccountlist");
 
   const fetchAccountList = async () => {
     try {
@@ -42,7 +41,6 @@ const AccountTracker = () => {
       const newParams = cleanObject(params);
       const userData = await getAccountList(idToken, newParams);
       setAccountList(userData?.data?.data);
-      console.log(userData?.data?.data, " account listsaccount lists");
     } catch (error) {
       console.error("Error fetching account Lists", error);
       setAccountList([]);

@@ -198,7 +198,6 @@ const TradingObjectiveChart = ({ balanceEquity }) => {
   };
 
   // Check if there's enough data to render the chart
-  const hasEnoughData = balanceEquity && balanceEquity.length >= 1;
 
   return (
     <div className="trading-objective-chart">
@@ -218,7 +217,7 @@ const TradingObjectiveChart = ({ balanceEquity }) => {
           newClassName="round"
           className="lsb-segmented"
         />
-        {selectedSegment === "Balance" && (
+        {selectedSegment === "Profit" && (  
           <div className="custom-legend">
             <div
               className={`legend-item ${
@@ -241,11 +240,11 @@ const TradingObjectiveChart = ({ balanceEquity }) => {
         )}
       </div>
       <ReactApexChart
-        options={selectedSegment === "Balance" ? balanceOptions : profitOptions}
+        options={selectedSegment === "Profit" ? balanceOptions : profitOptions}
         series={
-          selectedSegment === "Balance" ? filteredBalanceSeries : profitSeries
+          selectedSegment === "Profit" ? filteredBalanceSeries : profitSeries
         }
-        type={selectedSegment === "Balance" ? "area" : "bar"}
+        type={selectedSegment === "Profit" ? "area" : "bar"}
         height={260}
       />
     </div>

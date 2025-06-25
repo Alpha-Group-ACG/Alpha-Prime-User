@@ -9,9 +9,7 @@ const AccountSettings = () => {
   const [selectedCountry, setSelectedCountry] = useState(null);
   const [selectedCity, setSelectedCity] = useState(null);
 
-  const onChange = (e) => {
-    console.log(`checked = ${e.target.checked}`);
-  };
+  const onChange = (e) => {};
 
   return (
     <Flex className="account-setting">

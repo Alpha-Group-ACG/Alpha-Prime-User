@@ -9,7 +9,6 @@ export const fetchAccountMetrics = createAsyncThunk(
   "accountMetrics/fetch",
   async ({ idToken, id }, { rejectWithValue }) => {
     try {
-      console.log(idToken, id, "idToken, id");
       // Fetch all metrics concurrently
       const [metrics, balanceEquity, accountAnalysis] = await Promise.all([
         getAccountMetrics(idToken, id),

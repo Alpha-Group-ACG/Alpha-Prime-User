@@ -1,12 +1,17 @@
 import React from "react";
 import "./AccountProgress.scss";
+import { FormatUSD } from "../../utils/helpers/string";
 
-const AccountProgress = ({ current = 480.46, target = 2500, timer = "16:13:04" }) => {
+const AccountProgress = ({ current = 480.46, target = 2500, timer = null }) => {
   const progress = Math.min((current / target) * 100, 100).toFixed(2);
 
   return (
     <div className="account-progress-container">
-      <div className="timer">Timer Reset In: <span>{timer}</span></div>
+      {timer && (
+        <div className="timer">
+          Timer Reset In: <span>{timer}</span>
+        </div>
+      )}
 
       <div className="progress-bar">
         <div className="progress-fill" style={{ width: `${progress}%` }}></div>
@@ -14,8 +19,8 @@ const AccountProgress = ({ current = 480.46, target = 2500, timer = "16:13:04" }
       </div>
 
       <div className="labels">
-        <span>${current.toFixed(2)}</span>
-        <span>${target}</span>
+        <span>{FormatUSD(current)}</span>
+        <span>{FormatUSD(target)}</span>
       </div>
     </div>
   );

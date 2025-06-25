@@ -220,6 +220,7 @@
           font-style: normal;
           font-weight: 500;
           line-height: 119%; /* 14.28px */
+          text-wrap: nowrap;
         }
       }
     }
@@ -247,6 +248,7 @@
           font-style: normal;
           font-weight: 500;
           line-height: 119%; /* 14.28px */
+          text-wrap: nowrap;
         }
       }
       .date-and-description {
@@ -260,7 +262,7 @@
           align-items: center;
           gap: 10px;
           align-self: stretch;
-          padding: 20px 0px 20px 20px;
+          padding: 20px 0px 20px 0px;
           border-bottom: 1px solid var(--Stroke, #2f2820);
           @media screen and (max-width: 790px) {
             display: grid;
@@ -277,12 +279,78 @@
             height: 151px;
             justify-content: flex-end;
             max-width: 186px;
-            padding: 20px 40px 20px 20px;
+            // padding: 20px 40px 20px 20px;
             flex: 1 0;
             border-radius: 10px;
             border: 1px solid var(--Stroke, #2f2820);
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px;
+            align-items: end;
+            cursor: pointer;
+            &.date-selected {
+              border: 1px solid #39912f !important;
+            }
             @media screen and (max-width: 790px) {
               max-width: 100% !important;
+            }
+            .months-label {
+              border-radius: 4px;
+              width: max-content;
+              height: 26px;
+              padding: 5px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            }
+            .event-title {
+              text-wrap: nowrap;
+            }
+            &.profit-event {
+              .months-label {
+                border-radius: 4px;
+                background: linear-gradient(180deg, #1c4718 0%, #45ad3a 100%);
+                width: max-content;
+                height: 26px;
+                padding: 5px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              }
+              .event-title {
+                border-radius: 4px;
+                background: var(--Green-2, #39912f);
+                display: inline-flex;
+                padding: 5px;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+              }
+            }
+            &.loss-event {
+              .months-label {
+                border-radius: 4px;
+                background: linear-gradient(180deg, #6d2322 0%, #d34443 100%);
+                display: flex;
+                width: 27px;
+                height: 26px;
+                padding: 10px;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                flex-shrink: 0;
+              }
+              .event-title {
+                border-radius: 4px;
+                background: var(--Red-2, #cb2f2e);
+                display: inline-flex;
+                padding: 5px;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+              }
             }
           }
         }

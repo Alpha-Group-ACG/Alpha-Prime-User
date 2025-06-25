@@ -22,20 +22,20 @@ const JournalingTable = () => {
   const { idToken } = useSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(false);
   const [tradeJournal, setTradeJournal] = useState([]);
-  const [params, setParams] = useState({
-    page: 1,
-    page_size: 10,
-    search: "",
-  });
-  console.log(tradeJournal, "tradeJournaltradeJournal");
+
+  const [selectedFilters, setSelectedFilters] = useState([null]);
+
+  useEffect(() => {
+    if (tradeJournal) {
+      console.log("Trade Journal Data:", tradeJournal);
+    }
+  }, [tradeJournal]);
 
   const fetchTradeJournal = async () => {
     try {
       setIsLoading(true);
-      const newParams = cleanObject(params);
-      const userData = await getTradeJournal(idToken, newParams, "292652");
+      const userData = await getTradeJournal(idToken);
       setTradeJournal(userData?.data?.data);
-      console.log(userData, "account metrics");
     } catch (error) {
       console.error("Error fetching account metrics", error);
       setTradeJournal([]);
@@ -46,7 +46,7 @@ const JournalingTable = () => {
 
   useEffect(() => {
     fetchTradeJournal();
-  }, [params]);
+  }, [idToken]);
 
   const columns = [
     {
@@ -54,7 +54,7 @@ const JournalingTable = () => {
       dataIndex: "id",
       key: "id",
       width: 100,
-      render: (id) => <p>{id ?? "NA"}</p>,
+      render: (id) => <p>{id ?? "N/A"}</p>,
     },
     {
       title: "Date",
@@ -62,7 +62,7 @@ const JournalingTable = () => {
       key: "date",
       width: 160,
       render: (dateStr) => {
-        if (!dateStr) return "NA";
+        if (!dateStr) return "N/A";
         const date = new Date(dateStr);
         const formattedDate = date.toLocaleDateString();
         const formattedTime = date.toLocaleTimeString([], {
@@ -82,7 +82,7 @@ const JournalingTable = () => {
       dataIndex: "symbol",
       key: "symbol",
       width: 120,
-      render: (symbol) => symbol ?? "NA",
+      render: (symbol) => symbol ?? "N/A",
     },
     {
       title: "Action",
@@ -91,7 +91,7 @@ const JournalingTable = () => {
       width: 110,
       render: (type) => (
         <span style={{ color: type === "Buy" ? "#39912F" : "#CB2F2E" }}>
-          {type ?? "NA"}
+          {type ?? "N/A"}
         </span>
       ),
     },
@@ -100,63 +100,63 @@ const JournalingTable = () => {
       dataIndex: "entry",
       key: "entry",
       width: 100,
-      render: (entry) => entry ?? "NA",
+      render: (entry) => entry ?? "N/A",
     },
     {
       title: "Order Price",
       dataIndex: "order_price",
       key: "order_price",
       width: 140,
-      render: (price) => price ?? "NA",
+      render: (price) => price ?? "N/A",
     },
     {
       title: "Max Stop Price",
       dataIndex: "max_stop_price",
       key: "max_stop_price",
       width: 160,
-      render: (price) => price ?? "NA",
+      render: (price) => price ?? "N/A",
     },
     {
       title: "Size",
       dataIndex: "size",
       key: "size",
       width: 100,
-      render: (size) => size ?? "NA",
+      render: (size) => size ?? "N/A",
     },
     {
       title: "Max $ Loss",
       dataIndex: "max_loss",
       key: "max_loss",
       width: 140,
-      render: (loss) => loss ?? "NA",
+      render: (loss) => loss ?? "N/A",
     },
     {
       title: "Technical Stop",
       dataIndex: "technical_stop",
       key: "technical_stop",
       width: 160,
-      render: (stop) => stop ?? "NA",
+      render: (stop) => stop ?? "N/A",
     },
     {
       title: "Exit Target",
       dataIndex: "exit_target",
       key: "exit_target",
       width: 130,
-      render: (target) => target ?? "NA",
+      render: (target) => target ?? "N/A",
     },
     {
       title: "Time Stop",
       dataIndex: "time_stop",
       key: "time_stop",
       width: 130,
-      render: (time) => time ?? "NA",
+      render: (time) => time ?? "N/A",
     },
     {
       title: "Risk/Reward",
       dataIndex: "risk_or_reward",
       key: "risk_or_reward",
       width: 140,
-      render: (rr) => rr ?? "NA",
+      render: (rr) => rr ?? "N/A",
     },
     {
       title: "Profit",
@@ -165,7 +165,7 @@ const JournalingTable = () => {
       width: 100,
       render: (profit) => (
         <span style={{ color: parseFloat(profit) < 0 ? "#CB2F2E" : "#39912F" }}>
-          {profit ?? "NA"}
+          {profit ?? "N/A"}
         </span>
       ),
     },
@@ -182,27 +182,39 @@ const JournalingTable = () => {
       <Flex className="row1-table-description">
         <Flex className="row1-all-items">
           <h3>Is this a counter trend trade?</h3>
-          <p>{record.counter_trend ? "Yes" : "No"}</p>
+          <p>
+            {record.counter_trend !== undefined
+              ? record.counter_trend
+                ? "Yes"
+                : "No"
+              : "N/A"}
+          </p>
         </Flex>
         <Flex className="row1-all-items">
           <h3>Trigger</h3>
-          <p>{record.trigger || "N/A"}</p>
+          <p>{record.trigger ?? "N/A"}</p>
         </Flex>
         <Flex className="row1-all-items">
           <h3>Supporting Evidence</h3>
-          <p>{record.supporting_evidence || "N/A"}</p>
+          <p>{record.supporting_evidence ?? "N/A"}</p>
         </Flex>
         <Flex className="row1-all-items">
           <h3>Opposing Evidence</h3>
-          <p>{record.opposing_evidence || "N/A"}</p>
+          <p>{record.opposing_evidence ?? "N/A"}</p>
         </Flex>
         <Flex className="row1-all-items">
           <h3>Heads Up</h3>
-          <p>{record.heads_up || "N/A"}</p>
+          <p>{record.heads_up ?? "N/A"}</p>
         </Flex>
         <Flex className="row1-all-items">
           <h3>Alerts Placed</h3>
-          <p>{record.alerts_placed ? "Yes" : "No"}</p>
+          <p>
+            {record.alerts_placed !== undefined
+              ? record.alerts_placed
+                ? "Yes"
+                : "No"
+              : "N/A"}
+          </p>
         </Flex>
         <Flex className="row1-all-items">
           <h3>System Rules</h3>
@@ -215,6 +227,10 @@ const JournalingTable = () => {
         <Flex className="row1-all-items">
           <h3>Greed or Pride</h3>
           <p>{record.greed_or_pride ?? "N/A"}</p>
+        </Flex>
+        <Flex className="row1-all-items">
+          <h3>User</h3>
+          <p>{record.user ?? "N/A"}</p>
         </Flex>
       </Flex>
       <Flex className="row2-main-container">
@@ -267,10 +283,31 @@ const JournalingTable = () => {
       </Flex>
       <Flex className="row3-table-description">
         <h3>Notes/Insights/Results</h3>
-        <p dangerouslySetInnerHTML={{ __html: record.notes || "N/A" }} />
+        <p dangerouslySetInnerHTML={{ __html: record.notes ?? "N/A" }} />
       </Flex>
     </Flex>
   );
+  const options = [
+    { label: "All", value: null },
+    { label: "Profit", value: "Profit" },
+    { label: "Buy", value: "Buy" },
+    { label: "Sell", value: "Sell" },
+  ];
+
+  const filteredTradeJournal = tradeJournal?.filter((trade) => {
+    // If "All" is selected, show all data
+    if (selectedFilters.includes(null)) return true;
+    if (!selectedFilters.length) return true;
+    let match = false;
+    if (selectedFilters.includes("Profit") && parseFloat(trade.profit) > 0)
+      match = true;
+    if (selectedFilters.includes("Buy") && trade.trade_type === "Buy")
+      match = true;
+    if (selectedFilters.includes("Sell") && trade.trade_type === "Sell")
+      match = true;
+
+    return match;
+  });
 
   return (
     <Flex className="journaling-table-container">
@@ -285,8 +322,13 @@ const JournalingTable = () => {
               setModalKey((prev) => prev + 1); // Force modal remount
               setModalOpen(true); // Open modal
             }}
+            options={options}
           />
-          <JournalingFilterButton />
+          <JournalingFilterButton
+            options={options}
+            selectedFilters={selectedFilters}
+            setSelectedFilters={setSelectedFilters}
+          />
         </Flex>
       </Flex>
 
@@ -295,13 +337,7 @@ const JournalingTable = () => {
           <CustomTable
             columns={columns}
             expandedRowRender={myExpandedRowRender}
-            data={tradeJournal || []}
-            totalItems={tradeJournal?.length}
-            serverSide={true}
-            pageSize={params.page_size}
-            CurrentPageNo={params.page}
-            setPageSize={(size) => setParams({ ...params, page_size: size })}
-            triggerChange={(page) => setParams({ ...params, page })}
+            data={filteredTradeJournal || []}
             rowId="id"
             showTotalRow={false}
             loading={isLoading}

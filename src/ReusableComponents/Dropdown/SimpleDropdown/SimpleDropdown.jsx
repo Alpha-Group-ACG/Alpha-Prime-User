@@ -32,7 +32,6 @@ const SimpleDropdown = ({
         optionFilterProp="label"
         value={multiple ? value || [] : value || undefined} // Handle array for multi-select
         onChange={(value, option) => {
-          console.log("Select onChange:", value);
           onChange(value, option);
         }}
         onSearch={onSearch}
