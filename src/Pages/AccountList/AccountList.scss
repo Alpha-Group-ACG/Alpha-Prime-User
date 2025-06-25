@@ -62,7 +62,7 @@
         align-self: stretch;
         border-radius: 6px;
         border: 1px solid var(--Stroke, #2f2820);
-        background: #120E04;
+        // background: #120E04;
 
         .card-content-wrapper {
           justify-content: space-between;
@@ -92,6 +92,31 @@
         width: 100% !important;
         display: flex;
         gap: 10px;
+        .ant-btn {
+          .button-content {
+            font-family: "TT Norms Pro";
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 119%; /* 14.28px */
+          }
+          p{
+            font-family: "TT Norms Pro";
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 119%; 
+          }
+        }
+        .normal-button {
+          width: 100%;
+        }
+        .border-button {
+          width: 100%;
+          .button-border {
+            background-color: #120e04 !important;
+          }
+        }
 
         .ant-btn {
           width: 100% !important;
@@ -119,10 +144,17 @@
       @media screen and (max-width: 700px) {
         border-right: none !important;
       }
+      .card-button {
+        .border-button {
+          .button-border {
+            background-color: #fdfbee !important;
+          }
+        }
+      }
 
       .card-content {
         border: 1px solid #cfd0cb !important;
-        background: #fdfbee !important;
+        // background: #fdfbee !important;
         .card-content-wrapper {
           .card-items {
             color: #1b1b1b !important;

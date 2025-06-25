@@ -46,9 +46,10 @@ const AccountCard = ({ account, accountList }) => {
       </Flex>
 
       <Flex className="card-button">
-        <NormalButton text="Request Payout" />
+        <NormalButton text="Request Payout" controlHeight={30}/>
         <BorderButton
           text="View Account"
+          controlHeight={30}
           onClick={() => {
             dispatch(setActiveMeticsId(account.loginId));
             navigate("/account-metrics");

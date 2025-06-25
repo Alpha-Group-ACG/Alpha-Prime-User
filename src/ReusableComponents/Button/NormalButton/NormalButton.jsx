@@ -77,7 +77,7 @@ const NormalButton = ({
           // defaultBorderColor: "darkred",
           dangerShadow: "none",
           defaultBorderColor: "none",
-          controlHeight: 44,
+          controlHeight: controlHeight,
           colorBgContainerDisabled: "#ffcccc",
           colorTextDisabled: "#fff",
           borderColorDisabled: "#ffcccc",
