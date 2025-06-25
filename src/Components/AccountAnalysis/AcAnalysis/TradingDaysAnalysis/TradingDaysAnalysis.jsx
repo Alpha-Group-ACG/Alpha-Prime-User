@@ -2,9 +2,6 @@ import { Flex } from "antd";
 import "./TradingDaysAnalysis.scss";
 import SegmentedControl from "../../../../ReusableComponents/SegmentedControl/SegmentedControl";
 import CurveGraph from "../../../../ReusableComponents/Graph/CurveGraph/CurveGraph";
-import { useSelector } from "react-redux";
-import { useEffect, useState } from "react";
-import { getAccountAnalysis } from "../../../../utils/apis/accountAnalysis";
 
 const TradingDaysAnalysis = ({ tradingDayAnalysis }) => {
   const dummySeries = [

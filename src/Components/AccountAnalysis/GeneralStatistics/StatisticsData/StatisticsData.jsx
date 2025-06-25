@@ -1,9 +1,6 @@
 import { Flex } from "antd";
 import "./StatisticsData.scss";
 import StatusButton from "../../../../ReusableComponents/Button/StatusButton/StatusButton";
-import { useSelector } from "react-redux";
-import { useEffect, useState } from "react";
-import { getAccountAnalysis } from "../../../../utils/apis/accountAnalysis";
 import moment from "moment";
 
 const StatisticsData = ({ accountAnalysis, accountMetrics }) => {
