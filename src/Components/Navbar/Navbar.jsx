@@ -17,6 +17,8 @@ import darkThemeSearchIcon from "../../Assets/Icons/DarkModeSearchIcon.svg";
 import { Card, Flex, Typography, Avatar } from "antd";
 import { useTheme } from "../../Context/ThemeContext"; // ✅ Import useTheme
 import SearchBar from "../../ReusableComponents/SearchBar/SearchBar";
+import { deAuthenticates } from "../../utils/redux/deAuthenticater";
+import { useDispatch } from "react-redux";
 
 const { Text, Title } = Typography;
 
@@ -24,6 +26,7 @@ const Navbar = ({ headerName }) => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
   const { darkMode, toggleTheme } = useTheme(); // ✅ Use global theme
+  const dispatch = useDispatch();
 
   const navItems = [
     {
@@ -67,12 +70,6 @@ const Navbar = ({ headerName }) => {
       label: "Profile",
       icon: AccountTracker,
       activeIcon: AccountTracker,
-    },
-    {
-      to: "/",
-      label: "Logout",
-      icon: logout,
-      activeIcon: logout,
     },
   ];
 
@@ -158,6 +155,19 @@ const Navbar = ({ headerName }) => {
               </Link>
             );
           })}
+          <div
+            className="sidebar-item logout-item"
+            onClick={() => {
+              deAuthenticates(dispatch);
+              setIsOpen(false); // optional: close sidebar after logout
+            }}
+            style={{ cursor: "pointer", marginTop: 20 }}
+          >
+            <img src={logout} alt="logout" style={{ width: 24, height: 24 }} />
+            <Text className="navbar-item-label" style={{ marginLeft: 8 }}>
+              Logout
+            </Text>
+          </div>
         </Flex>
       </div>
     </>
