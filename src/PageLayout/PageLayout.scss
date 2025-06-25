@@ -53,6 +53,27 @@
     background: #0E0A00; 
     height: calc(100vh - 64px);
     overflow-y: auto;
+    &::-webkit-scrollbar {
+      width: 8px; // adjust width
+    }
+  
+    &::-webkit-scrollbar-track {
+      background: #0e0a00; // background of the track
+    }
+  
+    &::-webkit-scrollbar-thumb {
+      background-color: #b38a2b; // color of the scrollbar thumb
+      border-radius: 10px;
+      border: 2px solid #0e0a00; // creates padding inside thumb
+    }
+  
+    &::-webkit-scrollbar-thumb:hover {
+      background-color: #d5aa45;
+    }
+  
+    // Optional: Firefox scrollbar styling
+    scrollbar-width: thin;
+    scrollbar-color: #b38a2b #0e0a00;
   }
 
   &.col {
@@ -111,6 +132,27 @@ background: #0e0a00 !important;
   }
   .page-layout__content{
     background-color: white !important;
+    &::-webkit-scrollbar {
+      width: 8px; // adjust width
+    }
+  
+    &::-webkit-scrollbar-track {
+      background: #fff; // background of the track
+    }
+  
+    &::-webkit-scrollbar-thumb {
+      background-color: #6e4e02; // color of the scrollbar thumb
+      border-radius: 10px;
+      border: 2px solid #fff; // creates padding inside thumb
+    }
+  
+    &::-webkit-scrollbar-thumb:hover {
+      background-color: #d5aa45;
+    }
+  
+    // Optional: Firefox scrollbar styling
+    scrollbar-width: thin;
+    scrollbar-color: #6e4e02 #fff;
 
   }
 }

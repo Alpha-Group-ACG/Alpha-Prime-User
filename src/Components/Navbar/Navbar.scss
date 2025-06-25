@@ -146,6 +146,27 @@
     margin-top: 30px;
     overflow: auto;
     height: 90vh;
+    &::-webkit-scrollbar {
+      width: 8px; // adjust width
+    }
+  
+    &::-webkit-scrollbar-track {
+      background: #0e0a00; // background of the track
+    }
+  
+    &::-webkit-scrollbar-thumb {
+      background-color: #b38a2b; // color of the scrollbar thumb
+      border-radius: 10px;
+      border: 2px solid #0e0a00; // creates padding inside thumb
+    }
+  
+    &::-webkit-scrollbar-thumb:hover {
+      background-color: #d5aa45;
+    }
+  
+    // Optional: Firefox scrollbar styling
+    scrollbar-width: thin;
+    scrollbar-color: #b38a2b #0e0a00;
 
     .sidebar-item {
       display: flex;
@@ -268,6 +289,27 @@
 
   .mobile-sidebar {
     .nav-sidebar {
+      &::-webkit-scrollbar {
+        width: 8px; // adjust width
+      }
+    
+      &::-webkit-scrollbar-track {
+        background: #fff; // background of the track
+      }
+    
+      &::-webkit-scrollbar-thumb {
+        background-color: #6e4e02; // color of the scrollbar thumb
+        border-radius: 10px;
+        border: 2px solid #fff; // creates padding inside thumb
+      }
+    
+      &::-webkit-scrollbar-thumb:hover {
+        background-color: #d5aa45;
+      }
+    
+      // Optional: Firefox scrollbar styling
+      scrollbar-width: thin;
+      scrollbar-color: #6e4e02 #fff;
       .sidebar-item {
         .navbar-item-label {
           color: #1b1b1b; // default text color
