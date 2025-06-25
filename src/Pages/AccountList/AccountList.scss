@@ -12,7 +12,14 @@
 
   .accountlist-card-container {
     width: 100% !important;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    @media screen and (max-width: 1114px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media screen and (max-width: 700px) {
+      grid-template-columns: repeat(1, 1fr);
+    }
 
     .accountlist-card {
       width: 100% !important;
@@ -23,6 +30,28 @@
       align-items: flex-start;
       gap: 15px;
       border-right: 1px solid var(--Stroke, #2f2820);
+      &:nth-child(3),
+      &:nth-child(6),
+      &:nth-child(9),
+      &:nth-child(12) {
+        border-right: none !important;
+      }
+      @media screen and (max-width: 1114px) {
+        &:nth-child(2),
+        &:nth-child(4),
+        &:nth-child(6),
+        &:nth-child(8),
+        &:nth-child(10) {
+          border-right: none !important;
+        }
+        &:nth-child(3),
+        &:nth-child(9) {
+          border-right: 1px solid var(--Stroke, #2f2820) !important;
+        }
+      }
+      @media screen and (max-width: 700px) {
+        border-right: none !important;
+      }
 
       .card-content {
         width: 100%;
@@ -33,6 +62,7 @@
         align-self: stretch;
         border-radius: 6px;
         border: 1px solid var(--Stroke, #2f2820);
+        background: #120E04;
 
         .card-content-wrapper {
           justify-content: space-between;
@@ -46,7 +76,7 @@
             font-weight: 400;
             line-height: normal;
           }
-          
+
           .items-value {
             color: var(--Text, #fff);
             font-family: "TT Norms Pro Regular";
@@ -69,18 +99,39 @@
       }
     }
   }
-
-  @media (max-width: 1024px) {
+}
+.light-mode {
+  .accountlist-card-container {
     .accountlist-card {
-      flex: 0 0 50% !important;
-      max-width: 50%;
-    }
-  }
+      border-right: 1px solid #cfd0cb !important;
+      &:nth-child(3),
+      &:nth-child(6),
+      &:nth-child(9),
+      &:nth-child(12) {
+        border-right: none !important;
+      }
+      @media screen and (max-width: 1114px) {
+        &:nth-child(3),
+        &:nth-child(9) {
+          border-right: 1px solid var(--Stroke, #cfd0cb) !important;
+        }
+      }
+      @media screen and (max-width: 700px) {
+        border-right: none !important;
+      }
 
-  @media (max-width: 700px) {
-    .accountlist-card {
-      flex: 0 0 100% !important;
-      max-width: 100%;
+      .card-content {
+        border: 1px solid #cfd0cb !important;
+        background: #fdfbee !important;
+        .card-content-wrapper {
+          .card-items {
+            color: #1b1b1b !important;
+          }
+          .items-value {
+            color: #1b1b1b !important;
+          }
+        }
+      }
     }
   }
 }
