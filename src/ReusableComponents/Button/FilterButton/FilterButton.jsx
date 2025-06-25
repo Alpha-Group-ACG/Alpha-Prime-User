@@ -1,6 +1,8 @@
 import { Dropdown, Card, Checkbox, Button } from "antd";
 import { useState } from "react";
 import "./FilterButton.scss"; // Reuse existing styles
+import NormalButton from "../NormalButton/NormalButton";
+import BorderButton from "../BorderButton/BorderButton";
 
 const FilterButton = ({
   options = [],
@@ -11,6 +13,7 @@ const FilterButton = ({
   dropdownWidth = 180,
   className = "",
   darkMode = false,
+  showClearButton = false,
 }) => {
   const [visible, setVisible] = useState(false);
 
@@ -47,6 +50,11 @@ const FilterButton = ({
           </div>
         );
       })}
+      {showClearButton && (
+        <div className="clear-button">
+          <BorderButton text="Clear" controlHeight={30} onClick={() => onChange([])} />
+        </div>
+      )}
     </Card>
   );
 

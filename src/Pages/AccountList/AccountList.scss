@@ -1,6 +1,7 @@
 .account-list-container {
   width: 100%;
   flex-direction: column;
+  
   .account-list-header {
     display: flex;
     padding: 20px 30px;
@@ -8,6 +9,7 @@
     align-items: center !important;
     gap: 10px;
     align-self: stretch;
+    
   }
 
   .accountlist-card-container {
@@ -100,12 +102,12 @@
             font-weight: 500;
             line-height: 119%; /* 14.28px */
           }
-          p{
+          p {
             font-family: "TT Norms Pro";
             font-size: 12px;
             font-style: normal;
             font-weight: 500;
-            line-height: 119%; 
+            line-height: 119%;
           }
         }
         .normal-button {
@@ -115,6 +117,7 @@
           width: 100%;
           .button-border {
             background-color: #120e04 !important;
+            padding: 0px !important;
           }
         }
 
@@ -167,3 +170,8 @@
     }
   }
 }
+// .filter-dropdown-card-v2 {
+//   border: 1px solid var(--Stroke, #2f2820) !important;
+//   background: var(--Box-bg, #221907) !important;
+//   box-shadow: 1px 4px 8.8px 0px rgba(17, 12, 0, 0.29) !important;
+// }
