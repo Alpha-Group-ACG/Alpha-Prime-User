@@ -1,9 +1,28 @@
 .filter-dropdown-card-v2 {
-  background: #0e0a00 !important;
-  border: 1px solid #a37729 !important;
+  border: 1px solid var(--Stroke, #2f2820) !important;
+  background: var(--Box-bg, #221907) !important;
+  box-shadow: 1px 4px 8.8px 0px rgba(17, 12, 0, 0.29) !important;
   border-radius: 12px;
   padding: 12px;
   min-width: 180px;
+  .clear-button {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+    .border-button .button-border {
+      border: 1px solid var(--Stroke, #2f2820) !important;
+      background: var(--Header-Bg, #120e04) !important;
+      width: 60px !important;
+      padding: 0px !important;
+      p {
+        font-family: "TT Norms Pro";
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 119%; /* 14.28px */
+      }
+    }
+  }
 
   .checkbox-option {
     display: flex;
@@ -21,7 +40,7 @@
     }
 
     &:hover {
-      background: #2a2a2a;
+      background: #b38a2b;
     }
 
     &.selected {
@@ -77,14 +96,14 @@
 
 .filter-panel-btn {
   display: flex;
-  padding: 10px 20px;
+  // padding: 10px 20px;
   align-items: center;
   gap: 6px;
   align-self: stretch;
   height: 44px;
   border-radius: 6px !important;
-  border: 1px solid var(--Brand, #b38a2b) !important;
-  background: var(--Box-bg, #221907) !important;
+  border: 1px solid var(--Brand, #b38a2b);
+  background: var(--Box-bg, #221907);
   color: #fff !important;
   align-items: center !important;
 
@@ -104,12 +123,18 @@
     background-color: #1c1600;
   }
 }
+.ant-btn-variant-outlined {
+  &:hover {
+    border: 1px solid var(--Brand, #b38a2b) !important;
+    background: var(--Box-bg, #221907) !important;
+  }
+}
 
 .light-mode {
   .filter-panel-btn {
     border-radius: 6px;
     border: 1px solid var(--Brand, #6e4e02) !important;
-    background: rgba(138, 98, 2, 0.1) !important;
+    background: var(--Box-bg, #fbfbf9) !important;
   }
 
   .filter-txt {
@@ -118,8 +143,15 @@
 
   .filter-dropdown-card-v2 {
     border: 1px solid var(--Stroke, #cfd0cb) !important;
-    background: var(--Header-Bg, #fdfbee) !important;
+    background: var(--Box-bg, #fbfbf9) !important;
     box-shadow: 1px 4px 8.8px 0px rgba(17, 12, 0, 0.29) !important;
+    box-shadow: 1px 4px 8.8px 0px rgba(17, 12, 0, 0.29) !important;
+    .clear-button {
+      .border-button .button-border {
+        border: 1px solid var(--Stroke, #cfd0cb) !important;
+        background: var(--Header-Bg, #fdfbee) !important;
+      }
+    }
 
     .checkbox-option {
       span {
@@ -128,7 +160,8 @@
       }
 
       &:hover {
-        background-color: #cfd0cb;
+        background: #6e4e02 !important;
+        color: #fff !important;
       }
 
       &.selected {

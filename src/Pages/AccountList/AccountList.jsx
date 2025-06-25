@@ -73,6 +73,7 @@ const AccountList = () => {
             buttonText="Filter"
             leftIcon={<img src={isDark ? filter : blackFilter} alt="filter" />}
             darkMode={isDark}
+            showClearButton={true}
           />
         </Flex>
 
