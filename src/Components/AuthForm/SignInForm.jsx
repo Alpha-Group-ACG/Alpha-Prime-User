@@ -31,13 +31,14 @@ const SignInForm = () => {
     const searchParams = new URLSearchParams(location.search);
     const idToken = searchParams.get("idToken");
     const refreshToken = searchParams.get("refreshToken");
+    const fullName = searchParams.get("fullName");
 
     // If both tokens are available
     if (idToken && refreshToken) {
       // Dispatch auth data
       dispatch(
         setAuthData({
-          currentUser: { fullname: "" },
+          currentUser: { fullname: fullName },
           isAuthenticated: true,
           idToken,
           refreshToken,
