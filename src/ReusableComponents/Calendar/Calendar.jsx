@@ -19,6 +19,7 @@ import "./Calendar.scss";
 import { ReactComponent as LeftIcon } from "../../Assets/Icons/LeftArrow.svg";
 import { ReactComponent as RightIcon } from "../../Assets/Icons/RightArrow.svg";
 import { formatDateInTimeZone, FormatUSD } from "../../utils/helpers/string";
+import { Tooltip } from "antd";
 
 const Calendar = ({ data, selectedDateValue, setSelectedDateValue }) => {
   const [currentMonth, setCurrentMonth] = useState(new Date());
@@ -126,11 +127,12 @@ const Calendar = ({ data, selectedDateValue, setSelectedDateValue }) => {
   const renderDays = () => {
     const days = [];
     const startDate = startOfWeek(currentMonth);
+    const isMobile = window.innerWidth <= 600;
 
     for (let i = 0; i < 7; i++) {
       days.push(
         <div key={i} className="day-name">
-          {format(addDays(startDate, i), "EEEE").toUpperCase()}
+          {format(addDays(startDate, i), isMobile ? "EEE" : "EEEE").toUpperCase()}
         </div>
       );
     }
@@ -175,15 +177,32 @@ const Calendar = ({ data, selectedDateValue, setSelectedDateValue }) => {
             key={day.toString()}
             onClick={() => (isFutureDate ? null : onDateClick(cloneDay))}
           >
-            <span className="number">{format(day, "d")}</span>
-            {eventForDay && (
+            {eventForDay && window.innerWidth <= 680 ? (
+              <Tooltip
+                className="dateTooltip"
+                title={
+                  <div className="event-title">
+                    <span>{FormatUSD(eventForDay[0])} P&L</span>
+                    <span>&nbsp;{eventForDay[1]} Trades</span>
+                  </div>
+                }
+              >
+                <span className="number">
+                  {format(day, "d")}
+                </span>
+              </Tooltip>
+            ) : (
+              <span className="number">{format(day, "d")}</span>
+            )}
+            {eventForDay && window.innerWidth > 680 && (
               <div className="event-title">
-                <span>{FormatUSD(eventForDay[0])} P&L</span>
-                <span>{eventForDay[1]} Trades</span>
+                <span className="event-title-text">{FormatUSD(eventForDay[0])} P&L</span>
+                <span className="event-title-text">{eventForDay[1]} Trades</span>
               </div>
             )}
           </div>
         );
+
         day = addDays(day, 1);
       }
       rows.push(
@@ -229,8 +248,8 @@ const Calendar = ({ data, selectedDateValue, setSelectedDateValue }) => {
           <span className="months-label">{formattedMonth}</span>
           {monthData.totalPnL && (
             <div className="event-title">
-              <span>{FormatUSD(monthData.totalPnL)} P&L</span>
-              <span>{monthData.totalTrades} Trades</span>
+              <span className="event-title-text">{FormatUSD(monthData.totalPnL)} P&L</span>
+              <span className="event-title-text">{monthData.totalTrades} Trades</span>
             </div>
           )}
         </div>

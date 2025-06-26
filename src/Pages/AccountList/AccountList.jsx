@@ -71,6 +71,7 @@ const AccountList = () => {
             selectedValues={selectedFilters}
             onChange={setSelectedFilters}
             buttonText="Filter"
+            controlHeight={40}
             leftIcon={<img src={isDark ? filter : blackFilter} alt="filter" />}
             darkMode={isDark}
             showClearButton={true}

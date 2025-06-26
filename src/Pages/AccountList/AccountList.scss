@@ -1,7 +1,7 @@
 .account-list-container {
   width: 100%;
   flex-direction: column;
-  
+
   .account-list-header {
     display: flex;
     padding: 20px 30px;
@@ -9,7 +9,11 @@
     align-items: center !important;
     gap: 10px;
     align-self: stretch;
-    
+    .filter-panel-btn {
+      height: 30px !important;
+      padding: 10px !important;
+      gap: 0px !important;
+    }
   }
 
   .accountlist-card-container {

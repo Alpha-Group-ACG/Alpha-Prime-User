@@ -136,6 +136,10 @@
 
       .ant-pagination-prev,
       .ant-pagination-next {
+        img {
+          filter: brightness(0.1) !important;
+        }
+
         .ant-pagination-item-link {
           color: #1b1b1b;
         }

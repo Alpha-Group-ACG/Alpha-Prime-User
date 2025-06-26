@@ -14,6 +14,7 @@ const FilterButton = ({
   className = "",
   darkMode = false,
   showClearButton = false,
+  controlHeight = 30,
 }) => {
   const [visible, setVisible] = useState(false);
 
@@ -52,7 +53,7 @@ const FilterButton = ({
       })}
       {showClearButton && (
         <div className="clear-button">
-          <BorderButton text="Clear" controlHeight={30} onClick={() => onChange([])} />
+          <BorderButton text="Clear" controlHeight={controlHeight} onClick={() => onChange([])} />
         </div>
       )}
     </Card>

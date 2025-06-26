@@ -5,7 +5,8 @@ import SignInLogo from "../../Assets/Images/SignInLogo.png";
 import NormalButton from "../../ReusableComponents/Button/NormalButton/NormalButton";
 import BorderButton from "../../ReusableComponents/Button/BorderButton/BorderButton";
 import { ReactComponent as GoogleLogo } from "../../Assets/Icons/googleLogo.svg";
-import { ReactComponent as DownArrow } from "../../Assets/Icons/DownBigIcon.svg";
+import { ReactComponent as OpenEye } from "../../Assets/Icons/OpenEyeIcon.svg";
+import { ReactComponent as ClosedEye } from "../../Assets/Icons/CloseEyeIcon.svg";
 import { useDispatch } from "react-redux";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -21,6 +22,11 @@ const SignInForm = () => {
   const [showForgot, setShowForgot] = useState(false);
   const [newPassword, setNewPassword] = useState("");
   const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
+
+  const togglePasswordVisibility = () => {
+    setShowPassword((prev) => !prev);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -94,7 +100,15 @@ const SignInForm = () => {
                         name="password"
                         label="Password"
                         placeholder="Enter Your Password"
-                        suffixIcon={<DownArrow />}
+                        type={showPassword ? "text" : "password"}
+                        suffixIcon={
+                          <span
+                            onClick={togglePasswordVisibility}
+                            style={{ cursor: "pointer" }}
+                          >
+                            {showPassword ? <OpenEye /> : <ClosedEye />}
+                          </span>
+                        }
                         value={formData.password}
                         onChange={handleChange}
                       />

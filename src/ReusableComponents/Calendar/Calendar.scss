@@ -18,7 +18,7 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   .selected-date-container {
     display: flex;
     width: 285px;
-    height: 795px;
+    // height: 795px;
     padding: 20px;
     flex-direction: column;
     align-items: flex-start;
@@ -35,6 +35,7 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       display: flex;
       flex-direction: column;
       gap: 20px;
+      width: 100%;
     }
 
     .trade-summary-header {
@@ -257,7 +258,7 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
               font-weight: 300 !important;
             }
             @media screen and (max-width: 600px) {
-              font-size: 5px !important;
+              // font-size: 5px !important;
               height: 30px !important;
             }
           }
@@ -309,13 +310,29 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
                   flex-shrink: 0;
                 }
                 .event-title {
-                  border-radius: 4px;
-                  background: var(--Green-2, #39912f);
+                  width: 100%;
                   display: inline-flex;
-                  padding: 5px;
-                  justify-content: center;
-                  align-items: center;
-                  gap: 10px;
+                  // padding: 5px;
+                  justify-content: start;
+                  align-items: start;
+                  gap: 5px;
+                  flex-direction: column;
+                  .event-title-text {
+                    border-radius: 4px;
+                    background: var(--Green-2, #39912f);
+                    padding: 5px;
+                    color: var(--White-for-all, #fff);
+                    text-align: center;
+                    justify-content: center;
+                    font-family: "TT Norms Pro";
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 500;
+                    line-height: 119%; /* 16.66px */
+                  }
+                  @media screen and (max-width: 1321px) {
+                    gap: 5px !important;
+                  }
                 }
               }
 
@@ -333,13 +350,36 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
                   flex-shrink: 0;
                 }
                 .event-title {
-                  border-radius: 4px;
-                  background: var(--Red-2, #cb2f2e);
+                  width: 100%;
                   display: inline-flex;
                   padding: 5px;
-                  justify-content: center;
-                  align-items: center;
+                  justify-content: start;
+                  align-items: start;
+                  flex-direction: column;
                   gap: 10px;
+                  @media screen and (max-width: 618px) {
+                    background: var(--Green-2, #cb2f2e);
+                    border-radius: 5px;
+                    gap: 5px !important;
+                  }
+                  .event-title-text {
+                    border-radius: 4px;
+                    background: var(--Green-2, #cb2f2e);
+                    padding: 5px;
+                    color: var(--White-for-all, #fff);
+                    text-align: center;
+                    justify-content: center;
+                    font-family: "TT Norms Pro";
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 500;
+                    line-height: 119%; /* 16.66px */
+                    @media screen and (max-width: 618px) {
+                      background: none !important;
+                      padding: 0 !important;
+                      font-size: 0.5rem !important;
+                    }
+                  }
                 }
               }
 
@@ -383,6 +423,9 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
           display: grid;
           grid-template-columns: repeat(4, 1fr);
           gap: 8px;
+          @media screen and (max-width: 511px) {
+            grid-template-columns: repeat(3, 1fr);
+          }
 
           .month-cell {
             padding: 12px;
@@ -395,6 +438,9 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             flex-direction: column;
             justify-content: space-between;
             align-items: end;
+            @media screen and (max-width: 530px) {
+              min-height: 100px !important;
+            }
 
             span {
               font-size: 1rem;
@@ -419,13 +465,36 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
                 justify-content: center;
               }
               .event-title {
-                border-radius: 4px;
-                background: var(--Green-2, #39912f);
+                width: 100%;
                 display: inline-flex;
                 padding: 5px;
-                justify-content: center;
-                align-items: center;
+                justify-content: start;
+                align-items: start;
+                flex-direction: column;
                 gap: 10px;
+                @media screen and (max-width: 618px) {
+                  background: var(--Green-2, #39912f);
+                  border-radius: 5px;
+                  gap: 5px !important;
+                }
+                .event-title-text {
+                  border-radius: 4px;
+                  background: var(--Green-2, #39912f);
+                  padding: 5px;
+                  color: var(--White-for-all, #fff);
+                  text-align: center;
+                  justify-content: center;
+                  font-family: "TT Norms Pro";
+                  font-size: 14px;
+                  font-style: normal;
+                  font-weight: 500;
+                  line-height: 119%; /* 16.66px */
+                  @media screen and (max-width: 618px) {
+                    background: none !important;
+                    padding: 0 !important;
+                    font-size: 0.5rem !important;
+                  }
+                }
               }
             }
 
@@ -443,13 +512,36 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
                 flex-shrink: 0;
               }
               .event-title {
-                border-radius: 4px;
-                background: var(--Red-2, #cb2f2e);
+                width: 100%;
                 display: inline-flex;
                 padding: 5px;
-                justify-content: center;
-                align-items: center;
+                justify-content: start;
+                align-items: start;
+                flex-direction: column;
                 gap: 10px;
+                @media screen and (max-width: 618px) {
+                  background: var(--Green-2, #cb2f2e);
+                  border-radius: 5px;
+                  gap: 5px !important;
+                }
+                .event-title-text {
+                  border-radius: 4px;
+                  background: var(--Green-2, #cb2f2e);
+                  padding: 5px;
+                  color: var(--White-for-all, #fff);
+                  text-align: center;
+                  justify-content: center;
+                  font-family: "TT Norms Pro";
+                  font-size: 14px;
+                  font-style: normal;
+                  font-weight: 500;
+                  line-height: 119%; /* 16.66px */
+                  @media screen and (max-width: 618px) {
+                    background: none !important;
+                    padding: 0 !important;
+                    font-size: 0.5rem !important;
+                  }
+                }
               }
             }
           }
@@ -458,12 +550,17 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
   }
 }
+@media screen and (max-width: 1200px) {
+  .main-calendar .calendar {
+    width: 100% !important;
+  }
+}
 
 // Responsive Adjustments
 @media (max-width: 1024px) {
   .calendar__main_calendar_container_inner .body .row .cell {
     padding: 10px;
-    min-height: 90px;
+    min-height: 90px !important;
 
     .number {
       width: 24px;
@@ -475,15 +572,44 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 0.7rem;
     }
   }
+  .main-calendar
+    .calendar__main_calendar_container_inner
+    .body
+    .row
+    .cell
+    .event-title {
+    font-size: 0.5rem !important;
+    padding: 5px !important;
+    background: #39912f !important;
+    border-radius: 5px;
+
+    .event-title-text {
+      background: none !important;
+      padding: 0 !important;
+      font-size: 0.5rem !important;
+    }
+  }
+}
+.dateTooltip .ant-tooltip-inner {
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 8px;
+  text-align: center;
 }
 
 @media (max-width: 768px) {
   .calendar {
-    padding: 12px;
+    padding: 5px;
+    .calendar__header_right {
+      button {
+        width: 100% !important;
+      }
+    }
 
     &__header {
       flex-direction: column;
       align-items: flex-start;
+      width: 100%;
 
       &_left {
         width: 100%;
@@ -543,16 +669,22 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
   }
 }
+@media screen and (max-width: 518px) {
+  .calendar__main_calendar_container_inner .body .row .cell {
+    padding: 5px !important;
+    min-height: 60px !important;
+  }
+}
 
 @media (max-width: 480px) {
   .calendar__main_calendar_container_inner .body .row .cell {
-    padding: 6px;
-    min-height: 70px;
+    padding: 5px !important;
+    min-height: 50px !important;
 
     .number {
-      width: 22px;
-      height: 22px;
-      font-size: 0.75rem;
+      width: 18px !important;
+      height: 18px !important;
+      font-size: 0.5rem;
     }
 
     .event-title {
@@ -636,5 +768,23 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   .day-name {
     border: 1px solid var(--Stroke, #cfd0cb) !important;
     color: var(--Text, #1b1b1b) !important;
+  }
+}
+@media screen and (max-width: 680px) {
+  .calendar__main_calendar_container_inner
+    .body
+    .row
+    .cell.profit-event
+    .event-title {
+    display: none !important;
+  }
+  .dateTooltip {
+    // display: block !important;
+  }
+}
+@media (max-width: 600px) {
+  .day-name {
+    font-size: 10px !important;
+    padding: 6px;
   }
 }
