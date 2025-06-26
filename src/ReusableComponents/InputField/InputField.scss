@@ -39,6 +39,14 @@
       -webkit-box-shadow: 0 0 0 1000px black inset !important;
       -webkit-text-fill-color: #fff !important;
     }
+    ::placeholder {
+      color: var(--Text, #fff);
+      font-family: "TT Norms Pro Regular";
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+    }
 
     &:hover,
     &:focus {
@@ -100,13 +108,13 @@ input:-webkit-autofill:active {
   }
 
   input:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0 1000px #120E04 inset !important;
+    -webkit-box-shadow: 0 0 0 1000px #120e04 inset !important;
     -webkit-text-fill-color: #fff !important;
   }
 
   // When hovering on the container, make autofill background black
   &.hovering input:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0 1000px #120E04 inset !important;
+    -webkit-box-shadow: 0 0 0 1000px #120e04 inset !important;
     -webkit-text-fill-color: #fff !important;
   }
 }
