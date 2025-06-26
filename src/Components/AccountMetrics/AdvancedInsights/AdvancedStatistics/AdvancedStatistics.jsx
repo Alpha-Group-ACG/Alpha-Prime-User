@@ -186,7 +186,7 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
       title: "Clearing Fee",
       dataIndex: "clearingFee",
       key: "clearingFee",
-      width: 110,
+      width: 130,
       render: (clearingFee) =>
         clearingFee != null ? FormatUSD(clearingFee) : "N/A",
     },
@@ -607,8 +607,8 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
                   </span>
                   {item.pnl && (
                     <div className="event-title">
-                      <span>{FormatUSD(item.pnl)} P&L</span>
-                      <span>&nbsp;{item?.volume} Trades</span>
+                      <span className="event-title-text">{FormatUSD(item.pnl)} P&L</span>
+                      <span className="event-title-text">&nbsp;{item?.volume} Trades</span>
                     </div>
                   )}
                 </Flex>

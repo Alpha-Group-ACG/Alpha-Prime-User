@@ -194,13 +194,14 @@
     @media screen and (max-width: 1050px) {
       flex-direction: column;
       padding: 0px;
+      gap: 0px !important;
     }
 
     .statistics-calendar {
       flex-direction: column;
       gap: 24px;
       @media screen and (max-width: 1050px) {
-        margin: 20px 0px 0px 20px;
+        margin: 20px 20px 20px 20px;
       }
 
       .months {
@@ -230,6 +231,9 @@
       width: 100%;
       align-items: flex-end;
       justify-content: flex-end;
+      @media screen and (max-width: 1050px) {
+        gap: 10px !important;
+      }
       .month-with-year {
         display: flex;
         height: 30px;
@@ -264,14 +268,17 @@
           align-self: stretch;
           padding: 20px 0px 20px 0px;
           border-bottom: 1px solid var(--Stroke, #2f2820);
+          @media screen and (max-width: 1050px) {
+            padding: 0px 20px 20px 20px !important;
+          }
           @media screen and (max-width: 790px) {
             display: grid;
-            grid-template-columns: auto auto auto;
+            grid-template-columns: 1fr 1fr 1fr;
             padding-right: 20px !important;
           }
           @media screen and (max-width: 550px) {
             display: grid;
-            grid-template-columns: auto auto;
+            grid-template-columns: 1fr 1fr;
           }
           .date-box {
             display: flex;
@@ -320,13 +327,40 @@
                 justify-content: center;
               }
               .event-title {
-                border-radius: 4px;
-                background: var(--Green-2, #39912f);
+                width: 100%;
                 display: inline-flex;
-                padding: 5px;
-                justify-content: center;
-                align-items: center;
-                gap: 10px;
+                // padding: 5px;
+                justify-content: start;
+                align-items: start;
+                gap: 5px;
+                flex-direction: column;
+                @media screen and (max-width: 790px) {
+                  background: var(--Green-2, #39912f);
+                  border-radius: 5px;
+                  gap: 5px !important;
+                  padding: 5px;
+                }
+                .event-title-text {
+                  border-radius: 4px;
+                  background: var(--Green-2, #39912f);
+                  padding: 5px;
+                  color: var(--White-for-all, #fff);
+                  text-align: center;
+                  justify-content: center;
+                  font-family: "TT Norms Pro";
+                  font-size: 14px;
+                  font-style: normal;
+                  font-weight: 500;
+                  line-height: 119%; /* 16.66px */
+                  @media screen and (max-width: 790px) {
+                    background: none !important;
+                    padding: 0 !important;
+                    font-size: 0.7rem !important;
+                  }
+                }
+                @media screen and (max-width: 1321px) {
+                  gap: 5px !important;
+                }
               }
             }
             &.loss-event {
@@ -343,13 +377,36 @@
                 flex-shrink: 0;
               }
               .event-title {
-                border-radius: 4px;
-                background: var(--Red-2, #cb2f2e);
+                width: 100%;
                 display: inline-flex;
                 padding: 5px;
-                justify-content: center;
-                align-items: center;
+                justify-content: start;
+                align-items: start;
+                flex-direction: column;
                 gap: 10px;
+                @media screen and (max-width: 618px) {
+                  background: var(--Green-2, #cb2f2e);
+                  border-radius: 5px;
+                  gap: 5px !important;
+                }
+                .event-title-text {
+                  border-radius: 4px;
+                  background: var(--Green-2, #cb2f2e);
+                  padding: 5px;
+                  color: var(--White-for-all, #fff);
+                  text-align: center;
+                  justify-content: center;
+                  font-family: "TT Norms Pro";
+                  font-size: 14px;
+                  font-style: normal;
+                  font-weight: 500;
+                  line-height: 119%; /* 16.66px */
+                  @media screen and (max-width: 618px) {
+                    background: none !important;
+                    padding: 0 !important;
+                    font-size: 0.5rem !important;
+                  }
+                }
               }
             }
           }
@@ -362,9 +419,8 @@
           align-items: flex-start;
           flex-shrink: 0;
           @media screen and (max-width: 520px) {
-            display: grid;
-            grid-template-columns: auto auto auto;
-            gap: 20px;
+           flex-direction: column;
+           gap: 10px;
           }
           .inner-box {
             display: flex;
@@ -373,6 +429,12 @@
             align-items: center;
             gap: 20px;
             flex-shrink: 0;
+            @media screen and (max-width: 520px) {
+              flex-direction: row;
+              justify-content: space-between;
+              align-items: flex-start;
+              width: 100%;
+             }
             p {
               color: var(--Secondary-SB-250-White, #f6f6f6);
               font-family: "TT Norms Pro Regular";

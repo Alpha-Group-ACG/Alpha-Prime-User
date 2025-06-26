@@ -143,11 +143,15 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
           cursor: pointer;
           @media screen and (max-width: 1050px) {
             min-height: 70px !important;
-            min-width: 70px !important;
+            // min-width: 70px !important;
             height: 100% !important;
             display: flex;
             align-items: center;
             justify-content: center;
+          }
+          @media screen and (max-width: 430px) {
+            min-height: 40px !important;
+            // min-width: 40px !important;
           }
 
           .custom-calendar__cell {
@@ -195,11 +199,24 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
               border-radius: 5px;
               opacity: 0.5;
               cursor: not-allowed;
+              @media screen and (max-width: 1050px) {
+                min-height: 70px !important;
+              }
+              @media screen and (max-width: 430px) {
+                min-height: 40px !important;
+              }
             }
             &.profit-event {
               background-color: #39912f;
               overflow: hidden;
               border-radius: 5px;
+              // max-width: 30px !important;
+              @media screen and (max-width: 1050px) {
+                min-height: 70px !important;
+              }
+              @media screen and (max-width: 430px) {
+                min-height: 40px !important;
+              }
             }
             &.loss-event {
               background-color: #cb2f2e;

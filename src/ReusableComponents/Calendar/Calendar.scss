@@ -253,9 +253,13 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             border-radius: 10px;
             height: 40px;
 
+
             @media screen and (max-width: 725px) {
               font-size: 10px !important;
               font-weight: 300 !important;
+            }
+            @media screen and (max-width: 520px) {
+              border-radius: 4px !important;
             }
             @media screen and (max-width: 600px) {
               // font-size: 5px !important;
@@ -282,6 +286,9 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
               border: 1px solid var(--Stroke, #2f2820);
               color: var(--Text, #fff);
               word-break: break-word;
+              @media screen and (max-width: 520px) {
+                border-radius: 4px !important;
+              }
 
               &.disabled {
                 color: #6a6761 !important;

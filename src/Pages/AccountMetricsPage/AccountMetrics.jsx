@@ -93,7 +93,7 @@ const AccountMetrics = () => {
           items={tabItems}
           activeKey={activeTab}
           onChange={handleTabChange}
-          breakpoint={630}
+          breakpoint={825}
         />
         <NormalButton
           text="Share"
