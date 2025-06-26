@@ -169,13 +169,13 @@ const TradingHistoryTable = ({ trading_history }) => {
         </span>
       ),
     },
-    {
-      title: "Graph",
-      dataIndex: "graph",
-      key: "graph",
-      width: 110,
-      render: () => <MiniGraph data={sampleData} />,
-    },
+    // {
+    //   title: "Graph",
+    //   dataIndex: "graph",
+    //   key: "graph",
+    //   width: 110,
+    //   render: () => <MiniGraph data={sampleData} />,
+    // },
   ];
   return (
     <Flex className="tradinghistory-table-container">

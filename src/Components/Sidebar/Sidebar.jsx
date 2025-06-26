@@ -45,12 +45,12 @@ const sidebarItems = [
     icon: PayoutRequest,
     activeIcon: PayoutRequest,
   },
-  {
-    to: "/trademate",
-    label: "Trademate",
-    icon: Trademate,
-    activeIcon: Trademate,
-  },
+  // {
+  //   to: "/trademate",
+  //   label: "Trademate",
+  //   icon: Trademate,
+  //   activeIcon: Trademate,
+  // },
   // {
   //   to: "/account-tracker",
   //   label: "Account Tracker",

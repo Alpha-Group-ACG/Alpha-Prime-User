@@ -13,6 +13,13 @@
     align-items: center;
     justify-content: center;
     gap: 15px;
+
+    .avatar {
+      background-color: #f0f0f0 !important;
+      color: #000 !important;
+      border: 1px solid #d9d9d9;
+      transition: all 0.3s ease;
+    }
     .customer-name {
       display: flex;
       align-items: center;

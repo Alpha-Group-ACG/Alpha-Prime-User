@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import LineChartWithLegend from "../../../ReusableComponents/LineChartWithLegend/LineChartWithLegend";
 import SegmentedControl from "../../../ReusableComponents/SegmentedControl/SegmentedControl";
 import AdvancedStatistics from "./AdvancedStatistics/AdvancedStatistics";
 import TradesbyLots from "./TradesbyLots/TradesbyLots";

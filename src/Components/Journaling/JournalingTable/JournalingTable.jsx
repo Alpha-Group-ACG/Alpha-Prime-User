@@ -169,12 +169,12 @@ const JournalingTable = () => {
         </span>
       ),
     },
-    {
-      title: "Graph",
-      key: "graph",
-      width: 110,
-      render: () => <MiniGraph data={sampleData} />,
-    },
+    // {
+    //   title: "Graph",
+    //   key: "graph",
+    //   width: 110,
+    //   render: () => <MiniGraph data={sampleData} />,
+    // },
   ];
 
   const myExpandedRowRender = (record) => (

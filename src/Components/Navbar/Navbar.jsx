@@ -13,6 +13,7 @@ import lightThemeIcon from "../../Assets/Icons/LightModeIcon.svg";
 import darkThemeIcon from "../../Assets/Icons/DarkModeIcon.svg";
 import lightThemeSearchIcon from "../../Assets/Icons/LightModeSearchIcon.svg";
 import darkThemeSearchIcon from "../../Assets/Icons/DarkModeSearchIcon.svg";
+import { UserOutlined } from "@ant-design/icons";
 
 import { Card, Flex, Typography, Avatar } from "antd";
 import { useTheme } from "../../Context/ThemeContext"; // ✅ Import useTheme
@@ -116,7 +117,8 @@ const Navbar = ({ headerName }) => {
 
           <Link to="/profile/general">
             <Flex className="user-account" style={{ cursor: "pointer" }}>
-              <Avatar size="large" src="https://i.pravatar.cc/300" />
+              {/* <Avatar size="large" src="https://i.pravatar.cc/300" /> */}
+              <Avatar size="large" className="avatar" icon={<UserOutlined />} />
               <Text className="username">{currentUser?.fullname}</Text>
             </Flex>
           </Link>

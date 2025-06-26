@@ -10,6 +10,7 @@ import CurveGraph from "../../../ReusableComponents/Graph/CurveGraph/CurveGraph"
 import StatisticsData from "./StatisticsData/StatisticsData";
 import { useEffect, useState } from "react";
 import AddTradeModal from "../../../ReusableComponents/TradingObjectiveChart/Modal/AddTradeModal/AddTradeModal";
+import moment from "moment";
 
 const GeneralStatistics = ({ accountAnalysis, accountMetrics }) => {
   const { darkMode } = useTheme();
@@ -36,7 +37,10 @@ const GeneralStatistics = ({ accountAnalysis, accountMetrics }) => {
           : accountAnalysis?.balance_curve?.no_of_trades,
     },
   ];
-  const balanceCategories = accountAnalysis?.balance_curve?.date;
+  // const balanceCategories = accountAnalysis?.balance_curve?.date;
+  const balanceCategories = accountAnalysis?.balance_curve?.date?.map((d) =>
+    moment(d).format("DD MMM YYYY")
+  );
 
   // Map avg_profit_loss_curve data for CurveGraph
   const avgProfitLossSeries = [

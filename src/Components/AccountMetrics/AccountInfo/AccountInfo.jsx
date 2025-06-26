@@ -1,19 +1,11 @@
 import React, { useEffect, useState } from "react";
 import "./AccountInfo.scss";
-import { Flex, message } from "antd";
-import CustImage from "../../../Assets/Images/Ellipse.png";
+import { Avatar, Flex, message } from "antd";
 import { ReactComponent as EditIcon } from "../../../Assets/Icons/Editicon.svg";
-import { ReactComponent as AlphaTrader } from "../../../Assets/Icons/AlphaTrader.svg";
-import { ReactComponent as CTrader } from "../../../Assets/Icons/CTrader.svg";
-import { ReactComponent as MT5 } from "../../../Assets/Icons/MT5.svg";
 import InputField from "../../../ReusableComponents/InputField/InputField";
-import NormalButton from "../../../ReusableComponents/Button/NormalButton/NormalButton";
 import CopyCard from "../../../ReusableComponents/CopyCard/CopyCard";
-import SuccessIcon from "../../../Assets/Icons/SuccessIcon.svg";
-import GreenCrossIcon from "../../../Assets/Icons/GreenCrossIcon.svg";
-import ErrorIcon from "../../../Assets/Icons/ErrorIcon.svg";
-import RedCrossIcon from "../../../Assets/Icons/RedCrossIcon.svg";
 import moment from "moment";
+import { UserOutlined } from "@ant-design/icons";
 
 const AccountInfo = ({ accountMetrics }) => {
   const [formData, setFormData] = useState({});
@@ -25,19 +17,19 @@ const AccountInfo = ({ accountMetrics }) => {
   useEffect(() => {
     if (accountMetrics) {
       setFormData({
-        accountNumber: accountMetrics.login_id || "",
+        accountNumber: accountMetrics?.login_id || "",
         type: "N/A",
         group: "N/A",
-        investorPassword: accountMetrics.investor_password || "",
-        masterPassword: accountMetrics.password || "-",
+        investorPassword: accountMetrics?.investor_password || "",
+        masterPassword: accountMetrics?.password || "-",
         leverage: "N/A",
         startingBalance:
           `$${accountMetrics.initial_deposit?.toString()}` || "-",
-        startDate: accountMetrics.created_at
-          ? moment(accountMetrics.created_at).format("YYYY-MM-DD")
+        startDate: accountMetrics?.created_at
+          ? moment(accountMetrics?.created_at).format("YYYY-MM-DD")
           : "-",
-        expiryDate: accountMetrics.expiry_date
-          ? moment(accountMetrics.expiry_date).format("YYYY-MM-DD")
+        expiryDate: accountMetrics?.expiry_date
+          ? moment(accountMetrics?.expiry_date).format("YYYY-MM-DD")
           : "N/A",
       });
     }
@@ -47,15 +39,16 @@ const AccountInfo = ({ accountMetrics }) => {
     <Flex className="account-info" vertical gap={20}>
       <Flex className="customer-image-info">
         <Flex className="customer-image">
-          <img src={CustImage} alt="CustImage" />
+          {/* <img src={CustImage} alt="CustImage" /> */}
+          <Avatar size="large" className="avatar" icon={<UserOutlined />} />
         </Flex>
         <Flex className="customer-name">
           <p>
-            DavidHanson <br /> <span>Funded Trader</span>
+            {accountMetrics?.account_name} <br /> <span>Funded Trader</span>
           </p>
-          <Flex className="img-background">
+          {/* <Flex className="img-background">
             <EditIcon />
-          </Flex>
+          </Flex> */}
         </Flex>
       </Flex>
 
@@ -118,7 +111,7 @@ const AccountInfo = ({ accountMetrics }) => {
         </Flex>
       </Flex>
 
-      <Flex className="linked-platforms">
+      {/* <Flex className="linked-platforms">
         <Flex className="platforms">
           <h3 className="heading">Linked Platforms</h3>
           <Flex className="inner-content">
@@ -139,7 +132,7 @@ const AccountInfo = ({ accountMetrics }) => {
         <Flex className="Save-button">
           <NormalButton text="Save Changes" />
         </Flex>
-      </Flex>
+      </Flex> */}
     </Flex>
   );
 };

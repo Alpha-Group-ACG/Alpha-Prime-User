@@ -281,13 +281,13 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
           "N/A"
         ),
     },
-    {
-      title: "Graph",
-      dataIndex: "graph",
-      key: "graph",
-      width: 110,
-      render: () => <MiniGraph data={sampleData} />,
-    },
+    // {
+    //   title: "Graph",
+    //   dataIndex: "graph",
+    //   key: "graph",
+    //   width: 110,
+    //   render: () => <MiniGraph data={sampleData} />,
+    // },
   ];
 
   const metricConfig = [
@@ -657,8 +657,12 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
                   </span>
                   {item.pnl && (
                     <div className="event-title">
-                      <span className="event-title-text">{FormatUSD(item.pnl)} P&L</span>
-                      <span className="event-title-text">&nbsp;{item?.volume} Trades</span>
+                      <span className="event-title-text">
+                        {FormatUSD(item.pnl)} P&L
+                      </span>
+                      <span className="event-title-text">
+                        &nbsp;{item?.volume} Trades
+                      </span>
                     </div>
                   )}
                 </Flex>
