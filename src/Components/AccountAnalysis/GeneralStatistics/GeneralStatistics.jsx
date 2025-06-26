@@ -14,27 +14,10 @@ import AddTradeModal from "../../../ReusableComponents/TradingObjectiveChart/Mod
 const GeneralStatistics = ({ accountAnalysis, accountMetrics }) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
-  console.log(accountMetrics, "accountAnalysis");
 
   const [modalOpen, setModalOpen] = useState(false);
   const [modalKey, setModalKey] = useState(0);
-  console.log(accountAnalysis, "accountAnalysisaccountAnalysis");
 
-  const balanceCurve = {
-    no_of_trades: [12, 0, 0],
-    balance: [50000, 50215.92, 51000.92],
-    date: [
-      "2025-06-04 08:01:33.933433",
-      "2025-06-05 09:35:02.786086",
-      "2025-06-24 13:08:31.908577",
-    ],
-  };
-  const avg_profit_loss_curve = {
-    avg_profit: [12.5],
-    avg_loss: [-12.5],
-    no_of_trades: [12],
-    date: ["2025-06-04"],
-  };
   const [balanceSegment, setBalanceSegment] = useState(() => {
     return localStorage.getItem("gs_balance_segment") || "Balance";
   });
@@ -49,11 +32,11 @@ const GeneralStatistics = ({ accountAnalysis, accountMetrics }) => {
       name: balanceSegment,
       data:
         balanceSegment === "Balance"
-          ? balanceCurve.balance
-          : balanceCurve.no_of_trades,
+          ? accountAnalysis?.balance_curve?.balance
+          : accountAnalysis?.balance_curve?.no_of_trades,
     },
   ];
-  const balanceCategories = balanceCurve.date;
+  const balanceCategories = accountAnalysis?.balance_curve?.date;
 
   // Map avg_profit_loss_curve data for CurveGraph
   const avgProfitLossSeries = [
@@ -61,11 +44,11 @@ const GeneralStatistics = ({ accountAnalysis, accountMetrics }) => {
       name: winLossSegment === "Win" ? "Average Profit" : "Average Loss",
       data:
         winLossSegment === "Win"
-          ? avg_profit_loss_curve.avg_profit
-          : avg_profit_loss_curve.avg_loss,
+          ? accountAnalysis?.avg_profit_loss_curve?.avg_profit
+          : accountAnalysis?.avg_profit_loss_curve?.avg_loss,
     },
   ];
-  const avgProfitLossCategories = avg_profit_loss_curve.date;
+  const avgProfitLossCategories = accountAnalysis?.avg_profit_loss_curve?.date;
 
   return (
     <Flex className="general-statistics-container">

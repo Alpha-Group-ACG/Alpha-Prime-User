@@ -51,12 +51,12 @@ const sidebarItems = [
     icon: Trademate,
     activeIcon: Trademate,
   },
-  {
-    to: "/account-tracker",
-    label: "Account Tracker",
-    icon: AccountTracker,
-    activeIcon: AccountTracker,
-  },
+  // {
+  //   to: "/account-tracker",
+  //   label: "Account Tracker",
+  //   icon: AccountTracker,
+  //   activeIcon: AccountTracker,
+  // },
   // {
   //   to: "/profile",
   //   label: "Profile",

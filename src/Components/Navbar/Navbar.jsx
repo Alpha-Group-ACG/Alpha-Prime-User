@@ -18,7 +18,7 @@ import { Card, Flex, Typography, Avatar } from "antd";
 import { useTheme } from "../../Context/ThemeContext"; // ✅ Import useTheme
 import SearchBar from "../../ReusableComponents/SearchBar/SearchBar";
 import { deAuthenticates } from "../../utils/redux/deAuthenticater";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 const { Text, Title } = Typography;
 
@@ -74,6 +74,7 @@ const Navbar = ({ headerName }) => {
   ];
 
   const closeSidebar = () => setIsOpen(false);
+  const { currentUser } = useSelector((state) => state.auth);
 
   return (
     <>
@@ -116,7 +117,7 @@ const Navbar = ({ headerName }) => {
           <Link to="/profile/general">
             <Flex className="user-account" style={{ cursor: "pointer" }}>
               <Avatar size="large" src="https://i.pravatar.cc/300" />
-              <Text className="username">Esther Howard</Text>
+              <Text className="username">{currentUser?.fullname}</Text>
             </Flex>
           </Link>
 

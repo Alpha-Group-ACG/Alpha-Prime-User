@@ -69,7 +69,7 @@ const AccountMetrics = () => {
   // Fetch metrics when activeMetricsId changes
   useEffect(() => {
     if (activeMetricsId && idToken) {
-      dispatch(fetchAccountMetrics({ idToken, id: "292652" }));
+      dispatch(fetchAccountMetrics({ idToken, id: activeMetricsId }));
     }
   }, [activeMetricsId, idToken, dispatch]);
 
