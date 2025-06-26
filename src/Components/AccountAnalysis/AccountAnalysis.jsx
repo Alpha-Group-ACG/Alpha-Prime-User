@@ -80,7 +80,7 @@ const AccountAnalysis = () => {
             }
           />
           <Route
-            path="analysis" 
+            path="analysis"
             element={
               <AcAnalysis
                 accountAnalysis={accountAnalysis?.account_data_analysis}

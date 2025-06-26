@@ -1,20 +1,34 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./Achievements.scss";
-import { Flex, Modal } from "antd";
+import { Flex, Modal, Spin } from "antd";
 import BorderButton from "../../../ReusableComponents/Button/BorderButton/BorderButton";
 import { ReactComponent as FullScreenIcon } from "../../../Assets/Icons/FullScreenIcon.svg";
 import NormalButton from "../../../ReusableComponents/Button/NormalButton/NormalButton";
+import { getCertificatesList } from "../../../utils/apis/profile";
+import { useSelector } from "react-redux";
 
 const Achievements = () => {
   const [fullscreenVisible, setFullscreenVisible] = useState(false);
   const [selectedCertificate, setSelectedCertificate] = useState(null);
+  const [certificates, setCertificates] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const { idToken } = useSelector((state) => state.auth);
 
-  const certificates = [
-    { id: "Certificate@89734", image: "#", download: "#" },
-    { id: "Certificate@89456", image: "#", download: "#" },
-    { id: "Certificate@89333", image: "#", download: "#" },
-    { id: "Certificate@89211", image: "#", download: "#" },
-  ];
+  useEffect(() => {
+    const fetchCertificates = async () => {
+      setLoading(true);
+      try {
+        const data = await getCertificatesList(idToken);
+        console.log("data1", data);
+        setCertificates(data?.data);
+      } catch (error) {
+        setCertificates([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    if (idToken) fetchCertificates();
+  }, [idToken]);
 
   const openFullscreen = (certificate) => {
     setSelectedCertificate(certificate);
@@ -26,25 +40,36 @@ const Achievements = () => {
     setSelectedCertificate(null);
   };
 
+  console.log("certificates", certificates);
+
   return (
     <>
       <Flex className="achievements">
-        {certificates.map((cert) => (
-          <Flex className="certificates" key={cert.id}>
-            <Flex className="certificate-images">
-              <Flex
-                className="full-screen-image"
-                onClick={() => openFullscreen(cert)}
-              >
-                <FullScreenIcon />
+        {loading ? (
+          <Spin style={{ margin: "auto" }} />
+        ) : certificates.length === 0 ? (
+          <p style={{ margin: "auto" }}>No certificates found.</p>
+        ) : (
+          certificates?.map((cert) => (
+            <Flex className="certificates" key={cert.id}>
+              <Flex className="certificate-images">
+                <Flex
+                  className="full-screen-image"
+                  onClick={() => openFullscreen(cert)}
+                >
+                  <FullScreenIcon />
+                </Flex>
+                <Flex className="down-part">
+                  <p>{`${cert.user_email}`}</p>
+                </Flex>
               </Flex>
-              <Flex className="down-part">
-                <p>{cert.id}</p>
-              </Flex>
+              <BorderButton
+                text="Download"
+                onClick={() => window.open(cert.download, "_blank")}
+              />
             </Flex>
-            <BorderButton text="Download" />
-          </Flex>
-        ))}
+          ))
+        )}
       </Flex>
 
       {/* Fullscreen Modal */}
@@ -62,14 +87,16 @@ const Achievements = () => {
       >
         <Flex className="fullscreen-content">
           <Flex className="fullscreen-Certificate">
-            {/* Add actual certificate image here */}
-            {/* <img
-              src={selectedCertificate?.image}
-              alt={selectedCertificate?.id}
-              className="certificate-image"
-            /> */}
+            {/* Add actual certificate image here if available: <img src={selectedCertificate?.image} ... /> */}
             <Flex className="down-part">
-              <p>{selectedCertificate?.id}</p>
+              <p>{`Certificate #${selectedCertificate?.id}`}</p>
+              <p>{`Account: ${selectedCertificate?.account_login_id}`}</p>
+              <p>{`Payout: $${selectedCertificate?.payout_amount}`}</p>
+              <p>{`Date: ${
+                selectedCertificate?.created_at
+                  ? new Date(selectedCertificate.created_at).toLocaleString()
+                  : ""
+              }`}</p>
             </Flex>
           </Flex>
           <Flex className="buttons">

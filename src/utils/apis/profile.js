@@ -40,3 +40,26 @@ export const updateUserProfile = async (idToken, data) => {
     throw error;
   }
 };
+
+export const getCertificatesList = async (idToken, params = {}) => {
+  const config = {
+    headers: {
+      Authorization: `Bearer ${idToken}`,
+    },
+    params,
+  };
+
+  try {
+    const { data } = await axiosInstance.get(
+      `/account/certificates-list/`,
+      config
+    );
+    return data;
+  } catch (error) {
+    console.error(
+      "Error fetching certificates list:",
+      error?.response?.data || error.message
+    );
+    throw error;
+  }
+};
