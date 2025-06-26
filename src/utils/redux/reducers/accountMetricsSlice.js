@@ -19,7 +19,7 @@ export const fetchAccountMetrics = createAsyncThunk(
       // Return structured data object
       return {
         metrics: metrics?.data,
-        balanceEquity: balanceEquity,
+        balanceEquity: balanceEquity?.data,
         accountAnalysis: accountAnalysis?.data,
       };
     } catch (err) {

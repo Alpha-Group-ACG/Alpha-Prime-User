@@ -3,7 +3,10 @@ import { BrowserRouter } from "react-router-dom";
 import AppRoutes from "./Routes/Routes";
 import { useSelector } from "react-redux";
 import { useEffect } from "react";
-import { API_BASE_URL, setAuthToken } from "./utils/axiosInstance.js";
+import axiosInstance, {
+  API_BASE_URL,
+  setAuthToken,
+} from "./utils/axiosInstance.js";
 import axios from "axios";
 
 function App() {
@@ -12,6 +15,9 @@ function App() {
   useEffect(() => {
     setAuthToken(idToken);
   }, [idToken]);
+
+  const ap_device_id = localStorage.getItem("ap-device-id");
+  axiosInstance.defaults.headers.common["ap-device-id"] = ap_device_id;
   return (
     <div className="App">
       <BrowserRouter>

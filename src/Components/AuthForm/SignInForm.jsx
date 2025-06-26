@@ -11,6 +11,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { login } from "../../utils/redux/reducers/authSlice";
 import { changePass } from "../../utils/apis/auth";
+import { generateRandomId } from "../../utils/helpers/string";
 
 const SignInForm = () => {
   const dispatch = useDispatch();
@@ -27,6 +28,8 @@ const SignInForm = () => {
     setMessage("");
 
     try {
+      const ap_device_id = localStorage.getItem("ap-device-id");
+      !ap_device_id && localStorage.setItem("ap-device-id", generateRandomId());
       const result = await dispatch(login({ loginData: formData })).unwrap();
       setMessage("Login successful!");
       navigate("/");
