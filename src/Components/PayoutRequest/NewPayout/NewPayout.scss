@@ -38,7 +38,7 @@
     }
 
     .new-payout-btn {
-      paddingf-top: 15px;
+      padding-top: 15px;
     }
   }
 }
@@ -46,5 +46,59 @@
 .light-mode {
   .new-payout-header {
     border-bottom: 1px solid var(--Stroke, #cfd0cb) !important;
+  }
+}
+
+.payout-modal {
+  .ant-modal-content {
+    border-radius: 10px;
+    border: 1px solid var(--Stroke, #2f2820) !important;
+    background: var(--Header-Bg, #120e04) !important;
+    display: flex;
+    padding: 30px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    box-shadow: none !important;
+  }
+  .ant-modal-header {
+    background: transparent !important;
+    border-bottom: none !important;
+    .ant-modal-title {
+      color: var(--Text, #fff);
+      font-family: "TT Norms Pro Regular";
+      font-size: 18px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+    }
+  }
+  .ant-modal-close {
+    color: #fff !important;
+    .ant-modal-close-x {
+      color: #fff !important;
+    }
+  }
+  .ant-modal-body {
+    width: 100%;
+    padding: 0;
+  }
+}
+
+.light-mode {
+  .payout-modal {
+    .ant-modal-content {
+      border: 1px solid var(--Stroke, #cfd0cb) !important;
+      background: var(--Header-Bg, #fff) !important;
+    }
+    .ant-modal-title {
+      color: #1b1b1b !important;
+    }
+    .ant-modal-close {
+      color: #1b1b1b !important;
+      .ant-modal-close-x {
+        color: #1b1b1b !important;
+      }
+    }
   }
 }

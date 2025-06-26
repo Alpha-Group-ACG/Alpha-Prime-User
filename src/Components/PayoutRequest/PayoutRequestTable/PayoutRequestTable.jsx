@@ -130,7 +130,7 @@ const PayoutRequestTable = () => {
       key: "certificate",
       width: 130,
       render: () => (
-        <Flex justify="center">
+        <Flex justify="center" style={{ cursor: "pointer" }}>
           {isDark ? <DarkDownload /> : <LightDownload />}
         </Flex>
       ),

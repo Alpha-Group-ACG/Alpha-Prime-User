@@ -113,10 +113,12 @@ const Navbar = ({ headerName }) => {
             </button>
           </Flex>
 
-          <Flex className="user-account">
-            <Avatar size="large" src="https://i.pravatar.cc/300" />
-            <Text className="username">Esther Howard</Text>
-          </Flex>
+          <Link to="/profile/general">
+            <Flex className="user-account" style={{ cursor: "pointer" }}>
+              <Avatar size="large" src="https://i.pravatar.cc/300" />
+              <Text className="username">Esther Howard</Text>
+            </Flex>
+          </Link>
 
           {/* Mobile hamburger menu */}
           <Card className="mobile-header-hamburger">

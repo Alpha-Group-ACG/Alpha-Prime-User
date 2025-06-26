@@ -57,12 +57,12 @@ const sidebarItems = [
     icon: AccountTracker,
     activeIcon: AccountTracker,
   },
-  {
-    to: "/profile",
-    label: "Profile",
-    icon: AccountTracker,
-    activeIcon: AccountTracker,
-  },
+  // {
+  //   to: "/profile",
+  //   label: "Profile",
+  //   icon: AccountTracker,
+  //   activeIcon: AccountTracker,
+  // },
 ];
 
 function Sidebar({ isCollapsed }) {

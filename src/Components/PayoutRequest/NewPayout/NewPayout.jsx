@@ -11,8 +11,9 @@ import SimpleDropdown from "../../../ReusableComponents/Dropdown/SimpleDropdown/
 import InputField from "../../../ReusableComponents/InputField/InputField";
 import NormalButton from "../../../ReusableComponents/Button/NormalButton/NormalButton";
 import { getEligibleAccount, payoutRequest } from "../../../utils/apis/payout";
+import CustomNotification from "../../../ReusableComponents/CustomNotification/CustomNotification";
 
-const NewPayout = () => {
+const NewPayout = ({ onSuccess }) => {
   const { idToken } = useSelector((state) => state.auth);
   const [eligibleAccount, setEligibleAccount] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -46,7 +47,7 @@ const NewPayout = () => {
   }, [idToken]);
 
   const validationSchema = Yup.object().shape({
-    account: Yup.string().required("Account is required"),
+    login_id: Yup.string().required("Account is required"),
     payout_type: Yup.string().required("Payout type is required"),
     method: Yup.string().required("Payout method is required"),
     amount: Yup.number()
@@ -59,11 +60,14 @@ const NewPayout = () => {
     try {
       setIsLoading(true);
       await payoutRequest(idToken, values);
-      message.success("Payout request submitted!");
+      CustomNotification.show("success");
+      // message.success("Payout request submitted!");
       resetForm();
+      if (onSuccess) onSuccess();
     } catch (error) {
       console.error("Error submitting payout request:", error);
-      message.error("Failed to submit payout request.");
+      CustomNotification.show("error");
+      // message.error("Failed to submit payout request.");
     } finally {
       setIsLoading(false);
       setSubmitting(false);
@@ -78,7 +82,7 @@ const NewPayout = () => {
 
       <Formik
         initialValues={{
-          account: "",
+          login_id: "",
           payout_type: "PFS",
           method: "WISE",
           amount: "",
@@ -99,14 +103,14 @@ const NewPayout = () => {
               <SimpleDropdown
                 label="Account"
                 placeholder="Select Account"
-                value={values.account}
+                value={values.login_id}
                 onChange={(val, option) => {
-                  setFieldValue("account", val);
+                  setFieldValue("login_id", val);
                   setFieldValue("amount", option?.amount || "");
                 }}
                 options={eligibleAccount}
                 className="simple-dropdown"
-                error={touched.account && errors.account}
+                error={touched.login_id && errors.login_id}
               />
 
               <SimpleDropdown
@@ -146,7 +150,6 @@ const NewPayout = () => {
                 htmlType="submit"
                 enableLoader={true}
                 width={166}
-                onClick={handleSubmit}
                 loading={isLoading || isSubmitting}
               />
             </Flex>
