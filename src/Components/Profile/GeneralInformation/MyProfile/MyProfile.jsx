@@ -9,8 +9,9 @@ import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import CustomNotification from "../../../../ReusableComponents/CustomNotification/CustomNotification";
 import "./MyProfile.scss";
+import { country } from "../../../../utils/helpers/CountryList";
 
-const MyProfile = () => {
+const MyProfile = ({ setUserProfile, editMode, setEditMode }) => {
   const [isLoading, setIsLoading] = useState(false);
   const { idToken } = useSelector((state) => state.auth);
   const [profile, setProfile] = useState({});
@@ -18,9 +19,11 @@ const MyProfile = () => {
   const fetchProfile = async () => {
     try {
       const response = await getProfile(idToken);
-      
+      console.log(response, ":response");
+
       if (response) {
-        setProfile();
+        setProfile(response?.data);
+        setUserProfile(response?.data);
       }
     } catch (error) {}
   };
@@ -31,14 +34,15 @@ const MyProfile = () => {
   return (
     <Formik
       initialValues={{
-        first_name: "",
-        last_name: "",
-        contact: "",
-        country: "",
-        country_code: "+91",
-        city: "",
-        email: "",
+        first_name: profile.first_name || "",
+        last_name: profile.last_name || "",
+        contact: profile.contact || "",
+        country: profile.country || "",
+        country_code: profile.country_code || "+91",
+        city: profile.city || "",
+        email: profile.email || "",
       }}
+      enableReinitialize={true}
       validationSchema={Yup.object().shape({
         first_name: Yup.string().required("First name is required"),
         last_name: Yup.string().required("Last name is required"),
@@ -52,7 +56,18 @@ const MyProfile = () => {
       onSubmit={async (values, { setSubmitting }) => {
         try {
           setIsLoading(true);
-          await updateProfile(idToken, values);
+          const updateData = {
+            first_name: values.first_name,
+            last_name: values.last_name,
+            contact: values.contact,
+            country: values.country,
+            country_code: values.country_code,
+            city: values.city,
+            email: values.email,
+          };
+          await updateProfile(idToken, updateData);
+          fetchProfile();
+          setEditMode(false);
           CustomNotification.show("success");
         } catch (err) {
           console.error("Profile update error:", err);
@@ -81,6 +96,7 @@ const MyProfile = () => {
                 value={values.first_name}
                 onChange={handleChange}
                 error={touched.first_name && errors.first_name}
+                disabled={!editMode}
               />
               <InputField
                 label="Last Name"
@@ -89,14 +105,16 @@ const MyProfile = () => {
                 value={values.last_name}
                 onChange={handleChange}
                 error={touched.last_name && errors.last_name}
+                disabled={!editMode}
               />
               <InputField
                 label="Contact"
                 name="contact"
-                placeholder="+91 |"
+                placeholder="Contact"
                 value={values.contact}
                 onChange={handleChange}
                 error={touched.contact && errors.contact}
+                disabled={!editMode}
               />
             </Flex>
 
@@ -106,6 +124,7 @@ const MyProfile = () => {
                 name="email"
                 placeholder="Enter Your Email"
                 value={values.email}
+                disabled
                 onChange={handleChange}
                 error={touched.email && errors.email}
               />
@@ -115,35 +134,34 @@ const MyProfile = () => {
                 placeholder="Select your Country"
                 value={values.country}
                 onChange={(val) => setFieldValue("country", val)}
-                options={[
-                  { value: "India", label: "India" },
-                  { value: "UK", label: "UK" },
-                ]}
+                options={country.map((item) => ({
+                  label: item.country,
+                  value: item.country,
+                }))}
                 error={touched.country && errors.country}
+                disabled={!editMode}
               />
-
-              <SimpleDropdown
+              <InputField
                 label="City"
-                placeholder="Select your City"
+                name="city"
+                placeholder="Enter your City"
                 value={values.city}
-                onChange={(val) => setFieldValue("city", val)}
-                options={[
-                  { value: "Mumbai", label: "Mumbai" },
-                  { value: "Agra", label: "Agra" },
-                  { value: "Bhopal", label: "Bhopal" },
-                ]}
-                error={touched.city && errors.city}
+                onChange={handleChange}
+                error={touched.city && errors.email}
+                disabled={!editMode}
               />
             </Flex>
           </Flex>
 
-          <Flex className="save-changes">
-            <NormalButton
-              text="Save Changes"
-              htmlType="submit"
-              loading={isLoading || isSubmitting}
-            />
-          </Flex>
+          {editMode && (
+            <Flex className="save-changes">
+              <NormalButton
+                text="Save Changes"
+                htmlType="submit"
+                loading={isLoading || isSubmitting}
+              />
+            </Flex>
+          )}
         </Form>
       )}
     </Formik>

@@ -12,12 +12,13 @@ const GeneralInformation = () => {
   const [selectedSegment, setSelectedSegment] = useState(() => {
     return localStorage.getItem("generalInfoTab") || "My Profile";
   });
-
+  const [userProfile, setUserProfile] = useState({});
+  const [editMode, setEditMode] = useState(false);
   return (
     <Flex className="general-info--main" vertical>
       <Flex className="general-info-segmented">
         <SegmentedControl
-          options={["My Profile", "Password", "Account Setting"]}
+          options={["My Profile", "Password"]}
           value={selectedSegment}
           onChange={(val) => {
             setSelectedSegment(val);
@@ -36,15 +37,29 @@ const GeneralInformation = () => {
           </Flex>
           <Flex className="customer-name">
             <p>
-              DavidHanson <br />
+              <span>
+                {userProfile.first_name}&nbsp;
+                {userProfile.last_name}
+              </span>{" "}
+              <br />
               <span>Funded Trader</span>
             </p>
-            <Flex className="img-background">
+            <Flex
+              className="img-background"
+              onClick={() => setEditMode((prev) => !prev)}
+              style={{ cursor: "pointer" }}
+            >
               <EditIcon />
             </Flex>
           </Flex>
         </Flex>
-        {selectedSegment === "My Profile" && <MyProfile />}
+        {selectedSegment === "My Profile" && (
+          <MyProfile
+            setUserProfile={setUserProfile}
+            editMode={editMode}
+            setEditMode={setEditMode}
+          />
+        )}
         {selectedSegment === "Password" && <PasswordSettings />}
         {selectedSegment === "Account Setting" && <AccountSettings />}
       </Flex>

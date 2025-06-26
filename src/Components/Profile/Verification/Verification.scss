@@ -51,7 +51,7 @@
           //     outline: 2px solid rgba(179, 138, 43, 0.6);
           //   }
           @media screen and (max-width: 450px) {
-            min-width: 150PX;
+            min-width: 150px;
             width: 100%;
           }
         }
@@ -89,7 +89,8 @@
     .inputs {
       width: 100%;
       gap: 20px;
-      @media screen and (max-width:500px) {
+
+      @media screen and (max-width: 500px) {
         flex-direction: column;
       }
     }
@@ -122,6 +123,10 @@
         @media screen and (max-width: 666px) {
           flex-direction: column;
         }
+        &.address {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        }
       }
     }
     .save-changes {
@@ -148,8 +153,8 @@
     align-items: flex-start;
     gap: 20px;
   }
-  .ant-modal-close-x{
-    color: #fff ;
+  .ant-modal-close-x {
+    color: #fff;
   }
   .ant-modal-header {
     background: transparent;
@@ -185,12 +190,12 @@
         align-items: center;
         gap: 20px;
         align-self: stretch;
-        @media screen and (max-width:500px) {
+        @media screen and (max-width: 500px) {
           flex-direction: column;
         }
       }
     }
-    .save-button{
+    .save-button {
       width: 100%;
       .normal-button {
         width: 100%;
@@ -285,7 +290,7 @@ body.ant-scrolling-effect {
       filter: brightness(0.1) !important;
     }
   }
-  .ant-modal-close-x{
-    color: #1b1b1b ;
+  .ant-modal-close-x {
+    color: #1b1b1b;
   }
 }

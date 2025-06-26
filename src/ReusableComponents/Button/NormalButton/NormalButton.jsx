@@ -11,40 +11,17 @@ const NormalButton = ({
   type = "default",
   onClick,
   width = "100%",
-  enableLoader = false,
-  loadingIndex = 0,
-  isLoading = false,
+  loading = false,
   prefixIcon = null,
-  suffixIcon = null, 
+  suffixIcon = null,
   controlHeight = 44,
   ...restProps
 }) => {
-  const [loadings, setLoadings] = useState([]);
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
-  const enterLoading = (index) => {
-    setLoadings((prev) => {
-      const newLoadings = [...prev];
-      newLoadings[index] = true;
-      return newLoadings;
-    });
-
-    setTimeout(() => {
-      setLoadings((prev) => {
-        const newLoadings = [...prev];
-        newLoadings[index] = false;
-        return newLoadings;
-      });
-
-      if (onClick) onClick();
-    }, 1000);
-  };
-
   const handleClick = () => {
-    if (enableLoader) {
-      enterLoading(loadingIndex);
-    } else if (onClick) {
+    if (onClick) {
       onClick();
     }
   };
@@ -90,20 +67,16 @@ const NormalButton = ({
         <Button
           type={type}
           onClick={handleClick}
-          loading={enableLoader ? loadings[loadingIndex] : false}
+          loading={loading}
           {...restProps}
           style={{ width: width }}
           className="normal-btn-container"
         >
-          {isLoading ? (
-            <Spinner />
-          ) : (
-            <span className="button-content">
-              {prefixIcon && <span className="prefix-icon">{prefixIcon}</span>}
-              {children || text}
-              {suffixIcon && <span className="suffix-icon">{suffixIcon}</span>}
-            </span>
-          )}
+          <span className="button-content">
+            {prefixIcon && <span className="prefix-icon">{prefixIcon}</span>}
+            {children || text}
+            {suffixIcon && <span className="suffix-icon">{suffixIcon}</span>}
+          </span>
         </Button>
       </ConfigProvider>
     </Flex>

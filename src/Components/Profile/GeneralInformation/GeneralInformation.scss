@@ -37,6 +37,10 @@
         font-style: normal;
         font-weight: 700;
         line-height: 119%; /* 16.66px */
+        span {
+          text-align: start;
+          width: 100%;
+        }
       }
       span {
         color: var(--Secondary-SB-250-White, #f6f6f6);

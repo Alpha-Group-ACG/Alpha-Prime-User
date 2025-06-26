@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./Verification.scss";
 import { Flex, Modal } from "antd";
 import BorderButton from "../../../ReusableComponents/Button/BorderButton/BorderButton";
@@ -8,13 +8,16 @@ import { ReactComponent as VisaIcon } from "../../../Assets/Icons/VisaIcon.svg";
 import { ReactComponent as PaypalIcon } from "../../../Assets/Icons/PaypalIcon.svg";
 import { ReactComponent as EditIcon } from "../../../Assets/Icons/Editicon.svg";
 import InputField from "../../../ReusableComponents/InputField/InputField";
-import SimpleDropdown from "../../../ReusableComponents/Dropdown/SimpleDropdown/SimpleDropdown";
 import NormalButton from "../../../ReusableComponents/Button/NormalButton/NormalButton";
+import {
+  paymentGetRequest,
+  verificationPostRequest,
+} from "../../../utils/apis/payout";
+import { useSelector } from "react-redux";
 
 const Verification = () => {
-  const [activeMethod, setActiveMethod] = useState(null);
-  const [selectedCountry, setSelectedCountry] = useState(null);
-  const [selectedCity, setSelectedCity] = useState(null);
+  const [paymentMode, setPaymentMode] = useState("deel");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const showModal = () => {
     setIsModalOpen(true);
@@ -24,6 +27,61 @@ const Verification = () => {
   };
   const handleCancel = () => {
     setIsModalOpen(false);
+  };
+  const { idToken } = useSelector((state) => state.auth);
+  const [profileDetails, setProfileDetails] = useState({});
+
+  const fetchProfileDetails = async () => {
+    try {
+      const response = await paymentGetRequest(idToken, paymentMode);
+      if (response && response.data) {
+        setProfileDetails(response.data?.data);
+      }
+    } catch (error) {}
+  };
+  useEffect(() => {
+    fetchProfileDetails();
+  }, [paymentMode]);
+
+  const handleDetailChange = (key, value) => {
+    setProfileDetails((prev) => ({ ...prev, [key]: value }));
+  };
+  const handleAddressChange = (key, value) => {
+    setProfileDetails((prev) => ({
+      ...prev,
+      address: {
+        ...prev.address,
+        [key]: value,
+      },
+    }));
+  };
+
+  const handleSubmit = async () => {
+    try {
+      setIsSubmitting(true);
+      let payload = { ...profileDetails };
+      if (paymentMode === "deel") {
+        delete payload.id;
+        delete payload.user;
+        delete payload.default;
+      }
+      if (paymentMode === "wire") {
+        delete payload.id;
+        delete payload.user;
+        delete payload.default;
+        if (payload.address) {
+          payload.address = { ...payload.address };
+          delete payload.address.id;
+          delete payload.address.default;
+          delete payload.address.profile;
+        }
+      }
+      await verificationPostRequest(idToken, payload, paymentMode);
+      fetchProfileDetails();
+    } catch (error) {
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -37,18 +95,18 @@ const Verification = () => {
               leftIcon={<DeelIcon />}
               controlHeight={72}
               className={`button-border ${
-                activeMethod === "deel" ? "active" : ""
+                paymentMode === "deel" ? "active" : ""
               }`}
-              onClick={() => setActiveMethod("deel")}
+              onClick={() => setPaymentMode("deel")}
             />
             <BorderButton
               text=""
               leftIcon={<BankICon />}
               controlHeight={72}
               className={`button-border ${
-                activeMethod === "bank" ? "active" : ""
+                paymentMode === "wire" ? "active" : ""
               }`}
-              onClick={() => setActiveMethod("bank")}
+              onClick={() => setPaymentMode("wire")}
             />
           </Flex>
         </Flex>
@@ -76,43 +134,64 @@ const Verification = () => {
       <Flex className="billing-details">
         <Flex className="headline">Billing Details</Flex>
         <Flex className="all-inputs">
-          <Flex className="inputs">
-            <InputField label="First Name" placeholder="Write....." />
-            <InputField label="Last Name" placeholder="Write....." />
-            <InputField label="Contact" placeholder="+91  |" />
-          </Flex>
-          <Flex className="inputs">
-            <InputField placeholder="Enter Your Email" label="Email" />
-            <SimpleDropdown
-              label="Country"
-              placeholder="Select your Country"
-              value={selectedCountry}
-              onChange={(val) => setSelectedCountry(val)}
-              options={[
-                { value: "India", label: "India" },
-                { value: "UK", label: "UK" },
-              ]}
-            />
-            <SimpleDropdown
-              label="City"
-              placeholder="Select your City"
-              value={selectedCity}
-              onChange={(val) => setSelectedCity(val)}
-              options={[
-                { value: "Mumbai", label: "Mumbai" },
-                { value: "Agra", label: "Agra" },
-                { value: "Bhopal", label: "Bhopal" },
-              ]}
-            />
-          </Flex>
-          <Flex className="inputs">
-            <InputField label="House No." placeholder="Write....." />
-            <InputField label="Street" placeholder="Write....." />
-            <InputField label="Zip Code" placeholder="Write....." />
-          </Flex>
+          {paymentMode === "deel" && profileDetails.email && (
+            <Flex className="inputs">
+              <InputField
+                label="Email"
+                value={profileDetails.email}
+                onChange={(e) => handleDetailChange("email", e.target.value)}
+              />
+            </Flex>
+          )}
+          {paymentMode === "wire" && (
+            <>
+              <Flex className="inputs">
+                {Object.entries(profileDetails)
+                  .filter(
+                    ([key, value]) =>
+                      !["id", "default", "user", "address"].includes(key)
+                  )
+                  .map(([key, value]) => (
+                    <InputField
+                      key={key}
+                      label={key
+                        .replace(/_/g, " ")
+                        .replace(/\b\w/g, (l) => l.toUpperCase())}
+                      value={value}
+                      onChange={(e) => handleDetailChange(key, e.target.value)}
+                    />
+                  ))}
+              </Flex>
+              {profileDetails.address && (
+                <Flex className="inputs address">
+                  {Object.entries(profileDetails.address)
+                    .filter(
+                      ([key]) => !["id", "default", "profile"].includes(key)
+                    )
+                    .reverse()
+                    .map(([key, value]) => (
+                      <InputField
+                        key={key}
+                        label={key
+                          .replace(/_/g, " ")
+                          .replace(/\b\w/g, (l) => l.toUpperCase())}
+                        value={value}
+                        onChange={(e) =>
+                          handleAddressChange(key, e.target.value)
+                        }
+                      />
+                    ))}
+                </Flex>
+              )}
+            </>
+          )}
         </Flex>
         <Flex className="save-changes">
-          <NormalButton text="Save Changes" />
+          <NormalButton
+            onClick={handleSubmit}
+            loading={isSubmitting}
+            text="Save Changes"
+          />
         </Flex>
       </Flex>
       <Modal
