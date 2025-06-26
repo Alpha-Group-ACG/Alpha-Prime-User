@@ -9,6 +9,7 @@ import axiosInstance from "../../axiosInstance";
 export const login = createAsyncThunk(
   "auth/login",
   async (credentials, thunkAPI) => {
+    console.log(credentials, "credentialscredentials");
     try {
       const response = await axiosInstance.post(
         `/auth/login/`,
@@ -73,6 +74,21 @@ const userData = createSlice({
       state.refreshToken = null;
       state.rememberMe = false;
     },
+    setAuthData: (state, action) => {
+      const {
+        currentUser,
+        isAuthenticated,
+        idToken,
+        refreshToken,
+        rememberMe,
+      } = action.payload;
+
+      state.currentUser = currentUser;
+      state.isAuthenticated = isAuthenticated;
+      state.idToken = idToken;
+      state.refreshToken = refreshToken;
+      state.rememberMe = rememberMe;
+    },
   },
   extraReducers: (builder) => {
     // -------------------------------
@@ -136,5 +152,5 @@ const userData = createSlice({
 // Exports
 // ----------------------------------
 
-export const { deAuthenticate } = userData.actions;
+export const { deAuthenticate, setAuthData } = userData.actions;
 export default userData.reducer;

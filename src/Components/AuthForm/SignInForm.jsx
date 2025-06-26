@@ -8,9 +8,9 @@ import { ReactComponent as GoogleLogo } from "../../Assets/Icons/googleLogo.svg"
 import { ReactComponent as OpenEye } from "../../Assets/Icons/OpenEyeIcon.svg";
 import { ReactComponent as ClosedEye } from "../../Assets/Icons/CloseEyeIcon.svg";
 import { useDispatch } from "react-redux";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { login } from "../../utils/redux/reducers/authSlice";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { login, setAuthData } from "../../utils/redux/reducers/authSlice";
 import { changePass } from "../../utils/apis/auth";
 import { generateRandomId } from "../../utils/helpers/string";
 
@@ -23,6 +23,32 @@ const SignInForm = () => {
   const [newPassword, setNewPassword] = useState("");
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+
+  const location = useLocation();
+
+  useEffect(() => {
+    // Parse URL parameters
+    const searchParams = new URLSearchParams(location.search);
+    const idToken = searchParams.get("idToken");
+    const refreshToken = searchParams.get("refreshToken");
+
+    // If both tokens are available
+    if (idToken && refreshToken) {
+      // Dispatch auth data
+      dispatch(
+        setAuthData({
+          currentUser: { fullname: "" },
+          isAuthenticated: true,
+          idToken,
+          refreshToken,
+          rememberMe: true,
+        })
+      );
+
+      // Redirect to home page
+      navigate("/");
+    }
+  }, [location.search, dispatch, navigate]);
 
   const togglePasswordVisibility = () => {
     setShowPassword((prev) => !prev);
