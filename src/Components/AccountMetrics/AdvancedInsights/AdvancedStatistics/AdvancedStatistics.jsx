@@ -9,13 +9,67 @@ import MiniGraph from "../../../../ReusableComponents/Graph/MiniGraph/MiniGraph"
 import { ReactComponent as DownIcon } from "../../../../Assets/Icons/DownArrow.svg";
 import { FormatUSD } from "../../../../utils/helpers/string";
 import moment from "moment";
+import Flag from "react-world-flags";
+
+const currencyToCountry = {
+  USD: "US",
+  EUR: "EU",
+  JPY: "JP",
+  GBP: "GB",
+  AUD: "AU",
+  CAD: "CA",
+  CHF: "CH",
+  NZD: "NZ",
+  // Add more as needed
+};
+
+function getCountryCodes(symbol) {
+  if (symbol.length === 6) {
+    const base = symbol.slice(0, 3);
+    const quote = symbol.slice(3, 6);
+    return [currencyToCountry[base], currencyToCountry[quote]];
+  }
+  return [null, null];
+}
+
+const getAccountInsights = (accountAnalysis, metrics) => {
+  // Try to get from accountAnalysis.account_data_insights first
+  const insights = accountAnalysis || {};
+  const stats = metrics?.account_metrics || {};
+  return {
+    number_of_trades: insights.total_trades ?? stats.total_trades ?? null,
+    long_won: insights.long_won ?? stats.long_won ?? null,
+    long_trade: insights.long_trade ?? stats.long_trade ?? null,
+    total_profit: insights.total_profit ?? stats.total_profit ?? null,
+    total_loss: insights.total_loss ?? stats.total_loss ?? null,
+    short_won: insights.short_won ?? stats.short_won ?? null,
+    short_trade: insights.short_trade ?? stats.short_trade ?? null,
+    best_trade: insights.best_trade ?? stats.best_trade ?? null,
+    worst_trade: insights.worst_trade ?? stats.worst_trade ?? null,
+    average_win: insights.average_win ?? stats.average_win ?? null,
+    average_loss: insights.average_loss ?? stats.average_loss ?? null,
+    lots: insights.lots ?? stats.lots ?? null,
+    commission: insights.commission ?? stats.commission ?? null,
+    pip: insights.pip ?? stats.pip ?? null,
+    best_trade_pip: insights.best_trade_pip ?? stats.best_trade_pip ?? null,
+    worst_trade_pip: insights.worst_trade_pip ?? stats.worst_trade_pip ?? null,
+    average_trade_length:
+      insights.average_trade_length ?? stats.average_trade_length ?? null,
+    loss_ratio: insights.loss_ratio ?? stats.loss_ratio ?? null,
+    profit: insights.profit ?? stats.profit ?? null,
+    // Add more fields as needed
+  };
+};
 
 const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
   const sampleData = [80, 60, 40, 50, 55, 30];
   const [selectedDateValue, setSelectedDateValue] = useState([]);
   const [selectedDay, setSelectedDay] = useState(Date.now());
 
-  const accountInsights = accountAnalysis?.account_data_insights;
+  const accountInsights = getAccountInsights(
+    accountAnalysis?.account_data_insights,
+    metrics
+  );
 
   const columns = [
     {
@@ -294,149 +348,85 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
       ...(stat || {}),
     };
   });
+  const options = [
+    { label: "All", value: null },
+    { label: "Profit", value: "Profit" },
+    { label: "Loss", value: "Loss" },
+    { label: "Buy", value: "buy" },
+    { label: "Sell", value: "sell" },
+  ];
+  const [selectedFilters, setSelectedFilters] = useState([null]);
+
+  const filteredTradeJournal = selectedDateValue?.filter((trade) => {
+    // If "All" is selected or no filters, show all data
+    if (selectedFilters.includes(null) || !selectedFilters.length) return true;
+
+    let match = false;
+    selectedFilters.forEach((filter) => {
+      if (filter === "Profit" && parseFloat(trade.pnl) > 0) match = true;
+      if (filter === "Loss" && parseFloat(trade.pnl) < 0) match = true;
+
+      if (filter === "buy" && trade.in_action?.toLowerCase() === "buy")
+        match = true;
+      if (filter === "sell" && trade.in_action?.toLowerCase() === "sell")
+        match = true;
+    });
+    return match;
+  });
 
   return (
     <Flex className="advanced-statistics-data-component">
       <Flex className="statistics-first-component">
         <Flex className="scroller-component">
-          <Flex className="countries-container">
-            <Flex className="left-info">
-              <Flex className="countries-flag">
-                <img
-                  src="https://flagcdn.com/w40/us.png"
-                  alt="usd"
-                  className="flag-icon"
-                />
-                <span className="currency-code">USD /</span>
-                <img
-                  src="https://flagcdn.com/w40/jp.png"
-                  alt="jpy"
-                  className="flag-icon"
-                />
-                <span className="currency-code">JPY</span>
-              </Flex>
-              <Flex className="currency-names">U.D DOLLOR / JAPANESE YEN</Flex>
-            </Flex>
-            <Flex className="right-info">
-              <div className="price">115.451</div>
-              <div className="change">+0.00177 (+0.13%)</div>
-            </Flex>
-          </Flex>
-          <Flex className="countries-container">
-            <Flex className="left-info">
-              <Flex className="countries-flag">
-                <img
-                  src="https://flagcdn.com/w40/us.png"
-                  alt="usd"
-                  className="flag-icon"
-                />
-                <span className="currency-code">USD /</span>
-                <img
-                  src="https://flagcdn.com/w40/jp.png"
-                  alt="jpy"
-                  className="flag-icon"
-                />
-                <span className="currency-code">JPY</span>
-              </Flex>
-              <Flex className="currency-names">U.D DOLLOR / JAPANESE YEN</Flex>
-            </Flex>
-            <Flex className="right-info">
-              <div className="price">115.451</div>
-              <div className="change">+0.00177 (+0.13%)</div>
-            </Flex>
-          </Flex>
-          <Flex className="countries-container">
-            <Flex className="left-info">
-              <Flex className="countries-flag">
-                <img
-                  src="https://flagcdn.com/w40/us.png"
-                  alt="usd"
-                  className="flag-icon"
-                />
-                <span className="currency-code">USD /</span>
-                <img
-                  src="https://flagcdn.com/w40/jp.png"
-                  alt="jpy"
-                  className="flag-icon"
-                />
-                <span className="currency-code">JPY</span>
-              </Flex>
-              <Flex className="currency-names">U.D DOLLOR / JAPANESE YEN</Flex>
-            </Flex>
-            <Flex className="right-info">
-              <div className="price">115.451</div>
-              <div className="change">+0.00177 (+0.13%)</div>
-            </Flex>
-          </Flex>
-          <Flex className="countries-container">
-            <Flex className="left-info">
-              <Flex className="countries-flag">
-                <img
-                  src="https://flagcdn.com/w40/us.png"
-                  alt="usd"
-                  className="flag-icon"
-                />
-                <span className="currency-code">USD /</span>
-                <img
-                  src="https://flagcdn.com/w40/jp.png"
-                  alt="jpy"
-                  className="flag-icon"
-                />
-                <span className="currency-code">JPY</span>
-              </Flex>
-              <Flex className="currency-names">U.D DOLLOR / JAPANESE YEN</Flex>
-            </Flex>
-            <Flex className="right-info">
-              <div className="price">115.451</div>
-              <div className="change">+0.00177 (+0.13%)</div>
-            </Flex>
-          </Flex>
-          <Flex className="countries-container">
-            <Flex className="left-info">
-              <Flex className="countries-flag">
-                <img
-                  src="https://flagcdn.com/w40/us.png"
-                  alt="usd"
-                  className="flag-icon"
-                />
-                <span className="currency-code">USD /</span>
-                <img
-                  src="https://flagcdn.com/w40/jp.png"
-                  alt="jpy"
-                  className="flag-icon"
-                />
-                <span className="currency-code">JPY</span>
-              </Flex>
-              <Flex className="currency-names">U.D DOLLOR / JAPANESE YEN</Flex>
-            </Flex>
-            <Flex className="right-info">
-              <div className="price">115.451</div>
-              <div className="change">+0.00177 (+0.13%)</div>
-            </Flex>
-          </Flex>
-          <Flex className="countries-container">
-            <Flex className="left-info">
-              <Flex className="countries-flag">
-                <img
-                  src="https://flagcdn.com/w40/us.png"
-                  alt="usd"
-                  className="flag-icon"
-                />
-                <span className="currency-code">USD /</span>
-                <img
-                  src="https://flagcdn.com/w40/jp.png"
-                  alt="jpy"
-                  className="flag-icon"
-                />
-                <span className="currency-code">JPY</span>
-              </Flex>
-              <Flex className="currency-names">U.D DOLLOR / JAPANESE YEN</Flex>
-            </Flex>
-            <Flex className="right-info">
-              <div className="price">115.451</div>
-              <div className="change">+0.00177 (+0.13%)</div>
-            </Flex>
-          </Flex>
+          {accountAnalysis?.account_data_insights?.symbols &&
+            Object.entries(accountAnalysis.account_data_insights.symbols).map(
+              ([symbol, stats]) => {
+                const [countryCode1, countryCode2] = getCountryCodes(symbol);
+                return (
+                  <Flex className="countries-container" key={symbol}>
+                    <Flex className="left-info">
+                      <Flex className="countries-flag">
+                        {countryCode1 && (
+                          <Flag
+                            code={countryCode1}
+                            style={{
+                              width: 18,
+                              height: 18,
+                              borderRadius: "100%",
+                              objectFit: "cover",
+                            }}
+                          />
+                        )}
+                        <span className="currency-code">
+                          {symbol.slice(0, 3)} /
+                        </span>
+                        {countryCode2 && (
+                          <Flag
+                            code={countryCode2}
+                            style={{
+                              width: 18,
+                              height: 18,
+                              borderRadius: "100%",
+                              objectFit: "cover",
+                            }}
+                          />
+                        )}
+                        <span className="currency-code">
+                          {symbol.slice(3, 6)}
+                        </span>
+                      </Flex>
+                      <Flex className="currency-names">{symbol}</Flex>
+                    </Flex>
+                    <Flex className="right-info">
+                      <div className="price">Profit: {stats.profit}</div>
+                      <div className="change">
+                        Lots: {stats.lots} | Trades: {stats.trades}
+                      </div>
+                    </Flex>
+                  </Flex>
+                );
+              }
+            )}
         </Flex>
 
         <Flex className="advanced-statistics">
@@ -445,14 +435,24 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
           <Flex className="statistics-details-box">
             <Flex className="box-one">
               <p>Trades</p>
-              <p>{accountInsights?.number_of_trades ?? "-"}</p>
+              <p>
+                {accountInsights.number_of_trades != null
+                  ? accountInsights.number_of_trades
+                  : "N/A"}
+              </p>
             </Flex>
             <Flex className="box-two">
               <p>
-                Longs Won: ({accountInsights?.long_won}/
-                {accountInsights?.long_trade}){" "}
-                {accountInsights?.long_won != null &&
-                accountInsights?.long_trade
+                Longs Won: (
+                {accountInsights.long_won != null
+                  ? accountInsights.long_won
+                  : "N/A"}
+                /
+                {accountInsights.long_trade != null
+                  ? accountInsights.long_trade
+                  : "N/A"}
+                ){" "}
+                {accountInsights.long_won != null && accountInsights.long_trade
                   ? `${(
                       (accountInsights.long_won / accountInsights.long_trade) *
                       100
@@ -461,8 +461,8 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
               </p>
               <p>
                 Profit Factor:{" "}
-                {accountInsights?.total_profit != null &&
-                accountInsights?.total_loss != null
+                {accountInsights.total_profit != null &&
+                accountInsights.total_loss != null
                   ? (
                       accountInsights.total_profit /
                       Math.abs(accountInsights.total_loss)
@@ -475,14 +475,25 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
           <Flex className="statistics-details-box">
             <Flex className="box-one">
               <p>Profitability</p>
-              <p>N/A</p>
+              <p>
+                {accountInsights.profit != null
+                  ? FormatUSD(accountInsights.profit)
+                  : "N/A"}
+              </p>
             </Flex>
             <Flex className="box-two">
               <p>
-                Shorts Won: ({accountInsights?.short_won}/
-                {accountInsights?.short_trade}){" "}
-                {accountInsights?.short_won != null &&
-                accountInsights?.short_trade
+                Shorts Won: (
+                {accountInsights.short_won != null
+                  ? accountInsights.short_won
+                  : "N/A"}
+                /
+                {accountInsights.short_trade != null
+                  ? accountInsights.short_trade
+                  : "N/A"}
+                ){" "}
+                {accountInsights.short_won != null &&
+                accountInsights.short_trade
                   ? `${(
                       (accountInsights.short_won /
                         accountInsights.short_trade) *
@@ -497,43 +508,77 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
           <Flex className="statistics-details-box">
             <Flex className="box-one">
               <p>Pips</p>
-              <p>N/A</p>
+              <p>{accountInsights.pip != null ? accountInsights.pip : "N/A"}</p>
             </Flex>
             <Flex className="box-two">
-              <p>Best Trade: {FormatUSD(accountInsights?.best_trade)}</p>
-              <p>Sharpe Ratio: N/A</p>
+              <p>
+                Best Trade (Pips):{" "}
+                {accountInsights.best_trade_pip != null
+                  ? accountInsights.best_trade_pip
+                  : "N/A"}
+              </p>
+              <p>
+                Worst Trade (Pips):{" "}
+                {accountInsights.worst_trade_pip != null
+                  ? accountInsights.worst_trade_pip
+                  : "N/A"}
+              </p>
             </Flex>
           </Flex>
 
           <Flex className="statistics-details-box">
             <Flex className="box-one">
               <p className="Green-text">Average Win</p>
-              <p>{FormatUSD(accountInsights?.average_win)}</p>
+              <p>
+                {accountInsights.average_win != null
+                  ? FormatUSD(accountInsights.average_win)
+                  : "N/A"}
+              </p>
             </Flex>
-            <Flex className="box-two">
-              <p>Worst Trade: {FormatUSD(accountInsights?.worst_trade)}</p>
-              <p>Z-Score (Probability): N/A</p>
+            <Flex className="box-one">
+              <p>Best Trade</p>
+              <p>
+                {accountInsights.best_trade != null
+                  ? FormatUSD(accountInsights.best_trade)
+                  : "N/A"}
+              </p>
             </Flex>
           </Flex>
 
           <Flex className="statistics-details-box">
-            <Flex className="box-one">
+            <Flex className="box-two">
               <p className="Red-Text">Average Loss</p>
-              <p>{FormatUSD(accountInsights?.average_loss)}</p>
+              <p>
+                {accountInsights.average_loss != null
+                  ? FormatUSD(accountInsights.average_loss)
+                  : "N/A"}
+              </p>
             </Flex>
             <Flex className="box-two">
-              <p>Best Trade (Pips): N/A</p>
-              <p>Expectancy: N/A</p>
+              <p>
+                Worst Trade:{" "}
+                {accountInsights.worst_trade != null
+                  ? FormatUSD(accountInsights.worst_trade)
+                  : "N/A"}
+              </p>
+              <p>Sharpe Ratio: N/A</p>
             </Flex>
           </Flex>
 
           <Flex className="statistics-details-box">
             <Flex className="box-one">
               <p>Lots</p>
-              <p>{accountInsights?.lots ?? "-"}</p>
+              <p>
+                {accountInsights.lots != null ? accountInsights.lots : "N/A"}
+              </p>
             </Flex>
             <Flex className="box-two">
-              <p>Worst Trade (Pips): N/A</p>
+              <p>
+                Loss Ratio:{" "}
+                {accountInsights.loss_ratio != null
+                  ? accountInsights.loss_ratio
+                  : "N/A"}
+              </p>
               <p>AHPR: N/A</p>
             </Flex>
           </Flex>
@@ -542,13 +587,18 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
             <Flex className="box-one">
               <p>Commissions</p>
               <p>
-                {accountInsights?.commission != null
+                {accountInsights.commission != null
                   ? FormatUSD(accountInsights.commission)
-                  : "-"}
+                  : "N/A"}
               </p>
             </Flex>
             <Flex className="box-two">
-              <p>Avg. Trade Length: N/A</p>
+              <p>
+                Avg. Trade Length:{" "}
+                {accountInsights.average_trade_length != null
+                  ? accountInsights.average_trade_length
+                  : "N/A"}
+              </p>
               <p>GHPR: N/A</p>
             </Flex>
           </Flex>
@@ -643,12 +693,16 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
       <Flex className="statistics-third-container">
         <Flex className="header">
           <h3>Trading Activity</h3>
-          <JournalingFilterButton />
+          <JournalingFilterButton
+            options={options}
+            selectedFilters={selectedFilters}
+            setSelectedFilters={setSelectedFilters}
+          />
         </Flex>
         <CustomTable
           columns={columns}
-          data={selectedDateValue}
-          totalItems={selectedDateValue?.length}
+          data={filteredTradeJournal}
+          totalItems={filteredTradeJournal?.length}
           serverSide={false}
           pageSize={10}
           CurrentPageNo={1}

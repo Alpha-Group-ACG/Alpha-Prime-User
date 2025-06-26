@@ -11,85 +11,30 @@ import StatisticsData from "./StatisticsData/StatisticsData";
 import { useEffect, useState } from "react";
 import AddTradeModal from "../../../ReusableComponents/TradingObjectiveChart/Modal/AddTradeModal/AddTradeModal";
 
-const dummySeries = [
-  {
-    name: "Balance Curve",
-    data: [
-      0, // 0
-      -600, // sharp dip
-      -400,
-      -100,
-      200,
-      500,
-      700,
-      600, // small dip
-      800,
-      1000,
-      1100,
-      1200, // peak
-    ],
-  },
-];
-
-const dummyCategories = [
-  "0",
-  "3",
-  "6",
-  "9",
-  "12",
-  "15",
-  "18",
-  "21",
-  "24",
-  "27",
-  "30",
-  "33",
-];
-
-const dummySeries2 = [
-  {
-    name: "Average profit / Average loss",
-    data: [
-      300, // Day 0
-      400, // Small rise
-      350, // Small dip
-      370, // Slight recover
-      390, // Flat-ish
-      420,
-      450,
-      800, // Sharp rise around mid
-      850,
-      860,
-      855, // Flat top
-      850,
-    ],
-  },
-];
-
-const dummyCategories2 = [
-  "0",
-  "3",
-  "6",
-  "9",
-  "12",
-  "15",
-  "18",
-  "21",
-  "24",
-  "27",
-  "30",
-  "33",
-];
-
 const GeneralStatistics = ({ accountAnalysis, accountMetrics }) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
+  console.log(accountMetrics, "accountAnalysis");
 
   const [modalOpen, setModalOpen] = useState(false);
   const [modalKey, setModalKey] = useState(0);
+  console.log(accountAnalysis, "accountAnalysisaccountAnalysis");
 
-  const chart = accountAnalysis?.chart;
-
+  const balanceCurve = {
+    no_of_trades: [12, 0, 0],
+    balance: [50000, 50215.92, 51000.92],
+    date: [
+      "2025-06-04 08:01:33.933433",
+      "2025-06-05 09:35:02.786086",
+      "2025-06-24 13:08:31.908577",
+    ],
+  };
+  const avg_profit_loss_curve = {
+    avg_profit: [12.5],
+    avg_loss: [-12.5],
+    no_of_trades: [12],
+    date: ["2025-06-04"],
+  };
   const [balanceSegment, setBalanceSegment] = useState(() => {
     return localStorage.getItem("gs_balance_segment") || "Balance";
   });
@@ -97,6 +42,30 @@ const GeneralStatistics = ({ accountAnalysis, accountMetrics }) => {
   const [winLossSegment, setWinLossSegment] = useState(() => {
     return localStorage.getItem("gs_win_loss_segment") || "Win";
   });
+
+  // Map balanceCurve data for CurveGraph
+  const balanceSeries = [
+    {
+      name: balanceSegment,
+      data:
+        balanceSegment === "Balance"
+          ? balanceCurve.balance
+          : balanceCurve.no_of_trades,
+    },
+  ];
+  const balanceCategories = balanceCurve.date;
+
+  // Map avg_profit_loss_curve data for CurveGraph
+  const avgProfitLossSeries = [
+    {
+      name: winLossSegment === "Win" ? "Average Profit" : "Average Loss",
+      data:
+        winLossSegment === "Win"
+          ? avg_profit_loss_curve.avg_profit
+          : avg_profit_loss_curve.avg_loss,
+    },
+  ];
+  const avgProfitLossCategories = avg_profit_loss_curve.date;
 
   return (
     <Flex className="general-statistics-container">
@@ -133,8 +102,8 @@ const GeneralStatistics = ({ accountAnalysis, accountMetrics }) => {
             />
           </Flex>
           <CurveGraph
-            series={dummySeries}
-            categories={dummyCategories}
+            series={balanceSeries}
+            categories={balanceCategories}
             graphType="Balance"
             barType="area"
           />
@@ -156,8 +125,8 @@ const GeneralStatistics = ({ accountAnalysis, accountMetrics }) => {
             />
           </Flex>
           <CurveGraph
-            series={dummySeries2}
-            categories={dummyCategories2}
+            series={avgProfitLossSeries}
+            categories={avgProfitLossCategories}
             graphType="Win/Loss"
             barType="area"
           />

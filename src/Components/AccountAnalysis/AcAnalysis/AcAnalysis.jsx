@@ -36,7 +36,7 @@ const AcAnalysis = ({ accountAnalysis }) => {
 
     switch (activeTab) {
       case 1:
-        return (  
+        return (
           <LongShortBalance
             longShortBal={accountAnalysis?.long_short_comp || {}}
           />

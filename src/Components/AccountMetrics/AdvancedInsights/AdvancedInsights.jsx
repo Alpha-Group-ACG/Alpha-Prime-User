@@ -32,7 +32,9 @@ const AdvancedInsights = ({ accountAnalysis, metrics }) => {
             metrics={metrics}
           />
         )}
-        {selectedSegment === "Trades by Lots" && <TradesbyLots />}
+        {selectedSegment === "Trades by Lots" && (
+          <TradesbyLots accountAnalysis={accountAnalysis} />
+        )}
       </Flex>
     </Flex>
   );
