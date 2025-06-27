@@ -16,6 +16,7 @@ const SimpleDropdown = ({
   loading = false,
   error,
   multiple = false, // New prop to toggle multi-select
+  isSearchable = true, // Add isSearchable prop with default true
   ...restProps
 }) => {
   const { darkMode } = useTheme();
@@ -27,7 +28,7 @@ const SimpleDropdown = ({
       )}
       <Select
         mode={multiple ? "multiple" : "single"} // Toggle between single and multiple modes
-        showSearch
+        showSearch={isSearchable} // Use isSearchable prop here
         placeholder={placeholder}
         optionFilterProp="label"
         value={multiple ? value || [] : value || undefined} // Handle array for multi-select

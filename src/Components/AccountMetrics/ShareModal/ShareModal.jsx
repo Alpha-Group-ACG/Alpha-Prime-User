@@ -1,30 +1,65 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Modal, Flex, message } from "antd";
 import { CloseOutlined } from "@ant-design/icons";
 import NormalButton from "../../../ReusableComponents/Button/NormalButton/NormalButton";
 import { ReactComponent as CheckedIcon } from "../../../Assets/Icons/CheckedIcon.svg";
-
+import { useSelector } from "react-redux";
+import { updateAccountMetrics } from "../../../utils/apis/metrics";
+import CustomNotification from "../../../ReusableComponents/CustomNotification/CustomNotification";
+import "./ShareModal.scss";
 const ShareModal = ({ isModalOpen, setIsModalOpen, onClose }) => {
-  const [linkGenerated, setLinkGenerated] = useState(false);
-  const [generateClickedOnce, setGenerateClickedOnce] = useState(false);
+  const { idToken } = useSelector((state) => state.auth);
+  const accountMetrics = useSelector((state) => state.accountMetrics);
+  const login_id = accountMetrics?.data?.metrics?.login_id;
+  const is_public = accountMetrics?.data?.metrics?.is_public;
+
+  const [isPublic, setIsPublic] = useState(is_public || false);
+  const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  // Update state if metrics change
+  useEffect(() => {
+    setIsPublic(is_public || false);
+  }, [is_public]);
+
+  const metricsUrl = login_id
+    ? `${window.location.origin}/public-account-stats/${login_id}`
+    : "";
+
   const handleCancel = () => {
-    setLinkGenerated(false);
-    setGenerateClickedOnce(false);
     setCopied(false);
     if (onClose) onClose();
-    setIsModalOpen(false);  
+    setIsModalOpen(false);
   };
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText("https://www.figma.com/design");
+      await navigator.clipboard.writeText(metricsUrl);
       setCopied(true);
-      message.success("Copied to clipboard!");
+      CustomNotification.show("Copied to clipboard!", 200);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      message.error("Failed to copy.");
+      CustomNotification.show("Failed to copy.", 400);
+    }
+  };
+
+  const handleToggleLink = async () => {
+    if (!login_id) return;
+    setLoading(true);
+    try {
+      const response = await updateAccountMetrics(idToken, login_id, {
+        is_public: !isPublic,
+        public_permissions: !isPublic ? [1] : [],
+      });
+      setIsPublic(response?.is_public || !isPublic);
+      CustomNotification.show(
+        response?.is_public ? "Link generated successfully!" : "Link disabled.",
+        200
+      );
+    } catch (error) {
+      CustomNotification.show("Failed to update link status.", 400);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -46,36 +81,43 @@ const ShareModal = ({ isModalOpen, setIsModalOpen, onClose }) => {
       }
     >
       <p className="changeable-text">
-        {!linkGenerated
+        {!isPublic
           ? "Link not generated before. To share, generate link."
-          : generateClickedOnce
-          ? "Link is already generated. Click Copy Link and share."
           : "Link generated. Click Copy Link and share."}
       </p>
 
-      {!generateClickedOnce && (
+      {!isPublic && (
         <Flex className="general-button">
           <NormalButton
-            text="Generate"
+            text={loading ? "Generating..." : "Generate"}
             width="120px"
-            onClick={() =>
-              !linkGenerated
-                ? setLinkGenerated(true)
-                : setGenerateClickedOnce(true)
-            }
+            onClick={handleToggleLink}
+            disabled={loading}
           />
         </Flex>
       )}
 
-      {linkGenerated && (
-        <Flex className="generate-link-box">
-          <p>https://www.figma.com/design</p>
-          <NormalButton
-            text={copied ? "Copied" : "Copy"}
-            onClick={handleCopy}
-            suffixIcon={copied ? <CheckedIcon /> : null}
-          />
-        </Flex>
+      {isPublic && (
+        <>
+          <Flex className="generate-link-box">
+            <p>{metricsUrl.slice(0, 30) + "..."}</p>
+            <NormalButton
+              text={copied ? "Copied" : "Copy"}
+              onClick={handleCopy}
+              suffixIcon={copied ? <CheckedIcon /> : null}
+            />
+          </Flex>
+          <Flex className="general-button" style={{ marginTop: 16 }}>
+            <NormalButton
+              text={loading ? "Disabling..." : "Disable Link"}
+              width="120px"
+              className="disabled-link"
+              onClick={handleToggleLink}
+              disabled={loading}
+              danger
+            />
+          </Flex>
+        </>
       )}
     </Modal>
   );

@@ -56,15 +56,15 @@ const PayoutRequestTable = () => {
   };
 
   const columns = [
+    // {
+    //   title: "ID",
+    //   dataIndex: "id",
+    //   key: "id",
+    //   width: 200,
+    //   render: (id) => id ?? "N/A",
+    // },
     {
       title: "ID",
-      dataIndex: "id",
-      key: "id",
-      width: 200,
-      render: (id) => id ?? "N/A",
-    },
-    {
-      title: "Login ID",
       dataIndex: "login_id",
       key: "login_id",
       width: 120,
@@ -77,13 +77,7 @@ const PayoutRequestTable = () => {
       width: 150,
       render: (text) => text || "N/A",
     },
-    {
-      title: "Method",
-      dataIndex: "method",
-      key: "method",
-      width: 130,
-      render: (text) => text || "N/A",
-    },
+
     {
       title: "Requested On",
       dataIndex: "created_at",
@@ -101,6 +95,13 @@ const PayoutRequestTable = () => {
           </div>
         );
       },
+    },
+    {
+      title: "Method",
+      dataIndex: "method",
+      key: "method",
+      width: 130,
+      render: (text) => text || "N/A",
     },
     {
       title: "Profit Split (%)",
@@ -127,18 +128,21 @@ const PayoutRequestTable = () => {
     },
     {
       title: "Certificate",
-      key: "certificate",
+      key: "invoice",
+      dataIndex: "invoice",
       width: 130,
-      render: () => (
-        <Flex justify="center" style={{ cursor: "pointer" }}>
-          {isDark ? <DarkDownload /> : <LightDownload />}
-        </Flex>
-      ),
+      render: (val) => {
+        return (
+          <Flex justify="center" style={{ cursor: "pointer" }}>
+            {val ? <>{isDark ? <DarkDownload /> : <LightDownload />}</> : "N/A"}
+          </Flex>
+        );
+      },
     },
   ];
 
   return (
-    <Spin spinning={isLoading}>
+    <Spin spinning={isLoading}> 
       <Flex className="payoutrequest-table-container">
         <CustomTable
           columns={columns}

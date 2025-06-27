@@ -62,3 +62,26 @@ export const getAccountAnalysis = async (idToken, id) => {
     throw error;
   }
 };
+
+export const updateAccountMetrics = async (idToken, id, data) => {
+  const config = {
+    headers: {
+      Authorization: `Bearer ${idToken}`,
+    },
+  };
+
+  try {
+    const response = await axiosInstance.patch(
+      `/account/update-permission/${id}/`,
+      data,
+      config
+    );
+    return response.data;
+  } catch (error) {
+    console.error(
+      "Error updating account metrics:",
+      error.response?.data || error.message
+    );
+    throw error;
+  }
+};

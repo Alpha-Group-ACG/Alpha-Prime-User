@@ -1,0 +1,77 @@
+// .share-modal {
+//   left: 500px;
+//   top: 150px !important;
+// }
+.ant-modal-mask {
+  background-color: transparent !important;
+}
+
+.share-modal .ant-modal-content {
+  max-width: 439px;
+  width: 100%;
+  border-radius: 10px !important;
+  border: 1px solid var(--Stroke, #2f2820) !important;
+  background: var(--Box-bg, #221907) !important;
+  display: inline-flex;
+  // height: 268px;
+  padding: 20px;
+  box-shadow: none !important;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-shrink: 0;
+  .ant-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+    // padding-bottom: 20px;
+    margin-bottom: 20px !important;
+    background-color: transparent !important;
+    .ant-modal-title {
+      color: #fff;
+      font-family: Outfit;
+      font-size: 18px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 119%; /* 21.42px */
+      justify-content: space-between;
+      width: 100%;
+    }
+  }
+  .ant-modal-body {
+    width: 100%;
+    .general-button {
+      padding-bottom: 20px !important;
+    }
+    .changeable-text {
+      color: var(--Text, #fff);
+      font-family: "TT Norms Pro Regular";
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 119%; /* 19.04px */
+      padding-bottom: 20px;
+    }
+    .generate-link-box {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--Stroke, #2f2820);
+      background: var(--Header-Bg, #120e04);
+      display: flex;
+      padding: 15px;
+      justify-content: space-between;
+      align-items: center;
+      gap: auto;
+      p {
+        color: var(--White, #fff);
+        font-family: "TT Norms Pro Regular";
+        text-wrap: nowrap;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 119%; /* 21.42px */
+      }
+    }
+  }
+}

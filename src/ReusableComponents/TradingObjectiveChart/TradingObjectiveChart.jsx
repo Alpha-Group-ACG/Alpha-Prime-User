@@ -41,9 +41,9 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
       })
     );
   } else {
-    profitDataArr = ProfitChart.date.map((date, i) => ({
+    profitDataArr = ProfitChart?.date.map((date, i) => ({
       time: date,
-      profit: ProfitChart.profit[i],
+      profit: ProfitChart?.profit[i],
     }));
   }
 

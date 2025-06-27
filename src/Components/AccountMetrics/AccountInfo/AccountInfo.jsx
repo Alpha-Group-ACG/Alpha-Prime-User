@@ -19,9 +19,10 @@ const AccountInfo = ({ accountMetrics }) => {
       setFormData({
         accountNumber: accountMetrics?.login_id || "",
         type: "N/A",
-        group: "N/A",
+        platform_username: "N/A",
         investorPassword: accountMetrics?.investor_password || "",
         masterPassword: accountMetrics?.password || "-",
+        platform_username: accountMetrics?.platform_username || "-",
         leverage: "N/A",
         startingBalance:
           `$${accountMetrics.initial_deposit?.toString()}` || "-",
@@ -66,9 +67,9 @@ const AccountInfo = ({ accountMetrics }) => {
             onChange={(e) => handleChange("type", e.target.value)}
           />
           <InputField
-            label="Group"
-            value={formData.group}
-            onChange={(e) => handleChange("group", e.target.value)}
+            label="Platform Username"
+            value={formData.platform_username}
+            onChange={(e) => handleChange("platform_username", e.target.value)}
           />
         </Flex>
         <Flex className="inputs">

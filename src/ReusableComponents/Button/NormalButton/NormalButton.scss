@@ -35,3 +35,13 @@
 // .normal-button {
 //   width: 100%;
 // }
+.disabled-link {
+  .ant-btn {
+    background-color: transparent;
+    border-color: #ff4d4f;
+    &:hover {
+      border: 1px solid #ff4d4f !important;
+      font-weight: 700;
+    }
+  }
+}

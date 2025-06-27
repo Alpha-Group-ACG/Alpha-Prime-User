@@ -108,6 +108,7 @@ const NewPayout = ({ onSuccess }) => {
                   setFieldValue("login_id", val);
                   setFieldValue("amount", option?.amount || "");
                 }}
+                isSearchable={false}
                 options={eligibleAccount}
                 className="simple-dropdown"
                 error={touched.login_id && errors.login_id}
@@ -120,6 +121,7 @@ const NewPayout = ({ onSuccess }) => {
                 onChange={(val) => setFieldValue("payout_type", val)}
                 options={[{ value: "PFS", label: "PFS" }]}
                 className="simple-dropdown"
+                isSearchable={false}
                 error={touched.payout_type && errors.payout_type}
               />
             </Flex>
@@ -129,6 +131,7 @@ const NewPayout = ({ onSuccess }) => {
                 label="Payout Method"
                 placeholder="Select Payout Method"
                 value={values.method}
+                isSearchable={false}
                 onChange={(val) => setFieldValue("method", val)}
                 options={[{ value: "WISE", label: "WISE" }]}
                 className="simple-dropdown"

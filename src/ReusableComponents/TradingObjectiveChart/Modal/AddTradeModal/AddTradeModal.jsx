@@ -176,6 +176,7 @@ const AddTradeModal = ({ open, onClose }) => {
               { value: "Buy", label: "Buy" },
               { value: "Sell", label: "Sell" },
             ]}
+            isSearchable={false}
             className="simple-dropdown"
             error={formik.errors.trade_type}
           />
@@ -272,6 +273,7 @@ const AddTradeModal = ({ open, onClose }) => {
               { value: "In", label: "In" },
               { value: "Out", label: "Out" },
             ]}
+            isSearchable={false}
             className="simple-dropdown"
             error={formik.errors.entry}
           />
