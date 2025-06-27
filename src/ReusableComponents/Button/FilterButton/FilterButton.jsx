@@ -1,4 +1,4 @@
-import { Dropdown, Card, Checkbox, Button, Radio } from "antd";
+import { Dropdown, Card, Checkbox, Button } from "antd";
 import { useState } from "react";
 import "./FilterButton.scss"; // Reuse existing styles
 import BorderButton from "../BorderButton/BorderButton";
@@ -26,15 +26,39 @@ const FilterButton = ({
   };
 
   const toggleOption = (value) => {
+    const allValues = options
+      .map((opt) => opt.value)
+      .filter((val) => val !== null);
+  
     if (isMulti) {
-      const newSelection = selectedValues.includes(value)
-        ? selectedValues.filter((opt) => opt !== value)
-        : [...selectedValues, value];
-      onChange(newSelection);
+      if (value === null) {
+        // If "All" clicked, toggle select all
+        const allSelected =
+          selectedValues.length === allValues.length &&
+          allValues.every((val) => selectedValues.includes(val));
+  
+        onChange(allSelected ? [] : allValues);
+      } else {
+        let newSelection = selectedValues.includes(value)
+          ? selectedValues.filter((opt) => opt !== value)
+          : [...selectedValues, value];
+  
+        // If all individual options are selected after this change, ensure "All" is reflected
+        if (
+          newSelection.length === allValues.length &&
+          allValues.every((val) => newSelection.includes(val))
+        ) {
+          // All options selected
+          newSelection = allValues;
+        }
+  
+        onChange(newSelection);
+      }
     } else {
       onChange(selectedValues === value ? null : value);
     }
   };
+  
 
   const filterContent = (
     <Card
@@ -43,9 +67,25 @@ const FilterButton = ({
       style={{ minWidth: dropdownWidth }}
     >
       {options.map((option) => {
-        const isSelected = isMulti
-          ? selectedValues.includes(option.value)
-          : selectedValues === option.value;
+        let isSelected;
+
+        if (isMulti) {
+          if (option.value === null) {
+            // "All" checkbox logic
+            const allValues = options
+              .map((opt) => opt.value)
+              .filter((val) => val !== null);
+            isSelected =
+              selectedValues.length === allValues.length &&
+              allValues.every((val) => selectedValues.includes(val));
+          } else {
+            isSelected = selectedValues.includes(option.value);
+          }
+        } else {
+          isSelected = selectedValues === option.value;
+        }
+        
+
         return (
           <div
             key={option.value}
@@ -79,6 +119,7 @@ const FilterButton = ({
       onOpenChange={handleVisibleChange}
       open={visible}
       placement="bottomRight"
+      getPopupContainer={(trigger) => trigger.parentNode}
     >
       <Button
         className={`filter-panel-btn ${visible ? "active" : ""} ${className}`}
