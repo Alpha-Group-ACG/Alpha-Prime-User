@@ -4,13 +4,51 @@ import "./TradingObjectiveChart.scss";
 import SegmentedControl from "../SegmentedControl/SegmentedControl";
 import { useTheme } from "../../Context/ThemeContext";
 import BorderButton from "../../ReusableComponents/Button/BorderButton/BorderButton";
+import RangeSelectorCalendar from "../RangeSelectorCalendar/RangeSelectorCalendar";
 
-const TradingObjectiveChart = ({ balanceEquity }) => {
+const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
+  const ProfitChart = accountMetrics?.account_metrics?.profit_chart;
+
+  // Use example data if no props provided
+  let balanceDataArr = [];
+  if (balanceEquity && Array.isArray(balanceEquity)) {
+    balanceDataArr = balanceEquity;
+  } else if (
+    accountMetrics?.account_metrics?.balance_chart &&
+    Array.isArray(accountMetrics.account_metrics.balance_chart)
+  ) {
+    balanceDataArr = accountMetrics.account_metrics.balance_chart;
+  } else {
+    // Convert example data to array of objects
+    balanceDataArr = balanceEquity?.date?.map((date, i) => ({
+      time: date,
+      balance: balanceEquity.balance[i],
+      equity: balanceEquity.equity[i],
+    }));
+  }
+
+  let profitDataArr = [];
+  if (
+    accountMetrics?.account_metrics?.profit_chart &&
+    Array.isArray(accountMetrics.account_metrics.profit_chart.date)
+  ) {
+    profitDataArr = accountMetrics.account_metrics.profit_chart.date.map(
+      (date, i) => ({
+        time: date,
+        profit: accountMetrics.account_metrics.profit_chart.profit[i],
+      })
+    );
+  } else {
+    profitDataArr = ProfitChart.date.map((date, i) => ({
+      time: date,
+      profit: ProfitChart.profit[i],
+    }));
+  }
 
   const [selectedSegment, setSelectedSegment] = useState(() => {
-    return localStorage.getItem("tradingObjectiveSegment") || "Profit";
+    return localStorage.getItem("tradingObjectiveSegment") || "Balance";
   });
 
   const [activeSeries, setActiveSeries] = useState({
@@ -18,42 +56,38 @@ const TradingObjectiveChart = ({ balanceEquity }) => {
     Equity: true,
   });
 
-  // Data processing
-  const balanceData = Array.isArray(balanceEquity)
-    ? balanceEquity.map((item) => item.balance)
-    : [];
+  // Data processing for balance/equity
+  const balanceData = balanceDataArr.map((item) => item.balance);
+  const equityData = balanceDataArr.map((item) => item.equity);
+  const timeLabels = balanceDataArr.map((item) =>
+    new Date(item.time).toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+    })
+  );
 
-  const equityData = Array.isArray(balanceEquity)
-    ? balanceEquity.map((item) => item.equity)
-    : [];
-
-  const timeLabels = Array.isArray(balanceEquity)
-    ? balanceEquity.map((item) =>
-        new Date(item.time).toLocaleDateString("en-GB", {
-          day: "2-digit",
-          month: "short",
-        })
-      )
-    : [];
-
-  // Calculate profit (difference from initial balance)
-  const initialBalance = balanceData.length > 0 ? balanceData[0] : 0;
-  const profitData = balanceData.map((balance) => balance - initialBalance);
+  // Data processing for profit
+  const profitChartData = profitDataArr.map((item) => item.profit);
+  const profitTimeLabels = profitDataArr.map((item) =>
+    new Date(item.time).toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+    })
+  );
 
   // Balance series for area chart
   const balanceSeries = [
     { name: "Balance", data: balanceData },
     { name: "Equity", data: equityData },
   ];
-
   const filteredBalanceSeries = balanceSeries.filter(
     (s) => activeSeries[s.name]
   );
 
   // Profit series for bar chart
-  const profitSeries = [{ name: "Profit", data: profitData }];
+  const profitSeries = [{ name: "Profit", data: profitChartData }];
 
-  // Y-axis range calculation
+  // Y-axis range calculation for balance
   const allValues = [...balanceData, ...equityData].filter(
     (val) => typeof val === "number"
   );
@@ -66,6 +100,10 @@ const TradingObjectiveChart = ({ balanceEquity }) => {
     allValues.length > 0
       ? Math.ceil((Math.max(...allValues) + buffer) / 1000) * 1000
       : 10000;
+
+  // Y-axis range for profit
+  const profitMin = Math.min(0, ...profitChartData);
+  const profitMax = Math.max(0, ...profitChartData) + 1000 || 10000;
 
   // Toggle series for Balance chart
   const toggleSeries = (seriesName) => {
@@ -158,7 +196,7 @@ const TradingObjectiveChart = ({ balanceEquity }) => {
     },
     dataLabels: { enabled: false },
     xaxis: {
-      categories: timeLabels,
+      categories: profitTimeLabels,
       labels: {
         style: {
           colors: isDark ? "#ccc" : "#000",
@@ -171,8 +209,8 @@ const TradingObjectiveChart = ({ balanceEquity }) => {
       },
     },
     yaxis: {
-      min: Math.min(0, ...profitData),
-      max: Math.max(0, ...profitData) + 1000 || 10000,
+      min: profitMin,
+      max: profitMax,
       tickAmount: 7,
       labels: {
         formatter: (val) => `$${(val / 1000).toFixed(0)}K`,
@@ -197,17 +235,15 @@ const TradingObjectiveChart = ({ balanceEquity }) => {
     legend: { show: false },
   };
 
-  // Check if there's enough data to render the chart
-
   return (
     <div className="trading-objective-chart">
       <div className="heading">
         <p className="head-line">Trading Objective</p>
-        <BorderButton text="02/02/2024 - 10/04/2024" controlHeight={38} />
+        <RangeSelectorCalendar onDateChange={() => ""} />
       </div>
       <div className="legend-and-segmented">
         <SegmentedControl
-          options={["Profit", "Balance"]}
+          options={["Balance", "Profit"]}
           value={selectedSegment}
           onChange={(val) => {
             setSelectedSegment(val);
@@ -217,7 +253,7 @@ const TradingObjectiveChart = ({ balanceEquity }) => {
           newClassName="round"
           className="lsb-segmented"
         />
-        {selectedSegment === "Profit" && (  
+        {selectedSegment === "Balance" && (
           <div className="custom-legend">
             <div
               className={`legend-item ${
@@ -240,11 +276,11 @@ const TradingObjectiveChart = ({ balanceEquity }) => {
         )}
       </div>
       <ReactApexChart
-        options={selectedSegment === "Profit" ? balanceOptions : profitOptions}
+        options={selectedSegment === "Balance" ? balanceOptions : profitOptions}
         series={
-          selectedSegment === "Profit" ? filteredBalanceSeries : profitSeries
+          selectedSegment === "Balance" ? filteredBalanceSeries : profitSeries
         }
-        type={selectedSegment === "Profit" ? "area" : "bar"}
+        type={selectedSegment === "Balance" ? "area" : "bar"}
         height={260}
       />
     </div>

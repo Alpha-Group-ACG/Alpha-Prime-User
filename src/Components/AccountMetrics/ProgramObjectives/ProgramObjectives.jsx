@@ -33,7 +33,10 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
       {!selectedDateValue?.length ? (
         <>
           <Flex className="first-container">
-            <TradingObjectiveChart balanceEquity={balanceEquity} />
+            <TradingObjectiveChart
+              balanceEquity={balanceEquity}
+              accountMetrics={accountMetrics}
+            />
             <Flex className="data-boxes">
               <Flex className="date-box">
                 <p className="data">Start Date</p>

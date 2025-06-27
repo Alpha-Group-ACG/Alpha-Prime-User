@@ -5,7 +5,7 @@ import GreenCrossIcon from "../../Assets/Icons/GreenCrossIcon.svg";
 import ErrorIcon from "../../Assets/Icons/ErrorIcon.svg";
 import RedCrossIcon from "../../Assets/Icons/RedCrossIcon.svg";
 
-const CustomNotification = ({ type, onClose }) => {
+const CustomNotification = ({ type, message: customMessage, onClose }) => {
   const isSuccess = type === "success";
 
   return (
@@ -24,9 +24,10 @@ const CustomNotification = ({ type, onClose }) => {
               <strong>{isSuccess ? "Success" : "Error"}</strong>
             </div>
             <div className="sub-headline">
-              {isSuccess
-                ? "Changes saved successfully!"
-                : "Something went wrong. Try again!"}
+              {customMessage ||
+                (isSuccess
+                  ? "Changes saved successfully!"
+                  : "Something went wrong. Try again!")}
             </div>
           </div>
         </div>
@@ -50,14 +51,23 @@ const CustomNotification = ({ type, onClose }) => {
 };
 
 // ⬇️ Static method to show notification
-CustomNotification.show = (type = "success") => {
+CustomNotification.show = (msg, type = "success") => {
+  console.log(
+    msg,
+    type,
+    "error?.data?.messageerror?.data?.messageerror?.data?.message"
+  );
   message.open({
     duration: 4,
     type,
     placement: "bottomRight",
     icon: null,
     content: (
-      <CustomNotification type={type} onClose={() => message.destroy()} />
+      <CustomNotification
+        type={type}
+        message={msg}
+        onClose={() => message.destroy()}
+      />
     ),
   });
 };

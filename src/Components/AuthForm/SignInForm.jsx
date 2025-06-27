@@ -13,17 +13,17 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { login, setAuthData } from "../../utils/redux/reducers/authSlice";
 import { changePass } from "../../utils/apis/auth";
 import { generateRandomId } from "../../utils/helpers/string";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import CustomNotification from "../../ReusableComponents/CustomNotification/CustomNotification";
 
 const SignInForm = () => {
   const dispatch = useDispatch();
-  const [formData, setFormData] = useState({ email: "", password: "" });
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [showForgot, setShowForgot] = useState(false);
-  const [newPassword, setNewPassword] = useState("");
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
-
   const location = useLocation();
 
   useEffect(() => {
@@ -55,45 +55,68 @@ const SignInForm = () => {
     setShowPassword((prev) => !prev);
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setMessage("");
-
-    try {
-      const ap_device_id = localStorage.getItem("ap-device-id");
-      !ap_device_id && localStorage.setItem("ap-device-id", generateRandomId());
-      const result = await dispatch(login({ loginData: formData })).unwrap();
-      setMessage("Login successful!");
-      navigate("/");
-    } catch (error) {
-      setMessage("Invalid credentials or something went wrong.");
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleResetPassword = async () => {
-    try {
+  // Formik for sign in
+  const formik = useFormik({
+    initialValues: { email: "", password: "" },
+    validationSchema: Yup.object({
+      email: Yup.string()
+        .email("Invalid email address")
+        .required("Email is required"),
+      password: Yup.string().required("Password is required"),
+    }),
+    onSubmit: async (values) => {
       setLoading(true);
-      const dummyIdToken = "yourDummyTokenOrFetchedTokenHere";
-      await changePass(dummyIdToken, { password: newPassword });
-      setMessage("Password changed successfully.");
-      setShowForgot(false);
-    } catch (error) {
-      setMessage("Error resetting password.");
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  };
+      setMessage("");
+      try {
+        await dispatch(login({ loginData: values })).unwrap();
+        const ap_device_id = localStorage.getItem("ap-device-id");
+        !ap_device_id &&
+          localStorage.setItem("ap-device-id", generateRandomId());
+        setMessage("Login successful!");
+        navigate("/");
+      } catch (error) {
+        console.log(error?.data, "errorerror");
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+        const message = error?.data;
+        const firstError =
+          message && typeof message === "object"
+            ? error?.data.message ||
+              Object.values(message)[0]?.[0] ||
+              error?.data.message ||
+              "Something went wrong."
+            : "Something went wrong.";
+        CustomNotification.show(firstError, "error");
+        setMessage("Invalid credentials or something went wrong.");
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    },
+  });
 
-  const onChange = (e) => {};
+  // Formik for forgot password
+  const forgotFormik = useFormik({
+    initialValues: { newPassword: "" },
+    validationSchema: Yup.object({
+      newPassword: Yup.string()
+        .min(6, "Password must be at least 6 characters")
+        .required("New password is required"),
+    }),
+    onSubmit: async (values) => {
+      setLoading(true);
+      try {
+        const dummyIdToken = "yourDummyTokenOrFetchedTokenHere";
+        await changePass(dummyIdToken, { password: values.newPassword });
+        setMessage("Password changed successfully.");
+        setShowForgot(false);
+      } catch (error) {
+        setMessage("Error resetting password.");
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    },
+  });
 
   return (
     <Flex className="signin-container">
@@ -112,16 +135,18 @@ const SignInForm = () => {
                     : "Please login to continue to your account."}
                 </p>
               </Flex>
-              <form onSubmit={handleSubmit}>
-                <Flex className="inputs">
-                  <InputField
-                    name="email"
-                    label="Email"
-                    placeholder="Enter Your Name"
-                    value={formData.email}
-                    onChange={handleChange}
-                  />
-                  {!showForgot && (
+              {!showForgot ? (
+                <form onSubmit={formik.handleSubmit}>
+                  <Flex className="inputs">
+                    <InputField
+                      name="email"
+                      label="Email"
+                      placeholder="Enter Your Name"
+                      value={formik.values.email}
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      error={formik.touched.email && formik.errors.email}
+                    />
                     <Flex className="forgot-password">
                       <InputField
                         name="password"
@@ -136,36 +161,21 @@ const SignInForm = () => {
                             {showPassword ? <OpenEye /> : <ClosedEye />}
                           </span>
                         }
-                        value={formData.password}
-                        onChange={handleChange}
+                        value={formik.values.password}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={
+                          formik.touched.password && formik.errors.password
+                        }
                       />
                       <Flex className="check-box-component">
-                        <Checkbox onChange={onChange}>
-                          Keep me logged in
-                        </Checkbox>
+                        <Checkbox>Keep me logged in</Checkbox>
                         <p onClick={() => setShowForgot(true)}>
                           Forgot Password
                         </p>
                       </Flex>
                     </Flex>
-                  )}
-                  {showForgot && (
-                    <Flex className="forgot-password-reset" vertical>
-                      <InputField
-                        label="New Password"
-                        placeholder="Enter new password"
-                        value={newPassword}
-                        onChange={(e) => setNewPassword(e.target.value)}
-                      />
-                      <NormalButton
-                        onClick={handleResetPassword}
-                        text="Reset Password"
-                        loading={loading}
-                      />
-                    </Flex>
-                  )}
-                </Flex>
-                {!showForgot && (
+                  </Flex>
                   <Flex className="sign-in-button">
                     <NormalButton
                       text="Sign In"
@@ -173,8 +183,33 @@ const SignInForm = () => {
                       loading={loading}
                     />
                   </Flex>
-                )}
-              </form>
+                </form>
+              ) : (
+                <form onSubmit={forgotFormik.handleSubmit}>
+                  <Flex className="inputs">
+                    <Flex className="forgot-password-reset" vertical>
+                      <InputField
+                        name="newPassword"
+                        label="New Password"
+                        placeholder="Enter new password"
+                        value={forgotFormik.values.newPassword}
+                        onChange={forgotFormik.handleChange}
+                        onBlur={forgotFormik.handleBlur}
+                        error={
+                          forgotFormik.touched.newPassword &&
+                          forgotFormik.errors.newPassword
+                        }
+                      />
+                      <NormalButton
+                        text="Reset Password"
+                        htmlType="submit"
+                        loading={loading}
+                      />
+                    </Flex>
+                  </Flex>
+                </form>
+              )}
+
               <Flex className="or-section">
                 <div className="left-line"></div>
                 <p className="line-divider">or</p>
@@ -191,9 +226,6 @@ const SignInForm = () => {
                   </p>
                 </Flex>
               </Flex>
-              {message && (
-                <p style={{ color: "red", marginTop: "10px" }}>{message}</p>
-              )}
             </Flex>
           </Flex>
         </Flex>

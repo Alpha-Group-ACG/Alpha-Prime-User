@@ -19,12 +19,12 @@ const AccountList = () => {
 
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
-  const [selectedFilters, setSelectedFilters] = useState(["All"]);
 
   const { idToken } = useSelector((state) => state.auth);
   const [params, setParams] = useState({
     page: 1,
     page_size: 10,
+    status: null,
   });
 
   const fetchAccountList = async () => {
@@ -46,10 +46,10 @@ const AccountList = () => {
   }, [params]);
 
   const options = [
-    { label: "All", value: "All" },
-    { label: "Active", value: "Active" },
-    { label: "Failed", value: "Failed" },
-    { label: "In Progress", value: "In Progress" },
+    { label: "All", value: null },
+    { label: "Active", value: "active" },
+    { label: "Failed", value: "failed" },
+    { label: "In Progress", value: "in_progress" },
   ];
 
   const accounts = (accountList?.results || []).map((item) => ({
@@ -65,11 +65,17 @@ const AccountList = () => {
     <>
       <Flex className="account-list-container">
         <LoaderOverlay isLoading={isLoading} />
-        <Flex className="account-list-header bb-generic">
+        <Flex
+          className="account-list-header bb-generic"
+          style={{ gap: 16, alignItems: "center" }}
+        >
           <FilterButton
             options={options}
-            selectedValues={selectedFilters}
-            onChange={setSelectedFilters}
+            selectedValues={params.status}
+            onChange={(val) => {
+              console.log(val, "khsdjfhsadf");
+              setParams((pre) => ({ ...pre, status: val }));
+            }}
             buttonText="Filter"
             controlHeight={40}
             leftIcon={<img src={isDark ? filter : blackFilter} alt="filter" />}

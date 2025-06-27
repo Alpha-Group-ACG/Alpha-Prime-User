@@ -1,4 +1,4 @@
-import { Dropdown, Card, Checkbox, Button } from "antd";
+import { Dropdown, Card, Checkbox, Button, Radio } from "antd";
 import { useState } from "react";
 import "./FilterButton.scss"; // Reuse existing styles
 import NormalButton from "../NormalButton/NormalButton";
@@ -15,6 +15,7 @@ const FilterButton = ({
   darkMode = false,
   showClearButton = false,
   controlHeight = 30,
+  isMulti = false,
 }) => {
   const [visible, setVisible] = useState(false);
 
@@ -23,10 +24,14 @@ const FilterButton = ({
   };
 
   const toggleOption = (value) => {
-    const newSelection = selectedValues.includes(value)
-      ? selectedValues.filter((opt) => opt !== value)
-      : [...selectedValues, value];
-    onChange(newSelection);
+    if (isMulti) {
+      const newSelection = selectedValues.includes(value)
+        ? selectedValues.filter((opt) => opt !== value)
+        : [...selectedValues, value];
+      onChange(newSelection);
+    } else {
+      onChange(selectedValues === value ? null : value);
+    }
   };
 
   const filterContent = (
@@ -36,7 +41,9 @@ const FilterButton = ({
       style={{ minWidth: dropdownWidth }}
     >
       {options.map((option) => {
-        const isSelected = selectedValues.includes(option.value);
+        const isSelected = isMulti
+          ? selectedValues.includes(option.value)
+          : selectedValues === option.value;
         return (
           <div
             key={option.value}
@@ -53,7 +60,11 @@ const FilterButton = ({
       })}
       {showClearButton && (
         <div className="clear-button">
-          <BorderButton text="Clear" controlHeight={controlHeight} onClick={() => onChange([])} />
+          <BorderButton
+            text="Clear"
+            controlHeight={controlHeight}
+            onClick={() => onChange(isMulti ? [] : null)}
+          />
         </div>
       )}
     </Card>
