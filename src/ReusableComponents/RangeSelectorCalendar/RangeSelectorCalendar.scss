@@ -362,11 +362,13 @@ tr {
   padding-right: 5px !important;
 }
 .light-mode {
-  .anticon {
-    margin-right: 8px !important;
-    svg {
-      path {
-        fill: #1b1b1b !important;
+  .rangeSelectorCalendarContainer {
+    .anticon {
+      margin-right: 8px !important;
+      svg {
+        path {
+          fill: #1b1b1b !important;
+        }
       }
     }
   }

@@ -134,14 +134,23 @@
   &.open {
     left: 0;
   }
-
+  .logo-and-button{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 30px 15px 32px;
+    img{
+      width: 70px;
+      height: 70px;
+    }
+  }
   .close-btn {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
+    top: 2rem;
+    right: 2.5rem;
     background: none;
     border: none;
-    font-size: 1.8rem;
+    font-size: 2.8rem;
     color: #fff;
     cursor: pointer;
   }
@@ -150,7 +159,7 @@
     padding: 2rem 1.5rem;
     flex-direction: column;
     gap: 25px !important;
-    margin-top: 30px;
+    // margin-top: 30px;
     overflow: auto;
     height: 90vh;
     &::-webkit-scrollbar {
@@ -203,7 +212,7 @@
 
       .navbar-item-label {
         text-decoration: none;
-        font-family: Manrope;
+        font-family: "TT Norms Pro Regular";
         font-weight: 600;
         color: white;
         font-size: 1.1rem;

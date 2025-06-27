@@ -12,6 +12,7 @@ import logout from "../../Assets/Icons/LogoutIcon.svg";
 import lightThemeIcon from "../../Assets/Icons/LightModeIcon.svg";
 import darkThemeIcon from "../../Assets/Icons/DarkModeIcon.svg";
 import lightThemeSearchIcon from "../../Assets/Icons/LightModeSearchIcon.svg";
+import AccountList from "../../Assets/Icons/Account-List.svg";
 import darkThemeSearchIcon from "../../Assets/Icons/DarkModeSearchIcon.svg";
 import { UserOutlined } from "@ant-design/icons";
 
@@ -21,6 +22,7 @@ import SearchBar from "../../ReusableComponents/SearchBar/SearchBar";
 import { deAuthenticates } from "../../utils/redux/deAuthenticater";
 import { useDispatch, useSelector } from "react-redux";
 import { sidebarItems } from "../Sidebar/Sidebar";
+import Logo from "../../Assets/Images/Logo.png";
 
 const { Text, Title } = Typography;
 
@@ -85,6 +87,7 @@ const Navbar = ({ headerName }) => {
             <button
               className="hamburger-btn"
               onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle navigation menu"
             >
               <span className="bar"></span>
               <span className="bar"></span>
@@ -96,9 +99,12 @@ const Navbar = ({ headerName }) => {
 
       {/* Mobile sidebar */}
       <div className={`mobile-sidebar ${isOpen ? "open" : ""}`}>
-        <button className="close-btn" onClick={closeSidebar}>
-          &times;
-        </button>
+        <div className="logo-and-button">
+          <img src={Logo} alt="Logo" />
+          <button className="close-btn" onClick={closeSidebar}>
+            &times;
+          </button>
+        </div>
         <Flex className="nav-sidebar">
           {navItems.map((item, index) => {
             const isActive =
@@ -110,7 +116,7 @@ const Navbar = ({ headerName }) => {
                 <div className={`sidebar-item ${isActive ? "active" : ""}`}>
                   <img
                     src={isActive ? item.activeIcon : item.icon}
-                    // alt={item.label}
+                    alt={item.label}
                   />
                   <Text className="navbar-item-label">{item.label}</Text>
                 </div>
@@ -121,7 +127,7 @@ const Navbar = ({ headerName }) => {
             className="sidebar-item logout-item"
             onClick={() => {
               deAuthenticates(dispatch);
-              setIsOpen(false); // optional: close sidebar after logout
+              setIsOpen(false);
             }}
             style={{ cursor: "pointer", marginTop: 20 }}
           >
