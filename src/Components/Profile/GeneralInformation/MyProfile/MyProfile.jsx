@@ -46,7 +46,12 @@ const MyProfile = ({ setUserProfile, editMode, setEditMode }) => {
       validationSchema={Yup.object().shape({
         first_name: Yup.string().required("First name is required"),
         last_name: Yup.string().required("Last name is required"),
-        contact: Yup.string().required("Contact is required"),
+        contact: Yup.string()
+          .required("Contact is required")
+          .matches(
+            /^\d{6,15}$/,
+            "Contact must be between 6 and 15 digits with no special characters"
+          ),
         country: Yup.string().required("Country is required"),
         city: Yup.string().required("City is required"),
         email: Yup.string()
@@ -147,7 +152,7 @@ const MyProfile = ({ setUserProfile, editMode, setEditMode }) => {
                 placeholder="Enter your City"
                 value={values.city}
                 onChange={handleChange}
-                error={touched.city && errors.email}
+                error={touched.city && errors.city}
                 disabled={!editMode}
               />
             </Flex>
