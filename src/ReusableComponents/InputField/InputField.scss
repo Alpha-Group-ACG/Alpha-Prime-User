@@ -80,6 +80,10 @@ input:-webkit-autofill:focus {
 }
 
 .inputfield-contaier {
+  ::placeholder {
+    color: #817f7b !important;
+    font-family: "TT Norms Pro Regular" !important;
+  }
   .input-text {
     &.hovering input:-webkit-autofill,
     &.focused input:-webkit-autofill,
@@ -130,6 +134,7 @@ input:-webkit-autofill:active {
 
   .inputfield-contaier {
     // Regular autofill (normal background)
+    
     &.hovering .input-text {
       border: 1px solid var(--Stroke, #cfd0cb) !important;
       background: var(--Header-Bg, #fdfbee) !important;

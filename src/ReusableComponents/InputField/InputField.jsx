@@ -30,7 +30,7 @@ const InputField = ({
         activeBorderColor: "#B38A2B",
         borderRadius: borderRadius,
         colorText: "#ffffff",
-        colorTextPlaceholder: "var(--Paragraph-text-colour, #fff)",
+        colorTextPlaceholder: "var(--Paragraph-text-colour, #6a6761)",
         fontFamily: "TT Norms Pro Regular",
         fontSize: 14,
         fontWeightStrong: 400,
