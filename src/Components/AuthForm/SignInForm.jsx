@@ -141,7 +141,7 @@ const SignInForm = () => {
                     <InputField
                       name="email"
                       label="Email"
-                      placeholder="Enter Your Name"
+                      placeholder="Enter Your Email"
                       value={formik.values.email}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
@@ -168,12 +168,15 @@ const SignInForm = () => {
                           formik.touched.password && formik.errors.password
                         }
                       />
-                      <Flex className="check-box-component">
+                      {/* <Flex className="check-box-component">
                         <Checkbox>Keep me logged in</Checkbox>
-                        <p onClick={() => setShowForgot(true)}>
+                        <p
+                          onClick={() => setShowForgot(true)}
+                          style={{ cursor: "pointer" }}
+                        >
                           Forgot Password
                         </p>
-                      </Flex>
+                      </Flex> */}
                     </Flex>
                   </Flex>
                   <Flex className="sign-in-button">
@@ -220,11 +223,11 @@ const SignInForm = () => {
                   text="Continue with Google"
                   RightIcon={<GoogleLogo />}
                 />
-                <Flex className="Create-account">
+                {/* <Flex className="Create-account">
                   <p>
                     Need an account? <span> Create one</span>
                   </p>
-                </Flex>
+                </Flex> */}
               </Flex>
             </Flex>
           </Flex>

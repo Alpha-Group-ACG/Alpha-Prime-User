@@ -78,7 +78,10 @@ const AccountCard = ({ account, accountList }) => {
         destroyOnClose
         className="payout-modal"
       >
-        <NewPayout onSuccess={handleClosePayout} />
+        <NewPayout
+          onSuccess={handleClosePayout}
+          CustomBreadcrumbVisible={true}
+        />
       </Modal>
     </>
   );

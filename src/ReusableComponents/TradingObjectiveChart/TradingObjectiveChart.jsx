@@ -17,31 +17,31 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
     balanceDataArr = balanceEquity;
   } else if (
     accountMetrics?.account_metrics?.balance_chart &&
-    Array.isArray(accountMetrics.account_metrics.balance_chart)
+    Array.isArray(accountMetrics?.account_metrics?.balance_chart)
   ) {
-    balanceDataArr = accountMetrics.account_metrics.balance_chart;
+    balanceDataArr = accountMetrics?.account_metrics?.balance_chart;
   } else {
     // Convert example data to array of objects
     balanceDataArr = balanceEquity?.date?.map((date, i) => ({
       time: date,
-      balance: balanceEquity.balance[i],
-      equity: balanceEquity.equity[i],
+      balance: balanceEquity?.balance[i],
+      equity: balanceEquity?.equity[i],
     }));
   }
 
   let profitDataArr = [];
   if (
     accountMetrics?.account_metrics?.profit_chart &&
-    Array.isArray(accountMetrics.account_metrics.profit_chart.date)
+    Array.isArray(accountMetrics?.account_metrics?.profit_chart?.date)
   ) {
-    profitDataArr = accountMetrics.account_metrics.profit_chart.date.map(
+    profitDataArr = accountMetrics?.account_metrics?.profit_chart?.date?.map(
       (date, i) => ({
         time: date,
-        profit: accountMetrics.account_metrics.profit_chart.profit[i],
+        profit: accountMetrics?.account_metrics?.profit_chart?.profit[i],
       })
     );
   } else {
-    profitDataArr = ProfitChart?.date.map((date, i) => ({
+    profitDataArr = ProfitChart?.date?.map((date, i) => ({
       time: date,
       profit: ProfitChart?.profit[i],
     }));
@@ -57,9 +57,9 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
   });
 
   // Data processing for balance/equity
-  const balanceData = balanceDataArr.map((item) => item.balance);
-  const equityData = balanceDataArr.map((item) => item.equity);
-  const timeLabels = balanceDataArr.map((item) =>
+  const balanceData = balanceDataArr?.map((item) => item.balance);
+  const equityData = balanceDataArr?.map((item) => item.equity);
+  const timeLabels = balanceDataArr?.map((item) =>
     new Date(item.time).toLocaleDateString("en-GB", {
       day: "2-digit",
       month: "short",
@@ -67,8 +67,8 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
   );
 
   // Data processing for profit
-  const profitChartData = profitDataArr.map((item) => item.profit);
-  const profitTimeLabels = profitDataArr.map((item) =>
+  const profitChartData = profitDataArr?.map((item) => item.profit);
+  const profitTimeLabels = profitDataArr?.map((item) =>
     new Date(item.time).toLocaleDateString("en-GB", {
       day: "2-digit",
       month: "short",
@@ -80,7 +80,7 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
     { name: "Balance", data: balanceData },
     { name: "Equity", data: equityData },
   ];
-  const filteredBalanceSeries = balanceSeries.filter(
+  const filteredBalanceSeries = balanceSeries?.filter(
     (s) => activeSeries[s.name]
   );
 
@@ -88,22 +88,24 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
   const profitSeries = [{ name: "Profit", data: profitChartData }];
 
   // Y-axis range calculation for balance
-  const allValues = [...balanceData, ...equityData].filter(
-    (val) => typeof val === "number"
-  );
+  const allValues =
+    balanceData &&
+    equityData &&
+    [...balanceData, ...equityData]?.filter((val) => typeof val === "number");
   const buffer = 5000;
   const dynamicMin =
-    allValues.length > 0
+    allValues?.length > 0
       ? Math.floor((Math.min(...allValues) - buffer) / 1000) * 1000
       : 0;
   const dynamicMax =
-    allValues.length > 0
+    allValues?.length > 0
       ? Math.ceil((Math.max(...allValues) + buffer) / 1000) * 1000
       : 10000;
 
   // Y-axis range for profit
-  const profitMin = Math.min(0, ...profitChartData);
-  const profitMax = Math.max(0, ...profitChartData) + 1000 || 10000;
+  const profitMin = profitChartData && Math.min(0, ...profitChartData);
+  const profitMax =
+    (profitChartData && Math.max(0, ...profitChartData) + 1000) || 10000;
 
   // Toggle series for Balance chart
   const toggleSeries = (seriesName) => {

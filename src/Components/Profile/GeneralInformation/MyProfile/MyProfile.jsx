@@ -92,7 +92,7 @@ const MyProfile = ({ setUserProfile, editMode, setEditMode }) => {
               <InputField
                 label="First Name"
                 name="first_name"
-                placeholder="Write..."
+                placeholder="Enter Your First Name"
                 value={values.first_name}
                 onChange={handleChange}
                 error={touched.first_name && errors.first_name}
@@ -101,7 +101,7 @@ const MyProfile = ({ setUserProfile, editMode, setEditMode }) => {
               <InputField
                 label="Last Name"
                 name="last_name"
-                placeholder="Write..."
+                placeholder="Enter Your Last Name"
                 value={values.last_name}
                 onChange={handleChange}
                 error={touched.last_name && errors.last_name}

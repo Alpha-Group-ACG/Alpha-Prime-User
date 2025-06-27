@@ -19,10 +19,18 @@
     gap: 15px;
     align-self: stretch;
 
+    @media screen and (max-width: 600px) {
+      padding: 20px 0px;
+    }
+
     .new-payout-form-wrapper {
       display: flex;
       gap: 20px;
       width: 100%;
+
+      @media screen and (max-width: 600px) {
+        flex-direction: column;
+      }
 
       .simple-dropdown {
         flex: 1;
@@ -35,6 +43,9 @@
       // max-width: 612px;
       display: flex;
       gap: 20px;
+      @media screen and (max-width: 600px) {
+        flex-direction: column;
+      }
     }
 
     .new-payout-btn {
