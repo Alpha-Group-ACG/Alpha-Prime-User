@@ -13,7 +13,7 @@ import NormalButton from "../../../ReusableComponents/Button/NormalButton/Normal
 import { getEligibleAccount, payoutRequest } from "../../../utils/apis/payout";
 import CustomNotification from "../../../ReusableComponents/CustomNotification/CustomNotification";
 
-const NewPayout = ({ onSuccess }) => {
+const NewPayout = ({ onSuccess, CustomBreadcrumbVisible }) => {
   const { idToken } = useSelector((state) => state.auth);
   const [eligibleAccount, setEligibleAccount] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -22,6 +22,8 @@ const NewPayout = ({ onSuccess }) => {
     { title: <Link to="/payout-request">Payout Request</Link> },
     { title: <span className="code-page">Request a New Payout</span> },
   ];
+
+  console.log("CustomBreadcrumbVisible", CustomBreadcrumbVisible);
 
   const fetchEligibleAccount = async () => {
     try {
@@ -76,9 +78,13 @@ const NewPayout = ({ onSuccess }) => {
 
   return (
     <Flex className="new-payout-container" vertical>
-      <Flex className="new-payout-header">
-        <CustomBreadcrumb items={items} />
-      </Flex>
+      {CustomBreadcrumbVisible ? (
+        <></>
+      ) : (
+        <Flex className="new-payout-header">
+          <CustomBreadcrumb items={items} />
+        </Flex>
+      )}
 
       <Formik
         initialValues={{

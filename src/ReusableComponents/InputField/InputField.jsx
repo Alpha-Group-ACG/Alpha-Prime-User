@@ -14,6 +14,7 @@ const InputField = ({
   labelClassName = "",
   suffixIcon = null,
   prefixIcon = null,
+  disabled,
   error = "",
   ...restProps
 }) => {
@@ -81,6 +82,7 @@ const InputField = ({
           prefix={prefixIcon}
           {...restProps}
           className={`input-text ${inputClassName}`}
+          disabled={disabled}
         />
       </ConfigProvider>
       {error && <div className="input-error">{error}</div>}

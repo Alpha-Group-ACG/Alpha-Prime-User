@@ -13,7 +13,7 @@ export const getAccountMetrics = async (idToken, id) => {
   } catch (error) {
     console.error(
       "Error fetching account metrics:",
-      error.response?.data || error.message
+      error?.response?.data || error?.message
     );
     throw error;
   }
@@ -35,7 +35,7 @@ export const getBalanceEquity = async (idToken, id) => {
   } catch (error) {
     console.error(
       "Error fetching balance equity:",
-      error.response?.data || error.message
+      error?.response?.data || error?.message
     );
     throw error;
   }
@@ -57,7 +57,7 @@ export const getAccountAnalysis = async (idToken, id) => {
   } catch (error) {
     console.error(
       "Error fetching account analysis:",
-      error.response?.data || error.message
+      error?.response?.data || error?.message
     );
     throw error;
   }
@@ -80,7 +80,7 @@ export const updateAccountMetrics = async (idToken, id, data) => {
   } catch (error) {
     console.error(
       "Error updating account metrics:",
-      error.response?.data || error.message
+      error?.response?.data || error?.message
     );
     throw error;
   }

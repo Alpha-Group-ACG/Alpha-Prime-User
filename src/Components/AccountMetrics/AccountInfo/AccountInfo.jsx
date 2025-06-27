@@ -60,16 +60,19 @@ const AccountInfo = ({ accountMetrics }) => {
             value={formData.accountNumber}
             onChange={(e) => handleChange("accountNumber", e.target.value)}
             suffixIcon={<CopyCard copyText={formData.accountNumber} />}
+            disabled={true}
           />
           <InputField
             label="Type"
             value={formData.type}
             onChange={(e) => handleChange("type", e.target.value)}
+            disabled={true}
           />
           <InputField
             label="Platform Username"
             value={formData.platform_username}
             onChange={(e) => handleChange("platform_username", e.target.value)}
+            disabled={true}
           />
         </Flex>
         <Flex className="inputs">
@@ -78,17 +81,20 @@ const AccountInfo = ({ accountMetrics }) => {
             value={formData.investorPassword}
             onChange={(e) => handleChange("investorPassword", e.target.value)}
             suffixIcon={<CopyCard copyText={formData.investorPassword} />}
+            disabled={true}
           />
           <InputField
             label="Master Password"
             value={formData.masterPassword}
             onChange={(e) => handleChange("masterPassword", e.target.value)}
             suffixIcon={<CopyCard copyText={formData.masterPassword} />}
+            disabled={true}
           />
           <InputField
             label="Leverage"
             value={formData.leverage}
             onChange={(e) => handleChange("leverage", e.target.value)}
+            disabled={true}
           />
         </Flex>
         <Flex className="inputs">
@@ -97,17 +103,20 @@ const AccountInfo = ({ accountMetrics }) => {
             value={formData.startingBalance}
             onChange={(e) => handleChange("startingBalance", e.target.value)}
             suffixIcon={<CopyCard copyText={formData.startingBalance} />}
+            disabled={true}
           />
           <InputField
             label="Account Start Date"
             value={formData.startDate}
             onChange={(e) => handleChange("startDate", e.target.value)}
             suffixIcon={<CopyCard copyText={formData.startDate} />}
+            disabled={true}
           />
           <InputField
             label="Account Expiry Date"
             value={formData.expiryDate}
             onChange={(e) => handleChange("expiryDate", e.target.value)}
+            disabled={true}
           />
         </Flex>
       </Flex>
