@@ -4,6 +4,7 @@ import LineChartWithLegend from "../../../../ReusableComponents/LineChartWithLeg
 import { Flex } from "antd";
 import SegmentedControl from "../../../../ReusableComponents/SegmentedControl/SegmentedControl";
 import Flag from "react-world-flags";
+import moment from "moment";
 
 const TradesbyLots = ({ accountAnalysis }) => {
   const [selectedSegment, setSelectedSegment] = useState(() => {
@@ -16,10 +17,18 @@ const TradesbyLots = ({ accountAnalysis }) => {
   };
 
   const segmentXAxis = {
-    "Risk per trade": data.risk_per_trade.date,
-    "Concurrent trades & Lots per day": data.concurrent_trades_lots.date,
-    "Trade & Lots per trade": data.lots_per_trade.date,
-    "Lots per trade": data.lots_per_trade_extra.date,
+    "Risk per trade": data?.risk_per_trade?.date?.map((d) =>
+      moment(d).format("DD MMM YYYY")
+    ),
+    "Concurrent trades & Lots per day": data?.concurrent_trades_lots?.date?.map(
+      (d) => moment(d).format("DD MMM YYYY")
+    ),
+    "Trade & Lots per trade": data?.lots_per_trade?.date?.map((d) =>
+      moment(d).format("DD MMM YYYY")
+    ),
+    "Lots per trade": data?.lots_per_trade_extra?.date?.map((d) =>
+      moment(d).format("DD MMM YYYY")
+    ),
   };
 
   const segmentData = {
