@@ -1,18 +1,19 @@
 import React, { useEffect, useRef } from "react";
 import * as echarts from "echarts";
 import "./DonutChart.scss";
+import { Spin } from "antd";
 
-const DonutChart = () => {
+const DonutChart = ({ getTopInstruments, loading = false }) => {
   const chartRef = useRef(null);
 
-  const data = [
-    { value: 20, name: "ES (s&p 500)" },
-    { value: 15, name: "NQ (nasdaq)" },
-    { value: 30, name: "GC (gold)" },
-    { value: 10, name: "CL (oil)" },
-    { value: 20, name: "6E (eurusd)" },
-    { value: 15, name: "SL (Silver)" },
-  ];
+  // Use getTopInstruments if provided, otherwise fallback to default data
+  const data =
+    typeof getTopInstruments === "function"
+      ? getTopInstruments().map((item) => ({
+          value: Number(item.percent),
+          name: item.name,
+        }))
+      : [];
 
   const colors = [
     "#DBAE29",
@@ -24,6 +25,7 @@ const DonutChart = () => {
   ];
 
   useEffect(() => {
+    if (loading) return; // Don't render chart if loading
     const chartInstance = echarts.init(chartRef.current);
 
     const option = {
@@ -70,24 +72,42 @@ const DonutChart = () => {
       resizeObserver.disconnect();
       chartInstance.dispose();
     };
-  }, []);
+    // Re-run effect if data changes
+  }, [JSON.stringify(data), loading]);
 
   return (
-    <div className="donut-chart-container">
-      <p className="chart-title">Asset Allocation</p>{" "}
-      {/* ✅ Add your headline here */}
-      <div ref={chartRef} className="echart" />
-      <div className="custom-legend">
-        {data.map((item, index) => (
-          <div className="legend-item" key={index}>
-            <span
-              className="legend-color"
-              style={{ backgroundColor: colors[index] }}
-            />
-            <span className="legend-label">{item.name}</span>
+    <div
+      className="donut-chart-container"
+      style={{ position: "relative", minHeight: 280 }}
+    >
+      <p className="chart-title">Asset Allocation</p>
+      {loading ? (
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            height: 280,
+          }}
+        >
+          <Spin size="large" />
+        </div>
+      ) : (
+        <>
+          <div ref={chartRef} className="echart" />
+          <div className="custom-legend">
+            {data.map((item, index) => (
+              <div className="legend-item" key={index}>
+                <span
+                  className="legend-color"
+                  style={{ backgroundColor: colors[index % colors.length] }}
+                />
+                <span className="legend-label">{item.name}</span>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </>
+      )}
     </div>
   );
 };

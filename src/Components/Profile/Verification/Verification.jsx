@@ -15,6 +15,39 @@ import {
 } from "../../../utils/apis/payout";
 import { useSelector } from "react-redux";
 
+// Define default structures outside the component
+const defaultDeelProfile = {
+  id: 1,
+  default: null,
+  email: null,
+  user: 6,
+};
+
+const defaultWireProfile = {
+  id: 1,
+  address: {
+    id: 1,
+    apartment_no: "",
+    city: "",
+    country: "",
+    state: "",
+    number: "",
+    email: "",
+    street_address: "",
+    zip_code: "",
+    first_name: "",
+    last_name: "",
+    default: null,
+    profile: null,
+  },
+  account_name: "",
+  account_number: "",
+  account_type: "",
+  default: false,
+  bic_code: "",
+  user: 6,
+};
+
 const Verification = () => {
   const [paymentMode, setPaymentMode] = useState("deel");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -29,15 +62,40 @@ const Verification = () => {
     setIsModalOpen(false);
   };
   const { idToken } = useSelector((state) => state.auth);
-  const [profileDetails, setProfileDetails] = useState({});
+  const [profileDetails, setProfileDetails] = useState(
+    paymentMode === "deel" ? defaultDeelProfile : defaultWireProfile
+  );
 
   const fetchProfileDetails = async () => {
     try {
       const response = await paymentGetRequest(idToken, paymentMode);
       if (response && response.data) {
-        setProfileDetails(response.data?.data);
+        if (paymentMode === "deel") {
+          setProfileDetails({
+            ...defaultDeelProfile,
+            ...response.data?.data,
+            email: response.data?.data?.email ?? "",
+          });
+        } else {
+          setProfileDetails({
+            ...defaultWireProfile,
+            ...response.data?.data,
+            address: {
+              ...defaultWireProfile.address,
+              ...(response.data?.data?.address || {}),
+            },
+          });
+        }
+      } else {
+        setProfileDetails(
+          paymentMode === "deel" ? defaultDeelProfile : defaultWireProfile
+        );
       }
-    } catch (error) {}
+    } catch (error) {
+      setProfileDetails(
+        paymentMode === "deel" ? defaultDeelProfile : defaultWireProfile
+      );
+    }
   };
   useEffect(() => {
     fetchProfileDetails();
@@ -61,6 +119,7 @@ const Verification = () => {
       setIsSubmitting(true);
       let payload = { ...profileDetails };
       if (paymentMode === "deel") {
+        payload.email = payload.email === "" ? null : payload.email;
         delete payload.id;
         delete payload.user;
         delete payload.default;
@@ -134,11 +193,11 @@ const Verification = () => {
       <Flex className="billing-details">
         <Flex className="headline">Billing Details</Flex>
         <Flex className="all-inputs">
-          {paymentMode === "deel" && profileDetails.email && (
+          {paymentMode === "deel" && profileDetails.email !== undefined && (
             <Flex className="inputs">
               <InputField
                 label="Email"
-                value={profileDetails.email}
+                value={profileDetails.email ?? ""}
                 onChange={(e) => handleDetailChange("email", e.target.value)}
               />
             </Flex>

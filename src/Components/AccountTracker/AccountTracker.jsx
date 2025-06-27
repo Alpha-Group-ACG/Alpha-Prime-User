@@ -15,16 +15,17 @@ import AccountTrackerChart from "./AccountTrackerChart/AccountTrackerChart";
 import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { getAccountList } from "../../utils/apis/accountList";
-import { cleanObject } from "../../utils/helpers/string";
+import { cleanObject, FormatUSD } from "../../utils/helpers/string";
+import {
+  getFundedAccountStats,
+  getLotsPnL,
+  getQualifiedAccountList,
+  getPerformanceChart,
+  getAccountStatistics,
+} from "../../utils/apis/accountTracker";
 
 const AccountTracker = () => {
-  const [activeInstrumentTab, setActiveInstrumentTab] = useState(() => {
-    return localStorage.getItem("instrumentTab") || "Volume";
-  });
-
-  useEffect(() => {
-    localStorage.setItem("instrumentTab", activeInstrumentTab);
-  }, [activeInstrumentTab]);
+  const [activeInstrumentTab, setActiveInstrumentTab] = useState(() => {});
 
   const { idToken } = useSelector((state) => state.auth);
   const [isLoading, setIsLoading] = useState(false);
@@ -34,37 +35,150 @@ const AccountTracker = () => {
     page_size: 10,
     search: "",
   });
+  const [PerformanceParamss, setPerformanceParams] = useState({
+    range: "",
+    to: "",
+    from: "",
+  });
 
-  const fetchAccountList = async () => {
+  const [fundedAccountStats, setFundedAccountStats] = useState(null);
+  const [lotsPnL, setLotsPnL] = useState(null);
+  const [qualifiedAccountList, setQualifiedAccountList] = useState(null);
+  const [performanceChart, setPerformanceChart] = useState(null);
+  const [accountStatistics, setAccountStatistics] = useState(null);
+
+  const [loadingFunded, setLoadingFunded] = useState(false);
+  const [loadingLots, setLoadingLots] = useState(false);
+  const [loadingQualified, setLoadingQualified] = useState(false);
+  const [loadingPerformance, setLoadingPerformance] = useState(false);
+  const [loadingStatistics, setLoadingStatistics] = useState(false);
+
+  const fetchFundedAccountStats = async () => {
+    setLoadingFunded(true);
     try {
-      setIsLoading(true);
-      const newParams = cleanObject(params);
-      const userData = await getAccountList(idToken, newParams);
-      setAccountList(userData?.data?.data);
-    } catch (error) {
-      console.error("Error fetching account Lists", error);
-      setAccountList([]);
+      const data = await getFundedAccountStats(idToken, cleanObject(params));
+      setFundedAccountStats(data?.data);
+    } catch (e) {
+      setFundedAccountStats(null);
     } finally {
-      setIsLoading(false);
+      setLoadingFunded(false);
+    }
+  };
+
+  const fetchLotsPnL = async () => {
+    setLoadingLots(true);
+    try {
+      const data = await getLotsPnL(idToken, cleanObject(params));
+      setLotsPnL(data?.data);
+    } catch (e) {
+      setLotsPnL(null);
+    } finally {
+      setLoadingLots(false);
+    }
+  };
+
+  const fetchQualifiedAccountList = async () => {
+    setLoadingQualified(true);
+    try {
+      const data = await getQualifiedAccountList(idToken, cleanObject(params));
+      setQualifiedAccountList(data?.data);
+    } catch (e) {
+      setQualifiedAccountList(null);
+    } finally {
+      setLoadingQualified(false);
+    }
+  };
+
+  const fetchPerformanceChart = async () => {
+    setLoadingPerformance(true);
+    try {
+      const data = await getPerformanceChart(
+        idToken,
+        cleanObject(PerformanceParamss)
+      );
+      setPerformanceChart(data?.data);
+    } catch (e) {
+      setPerformanceChart(null);
+    } finally {
+      setLoadingPerformance(false);
+    }
+  };
+
+  const fetchAccountStatistics = async () => {
+    setLoadingStatistics(true);
+    try {
+      const data = await getAccountStatistics(idToken, cleanObject(params));
+      setAccountStatistics(data?.data?.account_statistics);
+    } catch (e) {
+      setAccountStatistics(null);
+    } finally {
+      setLoadingStatistics(false);
     }
   };
 
   useEffect(() => {
-    fetchAccountList();
+    if (idToken) {
+      fetchFundedAccountStats();
+      fetchLotsPnL();
+      fetchAccountStatistics();
+    }
+  }, [idToken]);
+  useEffect(() => {
+    fetchQualifiedAccountList();
   }, [params]);
+  useEffect(() => {
+    fetchPerformanceChart();
+  }, [PerformanceParamss]);
+  console.log(accountStatistics, "account_statistics");
+
+  const getTopInstruments = () => {
+    if (!lotsPnL) return [];
+
+    if (activeInstrumentTab === "Profit") {
+      const totalPnl =
+        lotsPnL.pnl.reduce((sum, item) => sum + Math.abs(item.pnl), 0) || 1;
+      return lotsPnL.pnl
+        .sort((a, b) => Math.abs(b.pnl) - Math.abs(a.pnl))
+        .slice(0, 5)
+        .map((item) => ({
+          name: item.contractGroupId,
+          value: item.pnl,
+          percent: ((Math.abs(item.pnl) / totalPnl) * 100).toFixed(0),
+        }));
+    } else {
+      // Default to "Lots"
+      const totalLots =
+        lotsPnL.lots.reduce((sum, item) => sum + item.lots, 0) || 1;
+      return lotsPnL.lots
+        .sort((a, b) => b.lots - a.lots)
+        .slice(0, 5)
+        .map((item) => ({
+          name: item.contractGroupId,
+          value: item.lots,
+          percent: ((item.lots / totalLots) * 100).toFixed(0),
+        }));
+    }
+  };
 
   return (
     <Flex className="account-tracker-main">
       <Flex className="account-tracker-charts">
         <Flex className="Performance-chart">
-          <AccountTrackerChart accountList={accountList} />
+          <AccountTrackerChart
+            performanceChart={performanceChart}
+            setPerformanceParams={setPerformanceParams}
+            loading={loadingPerformance}
+          />
         </Flex>
-        <DonutChart />
+        <DonutChart
+          getTopInstruments={getTopInstruments}
+          loading={loadingLots}
+        />
       </Flex>
       <Flex className="account-tracker-data-container">
         <Flex className="main-container">
           <p>Current AUM</p>
-          <h3>$300,000</h3>
+          <h3>{FormatUSD(fundedAccountStats?.current_aum)}</h3>
         </Flex>
         <Flex className="main-container">
           <p>Net P&L</p>
@@ -75,21 +189,21 @@ const AccountTracker = () => {
             <span>Monthly Average</span> <span>Gain</span>
           </p>
 
-          <h3>-78.14%</h3>
+          <h3>{fundedAccountStats?.monthly_average_gain}%</h3>
         </Flex>
         <Flex className="main-container">
           <p className="dual-line-data">
             <span>Total No. Of</span> <span>accounts (Qualified)</span>
           </p>
-          <h3>7</h3>
+          <h3>{fundedAccountStats?.no_qualified_accounts}</h3>
         </Flex>
         <Flex className="main-container">
           <p>Sharpe ratio</p>
-          <h3>1.5</h3>
+          <h3>{fundedAccountStats?.sharpe_ratio}</h3>
         </Flex>
         <Flex className="main-container">
           <p>Duration</p>
-          <h3>6 years</h3>
+          <h3>{fundedAccountStats?.duration}</h3>
         </Flex>
       </Flex>
       <Flex className="instrument-and-statistics">
@@ -98,35 +212,25 @@ const AccountTracker = () => {
             <p className="heading">Your Top 5 Instruments</p>
             <div className="segmented">
               <SegmentedControl
-                options={["Volume", "Profit"]}
-                value={activeInstrumentTab} // controlled value
-                onChange={(val) => setActiveInstrumentTab(val)} // handle change
+                options={["Lots", "Profit"]}
+                value={activeInstrumentTab}
+                onChange={(val) => setActiveInstrumentTab(val)}
                 breakpoint={420}
                 newClassName="round"
                 className="ac-analysis-segmented bb-generic"
               />
             </div>
           </Flex>
-          <Flex className="instruments-boxes">
-            <p>ES (s&p 500)</p>
-            <h3>30%</h3>
-          </Flex>
-          <Flex className="instruments-boxes">
-            <p>NQ (nasdaq)</p>
-            <h3>20%</h3>
-          </Flex>
-          <Flex className="instruments-boxes">
-            <p>GC (gold)</p>
-            <h3>10%</h3>
-          </Flex>
-          <Flex className="instruments-boxes">
-            <p>CL (oil)</p>
-            <h3>20%</h3>
-          </Flex>
-          <Flex className="instruments-boxes">
-            <p>6E (eurusd)</p>
-            <h3>20%</h3>
-          </Flex>
+          {getTopInstruments().map((item, idx) => (
+            <Flex className="instruments-boxes" key={item.name}>
+              <p>{item.name}</p>
+              <h3>
+                {activeInstrumentTab === "Profit"
+                  ? `${item.value < 0 ? "" : "+"}${item.value}`
+                  : `${item.percent}%`}
+              </h3>
+            </Flex>
+          ))}
         </Flex>
         <Flex className="advance-statistics">
           <Flex className="advance-statistics-header">
@@ -139,7 +243,11 @@ const AccountTracker = () => {
               </Flex>
               <Flex className="inner-box">
                 <p>Volatility</p>
-                <h3>00</h3>
+                <h3>
+                  {typeof accountStatistics?.volatility === "number"
+                    ? accountStatistics.volatility.toFixed(2)
+                    : "--"}
+                </h3>
               </Flex>
             </Flex>
             <Flex className="advance-statistics-box">
@@ -151,7 +259,11 @@ const AccountTracker = () => {
                   <span>Max</span>
                   <span>Drawdown</span>
                 </p>
-                <h3>00</h3>
+                <h3>
+                  {typeof accountStatistics?.max_drawdown === "number"
+                    ? accountStatistics.max_drawdown.toFixed(2)
+                    : "--"}
+                </h3>
               </Flex>
             </Flex>
             <Flex className="advance-statistics-box">
@@ -162,7 +274,11 @@ const AccountTracker = () => {
                 <p className="dual-line-data">
                   <span>Absolute</span> <span>Returns</span>
                 </p>
-                <h3>00</h3>
+                <h3>
+                  {typeof accountStatistics?.abs_return === "number"
+                    ? accountStatistics.abs_return.toFixed(2)
+                    : "--"}
+                </h3>
               </Flex>
             </Flex>
             <Flex className="advance-statistics-box">
@@ -171,7 +287,11 @@ const AccountTracker = () => {
               </Flex>
               <Flex className="inner-box">
                 <p>Best Day</p>
-                <h3>00</h3>
+                <h3>
+                  {typeof accountStatistics?.best_day_pnl === "number"
+                    ? accountStatistics.best_day_pnl.toFixed(2)
+                    : "--"}
+                </h3>
               </Flex>
             </Flex>
             <Flex className="advance-statistics-box">
@@ -182,16 +302,20 @@ const AccountTracker = () => {
                 <p className="dual-line-data">
                   <span>Annualised</span> <span>Returns</span>
                 </p>
-                <h3>00</h3>
+                <h3>{"--"}</h3>
               </Flex>
             </Flex>
             <Flex className="advance-statistics-box">
               <Flex className="image-box">
-                <BestDay />
+                <BestMonth />
               </Flex>
               <Flex className="inner-box">
                 <p>Best Month</p>
-                <h3>00</h3>
+                <h3>
+                  {typeof accountStatistics?.best_month_pnl === "number"
+                    ? accountStatistics.best_month_pnl.toFixed(2)
+                    : "--"}
+                </h3>
               </Flex>
             </Flex>
           </Flex>
@@ -201,7 +325,12 @@ const AccountTracker = () => {
         <Flex className="headline">
           <p>Account List</p>
         </Flex>
-        <AccountTrackerTable accountList={accountList} />
+        <AccountTrackerTable
+          accountList={qualifiedAccountList}
+          setParams={setParams}
+          params={params}
+          isLoading={loadingQualified}
+        />
       </Flex>
       <Flex className="account-tracker-last-component">
         <Flex className="report-section">
