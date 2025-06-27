@@ -2,17 +2,17 @@ import React, { useEffect, useRef } from "react";
 import * as echarts from "echarts";
 import "./DonutChart.scss";
 
-const DonutChart = () => {
+const DonutChart = ({ getTopInstruments }) => {
   const chartRef = useRef(null);
 
-  const data = [
-    { value: 20, name: "ES (s&p 500)" },
-    { value: 15, name: "NQ (nasdaq)" },
-    { value: 30, name: "GC (gold)" },
-    { value: 10, name: "CL (oil)" },
-    { value: 20, name: "6E (eurusd)" },
-    { value: 15, name: "SL (Silver)" },
-  ];
+  // Use getTopInstruments if provided, otherwise fallback to default data
+  const data =
+    typeof getTopInstruments === "function"
+      ? getTopInstruments().map((item) => ({
+          value: Number(item.percent),
+          name: item.name,
+        }))
+      : [];
 
   const colors = [
     "#DBAE29",
@@ -70,7 +70,8 @@ const DonutChart = () => {
       resizeObserver.disconnect();
       chartInstance.dispose();
     };
-  }, []);
+    // Re-run effect if data changes
+  }, [JSON.stringify(data)]);
 
   return (
     <div className="donut-chart-container">
@@ -82,7 +83,7 @@ const DonutChart = () => {
           <div className="legend-item" key={index}>
             <span
               className="legend-color"
-              style={{ backgroundColor: colors[index] }}
+              style={{ backgroundColor: colors[index % colors.length] }}
             />
             <span className="legend-label">{item.name}</span>
           </div>

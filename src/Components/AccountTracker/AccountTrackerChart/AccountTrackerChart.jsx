@@ -6,8 +6,10 @@ import BorderButton from "../../../ReusableComponents/Button/BorderButton/Border
 import SegmentedControl from "../../../ReusableComponents/SegmentedControl/SegmentedControl";
 import { Dropdown, Flex, Switch } from "antd";
 import { ReactComponent as DownArrow } from "../../../Assets/Icons/DownArrow.svg";
+import RangeSelectorCalendar from "../../../ReusableComponents/RangeSelectorCalendar/RangeSelectorCalendar";
+import moment from "moment";
 
-const AccountTrackerChart = () => {
+const AccountTrackerChart = ({ performanceChart, setPerformanceParams }) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
@@ -19,9 +21,10 @@ const AccountTrackerChart = () => {
   const [timeRange, setTimeRange] = useState(() => {
     return localStorage.getItem("account_tracker_time_range") || "1M";
   });
+  console.log(performanceChart, "performanceChart");
 
   const [visibleSeries, setVisibleSeries] = useState({
-    Balance: true,
+    "Portfolio Performance": true,
     Equity: true,
   });
 
@@ -58,37 +61,17 @@ const AccountTrackerChart = () => {
     }
   };
 
-  const balanceCategories = [
-    "Feb 2",
-    "Feb 8",
-    "Feb 9",
-    "Feb 10",
-    "Feb 23",
-    "Mar 1",
-    "Mar 7",
-    "Mar 15",
-    "Mar 17",
-    "Mar 26",
-    "Apr 2",
-    "Apr 7",
-    "Apr 8",
-    "Apr 10",
-  ];
+  // Extract dates and values from performanceChart
+  const pnlDates = Object.keys(performanceChart?.pnl_by_date || {});
+  const pnlValues = Object.values(performanceChart?.pnl_by_date || {});
+
+  // Use pnlDates as balanceCategories for the x-axis
+  const balanceCategories = pnlDates;
 
   const fullSeries = [
     {
-      name: "Balance",
-      data: [
-        79000, 80000, 83000, 79000, 77000, 75000, 72000, 71000, 75000, 76000,
-        78000, 76000, 75000, 79000,
-      ],
-    },
-    {
-      name: "Equity",
-      data: [
-        75000, 76000, 78000, 76000, 75000, 79000, 82000, 80000, 79000, 80000,
-        83000, 79000, 80000, 82000,
-      ],
+      name: "Portfolio Performance",
+      data: pnlValues,
     },
   ];
 
@@ -141,17 +124,28 @@ const AccountTrackerChart = () => {
       borderColor: isDark ? "#17150f" : "#a8a8a8",
     },
   };
+  const handleDateChange = (start, end) => {
+    console.log(start, end, "handleDateChange");
+    const formattedStart = start ? moment(start).format("YYYY-MM-DD") : "";
+    const formattedEnd = end ? moment(end).format("YYYY-MM-DD") : "";
+
+    setPerformanceParams((prev) => ({
+      ...prev,
+      to: formattedStart,
+      from: formattedEnd,
+    }));
+  };
 
   return (
     <div className="account-tracker-chart">
       <div className="heading">
         <p className="head-line">Performance</p>
         <Flex className="button-and-switch">
-          <BorderButton text="02/02/2024 - 10/04/2024" controlHeight={38} />
-          <Flex className="switch-container">
+          <RangeSelectorCalendar onDateChange={handleDateChange} />{" "}
+          {/* <Flex className="switch-container">
             <p>v/s benchmark</p>
             <Switch defaultChecked />
-          </Flex>
+          </Flex> */}
         </Flex>
       </div>
 
@@ -160,8 +154,7 @@ const AccountTrackerChart = () => {
           options={["1M", "3M", "6M", "1Y", "2Y", "3Y", "5Y"]}
           value={timeRange}
           onChange={(val) => {
-            setTimeRange(val);
-            localStorage.setItem("account_tracker_time_range", val);
+            setPerformanceParams((pre) => ({ ...pre, range: val }));
           }}
           breakpoint={470}
           newClassName="round"
@@ -172,9 +165,9 @@ const AccountTrackerChart = () => {
           <div className="custom-legends">
             <div
               className={`legend-item ${
-                visibleSeries.Balance ? "" : "inactive"
+                visibleSeries["Portfolio Performance"] ? "" : "inactive"
               }`}
-              onClick={() => toggleSeriesVisibility("Balance")}
+              onClick={() => toggleSeriesVisibility("Portfolio Performance")}
             >
               <span className="legend-color balance"></span>
               <span className="legend-label">Your Portfolio</span>
