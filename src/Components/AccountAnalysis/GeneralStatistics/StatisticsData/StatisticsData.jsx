@@ -31,7 +31,7 @@ const StatisticsData = ({ accountAnalysis, accountMetrics }) => {
             <Flex className="data-item">
               <p className="label">Account Size</p>
               <p className="value">
-                ${accountAnalysis?.Basic_info?.account_size ?? "-"}
+                {FormatUSD(accountAnalysis?.Basic_info?.account_size) ?? "-"}
               </p>
             </Flex>
             <Flex className="data-item">

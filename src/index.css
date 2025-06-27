@@ -137,3 +137,8 @@ body.light-mode .header-txt,
 body.light-mode {
   background-color: #fff !important;
 }
+
+.error-message{
+  color: var(--Red, #cb2f2e) !important;
+
+}

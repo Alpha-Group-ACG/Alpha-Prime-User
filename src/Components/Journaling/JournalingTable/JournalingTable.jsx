@@ -12,6 +12,7 @@ import { getTradeJournal } from "../../../utils/apis/tradeJournal";
 import { cleanObject } from "../../../utils/helpers/string";
 import JournalingFilterButton from "../JournalingFilterButton/JournalingFilterButton";
 import "./JournalingTable.scss";
+import FilterButton from "../../../ReusableComponents/Button/FilterButton/FilterButton";
 
 const JournalingTable = () => {
   const sampleData = [80, 60, 40, 50, 55, 30];
@@ -324,11 +325,22 @@ const JournalingTable = () => {
             }}
             options={options}
           />
-          <JournalingFilterButton
+          <FilterButton
             options={options}
-            selectedFilters={selectedFilters}
-            setSelectedFilters={setSelectedFilters}
-          />
+            selectedValues={selectedFilters}
+            onChange={(val) => {
+              // If 'All' is selected, reset to only [null]
+              if (val.includes(null)) {
+                setSelectedFilters([null]);
+              } else {
+                setSelectedFilters(val);
+              }
+            }}
+            isMulti
+            buttonText="Filter"
+            controlHeight={40}
+            showClearButton={true}
+          />{" "}
         </Flex>
       </Flex>
 

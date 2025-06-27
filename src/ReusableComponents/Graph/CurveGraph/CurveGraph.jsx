@@ -3,8 +3,15 @@ import ReactApexCharts from "react-apexcharts";
 import { Empty } from "antd";
 import "./CurveGraph.scss";
 import { useTheme } from "../../../Context/ThemeContext";
+import { FormatUSD } from "../../../utils/helpers/string";
 
-const CurveGraph = ({ series, categories, graphType, barType = "area", height = 250 }) => {
+const CurveGraph = ({
+  series,
+  categories,
+  graphType,
+  barType = "area",
+  height = 250,
+}) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
@@ -98,8 +105,7 @@ const CurveGraph = ({ series, categories, graphType, barType = "area", height = 
     },
     tooltip: {
       y: {
-        formatter: (val) =>
-          `$${val.toLocaleString(undefined, { minimumFractionDigits: 2 })}`,
+        formatter: (val) => FormatUSD(val),
         title: {
           formatter: () => "Profit:",
         },

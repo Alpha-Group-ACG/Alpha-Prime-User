@@ -24,7 +24,7 @@ const AccountList = () => {
   const [params, setParams] = useState({
     page: 1,
     page_size: 10,
-    status: null,
+    is_active: null,
   });
 
   const fetchAccountList = async () => {
@@ -47,9 +47,8 @@ const AccountList = () => {
 
   const options = [
     { label: "All", value: null },
-    { label: "Active", value: "active" },
-    { label: "Failed", value: "failed" },
-    { label: "In Progress", value: "in_progress" },
+    { label: "Active", value: true },
+    { label: "In Active", value: false },
   ];
 
   const accounts = (accountList?.results || []).map((item) => ({
@@ -71,15 +70,13 @@ const AccountList = () => {
         >
           <FilterButton
             options={options}
-            selectedValues={params.status}
+            selectedValues={params.is_active}
             onChange={(val) => {
               console.log(val, "khsdjfhsadf");
-              setParams((pre) => ({ ...pre, status: val }));
+              setParams((pre) => ({ ...pre, is_active: val }));
             }}
             buttonText="Filter"
             controlHeight={40}
-            leftIcon={<img src={isDark ? filter : blackFilter} alt="filter" />}
-            darkMode={isDark}
             showClearButton={true}
           />
         </Flex>

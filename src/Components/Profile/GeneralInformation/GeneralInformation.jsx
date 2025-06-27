@@ -18,7 +18,7 @@ const GeneralInformation = () => {
     <Flex className="general-info--main" vertical>
       <Flex className="general-info-segmented">
         <SegmentedControl
-          options={["My Profile", "Password"]}
+          options={["My Profile", "Password", "Account Setting"]}
           value={selectedSegment}
           onChange={(val) => {
             setSelectedSegment(val);

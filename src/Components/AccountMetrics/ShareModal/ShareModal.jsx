@@ -4,7 +4,7 @@ import { CloseOutlined } from "@ant-design/icons";
 import NormalButton from "../../../ReusableComponents/Button/NormalButton/NormalButton";
 import { ReactComponent as CheckedIcon } from "../../../Assets/Icons/CheckedIcon.svg";
 
-const ShareModal = ({ isModalOpen, onClose }) => {
+const ShareModal = ({ isModalOpen, setIsModalOpen, onClose }) => {
   const [linkGenerated, setLinkGenerated] = useState(false);
   const [generateClickedOnce, setGenerateClickedOnce] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -14,6 +14,7 @@ const ShareModal = ({ isModalOpen, onClose }) => {
     setGenerateClickedOnce(false);
     setCopied(false);
     if (onClose) onClose();
+    setIsModalOpen(false);  
   };
 
   const handleCopy = async () => {

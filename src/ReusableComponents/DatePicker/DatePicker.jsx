@@ -15,7 +15,7 @@ const customLocale = {
   },
 };
 
-const DatePicker = () => {
+const DatePicker = (props) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
@@ -44,8 +44,6 @@ const DatePicker = () => {
         }}
       >
         <AntDatePicker
-          defaultValue={dayjs()}
-          allowClear={false}
           showToday={false}
           locale={customLocale}
           popupClassName="custom-dark-picker"
@@ -57,6 +55,7 @@ const DatePicker = () => {
             borderRadius: 6,
             paddingLeft: 12,
           }}
+          {...props}
         />
       </ConfigProvider>
     </div>

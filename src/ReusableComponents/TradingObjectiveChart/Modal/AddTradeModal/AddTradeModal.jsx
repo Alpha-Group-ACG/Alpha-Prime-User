@@ -1,14 +1,5 @@
 import React, { useState } from "react";
-import {
-  Modal,
-  Form,
-  Select,
-  //   DatePicker,
-  Radio,
-  Rate,
-  Flex,
-  Typography,
-} from "antd";
+import { Modal, Form, Radio, Rate, Flex } from "antd";
 import "./AddTradeModal.scss";
 import dayjs from "dayjs";
 import SimpleDropdown from "../../../Dropdown/SimpleDropdown/SimpleDropdown";
@@ -16,91 +7,177 @@ import InputField from "../../../InputField/InputField";
 import TextAreaField from "../../../TextAreaFiled/TextAreaField";
 import NormalButton from "../../../Button/NormalButton/NormalButton";
 import DatePicker from "../../../DatePicker/DatePicker";
-
-const { Text } = Typography;
-
-const { Option } = Select;
+import { useSelector } from "react-redux";
+import { createTradeJournal } from "../../../../utils/apis/tradeJournal";
+import CustomNotification from "../../../CustomNotification/CustomNotification";
+import { useFormik } from "formik";
+import * as Yup from "yup";
 
 const AddTradeModal = ({ open, onClose }) => {
   const [form] = Form.useForm();
-  const [action, setAction] = useState();
-  const [systemRules, setSystemRules] = useState(3);
-  const [fearAnxiety, setFearAnxiety] = useState(1);
-  const [greedPride, setGreedPride] = useState(2);
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = () => {
-    form.validateFields().then((values) => {
-      onClose();
-      form.resetFields();
-    });
+  const { idToken } = useSelector((state) => state.auth);
+
+  const initialValues = {
+    date: null,
+    symbol: "",
+    trade_type: "",
+    entry: "",
+    counter_trend: false,
+    trigger: "",
+    supporting_evidence: "",
+    opposing_evidence: "",
+    heads_up: "",
+    notes: "",
+    alerts_placed: false,
+    order_price: "",
+    profit: "",
+    max_stop_price: "",
+    size: "",
+    max_loss: "",
+    technical_stop: "",
+    exit_target: "",
+    time_stop: "",
+    risk_or_reward: "",
+    system_rules: 3,
+    result_in_fear: 1,
+    greed_or_pride: 2,
   };
 
+  const validationSchema = Yup.object({
+    date: Yup.string().required("Date is required"),
+    symbol: Yup.string().required("Symbol is required"),
+    trade_type: Yup.string()
+      .oneOf(["Buy", "Sell"], "Invalid trade type")
+      .required("Trade type is required"),
+    entry: Yup.string()
+      .oneOf(["In", "Out"], "Entry must be In or Out")
+      .required("Entry is required"),
+    counter_trend: Yup.boolean(),
+    trigger: Yup.string().required("Trigger is required"),
+    supporting_evidence: Yup.string().required(
+      "Supporting evidence is required"
+    ),
+    opposing_evidence: Yup.string().required("Opposing evidence is required"),
+    heads_up: Yup.string().required("Heads up is required"),
+    notes: Yup.string(),
+    alerts_placed: Yup.boolean(),
+    order_price: Yup.number()
+      .typeError("Order price must be a number")
+      .required("Order price is required"),
+    profit: Yup.number()
+      .typeError("Profit must be a number")
+      .required("Profit is required"),
+    max_stop_price: Yup.number()
+      .typeError("Max stop price must be a number")
+      .required("Max stop price is required"),
+    size: Yup.number()
+      .typeError("Size must be a number")
+      .required("Size is required"),
+    max_loss: Yup.number()
+      .typeError("Max loss must be a number")
+      .required("Max loss is required"),
+    technical_stop: Yup.number()
+      .typeError("Technical stop must be a number")
+      .required("Technical stop is required"),
+    exit_target: Yup.number()
+      .typeError("Exit target must be a number")
+      .required("Exit target is required"),
+    time_stop: Yup.string()
+      .matches(
+        /^\d{2}:\d{2}(:\d{2})?$/,
+        "Time stop must be in hh:mm or hh:mm:ss format"
+      )
+      .required("Time stop is required"),
+    risk_or_reward: Yup.string().required("Risk/Reward is required"),
+    system_rules: Yup.number().min(1).max(5),
+    result_in_fear: Yup.number().min(1).max(5),
+    greed_or_pride: Yup.number().min(1).max(5),
+  });
+
+  const formik = useFormik({
+    initialValues,
+    validationSchema,
+    onSubmit: async (values, { resetForm }) => {
+      setLoading(true);
+      try {
+        const response = await createTradeJournal(idToken, values);
+        CustomNotification.show(response?.data.message, response?.status);
+        resetForm();
+        onClose();
+      } catch (error) {
+        CustomNotification.show(
+          "Failed to create trade journal.",
+          error?.response?.status
+        );
+      } finally {
+        setLoading(false);
+      }
+    },
+  });
+
+  const setSystemRules = (value) => formik.setFieldValue("system_rules", value);
+  const setFearAnxiety = (value) =>
+    formik.setFieldValue("result_in_fear", value);
+  const setGreedPride = (value) =>
+    formik.setFieldValue("greed_or_pride", value);
+  console.log(formik.errors, "formik.errors.symbolformik.errors.symbol");
   return (
     <Modal
       title="Create Trade Journal"
       footer={null}
       open={open}
       centered
-      onCancel={onClose}
+      onCancel={() => {
+        formik.resetForm();
+        onClose();
+      }}
       wrapClassName="addTrade-modal-wrapper"
       className="addTrade-modal"
-      onOk={handleSubmit}
       width={940}
       destroyOnClose
     >
-      <Form form={form} layout="vertical" className="antTradeModal-form">
+      <Form
+        layout="vertical"
+        className="antTradeModal-form"
+        onFinish={formik.handleSubmit}
+      >
         <Flex className="addTradeModal-cont1">
           <Flex className="addTrade-date">
             <label className="addTrade-text"> Date </label>
-            {/* <DatePicker
-              className="addTrade-datepicker"
-              defaultValue={dayjs()}
-              style={{ width: "100%" }}
-              getPopupContainer={(trigger) => trigger.parentNode} // Ensures popup stays scoped
-            /> */}
-
-            <DatePicker className="date-addTrade" />
+            <DatePicker
+              className="date-addTrade"
+              value={formik.values.date ? dayjs(formik.values.date) : null}
+              onChange={(date) => {
+                console.log(date, "datedatedate");
+                formik.setFieldValue("date", date ? date.toISOString() : null);
+              }}
+            />
+            {formik.touched.date && formik.errors.date && (
+              <div className="error-message">{formik.errors.date}</div>
+            )}
           </Flex>
-          {/* </Form.Item> */}
-
-          {/* <Form.Item label="Symbol" name="symbol" style={{ flex: 1 }}>
-            <Select placeholder="Select Symbol">
-              <Option value="BTCUSD">BTCUSD</Option>
-              <Option value="ETHUSD">ETHUSD</Option>
-              Add more options as needed
-            </Select>
-          </Form.Item> */}
-
-          <SimpleDropdown
+          <InputField
             label="Symbol"
-            placeholder="Select Symbol"
-            value={action}
-            onChange={(e) => setAction()}
-            options={[
-              { value: "English", label: "English" },
-              { value: "Marathi", label: "Marathi" },
-              { value: "Hindi", label: "Hindi" },
-            ]}
-            className="simple-dropdown"
+            placeholder="Enter symbol (e.g. ESM5, AAPL, BTCUSD)"
+            value={formik.values.symbol}
+            onChange={(e) => formik.setFieldValue("symbol", e.target.value)}
+            onBlur={formik.handleBlur}
+            error={formik.errors.symbol}
           />
-
-          {/* <Form.Item label="Trade Type" name="tradeType" style={{ flex: 1 }}>
-            <Select placeholder="Select">
-              <Option value="Buy">Buy</Option>
-              <Option value="Sell">Sell</Option>
-            </Select>
-          </Form.Item> */}
-
           <SimpleDropdown
             label="Trade Type"
-            placeholder="Select"
-            value={action}
-            onChange={(e) => setAction()}
+            placeholder="Select trade type (Buy or Sell)"
+            value={formik.values.trade_type}
+            onChange={(value) => formik.setFieldValue("trade_type", value)}
+            onBlur={() => formik.setFieldTouched("trade_type", true)}
             options={[
               { value: "Buy", label: "Buy" },
               { value: "Sell", label: "Sell" },
             ]}
             className="simple-dropdown"
+            error={formik.errors.trade_type}
           />
         </Flex>
 
@@ -108,7 +185,13 @@ const AddTradeModal = ({ open, onClose }) => {
           <label className="addTrade-text">
             Is this a Counter Trend Trade?
           </label>
-          <Radio.Group className="addTrade-radio">
+          <Radio.Group
+            className="addTrade-radio"
+            value={formik.values.counter_trend ? "yes" : "no"}
+            onChange={(e) =>
+              formik.setFieldValue("counter_trend", e.target.value === "yes")
+            }
+          >
             <Radio value="yes" className="radio-text">
               Yes
             </Radio>
@@ -121,114 +204,206 @@ const AddTradeModal = ({ open, onClose }) => {
         <Flex className="addTradeModal-cont3 textArea-addTrade">
           <TextAreaField
             label="Trigger"
-            placeholder="Write....."
+            placeholder="Enter trigger (e.g. Breakout above resistance)"
             minHeight={78}
-            // value={comment}
-            // onChange={(e) => setComment(e.target.value)}
-            // error={comment.length > 200 ? "Too long!" : ""}
+            value={formik.values.trigger}
+            onChange={(e) => formik.setFieldValue("trigger", e.target.value)}
+            onBlur={formik.handleBlur}
+            error={formik.errors.trigger}
           />
 
           <TextAreaField
             label="Supporting Evidence"
-            placeholder="Write....."
+            placeholder="Enter supporting evidence (e.g. Volume spike)"
             minHeight={78}
-            // value={comment}
-            // onChange={(e) => setComment(e.target.value)}
-            // error={comment.length > 200 ? "Too long!" : ""}
+            value={formik.values.supporting_evidence}
+            onChange={(e) =>
+              formik.setFieldValue("supporting_evidence", e.target.value)
+            }
+            onBlur={formik.handleBlur}
+            error={formik.errors.supporting_evidence}
           />
 
           <TextAreaField
             label="Opposing Evidence"
-            placeholder="Write....."
+            placeholder="Enter opposing evidence (e.g. Overbought RSI)"
             minHeight={78}
-            // value={comment}
-            // onChange={(e) => setComment(e.target.value)}
-            // error={comment.length > 200 ? "Too long!" : ""}
+            value={formik.values.opposing_evidence}
+            onChange={(e) =>
+              formik.setFieldValue("opposing_evidence", e.target.value)
+            }
+            onBlur={formik.handleBlur}
+            error={formik.errors.opposing_evidence}
           />
         </Flex>
 
         <TextAreaField
           label="Heads Up"
-          placeholder="Write....."
+          placeholder="Enter heads up (e.g. Earnings report tomorrow)"
           minHeight={78}
-          // value={comment}
-          // onChange={(e) => setComment(e.target.value)}
-          // error={comment.length > 200 ? "Too long!" : ""}
+          value={formik.values.heads_up}
+          onChange={(e) => formik.setFieldValue("heads_up", e.target.value)}
+          onBlur={formik.handleBlur}
+          error={formik.errors.heads_up}
         />
 
         <Flex className="addTradeModal-cont3">
           <InputField
             label="Profit"
-            placeholder="Write....."
-            // value={}
-            // onChange={}
+            placeholder="Enter profit (e.g. 10.25)"
+            value={formik.values.profit}
+            onChange={(e) =>
+              formik.setFieldValue(
+                "profit",
+                e.target.value.replace(/[^0-9.]/g, "")
+              )
+            }
+            onBlur={formik.handleBlur}
+            error={formik.errors.profit}
           />
 
-          <InputField
+          <SimpleDropdown
             label="Entry"
-            placeholder="Write....."
-            // value={}
-            // onChange={}
+            placeholder="Select entry (In/Out)"
+            value={formik.values.entry}
+            onChange={(value) => formik.setFieldValue("entry", value)}
+            onBlur={() => formik.setFieldTouched("entry", true)}
+            options={[
+              { value: "In", label: "In" },
+              { value: "Out", label: "Out" },
+            ]}
+            className="simple-dropdown"
+            error={formik.errors.entry}
           />
         </Flex>
 
         <Flex className="addTradeModal-cont4">
           <p className="addTrade-text">Entry Plan</p>
-
           <p className="addTrade-text">Exit Plan</p>
         </Flex>
 
         <Flex className="addTradeModal-cont3">
           <InputField
             label="Max Stop Price"
-            placeholder="Write....."
-            // value={}
-            // onChange={}
+            placeholder="Enter max stop price (e.g. 183.0)"
+            value={formik.values.max_stop_price}
+            onChange={(e) =>
+              formik.setFieldValue(
+                "max_stop_price",
+                e.target.value.replace(/[^0-9.]/g, "")
+              )
+            }
+            onBlur={formik.handleBlur}
+            error={formik.errors.max_stop_price}
           />
 
+          <InputField
+            label="Technical Stop"
+            placeholder="Enter technical stop (e.g. 182.0)"
+            value={formik.values.technical_stop}
+            onChange={(e) =>
+              formik.setFieldValue(
+                "technical_stop",
+                e.target.value.replace(/[^0-9.]/g, "")
+              )
+            }
+            onBlur={formik.handleBlur}
+            error={formik.errors.technical_stop}
+          />
+        </Flex>
+
+        <Flex className="addTradeModal-cont3">
           <InputField
             label="Exit Target/ Trigger"
-            placeholder="Write....."
-            // value={}
-            // onChange={}
+            placeholder="Enter exit target/trigger (e.g. 195.0)"
+            value={formik.values.exit_target}
+            onChange={(e) =>
+              formik.setFieldValue(
+                "exit_target",
+                e.target.value.replace(/[^0-9.]/g, "")
+              )
+            }
+            onBlur={formik.handleBlur}
+            error={formik.errors.exit_target}
           />
-        </Flex>
 
-        <Flex className="addTradeModal-cont3">
           <InputField
             label="Size"
-            placeholder="Write....."
-            // value={}
-            // onChange={}
-          />
-
-          <InputField
-            label="Time Stop"
-            placeholder="Write....."
-            // value={}
-            // onChange={}
+            placeholder="Enter size (e.g. 100)"
+            value={formik.values.size}
+            onChange={(e) =>
+              formik.setFieldValue(
+                "size",
+                e.target.value.replace(/[^0-9.]/g, "")
+              )
+            }
+            onBlur={formik.handleBlur}
+            error={formik.errors.size}
           />
         </Flex>
 
         <Flex className="addTradeModal-cont3">
           <InputField
-            label="Max Loss"
-            placeholder="Write....."
-            // value={}
-            // onChange={}
+            label="Time Stop"
+            placeholder="Enter time stop (hh:mm or hh:mm:ss)"
+            type="time"
+            value={formik.values.time_stop}
+            onChange={(e) => formik.setFieldValue("time_stop", e.target.value)}
+            onBlur={formik.handleBlur}
+            error={formik.errors.time_stop}
           />
 
           <InputField
+            label="Max Loss"
+            placeholder="Enter max loss (e.g. 250.0)"
+            value={formik.values.max_loss}
+            onChange={(e) =>
+              formik.setFieldValue(
+                "max_loss",
+                e.target.value.replace(/[^0-9.]/g, "")
+              )
+            }
+            onBlur={formik.handleBlur}
+            error={formik.errors.max_loss}
+          />
+        </Flex>
+
+        <Flex className="addTradeModal-cont3">
+          <InputField
             label="Est Risk/Reward"
-            placeholder="Write....."
-            // value={}
-            // onChange={}
+            placeholder="Enter estimated risk/reward (e.g. 1:3)"
+            value={formik.values.risk_or_reward}
+            onChange={(e) =>
+              formik.setFieldValue("risk_or_reward", e.target.value)
+            }
+            onBlur={formik.handleBlur}
+            error={formik.errors.risk_or_reward}
+          />
+
+          <InputField
+            label="Order Price"
+            placeholder="Enter order price (e.g. 185.5)"
+            value={formik.values.order_price}
+            onChange={(e) =>
+              formik.setFieldValue(
+                "order_price",
+                e.target.value.replace(/[^0-9.]/g, "")
+              )
+            }
+            onBlur={formik.handleBlur}
+            error={formik.errors.order_price}
           />
         </Flex>
 
         <Flex className="addTradeModal-cont2">
-          <label className="addTrade-text">Orders/Alerts Places</label>
-          <Radio.Group className="addTrade-radio">
+          <label className="addTrade-text">Orders/Alerts Placed</label>
+          <Radio.Group
+            className="addTrade-radio"
+            value={formik.values.alerts_placed ? "yes" : "no"}
+            onChange={(e) =>
+              formik.setFieldValue("alerts_placed", e.target.value === "yes")
+            }
+          >
             <Radio value="yes" className="radio-text">
               Yes
             </Radio>
@@ -242,10 +417,10 @@ const AddTradeModal = ({ open, onClose }) => {
           <p className="addTrade-text">Rate Yourself</p>
           <Flex className="rate-row" gap="large" wrap="wrap">
             <Flex className="rate-block">
-              <p className="addTrade-subtext">Follows system rules ?</p>
+              <p className="addTrade-subtext">Follows system rules?</p>
               <Rate
                 allowHalf
-                value={systemRules}
+                value={formik.values.system_rules}
                 onChange={setSystemRules}
                 className="custom-rate"
               />
@@ -254,16 +429,16 @@ const AddTradeModal = ({ open, onClose }) => {
               <p className="addTrade-subtext">Results in fear/anxiety?</p>
               <Rate
                 allowHalf
-                value={fearAnxiety}
+                value={formik.values.result_in_fear}
                 onChange={setFearAnxiety}
                 className="custom-rate"
               />
             </Flex>
             <Flex className="rate-block">
-              <p className="addTrade-subtext">Spark ‘greed’ or ‘pride’?</p>
+              <p className="addTrade-subtext">Spark 'greed' or 'pride'?</p>
               <Rate
                 allowHalf
-                value={greedPride}
+                value={formik.values.greed_or_pride}
                 onChange={setGreedPride}
                 className="custom-rate"
               />
@@ -273,11 +448,12 @@ const AddTradeModal = ({ open, onClose }) => {
 
         <Flex className="addTrade-submit-btn">
           <NormalButton
-            text="Create Trade Journal"
+            text={loading ? "Creating..." : "Create Trade Journal"}
             className="addTrade-btn"
             width="100%"
             enableLoader={true}
-            //   onClick={showModal}
+            onClick={formik.handleSubmit}
+            disabled={loading}
           />
         </Flex>
       </Form>

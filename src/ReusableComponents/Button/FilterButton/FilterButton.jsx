@@ -1,8 +1,10 @@
 import { Dropdown, Card, Checkbox, Button, Radio } from "antd";
 import { useState } from "react";
 import "./FilterButton.scss"; // Reuse existing styles
-import NormalButton from "../NormalButton/NormalButton";
 import BorderButton from "../BorderButton/BorderButton";
+import { useTheme } from "../../../Context/ThemeContext";
+import filter from "../../../Assets/Icons/filter.svg";
+import blackFilter from "../../../Assets/Icons/blackFilterButton.svg";
 
 const FilterButton = ({
   options = [],
@@ -12,13 +14,13 @@ const FilterButton = ({
   leftIcon = null,
   dropdownWidth = 180,
   className = "",
-  darkMode = false,
   showClearButton = false,
   controlHeight = 30,
   isMulti = false,
 }) => {
   const [visible, setVisible] = useState(false);
-
+  const { darkMode } = useTheme();
+  const isDark = darkMode === "dark-mode";
   const handleVisibleChange = (flag) => {
     setVisible(flag);
   };
@@ -81,7 +83,9 @@ const FilterButton = ({
       <Button
         className={`filter-panel-btn ${visible ? "active" : ""} ${className}`}
       >
-        {leftIcon && <span style={{ marginRight: 6 }}>{leftIcon}</span>}
+        <span style={{ marginRight: 6 }}>
+          {<img src={isDark ? filter : blackFilter} alt="filter" />}
+        </span>
         <p className="filter-txt">{buttonText}</p>
       </Button>
     </Dropdown>

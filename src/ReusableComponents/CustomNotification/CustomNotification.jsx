@@ -6,7 +6,7 @@ import ErrorIcon from "../../Assets/Icons/ErrorIcon.svg";
 import RedCrossIcon from "../../Assets/Icons/RedCrossIcon.svg";
 
 const CustomNotification = ({ type, message: customMessage, onClose }) => {
-  const isSuccess = type === "success";
+  const isSuccess = type < 399 ? "Success" : "Error";
 
   return (
     <div className="custom-message-content">

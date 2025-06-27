@@ -20,6 +20,7 @@ import AdvancedInsights from "../../Components/AccountMetrics/AdvancedInsights/A
 import TradingHistory from "../../Components/TradingHistory/TradingHistory";
 import LoaderOverlay from "../../ReusableComponents/LoaderOverlay/LoaderOverlay";
 import { fetchAccountMetrics } from "../../utils/redux/reducers/accountMetricsSlice";
+import ShareModal from "../../Components/AccountMetrics/ShareModal/ShareModal";
 
 const tabItems = [
   {
@@ -49,6 +50,7 @@ const AccountMetrics = () => {
   };
 
   const [activeTab, setActiveTab] = useState(getInitialTab);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { idToken } = useSelector((state) => state.auth);
   const {
@@ -83,7 +85,9 @@ const AccountMetrics = () => {
   };
 
   // Handle share button click
-  const handleShare = () => {};
+  const handleShare = () => {
+    setIsModalOpen(true);
+  };
 
   return (
     <Flex className="account-metrics" vertical>
@@ -101,6 +105,7 @@ const AccountMetrics = () => {
           width="119px"
           onClick={handleShare}
         />
+        <ShareModal isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />
       </Flex>
 
       <div className="tab-content">

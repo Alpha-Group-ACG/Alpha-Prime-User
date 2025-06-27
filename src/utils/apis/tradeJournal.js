@@ -19,6 +19,28 @@ export const getTradeJournal = async (idToken, params = {}) => {
     throw error;
   }
 };
+export const createTradeJournal = async (idToken, data) => {
+  const config = {
+    headers: {
+      Authorization: `Bearer ${idToken}`,
+    },
+  };
+
+  try {
+    const response = await axiosInstance.post(
+      `/account/trade-journal/`,
+      data,
+      config
+    );
+    return response;
+  } catch (error) {
+    console.error(
+      "Error fetching  Trade Journal",
+      error.response?.data || error.message
+    );
+    throw error;
+  }
+};
 
 export const updateTradeJournal = async (idToken, data, params, id) => {
   try {

@@ -10,6 +10,7 @@ import { ReactComponent as DownIcon } from "../../../../Assets/Icons/DownArrow.s
 import { FormatUSD } from "../../../../utils/helpers/string";
 import moment from "moment";
 import Flag from "react-world-flags";
+import FilterButton from "../../../../ReusableComponents/Button/FilterButton/FilterButton";
 
 const currencyToCountry = {
   USD: "US",
@@ -365,7 +366,6 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
     selectedFilters.forEach((filter) => {
       if (filter === "Profit" && parseFloat(trade.pnl) > 0) match = true;
       if (filter === "Loss" && parseFloat(trade.pnl) < 0) match = true;
-
       if (filter === "buy" && trade.in_action?.toLowerCase() === "buy")
         match = true;
       if (filter === "sell" && trade.in_action?.toLowerCase() === "sell")
@@ -697,11 +697,22 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
       <Flex className="statistics-third-container">
         <Flex className="header">
           <h3>Trading Activity</h3>
-          <JournalingFilterButton
+          <FilterButton
             options={options}
-            selectedFilters={selectedFilters}
-            setSelectedFilters={setSelectedFilters}
-          />
+            selectedValues={selectedFilters}
+            onChange={(val) => {
+              // If 'All' is selected, reset to only [null]
+              if (val.includes(null)) {
+                setSelectedFilters([null]);
+              } else {
+                setSelectedFilters(val);
+              }
+            }}
+            isMulti
+            buttonText="Filter"
+            controlHeight={40}
+            showClearButton={true}
+          />{" "}
         </Flex>
         <CustomTable
           columns={columns}
