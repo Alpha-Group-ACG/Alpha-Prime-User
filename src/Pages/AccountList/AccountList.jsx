@@ -24,7 +24,7 @@ const AccountList = () => {
   const [params, setParams] = useState({
     page: 1,
     page_size: 10,
-    is_active: null,
+    active: null,
   });
 
   const fetchAccountList = async () => {
@@ -47,8 +47,8 @@ const AccountList = () => {
 
   const options = [
     { label: "All", value: null },
-    { label: "Active", value: true },
-    { label: "In Active", value: false },
+    { label: "Active", value: "True" },
+    { label: "In Active", value: "False" },
   ];
 
   const accounts = (accountList?.results || []).map((item) => ({
@@ -70,10 +70,10 @@ const AccountList = () => {
         >
           <FilterButton
             options={options}
-            selectedValues={params.is_active}
+            selectedValues={params.active}
             onChange={(val) => {
               console.log(val, "khsdjfhsadf");
-              setParams((pre) => ({ ...pre, is_active: val }));
+              setParams((pre) => ({ ...pre, active: val }));
             }}
             buttonText="Filter"
             controlHeight={40}
