@@ -1,9 +1,15 @@
+.layout-main{
+  max-width: 1600px; // restrict width to 1600px
+  margin: 0 auto; // center the container horizontally
+  width: 100%; // ensure it uses full width on smaller screens
+}
 .page-layout {
   height: 100vh;
   overflow: hidden;
+  position: relative;
 
   .page-layout__sider {
-    position: fixed;
+    position: absolute;
     top: 0;
     left: 0;
     bottom: 0;
@@ -28,7 +34,7 @@
   }
 
   .page-layout__header {
-    position: fixed;
+    position: sticky;
     top: 0;
     left: 80px;
     right: 0;

@@ -5,9 +5,9 @@
   .ant-picker {
     height: 38px !important;
     padding: 0px 5px 0px 10px;
-    width: 250px !important;
+    width: 260px !important;
     border-radius: 6px !important;
-    border: 1px solid var(--Stroke, #B38A2B);
+    border: 1px solid var(--Stroke, #b38a2b);
     box-shadow: none !important;
     @media screen and (max-width: 598px) {
       width: 100% !important;
@@ -40,8 +40,16 @@
       border-radius: 50% !important;
     }
   }
-  .ant-picker-clear{
-    background-color: #b4a6a6 !important;
+  .anticon {
+    margin-right: 8px !important;
+    svg {
+      path {
+        fill: #fff !important;
+      }
+    }
+  }
+  .ant-picker-clear {
+    // background-color: #b4a6a6 !important;
     border-radius: 10px;
   }
 
@@ -350,10 +358,18 @@ tr {
   border: 1px solid rgb(85, 207, 85) !important;
   border-radius: 6px !important;
 }
-.ant-picker-range-separator{
-padding-right: 5px !important;
+.ant-picker-range-separator {
+  padding-right: 5px !important;
 }
 .light-mode {
+  .anticon {
+    margin-right: 8px !important;
+    svg {
+      path {
+        fill: #1b1b1b !important;
+      }
+    }
+  }
   .ant-picker-range-separator {
     img {
       filter: brightness(0.5) !important;
