@@ -4,12 +4,16 @@ import "./AccountTrackerChart.scss";
 import { useTheme } from "../../../Context/ThemeContext";
 import BorderButton from "../../../ReusableComponents/Button/BorderButton/BorderButton";
 import SegmentedControl from "../../../ReusableComponents/SegmentedControl/SegmentedControl";
-import { Dropdown, Flex, Switch } from "antd";
+import { Dropdown, Flex, Switch, Spin } from "antd";
 import { ReactComponent as DownArrow } from "../../../Assets/Icons/DownArrow.svg";
 import RangeSelectorCalendar from "../../../ReusableComponents/RangeSelectorCalendar/RangeSelectorCalendar";
 import moment from "moment";
 
-const AccountTrackerChart = ({ performanceChart, setPerformanceParams }) => {
+const AccountTrackerChart = ({
+  performanceChart,
+  setPerformanceParams,
+  loading = false,
+}) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
@@ -137,7 +141,10 @@ const AccountTrackerChart = ({ performanceChart, setPerformanceParams }) => {
   };
 
   return (
-    <div className="account-tracker-chart">
+    <div
+      className="account-tracker-chart"
+      style={{ position: "relative", minHeight: 300 }}
+    >
       <div className="heading">
         <p className="head-line">Performance</p>
         <Flex className="button-and-switch">
@@ -148,62 +155,78 @@ const AccountTrackerChart = ({ performanceChart, setPerformanceParams }) => {
           </Flex> */}
         </Flex>
       </div>
-
-      <div className="legend-and-segmented">
-        <SegmentedControl
-          options={["1M", "3M", "6M", "1Y", "2Y", "3Y", "5Y"]}
-          value={timeRange}
-          onChange={(val) => {
-            setPerformanceParams((pre) => ({ ...pre, range: val }));
+      {loading ? (
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            height: 300,
           }}
-          breakpoint={470}
-          newClassName="round"
-          className="lsb-segmented"
-        />
+        >
+          <Spin size="large" />
+        </div>
+      ) : (
+        <>
+          <div className="legend-and-segmented">
+            <SegmentedControl
+              options={["1M", "3M", "6M", "1Y", "2Y", "3Y", "5Y"]}
+              value={timeRange}
+              onChange={(val) => {
+                setPerformanceParams((pre) => ({ ...pre, range: val }));
+              }}
+              breakpoint={470}
+              newClassName="round"
+              className="lsb-segmented"
+            />
 
-        <div className="legends-and-dropdown">
-          <div className="custom-legends">
-            <div
-              className={`legend-item ${
-                visibleSeries["Portfolio Performance"] ? "" : "inactive"
-              }`}
-              onClick={() => toggleSeriesVisibility("Portfolio Performance")}
-            >
-              <span className="legend-color balance"></span>
-              <span className="legend-label">Your Portfolio</span>
-            </div>
-            <div className="line"></div>
-            <div
-              className={`legend-item ${
-                visibleSeries.Equity ? "" : "inactive"
-              }`}
-              onClick={() => toggleSeriesVisibility("Equity")}
-            >
-              <span className="legend-color equity"></span>
-              <span className="legend-label">{action}</span>
+            <div className="legends-and-dropdown">
+              <div className="custom-legends">
+                <div
+                  className={`legend-item ${
+                    visibleSeries["Portfolio Performance"] ? "" : "inactive"
+                  }`}
+                  onClick={() =>
+                    toggleSeriesVisibility("Portfolio Performance")
+                  }
+                >
+                  <span className="legend-color balance"></span>
+                  <span className="legend-label">Your Portfolio</span>
+                </div>
+                <div className="line"></div>
+                <div
+                  className={`legend-item ${
+                    visibleSeries.Equity ? "" : "inactive"
+                  }`}
+                  onClick={() => toggleSeriesVisibility("Equity")}
+                >
+                  <span className="legend-color equity"></span>
+                  <span className="legend-label">{action}</span>
+                </div>
+              </div>
+
+              <Dropdown
+                menu={{ items, onClick: handleMenuClick }}
+                placement="bottomRight"
+                arrow
+              >
+                <a onClick={(e) => e.preventDefault()}>
+                  <Flex className="arrow-box">
+                    <DownArrow />
+                  </Flex>
+                </a>
+              </Dropdown>
             </div>
           </div>
 
-          <Dropdown
-            menu={{ items, onClick: handleMenuClick }}
-            placement="bottomRight"
-            arrow
-          >
-            <a onClick={(e) => e.preventDefault()}>
-              <Flex className="arrow-box">
-                <DownArrow />
-              </Flex>
-            </a>
-          </Dropdown>
-        </div>
-      </div>
-
-      <ReactApexChart
-        options={balanceOptions}
-        series={balanceSeries}
-        type="area"
-        height={300}
-      />
+          <ReactApexChart
+            options={balanceOptions}
+            series={balanceSeries}
+            type="area"
+            height={300}
+          />
+        </>
+      )}
     </div>
   );
 };

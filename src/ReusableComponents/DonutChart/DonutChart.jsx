@@ -1,8 +1,9 @@
 import React, { useEffect, useRef } from "react";
 import * as echarts from "echarts";
 import "./DonutChart.scss";
+import { Spin } from "antd";
 
-const DonutChart = ({ getTopInstruments }) => {
+const DonutChart = ({ getTopInstruments, loading = false }) => {
   const chartRef = useRef(null);
 
   // Use getTopInstruments if provided, otherwise fallback to default data
@@ -24,6 +25,7 @@ const DonutChart = ({ getTopInstruments }) => {
   ];
 
   useEffect(() => {
+    if (loading) return; // Don't render chart if loading
     const chartInstance = echarts.init(chartRef.current);
 
     const option = {
@@ -71,24 +73,41 @@ const DonutChart = ({ getTopInstruments }) => {
       chartInstance.dispose();
     };
     // Re-run effect if data changes
-  }, [JSON.stringify(data)]);
+  }, [JSON.stringify(data), loading]);
 
   return (
-    <div className="donut-chart-container">
-      <p className="chart-title">Asset Allocation</p>{" "}
-      {/* ✅ Add your headline here */}
-      <div ref={chartRef} className="echart" />
-      <div className="custom-legend">
-        {data.map((item, index) => (
-          <div className="legend-item" key={index}>
-            <span
-              className="legend-color"
-              style={{ backgroundColor: colors[index % colors.length] }}
-            />
-            <span className="legend-label">{item.name}</span>
+    <div
+      className="donut-chart-container"
+      style={{ position: "relative", minHeight: 280 }}
+    >
+      <p className="chart-title">Asset Allocation</p>
+      {loading ? (
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            height: 280,
+          }}
+        >
+          <Spin size="large" />
+        </div>
+      ) : (
+        <>
+          <div ref={chartRef} className="echart" />
+          <div className="custom-legend">
+            {data.map((item, index) => (
+              <div className="legend-item" key={index}>
+                <span
+                  className="legend-color"
+                  style={{ backgroundColor: colors[index % colors.length] }}
+                />
+                <span className="legend-label">{item.name}</span>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </>
+      )}
     </div>
   );
 };

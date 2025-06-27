@@ -167,9 +167,13 @@ const AccountTracker = () => {
           <AccountTrackerChart
             performanceChart={performanceChart}
             setPerformanceParams={setPerformanceParams}
+            loading={loadingPerformance}
           />
         </Flex>
-        <DonutChart getTopInstruments={getTopInstruments} />
+        <DonutChart
+          getTopInstruments={getTopInstruments}
+          loading={loadingLots}
+        />
       </Flex>
       <Flex className="account-tracker-data-container">
         <Flex className="main-container">
