@@ -20,6 +20,7 @@ import { useTheme } from "../../Context/ThemeContext"; // ✅ Import useTheme
 import SearchBar from "../../ReusableComponents/SearchBar/SearchBar";
 import { deAuthenticates } from "../../utils/redux/deAuthenticater";
 import { useDispatch, useSelector } from "react-redux";
+import { sidebarItems } from "../Sidebar/Sidebar";
 
 const { Text, Title } = Typography;
 
@@ -29,51 +30,7 @@ const Navbar = ({ headerName }) => {
   const { darkMode, toggleTheme } = useTheme(); // ✅ Use global theme
   const dispatch = useDispatch();
 
-  const navItems = [
-    {
-      to: "/account-metrics",
-      label: "Account Metrics",
-      icon: AccountMetrics,
-      activeIcon: AccountMetrics,
-    },
-    {
-      to: "/account-analysis",
-      label: "Account Analysis",
-      icon: AccountAnalysis,
-      activeIcon: AccountAnalysis,
-    },
-    {
-      to: "/journaling",
-      label: "Journaling",
-      icon: Journaling,
-      activeIcon: Journaling,
-    },
-    {
-      to: "/payout-request",
-      label: "Payout Request",
-      icon: PayoutRequest,
-      activeIcon: PayoutRequest,
-    },
-    {
-      to: "/trademate",
-      label: "Trademate",
-      icon: Trademate,
-      activeIcon: Trademate,
-    },
-    {
-      to: "/account-tracker",
-      label: "Account Tracker",
-      icon: AccountTracker,
-      activeIcon: AccountTracker,
-    },
-    {
-      to: "/profile",
-      label: "Profile",
-      icon: AccountTracker,
-      activeIcon: AccountTracker,
-    },
-  ];
-
+  const navItems = sidebarItems;
   const closeSidebar = () => setIsOpen(false);
   const { currentUser } = useSelector((state) => state.auth);
 
@@ -146,7 +103,7 @@ const Navbar = ({ headerName }) => {
           {navItems.map((item, index) => {
             const isActive =
               location.pathname === item.to ||
-              (item.to === "/account-metrics" && location.pathname === "/");
+              (item.to === "/account-list" && location.pathname === "/");
 
             return (
               <Link to={item.to} key={item.to} onClick={closeSidebar}>

@@ -43,5 +43,9 @@
       border: 1px solid #ff4d4f !important;
       font-weight: 700;
     }
+    &:disabled {
+      background-color: transparent;
+      border-color: #ff4d4f;
+    }
   }
 }

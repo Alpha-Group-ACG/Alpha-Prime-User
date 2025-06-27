@@ -14,7 +14,7 @@ import logout from "../../Assets/Icons/LogoutIcon.svg";
 import { deAuthenticates } from "../../utils/redux/deAuthenticater";
 import { useDispatch } from "react-redux";
 
-const sidebarItems = [
+export const sidebarItems = [
   {
     to: "/",
     label: "Account List",

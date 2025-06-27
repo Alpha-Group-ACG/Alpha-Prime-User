@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Flex, Tooltip, message } from "antd";
 import "./CopyCard.scss";
 import defaultCopyIcon from "../../Assets/Icons/CopyIcon.svg";
+import CustomNotification from "../CustomNotification/CustomNotification";
 
 const CopyCard = ({
   copyText,
@@ -13,16 +14,15 @@ const CopyCard = ({
 
   const handleCopy = async () => {
     if (!copyText) {
-      message.warning("No text to copy.");
       return;
     }
     try {
       await navigator.clipboard.writeText(copyText);
       setCopied(true);
-      message.success("Copied to clipboard!");
+      CustomNotification.show("Copied to clipboard!", 200);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      message.error("Failed to copy.");
+      CustomNotification.show("Failed to copy.", 400);
     }
   };
 
