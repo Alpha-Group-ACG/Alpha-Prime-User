@@ -62,14 +62,12 @@ const NewPayout = ({ onSuccess, CustomBreadcrumbVisible }) => {
     try {
       setIsLoading(true);
       await payoutRequest(idToken, values);
-      CustomNotification.show("success");
-      // message.success("Payout request submitted!");
+      CustomNotification.show("success",200);
       resetForm();
       if (onSuccess) onSuccess();
     } catch (error) {
       console.error("Error submitting payout request:", error);
-      CustomNotification.show("error");
-      // message.error("Failed to submit payout request.");
+      CustomNotification.show("error",4000);
     } finally {
       setIsLoading(false);
       setSubmitting(false);

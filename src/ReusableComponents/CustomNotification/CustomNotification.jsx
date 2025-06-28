@@ -29,7 +29,7 @@ const CustomNotification = ({ type, message: customMessage, onClose }) => {
               <strong>{isSuccess ? "Success" : "Error"}</strong>
             </div>
             <div className="sub-headline">
-              {customMessage?.replace("_"," ") ||
+              {customMessage?.replace(/_/g, " ") ||
                 (isSuccess
                   ? "Changes saved successfully!"
                   : "Something went wrong. Try again!")}

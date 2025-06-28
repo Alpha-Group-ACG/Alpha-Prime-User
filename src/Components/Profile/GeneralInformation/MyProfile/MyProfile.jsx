@@ -22,8 +22,6 @@ const MyProfile = ({ setUserProfile, editMode, setEditMode }) => {
   const fetchProfile = async () => {
     try {
       const response = await getProfile(idToken);
-      console.log(response, ":response");
-
       if (response) {
         setProfile(response?.data);
         setUserProfile(response?.data);

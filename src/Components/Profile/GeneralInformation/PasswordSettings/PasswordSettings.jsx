@@ -40,15 +40,15 @@ const PasswordSettings = () => {
         onSubmit={async (values, { setSubmitting, resetForm }) => {
           try {
             setIsLoading(true);
-            await changePass(idToken, {
+            const response = await changePass(idToken, {
               current_password: values.current_password,
               new_password: values.new_password,
             });
-            CustomNotification.show("success");
+            CustomNotification.show(response?.data.message,200);
             resetForm();
           } catch (error) {
             console.error("Error changing password:", error);
-            CustomNotification.show("error");
+            CustomNotification.show(error?.response?.data.message, 400);
           } finally {
             setIsLoading(false);
             setSubmitting(false);
