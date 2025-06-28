@@ -374,7 +374,7 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
     return match;
   });
 
-  console.log("accountInsights", accountInsights, accountAnalysis);
+  console.log("accountInsights", accountAnalysis?.account_data_insights);
 
   return (
     <Flex className="advanced-statistics-data-component">
@@ -463,8 +463,10 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
               </p>
               <p>
                 Profit Factor:{" "}
-                {accountInsights?.profit_factor
-                  ? accountInsights?.profit_factor.toFixed(2)
+                {accountAnalysis?.account_data_insights
+                  ? accountAnalysis?.account_data_insights?.profit_factor.toFixed(
+                      2
+                    )
                   : "N/A"}
               </p>
             </Flex>

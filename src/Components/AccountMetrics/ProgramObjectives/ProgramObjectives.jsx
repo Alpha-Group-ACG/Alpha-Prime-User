@@ -20,11 +20,13 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
   const objectiveData = accountMetrics?.account_metrics?.program_objectives;
 
   useEffect(() => {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   }, [selectedDateValue?.length]);
+
+  console.log("objectiveData", accountMetrics);
 
   return (
     <Flex className="program-objectives">
@@ -46,12 +48,14 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
               </Flex>
               <Flex className="date-box">
                 <p className="data">Total Profit</p>
-                <p className="data-status">N/A</p>
+                <p className="data-status">
+                  {FormatUSD(accountMetrics?.total_profit || 0)}
+                </p>
               </Flex>
               <Flex className="date-box">
                 <p className="data">Account Size</p>
                 <p className="data-status">
-                  {`$${accountMetrics?.initial_deposit}`}
+                  {`${FormatUSD(accountMetrics?.initial_deposit || 0)}`}
                 </p>
               </Flex>
               <Flex className="date-box">
@@ -142,7 +146,9 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
                     <p>Equity</p>
                     <h3>
                       {accountMetrics?.account_balance_equity?.equity != null
-                        ? `$${accountMetrics?.account_balance_equity.equity}`
+                        ? `${FormatUSD(
+                            accountMetrics?.account_balance_equity.equity
+                          )}`
                         : "-"}
                     </h3>
                   </Flex>
@@ -150,7 +156,9 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
                     <p>Balance</p>
                     <h3>
                       {accountMetrics?.account_balance_equity?.balance != null
-                        ? `$${accountMetrics?.account_balance_equity.balance}`
+                        ? `${FormatUSD(
+                            accountMetrics?.account_balance_equity.balance
+                          )}`
                         : "-"}
                     </h3>
                   </Flex>
