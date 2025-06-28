@@ -19,6 +19,7 @@ import { UserOutlined } from "@ant-design/icons";
 import { Card, Flex, Typography, Avatar } from "antd";
 import { useTheme } from "../../Context/ThemeContext"; // ✅ Import useTheme
 import SearchBar from "../../ReusableComponents/SearchBar/SearchBar";
+import CommandSearch from "../../ReusableComponents/CommandSearch/CommandSearch";
 import { deAuthenticates } from "../../utils/redux/deAuthenticater";
 import { useDispatch, useSelector } from "react-redux";
 import { sidebarItems } from "../Sidebar/Sidebar";
@@ -28,6 +29,7 @@ const { Text, Title } = Typography;
 
 const Navbar = ({ headerName }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isCommandSearchOpen, setIsCommandSearchOpen] = useState(false);
   const location = useLocation();
   const { darkMode, toggleTheme } = useTheme(); // ✅ Use global theme
   const dispatch = useDispatch();
@@ -35,6 +37,14 @@ const Navbar = ({ headerName }) => {
   const navItems = sidebarItems;
   const closeSidebar = () => setIsOpen(false);
   const { currentUser } = useSelector((state) => state.auth);
+
+  const openCommandSearch = () => {
+    setIsCommandSearchOpen(true);
+  };
+
+  const closeCommandSearch = () => {
+    setIsCommandSearchOpen(false);
+  };
 
   return (
     <>
@@ -44,7 +54,7 @@ const Navbar = ({ headerName }) => {
         </Title>
         <div className="rightCorner">
           {/* <SearchBar /> */}
-          <Flex className="search-icon">
+          <Flex className="search-icon" onClick={openCommandSearch} style={{ cursor: 'pointer' }}>
             <img
               src={
                 darkMode === "light-mode"
@@ -96,6 +106,12 @@ const Navbar = ({ headerName }) => {
           </Card>
         </div>
       </Flex>
+
+      {/* Command Search Component */}
+      <CommandSearch 
+        isOpen={isCommandSearchOpen} 
+        onClose={closeCommandSearch} 
+      />
 
       {/* Mobile sidebar */}
       <div className={`mobile-sidebar ${isOpen ? "open" : ""}`}>
