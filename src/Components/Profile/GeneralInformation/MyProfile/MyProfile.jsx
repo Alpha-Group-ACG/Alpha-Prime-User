@@ -4,16 +4,19 @@ import InputField from "../../../../ReusableComponents/InputField/InputField";
 import SimpleDropdown from "../../../../ReusableComponents/Dropdown/SimpleDropdown/SimpleDropdown";
 import NormalButton from "../../../../ReusableComponents/Button/NormalButton/NormalButton";
 import { getProfile, updateProfile } from "../../../../utils/apis/auth";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import CustomNotification from "../../../../ReusableComponents/CustomNotification/CustomNotification";
 import "./MyProfile.scss";
 import { country } from "../../../../utils/helpers/CountryList";
+import { setAuthData } from "../../../../utils/redux/reducers/authSlice";
 
 const MyProfile = ({ setUserProfile, editMode, setEditMode }) => {
   const [isLoading, setIsLoading] = useState(false);
-  const { idToken } = useSelector((state) => state.auth);
+  const { idToken, currentUser } = useSelector((state) => state.auth);
+  const authState = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
   const [profile, setProfile] = useState({});
 
   const fetchProfile = async () => {
@@ -25,7 +28,7 @@ const MyProfile = ({ setUserProfile, editMode, setEditMode }) => {
         setProfile(response?.data);
         setUserProfile(response?.data);
       }
-    } catch (error) {}
+    } catch (error) { }
   };
   useEffect(() => {
     fetchProfile();
@@ -70,14 +73,27 @@ const MyProfile = ({ setUserProfile, editMode, setEditMode }) => {
             city: values.city,
             email: values.email,
           };
-        const response=  await updateProfile(idToken, updateData);
-        console.log(response?.data?.message,"detausklad")
+          const response = await updateProfile(idToken, updateData);
+          if (response?.status < 399) {
+            dispatch(
+              setAuthData({
+                currentUser: {
+                  ...currentUser,
+                  fullname: values?.first_name +" "+ values?.last_name,
+                },
+                isAuthenticated: authState.isAuthenticated,
+                idToken: authState.idToken,
+                refreshToken: authState.refreshToken,
+                rememberMe: authState.rememberMe
+              })
+            );
+          }
           fetchProfile();
           setEditMode(false);
-          CustomNotification.show(response?.data?.message,response?.status);
+          CustomNotification.show(response?.data?.message, response?.status);
         } catch (err) {
           console.error("Profile update error:", err);
-          CustomNotification.show(err.response?.data?.message||err.response?.data?.message,err?.response.status);
+          CustomNotification.show(err.response?.data?.message || err.response?.data?.message, err?.response.status);
         } finally {
           setIsLoading(false);
           setSubmitting(false);
