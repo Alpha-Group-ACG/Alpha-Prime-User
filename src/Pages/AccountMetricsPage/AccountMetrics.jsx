@@ -99,7 +99,7 @@ const AccountMetrics = () => {
       .filter(item => item && typeof item === 'object')
       .map((item, index) => {
         try {
-          const label = item.label || item.name || item.loginId || item.id || `Account ${index + 1}`;
+          const label = item.value || item.name || item.loginId || item.id || `Account ${index + 1}`;
           const value = item.value || item.id || item.loginId || `account_${index}`;
 
           return {

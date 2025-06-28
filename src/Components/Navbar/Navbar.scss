@@ -11,7 +11,7 @@
   flex-shrink: 0;
   background: #0e0a00 !important;
   @media only screen and (max-width: 800px) {
-    padding: 0px 30px;
+    padding: 0px 20px;
     height: 80px;
   }
   .rightCorner {
@@ -76,6 +76,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    @media screen and (max-width:800px) {
+      justify-content: end;
+    }
     @media (min-width: 768px) {
       gap: 16px;
     }

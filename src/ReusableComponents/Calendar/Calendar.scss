@@ -463,7 +463,7 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
               .months-label {
                 border-radius: 4px;
                 background: linear-gradient(180deg, #1c4718 0%, #45ad3a 100%);
-                width: max-content;
+                width: max-content !important;
                 height: 26px;
                 padding: 5px;
                 display: flex;
@@ -509,7 +509,7 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
                 border-radius: 4px;
                 background: linear-gradient(180deg, #6d2322 0%, #d34443 100%);
                 display: flex;
-                width: 27px;
+                width: max-content !important;
                 height: 26px;
                 padding: 10px;
                 justify-content: center;
@@ -586,12 +586,9 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     .event-title {
     font-size: 0.5rem !important;
     padding: 5px !important;
-    background: #39912f !important;
     border-radius: 5px;
 
     .event-title-text {
-      background: none !important;
-      padding: 0 !important;
       font-size: 0.5rem !important;
     }
   }
@@ -657,6 +654,7 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             width: 24px;
             height: 24px;
             font-size: 0.8rem;
+            text-wrap: nowrap;
           }
 
           .event-title {

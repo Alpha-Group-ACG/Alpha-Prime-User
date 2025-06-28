@@ -7,6 +7,10 @@
   padding: 20px;
   border-bottom: 1px solid var(--Stroke, #2f2820);
   border-top: 1px solid var(--Stroke, #2f2820);
+  @media screen and (max-width:600px) {
+    flex-direction: column;
+    gap: 20px;
+  }
 
   .pagination-total-text {
     color: #fff;
