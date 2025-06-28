@@ -1,29 +1,20 @@
 import React, { useState } from "react";
-import "./Navbar.scss";
 import { Link, useLocation } from "react-router-dom";
-
-import AccountMetrics from "../../Assets/Icons/Account-Matrix.svg";
-import AccountAnalysis from "../../Assets/Icons/Account-Analysis.svg";
-import Journaling from "../../Assets/Icons/Journaling.svg";
-import PayoutRequest from "../../Assets/Icons/Payout-Request.svg";
-import Trademate from "../../Assets/Icons/Trademate.svg";
-import AccountTracker from "../../Assets/Icons/Account-Tracker.svg";
-import logout from "../../Assets/Icons/LogoutIcon.svg";
-import lightThemeIcon from "../../Assets/Icons/LightModeIcon.svg";
-import darkThemeIcon from "../../Assets/Icons/DarkModeIcon.svg";
-import lightThemeSearchIcon from "../../Assets/Icons/LightModeSearchIcon.svg";
-import AccountList from "../../Assets/Icons/Account-List.svg";
-import darkThemeSearchIcon from "../../Assets/Icons/DarkModeSearchIcon.svg";
+import "./Navbar.scss";
 import { UserOutlined } from "@ant-design/icons";
-
-import { Card, Flex, Typography, Avatar } from "antd";
+import darkThemeIcon from "../../Assets/Icons/DarkModeIcon.svg";
+import darkThemeSearchIcon from "../../Assets/Icons/DarkModeSearchIcon.svg";
+import lightThemeIcon from "../../Assets/Icons/LightModeIcon.svg";
+import lightThemeSearchIcon from "../../Assets/Icons/LightModeSearchIcon.svg";
+import logout from "../../Assets/Icons/LogoutIcon.svg";
+import Profile from "../../Assets/Icons/profile.svg";
+import { Avatar, Card, Flex, Typography } from "antd";
+import { useDispatch, useSelector } from "react-redux";
+import Logo from "../../Assets/Images/Logo.png";
 import { useTheme } from "../../Context/ThemeContext"; // ✅ Import useTheme
-import SearchBar from "../../ReusableComponents/SearchBar/SearchBar";
 import CommandSearch from "../../ReusableComponents/CommandSearch/CommandSearch";
 import { deAuthenticates } from "../../utils/redux/deAuthenticater";
-import { useDispatch, useSelector } from "react-redux";
 import { sidebarItems } from "../Sidebar/Sidebar";
-import Logo from "../../Assets/Images/Logo.png";
 
 const { Text, Title } = Typography;
 
@@ -139,6 +130,15 @@ const Navbar = ({ headerName }) => {
               </Link>
             );
           })}
+           <Link to={"/profile"} key={"profile"} >
+                <div className={`sidebar-item ${location.pathname === "/profile" ? "active" : ""}`}>
+                  <img
+                    src={Profile}
+                    alt="Profile"
+                  />
+                  <Text className="navbar-item-label">Profile</Text>
+                </div>
+              </Link>
           <div
             className="sidebar-item logout-item"
             onClick={() => {
