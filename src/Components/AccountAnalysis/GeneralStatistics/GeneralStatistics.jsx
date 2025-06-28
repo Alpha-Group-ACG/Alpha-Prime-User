@@ -1,16 +1,15 @@
 import { Flex } from "antd";
-import "./GeneralStatistics.scss";
-import BorderButton from "../../../ReusableComponents/Button/BorderButton/BorderButton";
-import { useTheme } from "../../../Context/ThemeContext";
+import moment from "moment";
+import { useState } from "react";
 import { ReactComponent as AddIcon } from "../../../Assets/Icons/AddIcon.svg";
 import { ReactComponent as WhiteIcon } from "../../../Assets/Icons/whiteAddIcon.svg";
-import GSFilterButton from "./GSFilterButton/GSFilterButton";
-import SegmentedControl from "../../../ReusableComponents/SegmentedControl/SegmentedControl";
+import { useTheme } from "../../../Context/ThemeContext";
+import BorderButton from "../../../ReusableComponents/Button/BorderButton/BorderButton";
 import CurveGraph from "../../../ReusableComponents/Graph/CurveGraph/CurveGraph";
-import StatisticsData from "./StatisticsData/StatisticsData";
-import { useEffect, useState } from "react";
+import SegmentedControl from "../../../ReusableComponents/SegmentedControl/SegmentedControl";
 import AddTradeModal from "../../../ReusableComponents/TradingObjectiveChart/Modal/AddTradeModal/AddTradeModal";
-import moment from "moment";
+import "./GeneralStatistics.scss";
+import StatisticsData from "./StatisticsData/StatisticsData";
 
 const GeneralStatistics = ({ accountAnalysis, accountMetrics }) => {
   const { darkMode } = useTheme();
@@ -68,7 +67,6 @@ const GeneralStatistics = ({ accountAnalysis, accountMetrics }) => {
               setModalOpen(true); // This will open the modal
             }}
           />
-          <GSFilterButton />
         </Flex>
       </Flex>
 

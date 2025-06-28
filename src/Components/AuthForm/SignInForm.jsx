@@ -75,7 +75,6 @@ const SignInForm = () => {
         setMessage("Login successful!");
         navigate("/");
       } catch (error) {
-        console.log(error?.data, "errorerror");
 
         const message = error?.data;
         const firstError =
@@ -85,7 +84,9 @@ const SignInForm = () => {
               error?.data.message ||
               "Something went wrong."
             : "Something went wrong.";
-        CustomNotification.show(firstError, "error");
+            CustomNotification.show(firstError, 400);
+        console.log(firstError,error.status, "errorerror");
+
         setMessage("Invalid credentials or something went wrong.");
         console.error(error);
       } finally {

@@ -70,13 +70,14 @@ const MyProfile = ({ setUserProfile, editMode, setEditMode }) => {
             city: values.city,
             email: values.email,
           };
-          await updateProfile(idToken, updateData);
+        const response=  await updateProfile(idToken, updateData);
+        console.log(response?.data?.message,"detausklad")
           fetchProfile();
           setEditMode(false);
-          CustomNotification.show("success");
+          CustomNotification.show(response?.data?.message,response?.status);
         } catch (err) {
           console.error("Profile update error:", err);
-          CustomNotification.show("error");
+          CustomNotification.show(err.response?.data?.message||err.response?.data?.message,err?.response.status);
         } finally {
           setIsLoading(false);
           setSubmitting(false);

@@ -1,6 +1,10 @@
 .account-metrics {
   flex-direction: column;
   width: 100%;
+  &.publicMetrics-page{
+    max-width: 1600px;
+    margin: 0 auto;
+  }
   .header-container {
     display: flex;
     padding: 0px 30px;
@@ -15,6 +19,7 @@
       align-items: flex-end;
     }
   }
+
 }
 
 .light-mode {
@@ -39,4 +44,26 @@
       color: #1b1b1b !important;
     }
   }
+}
+
+.publicShare{
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background-color: rgba(27, 27, 27, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.5rem;
+  text-align: center;
+  font-family: "TT Norms Pro Regular" ;
+}
+.drop-share-container{
+  display: flex;
+  gap: 20px;
 }

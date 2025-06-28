@@ -20,12 +20,10 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
   const objectiveData = accountMetrics?.account_metrics?.program_objectives;
 
   useEffect(() => {
-    if (window.scrollY > 0) {
       window.scrollTo({
         top: 0,
         behavior: "smooth",
       });
-    }
   }, [selectedDateValue?.length]);
 
   return (

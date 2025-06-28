@@ -5,17 +5,13 @@ import { ReactComponent as AddIcon } from "../../../Assets/Icons/AddIcon.svg";
 import { ReactComponent as WhiteIcon } from "../../../Assets/Icons/whiteAddIcon.svg";
 import { useTheme } from "../../../Context/ThemeContext";
 import BorderButton from "../../../ReusableComponents/Button/BorderButton/BorderButton";
+import FilterButton from "../../../ReusableComponents/Button/FilterButton/FilterButton";
 import CustomTable from "../../../ReusableComponents/CustomTable/CustomTable";
-import MiniGraph from "../../../ReusableComponents/Graph/MiniGraph/MiniGraph";
 import AddTradeModal from "../../../ReusableComponents/TradingObjectiveChart/Modal/AddTradeModal/AddTradeModal";
 import { getTradeJournal } from "../../../utils/apis/tradeJournal";
-import { cleanObject } from "../../../utils/helpers/string";
-import JournalingFilterButton from "../JournalingFilterButton/JournalingFilterButton";
 import "./JournalingTable.scss";
-import FilterButton from "../../../ReusableComponents/Button/FilterButton/FilterButton";
 
 const JournalingTable = () => {
-  const sampleData = [80, 60, 40, 50, 55, 30];
   const [modalOpen, setModalOpen] = useState(false);
   const [modalKey, setModalKey] = useState(0);
   const { darkMode } = useTheme();
@@ -26,17 +22,14 @@ const JournalingTable = () => {
 
   const [selectedFilters, setSelectedFilters] = useState([null]);
 
-  useEffect(() => {
-    if (tradeJournal) {
-      console.log("Trade Journal Data:", tradeJournal);
-    }
-  }, [tradeJournal]);
+
 
   const fetchTradeJournal = async () => {
     try {
       setIsLoading(true);
       const userData = await getTradeJournal(idToken);
-      setTradeJournal(userData?.data?.data);
+      const journalData = userData?.data?.data;
+      setTradeJournal(Array.isArray(journalData) ? journalData : []);
     } catch (error) {
       console.error("Error fetching account metrics", error);
       setTradeJournal([]);
@@ -295,7 +288,7 @@ const JournalingTable = () => {
     { label: "Sell", value: "Sell" },
   ];
 
-  const filteredTradeJournal = tradeJournal?.filter((trade) => {
+  const filteredTradeJournal = tradeJournal&&tradeJournal?.filter((trade) => {
     // If "All" is selected, show all data
     if (selectedFilters.includes(null)) return true;
     if (!selectedFilters.length) return true;

@@ -4,7 +4,7 @@ import "../AccountList.scss";
 import NormalButton from "../../../ReusableComponents/Button/NormalButton/NormalButton";
 import BorderButton from "../../../ReusableComponents/Button/BorderButton/BorderButton";
 import StatusButton from "../../../ReusableComponents/Button/StatusButton/StatusButton";
-import { setActiveMeticsId } from "../../../utils/redux/reducers/accountMetricsSlice";
+import { setActiveMetricsId } from "../../../utils/redux/reducers/accountMetricsSlice";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import React, { useState } from "react";
@@ -63,7 +63,7 @@ const AccountCard = ({ account, accountList }) => {
             text="View Account"
             controlHeight={30}
             onClick={() => {
-              dispatch(setActiveMeticsId(account.loginId));
+              dispatch(setActiveMetricsId(account.loginId));
               navigate("/account-metrics");
             }}
           />

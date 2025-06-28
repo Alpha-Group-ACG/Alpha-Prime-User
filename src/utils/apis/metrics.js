@@ -2,9 +2,11 @@ import axiosInstance from "../axiosInstance";
 
 export const getAccountMetrics = async (idToken, id) => {
   const config = {
-    headers: {
-      Authorization: `Bearer ${idToken}`,
-    },
+    headers: idToken
+      ? {
+          Authorization: `Bearer ${idToken}`,
+        }
+      : {},
   };
 
   try {
@@ -21,9 +23,11 @@ export const getAccountMetrics = async (idToken, id) => {
 
 export const getBalanceEquity = async (idToken, id) => {
   const config = {
-    headers: {
-      Authorization: `Bearer ${idToken}`,
-    },
+    headers: idToken
+      ? {
+          Authorization: `Bearer ${idToken}`,
+        }
+      : {},
   };
 
   try {
@@ -43,9 +47,11 @@ export const getBalanceEquity = async (idToken, id) => {
 
 export const getAccountAnalysis = async (idToken, id) => {
   const config = {
-    headers: {
-      Authorization: `Bearer ${idToken}`,
-    },
+    headers: idToken
+      ? {
+          Authorization: `Bearer ${idToken}`,
+        }
+      : {},
   };
 
   try {
@@ -65,9 +71,11 @@ export const getAccountAnalysis = async (idToken, id) => {
 
 export const updateAccountMetrics = async (idToken, id, data) => {
   const config = {
-    headers: {
-      Authorization: `Bearer ${idToken}`,
-    },
+    headers: idToken
+      ? {
+          Authorization: `Bearer ${idToken}`,
+        }
+      : {},
   };
 
   try {
@@ -80,6 +88,29 @@ export const updateAccountMetrics = async (idToken, id, data) => {
   } catch (error) {
     console.error(
       "Error updating account metrics:",
+      error?.response?.data || error?.message
+    );
+    throw error;
+  }
+};
+
+
+
+export const getAccountLoginIds = async (idToken, id) => {
+  const config = {
+    headers: idToken
+      ? {
+          Authorization: `Bearer ${idToken}`,
+        }
+      : {},
+  };
+
+  try {
+    const { data } = await axiosInstance.get(`/account/user-account-names/`, config);
+    return data;
+  } catch (error) {
+    console.error(
+      "Error fetching account ids:",
       error?.response?.data || error?.message
     );
     throw error;

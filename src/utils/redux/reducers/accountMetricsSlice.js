@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import {
   getAccountAnalysis,
+  getAccountLoginIds,
   getAccountMetrics,
   getBalanceEquity,
 } from "../../apis/metrics.js";
@@ -28,6 +29,21 @@ export const fetchAccountMetrics = createAsyncThunk(
     }
   }
 );
+export const fetchAccountLoginIds = createAsyncThunk(
+  "accountMetrics/fetchLoginIds",
+  async ({ idToken }, { rejectWithValue }) => {
+    try {
+      // Fetch all metrics concurrently
+      const response = await getAccountLoginIds(idToken);
+
+      // Return structured data object
+      return response.data;
+    } catch (err) {
+      // Send a trimmed-down error payload to the rejected case
+      return rejectWithValue(err?.response?.data || err.message);
+    }
+  }
+);
 
 const accountMetricsSlice = createSlice({
   name: "accountMetrics",
@@ -40,10 +56,14 @@ const accountMetricsSlice = createSlice({
       balanceEquity: null,
       accountAnalysis: null,
     },
+    loginIds: [],
+    isLoginIdsLoading: false,
+    isLoginIdsError: false,
+    loginIdsError: null,
     activeMetricsId: null,
   },
   reducers: {
-    setActiveMeticsId: (state, action) => {
+    setActiveMetricsId: (state, action) => {
       state.activeMetricsId = action.payload;
     },
   },
@@ -71,9 +91,25 @@ const accountMetricsSlice = createSlice({
           balanceEquity: null,
           accountAnalysis: null,
         };
+      })
+      // Handle loginIds fetch
+      .addCase(fetchAccountLoginIds.pending, (state) => {
+        state.isLoginIdsLoading = true;
+        state.isLoginIdsError = false;
+        state.loginIdsError = null;
+      })
+      .addCase(fetchAccountLoginIds.fulfilled, (state, action) => {
+        state.isLoginIdsLoading = false;
+        state.loginIds = action.payload;
+      })
+      .addCase(fetchAccountLoginIds.rejected, (state, action) => {
+        state.isLoginIdsLoading = false;
+        state.isLoginIdsError = true;
+        state.loginIdsError = action.payload;
+        state.loginIds = [];
       });
   },
 });
 
-export const { setActiveMeticsId } = accountMetricsSlice.actions;
+export const { setActiveMetricsId } = accountMetricsSlice.actions;
 export default accountMetricsSlice.reducer;

@@ -64,6 +64,7 @@ const RangeSelectorCalendar = ({
               onDateChange(start, end);
             }
           }}
+          disabledDate={(current) => current && current > dayjs().endOf('day')}
           renderExtraFooter={() => (
             <Flex className="quick-select-buttons">
               {quickRanges.map((item, index) => (

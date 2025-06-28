@@ -12,7 +12,7 @@ import Trademate from "../../Assets/Icons/Trademate.svg";
 import AccountTracker from "../../Assets/Icons/Account-Tracker.svg";
 import logout from "../../Assets/Icons/LogoutIcon.svg";
 import { deAuthenticates } from "../../utils/redux/deAuthenticater";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 export const sidebarItems = [
   {
@@ -45,12 +45,12 @@ export const sidebarItems = [
     icon: PayoutRequest,
     activeIcon: PayoutRequest,
   },
-  {
-    to: "/trademate",
-    label: "Trademate",
-    icon: Trademate,
-    activeIcon: Trademate,
-  },
+  // {
+  //   to: "/trademate",
+  //   label: "Trademate",
+  //   icon: Trademate,
+  //   activeIcon: Trademate,
+  // },
   {
     to: "/account-tracker",
     label: "Account Tracker",
@@ -68,7 +68,7 @@ export const sidebarItems = [
 function Sidebar({ isCollapsed }) {
   const location = useLocation();
   const dispatch = useDispatch();
-  const [hoveredIndex, setHoveredIndex] = useState(null);
+  const { loginIds } = useSelector((state) => state.accountMetrics)
 
   const isActive = (path) => {
     if (location.pathname === "/" && path === "/account-list") return true;
@@ -86,15 +86,21 @@ function Sidebar({ isCollapsed }) {
           </div>
         </Link>
 
-        {sidebarItems.map((item, index) => {
+        {(loginIds && loginIds.length === 0
+          ? sidebarItems.filter(
+            (item) =>
+              item.label !== "Account Metrics" &&
+              item.label !== "Account Analysis"
+          )
+          : sidebarItems
+        ).map((item, index) => {
           const active = isActive(item.to);
 
           return (
             <Link
               to={item.to}
               key={index}
-              onMouseEnter={() => setHoveredIndex(index)}
-              onMouseLeave={() => setHoveredIndex(null)}
+
             >
               {isCollapsed ? (
                 <Tooltip title={item.label} placement="right">

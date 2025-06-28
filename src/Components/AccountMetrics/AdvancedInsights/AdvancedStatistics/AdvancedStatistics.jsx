@@ -1,16 +1,13 @@
-import React, { useState } from "react";
-import "./AdvancedStatistics.scss";
 import { Flex } from "antd";
-import SmallCalendar from "../../../../ReusableComponents/SmallCalendar/SmallCalendar";
-import { ReactComponent as DownArrow } from "../../../../Assets/Icons/DownArrow.svg";
-import CustomTable from "../../../../ReusableComponents/CustomTable/CustomTable";
-import JournalingFilterButton from "../../../Journaling/JournalingFilterButton/JournalingFilterButton";
-import MiniGraph from "../../../../ReusableComponents/Graph/MiniGraph/MiniGraph";
-import { ReactComponent as DownIcon } from "../../../../Assets/Icons/DownArrow.svg";
-import { FormatUSD } from "../../../../utils/helpers/string";
 import moment from "moment";
+import React, { useState } from "react";
 import Flag from "react-world-flags";
+import { ReactComponent as DownArrow, ReactComponent as DownIcon } from "../../../../Assets/Icons/DownArrow.svg";
 import FilterButton from "../../../../ReusableComponents/Button/FilterButton/FilterButton";
+import CustomTable from "../../../../ReusableComponents/CustomTable/CustomTable";
+import SmallCalendar from "../../../../ReusableComponents/SmallCalendar/SmallCalendar";
+import { FormatUSD } from "../../../../utils/helpers/string";
+import "./AdvancedStatistics.scss";
 
 const currencyToCountry = {
   USD: "US",

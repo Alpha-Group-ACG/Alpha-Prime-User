@@ -1,0 +1,123 @@
+.ant-select-dropdown {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important; // Add shadow
+  padding: 10px !important; // Adjust padding for spacing
+  border-radius: var(--Number, 8px);
+  border: 1px solid var(--Stroke, #4a4a4a);
+  background: var(--Box-Bg, #171717);
+  min-width: 150px !important;
+  .ant-select-item-option-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.ant-select-item {
+  height: 44px;
+  padding: 5px 10px !important;
+  //   width: 194px !important;
+  width: 100%;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: Inter !important;
+  margin-bottom: 5px;
+  color: #fff !important; // Text color
+  font-size: 14px !important;
+  font-weight: 500 !important;
+
+  // transition: background 0.2s ease !important; // Transition for hover effect
+  border: 1px solid transparent;
+
+  &:hover,
+  &:focus {
+    border-radius: 5px !important;
+    // border: 0.5px solid var(--Brand-Gradient, #0273ff);
+    background: var(--Canvas-Bg, #b38a2b) !important;
+  }
+}
+
+.ant-select-item-option-selected {
+  border-radius: 5px !important;
+  //   border: 0.5px solid var(--Brand-Gradient, #0273ff);
+  background: var(--Canvas-Bg, #b38a2b) !important;
+}
+.rc-virtual-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.rc-virtual-list-holder {
+  width: 100%;
+}
+.rc-virtual-list-holder-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.custom-dropdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  //   width: 100%;
+  .ant-select-selector {
+    border: 1px solid var(--Stroke, #2f2820) !important;
+    background: #232018 !important;
+    border-radius: 6px !important;
+    color: #fff !important;
+    color: var(--Text, #fff);
+    font-family: "TT Norms Pro Regular";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    box-shadow: none !important;
+    line-height: normal;
+    height: 44px !important;
+    box-shadow: none;
+  }
+  .ant-select-arrow {
+    color: #fff !important;
+    // margin-top: 1px;
+    margin-right: 4px;
+  }
+  .ant-select-open .ant-select-selection-item {
+    color: white !important; // Customize the color of the selected item
+  }
+  .ant-select {
+    align-items: center;
+    // width: 100% !important;
+  }
+}
+
+.dropdown-label {
+  font-family: TT Norms Pro Regular;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #8f8f8f;
+}
+
+.light-mode {
+  .ant-select-open .ant-select-selection-item {
+    color: #1b1b1b !important; // Customize the color of the selected item
+  }
+  .ant-select-selector {
+    border-radius: 6px;
+    border: 1px solid var(--Stroke, #cfd0cb) !important;
+    background: var(--Header-Bg, #fdfbee) !important;
+  }
+  .ant-select-selection-item {
+    color: var(--Nav-icon, #5c5857);
+  }
+  .ant-select-arrow {
+    .anticon {
+      svg {
+        filter: brightness(0.5) !important;
+      }
+    }
+  }
+}

@@ -6,7 +6,12 @@ import ErrorIcon from "../../Assets/Icons/ErrorIcon.svg";
 import RedCrossIcon from "../../Assets/Icons/RedCrossIcon.svg";
 
 const CustomNotification = ({ type, message: customMessage, onClose }) => {
-  const isSuccess = type < 399 ? "Success" : "Error";
+  let isSuccess;
+  if (typeof type === "number") {
+    isSuccess = type < 399;
+  } else {
+    isSuccess = type === "success";
+  }
 
   return (
     <div className="custom-message-content">
@@ -24,7 +29,7 @@ const CustomNotification = ({ type, message: customMessage, onClose }) => {
               <strong>{isSuccess ? "Success" : "Error"}</strong>
             </div>
             <div className="sub-headline">
-              {customMessage ||
+              {customMessage?.replace("_"," ") ||
                 (isSuccess
                   ? "Changes saved successfully!"
                   : "Something went wrong. Try again!")}

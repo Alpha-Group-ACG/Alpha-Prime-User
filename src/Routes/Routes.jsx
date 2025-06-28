@@ -16,11 +16,13 @@ import PrivateRoutes from "./PrivateRoutes";
 import ProfilePage from "../Pages/ProfilePage/ProfilePage";
 import AccountList from "../Pages/AccountList/AccountList";
 import AccountMetrics from "../Pages/AccountMetricsPage/AccountMetrics";
+import AccountMetricsPublicPage from "../Pages/AccountMetricsPage/AccountMetricsPublicPage";
 
 const AppRoutes = () => {
   return (
     <div className="router_Main" style={{ padding: "0px" }}>
       <Routes>
+        <Route path="/public-account-stats/:login_id/*" element={<AccountMetricsPublicPage />}/>
         <Route element={<PublicRoutes />}>
           <Route path="/signin" element={<Signin />} />
         </Route>
