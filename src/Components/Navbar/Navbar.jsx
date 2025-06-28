@@ -99,9 +99,9 @@ const Navbar = ({ headerName }) => {
       </Flex>
 
       {/* Command Search Component */}
-      <CommandSearch 
-        isOpen={isCommandSearchOpen} 
-        onClose={closeCommandSearch} 
+      <CommandSearch
+        isOpen={isCommandSearchOpen}
+        onClose={closeCommandSearch}
       />
 
       {/* Mobile sidebar */}
@@ -130,15 +130,16 @@ const Navbar = ({ headerName }) => {
               </Link>
             );
           })}
-           <Link to={"/profile"} key={"profile"} >
-                <div className={`sidebar-item ${location.pathname === "/profile" ? "active" : ""}`}>
-                  <img
-                    src={Profile}
-                    alt="Profile"
-                  />
-                  <Text className="navbar-item-label">Profile</Text>
-                </div>
-              </Link>
+          <Link to={"/profile"} key={"profile"} >
+            <div className={`sidebar-item ${location.pathname.includes("profile") ? "active" : ""}`}
+              onClick={closeSidebar}>
+              <img
+                src={Profile}
+                alt="Profile"
+              />
+              <Text className="navbar-item-label">Profile</Text>
+            </div>
+          </Link>
           <div
             className="sidebar-item logout-item"
             onClick={() => {
