@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { Modal, Flex, message } from "antd";
 import { CloseOutlined } from "@ant-design/icons";
+import { CopyToClipboard } from "react-copy-to-clipboard";
 import NormalButton from "../../../ReusableComponents/Button/NormalButton/NormalButton";
 import { ReactComponent as CheckedIcon } from "../../../Assets/Icons/CheckedIcon.svg";
 import { useSelector } from "react-redux";
 import { updateAccountMetrics } from "../../../utils/apis/metrics";
 import CustomNotification from "../../../ReusableComponents/CustomNotification/CustomNotification";
 import "./ShareModal.scss";
+
 const ShareModal = ({ isModalOpen, setIsModalOpen, onClose }) => {
   const { idToken } = useSelector((state) => state.auth);
   const accountMetrics = useSelector((state) => state.accountMetrics);
@@ -32,15 +34,10 @@ const ShareModal = ({ isModalOpen, setIsModalOpen, onClose }) => {
     setIsModalOpen(false);
   };
 
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(metricsUrl);
-      setCopied(true);
-      CustomNotification.show("Copied to clipboard!", 200);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      CustomNotification.show("Failed to copy.", 400);
-    }
+  const handleCopy = () => {
+    setCopied(true);
+    CustomNotification.show("Copied to clipboard!", 200);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   const handleToggleLink = async () => {
@@ -51,9 +48,10 @@ const ShareModal = ({ isModalOpen, setIsModalOpen, onClose }) => {
         is_public: !isPublic,
         public_permissions: !isPublic ? [1] : [],
       });
+      console.log(response,"responseresponse")
       setIsPublic(response?.is_public || !isPublic);
       CustomNotification.show(
-        response?.is_public ? "Link generated successfully!" : "Link disabled.",
+        response?.data?.is_public ? response?.message : "Link disabled.",
         200
       );
     } catch (error) {
@@ -101,11 +99,14 @@ const ShareModal = ({ isModalOpen, setIsModalOpen, onClose }) => {
         <>
           <Flex className="generate-link-box">
             <p>{metricsUrl.slice(0, 30) + "..."}</p>
-            <NormalButton
-              text={copied ? "Copied" : "Copy"}
-              onClick={handleCopy}
-              suffixIcon={copied ? <CheckedIcon /> : null}
-            />
+            <CopyToClipboard text={metricsUrl} onCopy={handleCopy}>
+              <div>
+                <NormalButton
+                  text={copied ? "Copied" : "Copy"}
+                  suffixIcon={copied ? <CheckedIcon /> : null}
+                />
+              </div>
+            </CopyToClipboard>
           </Flex>
           <Flex className="general-button" style={{ marginTop: 16 }}>
             <NormalButton

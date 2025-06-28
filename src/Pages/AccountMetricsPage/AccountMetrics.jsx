@@ -68,7 +68,7 @@ const AccountMetrics = () => {
     if (selectedTab && selectedTab.key !== activeTab) {
       setActiveTab(selectedTab.key);
     }
-  }, [location, activeTab]);
+  }, [location]);
 
   // Fetch metrics when activeMetricsId changes
   useEffect(() => {
