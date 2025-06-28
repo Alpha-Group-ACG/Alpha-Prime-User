@@ -90,6 +90,7 @@ const FilterButton = ({
           <div
             key={option.value}
             className={`checkbox-option ${isSelected ? "selected" : ""}`}
+            onClick={()=>toggleOption(option.value)}
           >
             <Checkbox
               checked={isSelected}
