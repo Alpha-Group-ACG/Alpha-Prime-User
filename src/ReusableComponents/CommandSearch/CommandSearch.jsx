@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Command } from 'cmdk';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../../Context/ThemeContext';
@@ -21,16 +21,68 @@ const groupedRoutes = [
         title: 'Account Metrics',
         description: 'View account performance and statistics',
         icon: '📊',
-        path: '/account-metrics',
+        path: '/account-metrics/program-objectives',
         type: 'Application',
+        children: [
+          {
+            id: 'account-metrics-program-objectives',
+            title: 'Program Objectives',
+            description: 'View program objectives and targets',
+            icon: '🎯',
+            path: '/account-metrics/program-objectives',
+            type: 'Application',
+          },
+          {
+            id: 'account-metrics-advanced-insights',
+            title: 'Advanced Insights',
+            description: 'Advanced trading analysis and insights',
+            icon: '🔍',
+            path: '/account-metrics/advanced-insights',
+            type: 'Application',
+          },
+          {
+            id: 'account-metrics-account-info',
+            title: 'Account Info',
+            description: 'Account information and details',
+            icon: 'ℹ️',
+            path: '/account-metrics/account-info',
+            type: 'Application',
+          },
+          {
+            id: 'account-metrics-trading-history',
+            title: 'Trading History',
+            description: 'View trading history and past trades',
+            icon: '📈',
+            path: '/account-metrics/trading-history',
+            type: 'Application',
+          },
+        ],
       },
       {
         id: 'account-analysis',
         title: 'Account Analysis',
         description: 'Detailed trading analysis and insights',
         icon: '📈',
-        path: '/account-analysis',
+        path: '/account-analysis/general',
         type: 'Application',
+        children: [
+          {
+            id: 'account-analysis-general',
+            title: 'General Statistics',
+            description: 'General account statistics and overview',
+            icon: '📊',
+            path: '/account-analysis/general',
+            type: 'Application',
+          },
+          {
+            id: 'account-analysis-analysis',
+            title: 'Account Analysis',
+            description: 'Detailed account analysis and breakdown',
+            icon: '🔍',
+            path: '/account-analysis/analysis',
+            type: 'Application',
+          },
+        ],
       },
       {
         id: 'journaling',
@@ -63,6 +115,32 @@ const groupedRoutes = [
         icon: '👤',
         path: '/profile/general',
         type: 'Application',
+        children: [
+          {
+            id: 'profile-general',
+            title: 'General Information',
+            description: 'Account settings and personal information',
+            icon: '⚙️',
+            path: '/profile/general',
+            type: 'Application',
+          },
+          {
+            id: 'profile-verification',
+            title: 'Verification',
+            description: 'Account verification and KYC',
+            icon: '✅',
+            path: '/profile/verification',
+            type: 'Application',
+          },
+          {
+            id: 'profile-achievements',
+            title: 'Achievements',
+            description: 'View your trading achievements and badges',
+            icon: '🏆',
+            path: '/profile/achievements',
+            type: 'Application',
+          },
+        ],
       },
     ],
   },
@@ -167,6 +245,7 @@ const CommandSearch = ({ isOpen, onClose }) => {
   const [search, setSearch] = useState('');
   const navigate = useNavigate();
   const { darkMode } = useTheme();
+  const inputRef = useRef(null);
 
   useEffect(() => {
     const down = (e) => {
@@ -179,17 +258,97 @@ const CommandSearch = ({ isOpen, onClose }) => {
     return () => document.removeEventListener('keydown', down);
   }, [onClose]);
 
+  // Auto-focus input when modal opens
+  useEffect(() => {
+    if (isOpen && inputRef.current) {
+      // Small delay to ensure the modal is fully rendered
+      setTimeout(() => {
+        inputRef.current.focus();
+      }, 100);
+    }
+  }, [isOpen]);
+
   const allItems = groupedRoutes.flatMap(group =>
     group.items.flatMap(item => item.children ? [item, ...item.children] : [item])
   );
 
   const filteredItems = allItems.filter(item => {
     const q = search.toLowerCase();
-    return (
-      item.title.toLowerCase().includes(q) ||
-      (item.description && item.description.toLowerCase().includes(q))
-    );
+    
+    // Check if this item matches the search
+    const itemMatches = item.title.toLowerCase().includes(q) ||
+      (item.description && item.description.toLowerCase().includes(q));
+    
+    // If this item has children, also check if any child matches
+    if (item.children) {
+      const childMatches = item.children.some(child =>
+        child.title.toLowerCase().includes(q) ||
+        (child.description && child.description.toLowerCase().includes(q))
+      );
+      
+      // If parent matches or any child matches, include the parent
+      if (itemMatches || childMatches) {
+        return true;
+      }
+    }
+    
+    // For child items, check if their parent matches the search
+    if (!item.children) {
+      const parent = groupedRoutes.flatMap(group => group.items).find(parent => 
+        parent.children && parent.children.some(child => child.id === item.id)
+      );
+      
+      if (parent) {
+        const parentMatches = parent.title.toLowerCase().includes(q) ||
+          (parent.description && parent.description.toLowerCase().includes(q));
+        
+        if (parentMatches) {
+          return true;
+        }
+      }
+    }
+    
+    return itemMatches;
   });
+
+  // Group items by their parent for hierarchical display
+  const groupedFilteredItems = filteredItems.reduce((acc, item) => {
+    if (item.children) {
+      // This is a parent item
+      const matchingChildren = item.children.filter(child => {
+        const q = search.toLowerCase();
+        return child.title.toLowerCase().includes(q) ||
+          (child.description && child.description.toLowerCase().includes(q));
+      });
+      
+      if (matchingChildren.length > 0) {
+        acc.push({
+          ...item,
+          filteredChildren: matchingChildren
+        });
+      } else {
+        acc.push(item);
+      }
+    } else {
+      // Check if this is a child item whose parent is already included
+      const parent = groupedRoutes.flatMap(group => group.items).find(parent => 
+        parent.children && parent.children.some(child => child.id === item.id)
+      );
+      
+      if (parent) {
+        const parentMatches = parent.title.toLowerCase().includes(search.toLowerCase()) ||
+          (parent.description && parent.description.toLowerCase().includes(search.toLowerCase()));
+        
+        if (!parentMatches) {
+          // Only include child if parent doesn't match (to avoid duplication)
+          acc.push(item);
+        }
+      } else {
+        acc.push(item);
+      }
+    }
+    return acc;
+  }, []);
 
   const handleSelect = (id) => {
     const item = allItems.find(i => i.id === id);
@@ -218,6 +377,7 @@ const CommandSearch = ({ isOpen, onClose }) => {
               value={search}
               onValueChange={setSearch}
               className="command-input"
+              ref={inputRef}
             />
         
           </div>
@@ -226,24 +386,41 @@ const CommandSearch = ({ isOpen, onClose }) => {
             <Command.Empty className="command-empty">No results found.</Command.Empty>
 
             {['Application', 'Command'].map(type => {
-              const groupItems = filteredItems.filter(item => item.type === type);
+              const groupItems = groupedFilteredItems.filter(item => item.type === type);
               if (groupItems.length === 0) return null;
 
               return (
                 <Command.Group key={type} className='item-header' heading={type === 'Application' ? 'Suggestions' : 'Commands'}>
                   {groupItems.map(item => (
-                    <Command.Item
-                      key={item.id}
-                      value={item.id}
-                      onSelect={handleSelect}
-                      className="command-item"
-                    >
-                      <div className="command-item-icon">{item.icon}</div>
-                      <div className="command-item-content">
-                        <div className="command-item-title">{item.title}</div>
-                        <div className="command-item-description">{item.description}</div>
-                      </div>
-                    </Command.Item>
+                    <React.Fragment key={item.id}>
+                      <Command.Item
+                        value={item.id}
+                        onSelect={handleSelect}
+                        className="command-item"
+                      >
+                        <div className="command-item-icon">{item.icon}</div>
+                        <div className="command-item-content">
+                          <div className="command-item-title">{item.title}</div>
+                          <div className="command-item-description">{item.description}</div>
+                        </div>
+                      </Command.Item>
+                      
+                      {/* Render nested children if they exist */}
+                      {item.filteredChildren && item.filteredChildren.map(child => (
+                        <Command.Item
+                          key={child.id}
+                          value={child.id}
+                          onSelect={handleSelect}
+                          className="command-item command-item-child"
+                        >
+                          <div className="command-item-icon command-item-child-icon">{child.icon}</div>
+                          <div className="command-item-content">
+                            <div className="command-item-title">{child.title}</div>
+                            <div className="command-item-description">{child.description}</div>
+                          </div>
+                        </Command.Item>
+                      ))}
+                    </React.Fragment>
                   ))}
                 </Command.Group>
               );

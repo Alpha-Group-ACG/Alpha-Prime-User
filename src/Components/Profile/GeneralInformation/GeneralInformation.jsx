@@ -54,7 +54,7 @@ const GeneralInformation = () => {
           </Flex>
           <Flex className="customer-name">
             <p>
-              <span style={{ fontWeight: "900" }}>
+              <span style={{ fontWeight: "900",textTransform:"capitalize" }}>
                 {userProfile.first_name}&nbsp;
                 {userProfile.last_name}
               </span>{" "}
