@@ -111,6 +111,8 @@
         align-items: center;
         gap: 25.493px;
         align-self: stretch;
+        flex-wrap: wrap;
+        justify-content: flex-start;
         p {
           color: var(--Secondary-SB-250-White, #f6f6f6);
           font-family: Outfit;

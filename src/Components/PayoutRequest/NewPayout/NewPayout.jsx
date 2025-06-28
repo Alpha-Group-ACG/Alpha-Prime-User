@@ -23,11 +23,9 @@ const NewPayout = ({ onSuccess, CustomBreadcrumbVisible }) => {
     { title: <span className="code-page">Request a New Payout</span> },
   ];
 
-  console.log("CustomBreadcrumbVisible", CustomBreadcrumbVisible);
-
   const fetchEligibleAccount = async () => {
     try {
-      setIsLoading(true);
+      // setIsLoading(true);
       const userData = await getEligibleAccount(idToken);
       setEligibleAccount(
         userData?.data?.data?.data?.map((item) => ({
@@ -62,12 +60,15 @@ const NewPayout = ({ onSuccess, CustomBreadcrumbVisible }) => {
     try {
       setIsLoading(true);
       await payoutRequest(idToken, values);
-      CustomNotification.show("success",200);
+      CustomNotification.show("success", 200);
       resetForm();
       if (onSuccess) onSuccess();
     } catch (error) {
       console.error("Error submitting payout request:", error);
-      CustomNotification.show("error",4000);
+      CustomNotification.show(
+        error?.response?.data?.detail || "Error submitting payout request",
+        4000
+      );
     } finally {
       setIsLoading(false);
       setSubmitting(false);

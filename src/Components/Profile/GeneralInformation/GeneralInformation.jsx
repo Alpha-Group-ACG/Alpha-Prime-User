@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./GeneralInformation.scss";
 import SegmentedControl from "../../../ReusableComponents/SegmentedControl/SegmentedControl";
 import { Flex } from "antd";
@@ -7,18 +7,35 @@ import CustImage from "../../../Assets/Icons/Profile-picture.svg";
 import MyProfile from "./MyProfile/MyProfile";
 import PasswordSettings from "./PasswordSettings/PasswordSettings";
 import AccountSettings from "./AccountSettings/AccountSettings";
+import { getProfile } from "../../../utils/apis/auth";
+import { useSelector } from "react-redux";
 
 const GeneralInformation = () => {
   const [selectedSegment, setSelectedSegment] = useState(() => {
     return localStorage.getItem("generalInfoTab") || "My Profile";
   });
+
+  const { idToken, currentUser } = useSelector((state) => state.auth);
   const [userProfile, setUserProfile] = useState({});
   const [editMode, setEditMode] = useState(false);
+
+  const fetchProfile = async () => {
+    try {
+      const response = await getProfile(idToken);
+      if (response) {
+        setUserProfile(response?.data);
+      }
+    } catch (error) {}
+  };
+  useEffect(() => {
+    fetchProfile();
+  }, []);
+
   return (
     <Flex className="general-info--main" vertical>
       <Flex className="general-info-segmented">
         <SegmentedControl
-          options={["My Profile", "Password",]} //
+          options={["My Profile", "Password"]} //
           value={selectedSegment}
           onChange={(val) => {
             setSelectedSegment(val);
@@ -37,7 +54,7 @@ const GeneralInformation = () => {
           </Flex>
           <Flex className="customer-name">
             <p>
-              <span>
+              <span style={{ fontWeight: "900" }}>
                 {userProfile.first_name}&nbsp;
                 {userProfile.last_name}
               </span>{" "}
@@ -58,6 +75,8 @@ const GeneralInformation = () => {
             setUserProfile={setUserProfile}
             editMode={editMode}
             setEditMode={setEditMode}
+            userProfile={userProfile}
+            fetchProfile={fetchProfile}
           />
         )}
         {selectedSegment === "Password" && <PasswordSettings />}

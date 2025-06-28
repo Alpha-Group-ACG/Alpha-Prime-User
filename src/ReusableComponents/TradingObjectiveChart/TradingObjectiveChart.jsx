@@ -237,6 +237,19 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
     legend: { show: false },
   };
 
+  const seriesColorMap = {
+    Balance: "#6F6BF0", // blue
+    Equity: "#E26D5A", // red
+  };
+
+  const activeSeriesNames = filteredBalanceSeries.map((s) => s.name);
+  const activeColors = activeSeriesNames.map((name) => seriesColorMap[name]);
+
+  const updatedBalanceOptions = {
+    ...balanceOptions,
+    colors: activeColors,
+  };
+
   return (
     <div className="trading-objective-chart">
       <div className="heading">
@@ -278,7 +291,10 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
         )}
       </div>
       <ReactApexChart
-        options={selectedSegment === "Balance" ? balanceOptions : profitOptions}
+        key={`${selectedSegment}-${activeSeriesNames.join("-")}`}
+        options={
+          selectedSegment === "Balance" ? updatedBalanceOptions : profitOptions
+        }
         series={
           selectedSegment === "Balance" ? filteredBalanceSeries : profitSeries
         }
@@ -290,3 +306,10 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
 };
 
 export default TradingObjectiveChart;
+
+// options={selectedSegment === "Balance" ? balanceOptions : profitOptions}
+// series={
+//   selectedSegment === "Balance" ? filteredBalanceSeries : profitSeries
+// }
+// type={selectedSegment === "Balance" ? "area" : "bar"}
+// height={260}

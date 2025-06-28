@@ -12,22 +12,18 @@ import "./MyProfile.scss";
 import { country } from "../../../../utils/helpers/CountryList";
 import { setAuthData } from "../../../../utils/redux/reducers/authSlice";
 
-const MyProfile = ({ setUserProfile, editMode, setEditMode }) => {
+const MyProfile = ({
+  setUserProfile,
+  editMode,
+  setEditMode,
+  fetchProfile,
+  userProfile,
+}) => {
   const [isLoading, setIsLoading] = useState(false);
   const { idToken, currentUser } = useSelector((state) => state.auth);
   const authState = useSelector((state) => state.auth);
   const dispatch = useDispatch();
-  const [profile, setProfile] = useState({});
 
-  const fetchProfile = async () => {
-    try {
-      const response = await getProfile(idToken);
-      if (response) {
-        setProfile(response?.data);
-        setUserProfile(response?.data);
-      }
-    } catch (error) { }
-  };
   useEffect(() => {
     fetchProfile();
   }, []);
@@ -35,13 +31,13 @@ const MyProfile = ({ setUserProfile, editMode, setEditMode }) => {
   return (
     <Formik
       initialValues={{
-        first_name: profile.first_name || "",
-        last_name: profile.last_name || "",
-        contact: profile.contact || "",
-        country: profile.country || "",
-        country_code: profile.country_code || "+91",
-        city: profile.city || "",
-        email: profile.email || "",
+        first_name: userProfile.first_name || "",
+        last_name: userProfile.last_name || "",
+        contact: userProfile.contact || "",
+        country: userProfile.country || "",
+        country_code: userProfile.country_code || "+91",
+        city: userProfile.city || "",
+        email: userProfile.email || "",
       }}
       enableReinitialize={true}
       validationSchema={Yup.object().shape({
@@ -77,12 +73,12 @@ const MyProfile = ({ setUserProfile, editMode, setEditMode }) => {
               setAuthData({
                 currentUser: {
                   ...currentUser,
-                  fullname: values?.first_name +" "+ values?.last_name,
+                  fullname: values?.first_name + " " + values?.last_name,
                 },
                 isAuthenticated: authState.isAuthenticated,
                 idToken: authState.idToken,
                 refreshToken: authState.refreshToken,
-                rememberMe: authState.rememberMe
+                rememberMe: authState.rememberMe,
               })
             );
           }
@@ -91,7 +87,10 @@ const MyProfile = ({ setUserProfile, editMode, setEditMode }) => {
           CustomNotification.show(response?.data?.message, response?.status);
         } catch (err) {
           console.error("Profile update error:", err);
-          CustomNotification.show(err.response?.data?.message || err.response?.data?.message, err?.response.status);
+          CustomNotification.show(
+            err.response?.data?.message || err.response?.data?.message,
+            err?.response.status
+          );
         } finally {
           setIsLoading(false);
           setSubmitting(false);

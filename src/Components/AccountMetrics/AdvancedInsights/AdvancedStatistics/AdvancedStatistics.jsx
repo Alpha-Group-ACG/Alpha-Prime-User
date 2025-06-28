@@ -2,7 +2,10 @@ import { Flex } from "antd";
 import moment from "moment";
 import React, { useState } from "react";
 import Flag from "react-world-flags";
-import { ReactComponent as DownArrow, ReactComponent as DownIcon } from "../../../../Assets/Icons/DownArrow.svg";
+import {
+  ReactComponent as DownArrow,
+  ReactComponent as DownIcon,
+} from "../../../../Assets/Icons/DownArrow.svg";
 import FilterButton from "../../../../ReusableComponents/Button/FilterButton/FilterButton";
 import CustomTable from "../../../../ReusableComponents/CustomTable/CustomTable";
 import SmallCalendar from "../../../../ReusableComponents/SmallCalendar/SmallCalendar";
@@ -371,6 +374,8 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
     return match;
   });
 
+  console.log("accountInsights", accountInsights, accountAnalysis);
+
   return (
     <Flex className="advanced-statistics-data-component">
       <Flex className="statistics-first-component">
@@ -458,12 +463,8 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
               </p>
               <p>
                 Profit Factor:{" "}
-                {accountInsights.total_profit != null &&
-                accountInsights.total_loss != null
-                  ? (
-                      accountInsights.total_profit /
-                      Math.abs(accountInsights.total_loss)
-                    ).toFixed(2)
+                {accountInsights?.profit_factor
+                  ? accountInsights?.profit_factor.toFixed(2)
                   : "N/A"}
               </p>
             </Flex>

@@ -48,7 +48,7 @@ const AccountList = () => {
   const options = [
     { label: "All", value: null },
     { label: "Active", value: "True" },
-    { label: "InActive", value: "False" },
+    { label: "Inactive", value: "False" },
   ];
 
   const accounts = (accountList?.results || []).map((item) => ({
