@@ -3,7 +3,7 @@ import axios from "axios";
 // Environment URLs mapping
 const ENV_URLS = {
   development: "http://3.11.113.147",
-  production: "http://3.11.113.147",
+  production: "https://api.alphaprimemarkets.com",
   uat: "http://3.11.113.147",
   legacy: "http://3.11.113.147", // For reference
 };
@@ -30,8 +30,8 @@ export const API_BASE_URL = (() => {
 
   // Production environment
   if (
-    hostname === "app.alpha-prime.com" ||
-    hostname === "backend.alpha-prime-admin.com"
+     hostname === "app.alphaprimemarkets.com" ||
+    hostname === "super.alphaprimemarkets.com"
   ) {
     console.log("Running in production environment");
     return ENV_URLS.production;
