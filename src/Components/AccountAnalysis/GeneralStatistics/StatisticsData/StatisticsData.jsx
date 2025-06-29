@@ -57,7 +57,7 @@ const StatisticsData = ({ accountAnalysis, accountMetrics }) => {
                 <Flex className="results">
                   <p className="result-header">Result</p>
                   <p className="result-value">
-                    {accountMetrics?.max_daily_loss ?? "-"}
+                    {FormatUSD(accountMetrics?.max_daily_loss) ?? "-"}
                   </p>
                 </Flex>
               </Flex>
@@ -73,7 +73,9 @@ const StatisticsData = ({ accountAnalysis, accountMetrics }) => {
                 </p>
                 <Flex className="results">
                   <p className="result-header">Result</p>
-                  <p className="result-value">{accountMetrics?.trading_days}</p>
+                  <p className="result-value">
+                    {accountMetrics?.trading_days} Day
+                  </p>
                 </Flex>
               </Flex>
               <StatusButton
@@ -87,7 +89,7 @@ const StatisticsData = ({ accountAnalysis, accountMetrics }) => {
                 <Flex className="results">
                   <p className="result-header">Result</p>
                   <p className="result-value">
-                    {accountMetrics?.max_loss ?? "-"}
+                    {FormatUSD(accountMetrics?.max_loss) ?? "-"}
                   </p>
                 </Flex>
               </Flex>
