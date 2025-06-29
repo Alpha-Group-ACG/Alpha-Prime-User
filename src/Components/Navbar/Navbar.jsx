@@ -45,7 +45,11 @@ const Navbar = ({ headerName }) => {
         </Title>
         <div className="rightCorner">
           {/* <SearchBar /> */}
-          <Flex className="search-icon" onClick={openCommandSearch} style={{ cursor: 'pointer' }}>
+          <Flex
+            className="search-icon"
+            onClick={openCommandSearch}
+            style={{ cursor: "pointer" }}
+          >
             <img
               src={
                 darkMode === "light-mode"
@@ -114,9 +118,14 @@ const Navbar = ({ headerName }) => {
         </div>
         <Flex className="nav-sidebar">
           {navItems.map((item, index) => {
+            console.log(
+              "itemitem",
+              item,
+              location.pathname.startsWith(item.to)
+            );
             const isActive =
-              location.pathname === item.to ||
-              (item.to === "/account-list" && location.pathname === "/");
+              (item.to === "/" && location.pathname === "/") ||
+              (item.to !== "/" && location.pathname.startsWith(item.to));
 
             return (
               <Link to={item.to} key={item.to} onClick={closeSidebar}>
@@ -130,13 +139,14 @@ const Navbar = ({ headerName }) => {
               </Link>
             );
           })}
-          <Link to={"/profile"} key={"profile"} >
-            <div className={`sidebar-item ${location.pathname.includes("profile") ? "active" : ""}`}
-              onClick={closeSidebar}>
-              <img
-                src={Profile}
-                alt="Profile"
-              />
+          <Link to={"/profile"} key={"profile"}>
+            <div
+              className={`sidebar-item ${
+                location.pathname.includes("profile") ? "active" : ""
+              }`}
+              onClick={closeSidebar}
+            >
+              <img src={Profile} alt="Profile" />
               <Text className="navbar-item-label">Profile</Text>
             </div>
           </Link>

@@ -107,7 +107,12 @@ const CurveGraph = ({
       y: {
         formatter: (val) => FormatUSD(val),
         title: {
-          formatter: () => "Profit:",
+          formatter: () => {
+            if (series[0]?.name === "No. of Trades") {
+              return "Trades:";
+            }
+            return "Profit:";
+          },
         },
       },
     },

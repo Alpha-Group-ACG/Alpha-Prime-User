@@ -29,20 +29,20 @@ const FilterButton = ({
     const allValues = options
       .map((opt) => opt.value)
       .filter((val) => val !== null);
-  
+
     if (isMulti) {
       if (value === null) {
         // If "All" clicked, toggle select all
         const allSelected =
           selectedValues.length === allValues.length &&
           allValues.every((val) => selectedValues.includes(val));
-  
+
         onChange(allSelected ? [] : allValues);
       } else {
         let newSelection = selectedValues.includes(value)
           ? selectedValues.filter((opt) => opt !== value)
           : [...selectedValues, value];
-  
+
         // If all individual options are selected after this change, ensure "All" is reflected
         if (
           newSelection.length === allValues.length &&
@@ -51,14 +51,13 @@ const FilterButton = ({
           // All options selected
           newSelection = allValues;
         }
-  
+
         onChange(newSelection);
       }
     } else {
       onChange(selectedValues === value ? null : value);
     }
   };
-  
 
   const filterContent = (
     <Card
@@ -84,17 +83,16 @@ const FilterButton = ({
         } else {
           isSelected = selectedValues === option.value;
         }
-        
 
         return (
           <div
             key={option.value}
             className={`checkbox-option ${isSelected ? "selected" : ""}`}
-            onClick={()=>toggleOption(option.value)}
+            onClick={() => toggleOption(option.value)}
           >
             <Checkbox
               checked={isSelected}
-              onChange={() => toggleOption(option.value)}
+              // onChange={() => toggleOption(option.value)}
             >
               {option.label}
             </Checkbox>
