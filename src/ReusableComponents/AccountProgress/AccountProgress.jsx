@@ -3,7 +3,7 @@ import "./AccountProgress.scss";
 import { FormatUSD } from "../../utils/helpers/string";
 
 const AccountProgress = ({ current = 480.46, target = 2500, timer = null }) => {
-  const progress = Math.min((current / target) * 100, 100).toFixed(2);
+  const progress = Math.abs((current / target) * 100, 100).toFixed(2);
 
   return (
     <div className="account-progress-container">
