@@ -22,15 +22,15 @@ const AccountCard = ({ account, accountList }) => {
 
   return (
     <>
-      <Flex className="accountlist-card bb-generic" key={account.loginId}>
+      <Flex className="accountlist-card bb-generic" key={account?.loginId}>
         <Flex className="card-content">
           <Flex className="card-content-wrapper">
             <p className="card-items">Account Name</p>
-            <p className="items-value">{account.account_name}</p>
+            <p className="items-value">{account?.account_name}</p>
           </Flex>
           <Flex className="card-content-wrapper">
             <p className="card-items">Login ID</p>
-            <p className="items-value">{account.loginId}</p>
+            <p className="items-value">{account?.loginId}</p>
           </Flex>
 
           <Flex className="card-content-wrapper">
@@ -40,22 +40,22 @@ const AccountCard = ({ account, accountList }) => {
 
           <Flex className="card-content-wrapper">
             <p className="card-items">Account Size</p>
-            <p className="items-value">{account.accountSize}</p>
+            <p className="items-value">{account?.accountSize}</p>
           </Flex>
 
           <Flex className="card-content-wrapper">
             <p className="card-items">Balance</p>
-            <p className="items-value">{account.balance}</p>
+            <p className="items-value">{account?.balance}</p>
           </Flex>
 
           <Flex className="card-content-wrapper">
             <p className="card-items">Profit/Loss</p>
-            <p className="items-value">{account.pnl}</p>
+            <p className="items-value">{account?.pnl}</p>
           </Flex>
 
           <Flex className="card-content-wrapper">
             <p className="card-items">Purchase Date</p>
-            <p className="items-value">{account.purchaseDate}</p>
+            <p className="items-value">{account?.purchaseDate}</p>
           </Flex>
         </Flex>
 
@@ -69,7 +69,7 @@ const AccountCard = ({ account, accountList }) => {
             text="View Account"
             controlHeight={30}
             onClick={() => {
-              dispatch(setActiveMetricsId(account.loginId));
+              dispatch(setActiveMetricsId(account?.loginId));
               navigate("/account-metrics");
             }}
           />
