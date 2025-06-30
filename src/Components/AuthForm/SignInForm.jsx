@@ -75,7 +75,6 @@ const SignInForm = () => {
         setMessage("Login successful!");
         navigate("/");
       } catch (error) {
-
         const message = error?.data;
         const firstError =
           message && typeof message === "object"
@@ -84,8 +83,8 @@ const SignInForm = () => {
               error?.data.message ||
               "Something went wrong."
             : "Something went wrong.";
-            CustomNotification.show(firstError, 400);
-        console.log(firstError,error.status, "errorerror");
+        CustomNotification.show(firstError, 400);
+        console.log(firstError, error.status, "errorerror");
 
         setMessage("Invalid credentials or something went wrong.");
         console.error(error);
@@ -214,7 +213,7 @@ const SignInForm = () => {
                 </form>
               )}
 
-              <Flex className="or-section">
+              {/* <Flex className="or-section">
                 <div className="left-line"></div>
                 <p className="line-divider">or</p>
                 <div className="right-line"></div>
@@ -224,12 +223,12 @@ const SignInForm = () => {
                   text="Continue with Google"
                   RightIcon={<GoogleLogo />}
                 />
-                {/* <Flex className="Create-account">
+                <Flex className="Create-account">
                   <p>
                     Need an account? <span> Create one</span>
                   </p>
-                </Flex> */}
-              </Flex>
+                </Flex>
+              </Flex> */}
             </Flex>
           </Flex>
         </Flex>
