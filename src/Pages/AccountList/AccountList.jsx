@@ -83,8 +83,8 @@ const AccountList = () => {
               color: "#B38A2B",
             }}
           >
+            <button className="tradovate_button">Launch Tradovate</button>
             {/* <ArrowTopRightOnSquareIcon style={{ width: 18, height: 18 }} /> */}
-            Tradovate Link
           </a>
 
           <FilterButton
