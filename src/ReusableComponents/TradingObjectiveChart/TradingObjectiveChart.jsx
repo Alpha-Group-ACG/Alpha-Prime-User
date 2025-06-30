@@ -5,6 +5,7 @@ import SegmentedControl from "../SegmentedControl/SegmentedControl";
 import { useTheme } from "../../Context/ThemeContext";
 import BorderButton from "../../ReusableComponents/Button/BorderButton/BorderButton";
 import RangeSelectorCalendar from "../RangeSelectorCalendar/RangeSelectorCalendar";
+import { FormatUSD } from "../../utils/helpers/string";
 
 const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
   const { darkMode } = useTheme();
@@ -164,7 +165,7 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
       max: dynamicMax,
       tickAmount: 7,
       labels: {
-        formatter: (val) => `$${(val / 1000).toFixed(0)}K`,
+        formatter: (val) => `${FormatUSD(val)}`,
         style: {
           colors: isDark ? "#ccc" : "#000",
           fontSize: "12px",
