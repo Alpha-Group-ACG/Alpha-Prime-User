@@ -23,12 +23,13 @@ import {
   getPerformanceChart,
   getAccountStatistics,
 } from "../../utils/apis/accountTracker";
+import LoaderOverlay from "../../ReusableComponents/LoaderOverlay/LoaderOverlay";
 
 const AccountTracker = () => {
   const [activeInstrumentTab, setActiveInstrumentTab] = useState(() => {});
 
   const { idToken } = useSelector((state) => state.auth);
-  const [isLoading, setIsLoading] = useState(false);
+  // const [isLoading, setIsLoading] = useState(false);
   const [accountList, setAccountList] = useState([]);
   const [params, setParams] = useState({
     page: 1,
@@ -53,6 +54,14 @@ const AccountTracker = () => {
   const [loadingPerformance, setLoadingPerformance] = useState(false);
   const [loadingStatistics, setLoadingStatistics] = useState(false);
 
+  // ✅ Computed isLoading state
+  const isLoading =
+    loadingFunded ||
+    loadingLots ||
+    loadingQualified ||
+    loadingPerformance ||
+    loadingStatistics;
+
   const fetchFundedAccountStats = async () => {
     setLoadingFunded(true);
     try {
@@ -70,7 +79,7 @@ const AccountTracker = () => {
     try {
       const data = await getLotsPnL(idToken, cleanObject(params));
       setLotsPnL(data?.data);
-    } catch (e) {
+    } catch (e) { 
       setLotsPnL(null);
     } finally {
       setLoadingLots(false);
@@ -162,6 +171,7 @@ const AccountTracker = () => {
 
   return (
     <Flex className="account-tracker-main">
+      <LoaderOverlay isLoading={isLoading} />
       <Flex className="account-tracker-charts">
         <Flex className="Performance-chart">
           <AccountTrackerChart

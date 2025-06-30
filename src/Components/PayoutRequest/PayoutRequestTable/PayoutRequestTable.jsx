@@ -10,13 +10,13 @@ import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { getPayoutList } from "../../../utils/apis/payout";
 
-const PayoutRequestTable = () => {
+const PayoutRequestTable = ({isLoading , setIsLoading}) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
   const { idToken } = useSelector((state) => state.auth);
   const [payoutList, setPayoutList] = useState({ results: [], count: 0 });
-  const [isLoading, setIsLoading] = useState(false);
+  // const [isLoading, setIsLoading] = useState(false);
   const [params, setParams] = useState({
     is_active: null,
     page: 1,
