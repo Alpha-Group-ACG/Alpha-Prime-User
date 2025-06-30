@@ -43,7 +43,7 @@ const AccountCard = ({ account, accountList }) => {
             <p className="items-value">{account?.accountSize}</p>
           </Flex>
 
-          <Flex className="card-content-wrapper">
+          {/* <Flex className="card-content-wrapper">
             <p className="card-items">Balance</p>
             <p className="items-value">{account?.balance}</p>
           </Flex>
@@ -51,7 +51,7 @@ const AccountCard = ({ account, accountList }) => {
           <Flex className="card-content-wrapper">
             <p className="card-items">Profit/Loss</p>
             <p className="items-value">{account?.pnl}</p>
-          </Flex>
+          </Flex> */}
 
           <Flex className="card-content-wrapper">
             <p className="card-items">Purchase Date</p>
