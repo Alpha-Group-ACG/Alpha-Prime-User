@@ -58,6 +58,7 @@ const AccountList = () => {
     balance: FormatUSD(item?.account_balance_equity?.balance) || "-",
     pnl: item.pnl || "N/A",
     purchaseDate: moment(item.created_at).format("D MMM, YYYY") || "-",
+    account_name: item?.account_name,
   }));
 
   return (

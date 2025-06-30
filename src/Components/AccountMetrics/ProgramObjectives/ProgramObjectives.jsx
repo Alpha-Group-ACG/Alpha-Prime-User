@@ -26,7 +26,7 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
     });
   }, [selectedDateValue?.length]);
 
-  console.log("objectiveData", accountMetrics);
+  console.log("objectiveData", objectiveData, calculateData?.consistency);
 
   return (
     <Flex className="program-objectives">
@@ -74,7 +74,7 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
                 <p className="headline">Trading Objective</p>
                 <Flex className="arrow-img"></Flex>
               </Flex>
-              <Flex className="objective-description">
+              {/* <Flex className="objective-description">
                 <Flex className="description">
                   <p>
                     Max Trading Days:&nbsp;
@@ -86,16 +86,20 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
                   </p>
                 </Flex>
                 <StatusButton text={objectiveData?.trading_days_status} />
-              </Flex>
+              </Flex> */}
               <Flex className="objective-description">
                 <Flex className="description">
                   <p>
-                    Max Loss:&nbsp;
-                    {objectiveData?.max_loss}
+                    Max Loss Target:&nbsp;
+                    {FormatUSD(objectiveData?.max_loss_target)}
                   </p>
                   <p>
                     Results:&nbsp;
-                    {objectiveData?.max_loss}
+                    {FormatUSD(objectiveData?.max_loss)}
+                  </p>
+                  <p>
+                    Remaining:&nbsp;
+                    {FormatUSD(objectiveData?.remaining_max_loss)}
                   </p>
                 </Flex>
                 <StatusButton text={objectiveData?.max_loss_status} />
@@ -105,12 +109,16 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
                   <Flex className="slider">
                     <Flex className="description">
                       <p>
-                        Max Daily Loss:&nbsp;
-                        {objectiveData?.max_daily_loss}
+                        Max Daily Loss Target:&nbsp;
+                        {FormatUSD(objectiveData?.max_daily_loss_target)}
                       </p>
                       <p>
                         Results:&nbsp;
-                        {objectiveData?.max_daily_loss}
+                        {FormatUSD(objectiveData?.max_daily_loss)}
+                      </p>
+                      <p>
+                        Remaining:&nbsp;
+                        {FormatUSD(objectiveData?.remaining_daily_max_loss)}
                       </p>
                     </Flex>
                     <StatusButton text={objectiveData?.max_daily_loss_status} />
@@ -121,23 +129,22 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
                   />
                 </Flex>
               </Flex>
-              <Flex className="objective-description">
+
+              {/* <Flex className="objective-description">
                 <Flex className="slider-box">
                   <Flex className="slider">
                     <Flex className="description">
                       <p>Consistency Score</p>
                       <p>
                         Results :&nbsp;
-                        {objectiveData?.maximum_consistency || "N/A"}
+                        {calculateData?.consistency || 0}
                       </p>
                     </Flex>
                     <StatusButton text={objectiveData?.status || "N/A"} />
                   </Flex>
-                  <ConsistencyScore
-                    score={objectiveData?.maximum_consistency || "N/A"}
-                  />
+                  <ConsistencyScore score={calculateData?.consistency || 0} />
                 </Flex>
-              </Flex>
+              </Flex> */}
             </Flex>
             <Flex className="trading-data-container">
               <Flex className="large-data-container">
