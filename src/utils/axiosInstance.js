@@ -19,7 +19,7 @@ export const API_BASE_URL = (() => {
     hostname === "3.8.8.115"
   ) {
     console.log("Running in local development environment");
-    return ENV_URLS.legacy;
+    return ENV_URLS.production;
   }
 
   // UAT environment
