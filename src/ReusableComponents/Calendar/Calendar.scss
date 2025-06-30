@@ -756,12 +756,12 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     &.loss-event {
-      background: rgba(
-        200,
-        0,
-        0,
-        0.15
-      ) !important; // Slightly darker red for light mode
+      // background: rgba(
+      //   200,
+      //   0,
+      //   0,
+      //   0.15
+      // ) !important; // Slightly darker red for light mode
     }
 
     .event-title {

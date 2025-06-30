@@ -1,6 +1,7 @@
 import ReactApexCharts from "react-apexcharts";
 import { Empty } from "antd";
 import { useTheme } from "../../../Context/ThemeContext";
+import "./CandleGraph.scss"
 
 function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
   const { darkMode } = useTheme();
@@ -43,12 +44,20 @@ function CandleGraph({ data, graphType, dataSymbol, title, ...props }) {
     tooltip: {
       y: {
         formatter: (val) =>
-          `$${val.toLocaleString(undefined, { minimumFractionDigits: 2 })}`,
+          new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 2,
+          }).format(val),
         title: {
-          formatter: () => "Profit:",
+          formatter: (_, { series, seriesIndex, dataPointIndex, w }) => {
+            const value = series[seriesIndex][dataPointIndex];
+            return value >= 0 ? "Profit:" : "Loss:";
+          },
         },
       },
     },
+    
     grid: {
       show: true,
       borderColor: isDark ? "#262626" : "#B2B2B2",
