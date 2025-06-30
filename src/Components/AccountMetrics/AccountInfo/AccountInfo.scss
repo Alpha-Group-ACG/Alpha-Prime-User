@@ -54,9 +54,20 @@
     }
   }
   .customer-information {
-    flex-direction: column;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
     width: 100%;
-    gap: 10px;
+
+    @media screen and (max-width: 880px) {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      width: 100%;
+    }
+    @media screen and (max-width: 600px) {
+      display: grid !important;
+      grid-template-columns: repeat(1, 1fr) !important;
+      width: 100%;
+    }
 
     .inputs {
       gap: 39px;
@@ -217,6 +228,8 @@
     }
 
     .customer-information {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
       .inputs {
         Svg {
           filter: brightness(0.3) !important;
