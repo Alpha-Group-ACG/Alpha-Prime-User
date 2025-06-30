@@ -13,6 +13,8 @@ import LoaderOverlay from "../../ReusableComponents/LoaderOverlay/LoaderOverlay"
 import { useSelector } from "react-redux";
 import PaginationContainer from "../../ReusableComponents/Pagination/Pagination";
 
+// import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
+
 const AccountList = () => {
   const [accountList, setAccountList] = useState({ results: [], count: 0 });
   const [isLoading, setIsLoading] = useState(false);
@@ -69,6 +71,22 @@ const AccountList = () => {
           className="account-list-header bb-generic"
           style={{ gap: 16, alignItems: "center" }}
         >
+          <a
+            href="https://trader.tradovate.com/welcome"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="tradovate-link"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 6,
+              color: "#B38A2B",
+            }}
+          >
+            {/* <ArrowTopRightOnSquareIcon style={{ width: 18, height: 18 }} /> */}
+            Tradovate Link
+          </a>
+
           <FilterButton
             options={options}
             selectedValues={params.active}
