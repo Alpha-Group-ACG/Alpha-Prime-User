@@ -1,16 +1,29 @@
 .addTrade-modal-wrapper {
-  display: flex !important;
+  // display: flex !important;
   justify-content: center;
   align-items: center;
+  height: 100%;
   backdrop-filter: blur(1px);
+  max-height: 100vh; /* ✅ Add this */
+  overflow-y: auto; 
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  scrollbar-color: #b38a2b #1f1f1f;
 }
 
+// .ant-modal {
+//   top: 50% !important;
+//   transform: translateY(-50%) !important;
+// }
 .addTrade-modal .ant-modal-content {
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 20px;
   width: 940px;
+  /* ✅ Add this */
   //   height: 634px;
   border-radius: 10px !important;
   border: 1px solid var(--Stroke, #2f2820) !important;
