@@ -63,7 +63,7 @@
     color: #fff !important;
     @media screen and (max-width: 878px) {
       flex-direction: column;
-      align-items: flex-end !important;
+      align-items: center !important;
       padding-right: 30px;
       padding-bottom: 10px;
     }
@@ -224,7 +224,7 @@
       color: white !important;
 
       a {
-        // color: red !important;
+        color: white;
       }
     }
 
@@ -579,6 +579,18 @@
     &:hover {
       background: var(--Brand, #b38a2b) !important;
       color: white !important;
+    }
+  }
+}
+.light-mode {
+  .allTablesContainer .ant-pagination .ant-pagination-item {
+    a {
+      color: var(--Text, #1b1b1b) !important;
+    }
+  }
+  .allTablesContainer .ant-pagination .ant-pagination-item-active{
+    a{
+      color: #fff !important;
     }
   }
 }

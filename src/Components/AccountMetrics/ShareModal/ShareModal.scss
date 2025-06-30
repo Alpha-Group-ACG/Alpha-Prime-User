@@ -42,7 +42,7 @@
   .ant-modal-body {
     width: 100%;
     .general-button {
-      padding-bottom: 20px !important;
+      // padding-bottom: 20px !important;
     }
     .changeable-text {
       color: var(--Text, #fff);
@@ -73,5 +73,22 @@
         line-height: 119%; /* 21.42px */
       }
     }
+  }
+}
+.light-mode {
+  .share-modal {
+    .ant-modal-content {
+      border: 1px solid var(--Stroke, #cfd0cb) !important;
+      background: var(--Box-bg, #fbfbf9) !important;
+    }
+    .general-button {
+      .normal-button .ant-btn {
+        background-color: transparent !important;
+      }
+    }
+    .generate-link-box {
+      border: 1px solid var(--Stroke, #cfd0cb) !important;
+      background: var(--Header-Bg, #fdfbee) !important;
+  }
   }
 }
