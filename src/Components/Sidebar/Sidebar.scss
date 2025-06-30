@@ -35,8 +35,6 @@
   scrollbar-width: thin;
   scrollbar-color: #b38a2b #0e0a00;
 
-  
-
   &.collapsed {
     background-color: #0e0a00 !important;
     width: 80px;
@@ -80,12 +78,11 @@
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    padding: 20px 15PX 15PX 15px;
+    padding: 20px 15px 15px 15px;
     width: 188.84px;
     gap: 10px;
     transition: padding 0.3s ease;
     cursor: pointer;
-   
 
     &.collapsed {
       width: 54px;
@@ -128,18 +125,17 @@
 
 a {
   text-decoration: none !important;
-  color: inherit !important;
+  color: inherit;
 }
 
 .ant-layout-header {
   padding: 0px;
   height: 80px;
 }
-.ant-tooltip-inner{
-    border: 1px solid var(--Stroke, #2f2820);
-    background-color: #120e04;
-    font-family: "TT Norms Pro Regular";
-
+.ant-tooltip-inner {
+  border: 1px solid var(--Stroke, #2f2820);
+  background-color: #120e04;
+  font-family: "TT Norms Pro Regular";
 }
 .light-mode {
   .ant-tooltip {
@@ -169,25 +165,24 @@ a {
     &::-webkit-scrollbar {
       width: 8px; // adjust width
     }
-  
+
     &::-webkit-scrollbar-track {
       background: #fff; // background of the track
     }
-  
+
     &::-webkit-scrollbar-thumb {
       background-color: #6e4e02; // color of the scrollbar thumb
       border-radius: 10px;
       border: 2px solid #fff; // creates padding inside thumb
     }
-  
+
     &::-webkit-scrollbar-thumb:hover {
       background-color: #d5aa45;
     }
-  
+
     // Optional: Firefox scrollbar styling
     scrollbar-width: thin;
     scrollbar-color: #6e4e02 #fff;
-  
   }
   .items-list {
     color: #000 !important;
@@ -199,8 +194,8 @@ a {
       }
     }
   }
-  .sidebar-item2{
-    img{
+  .sidebar-item2 {
+    img {
       filter: brightness(0.5) !important;
     }
   }
