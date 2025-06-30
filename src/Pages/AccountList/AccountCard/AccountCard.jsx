@@ -18,10 +18,16 @@ const AccountCard = ({ account, accountList }) => {
   const handleOpenPayout = () => setPayoutModalOpen(true);
   const handleClosePayout = () => setPayoutModalOpen(false);
 
+  console.log("account", accountList);
+
   return (
     <>
       <Flex className="accountlist-card bb-generic" key={account.loginId}>
         <Flex className="card-content">
+          <Flex className="card-content-wrapper">
+            <p className="card-items">Account Name</p>
+            <p className="items-value">{account.account_name}</p>
+          </Flex>
           <Flex className="card-content-wrapper">
             <p className="card-items">Login ID</p>
             <p className="items-value">{account.loginId}</p>
