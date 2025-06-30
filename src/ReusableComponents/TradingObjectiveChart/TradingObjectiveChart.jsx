@@ -78,7 +78,7 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
   // Balance series for area chart
   const balanceSeries = [
     { name: "Balance", data: balanceData },
-    { name: "Equity", data: equityData },
+    // { name: "Equity", data: equityData },
   ];
   const filteredBalanceSeries = balanceSeries?.filter(
     (s) => activeSeries[s.name]
@@ -280,13 +280,13 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
               <span className="legend-label">Balance</span>
             </div>
             <div className="line"></div>
-            <div
+            {/* <div
               className={`legend-item ${activeSeries.Equity ? "" : "inactive"}`}
               onClick={() => toggleSeries("Equity")}
             >
               <span className="legend-color equity"></span>
               <span className="legend-label">Equity</span>
-            </div>
+            </div> */}
           </div>
         )}
       </div>

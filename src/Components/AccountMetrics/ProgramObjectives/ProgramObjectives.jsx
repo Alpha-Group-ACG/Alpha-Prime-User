@@ -142,7 +142,7 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
             <Flex className="trading-data-container">
               <Flex className="large-data-container">
                 <Flex className="inner-container">
-                  <Flex className="date-container">
+                  {/* <Flex className="date-container">
                     <p>Equity</p>
                     <h3>
                       {accountMetrics?.account_balance_equity?.equity != null
@@ -151,7 +151,7 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
                           )}`
                         : "-"}
                     </h3>
-                  </Flex>
+                  </Flex> */}
                   <Flex className="date-container">
                     <p>Balance</p>
                     <h3>
@@ -232,10 +232,10 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
                     <p>Interest</p>
                     <h3>N/A</h3>
                   </Flex>
-                  <Flex className="date-container">
+                  {/* <Flex className="date-container">
                     <p>Rollover Equity</p>
                     <h3>N/A</h3>
-                  </Flex>
+                  </Flex> */}
                 </Flex>
 
                 <Flex className="inner-container">
@@ -251,10 +251,10 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
                     <p>Breached balance</p>
                     <h3>N/A</h3>
                   </Flex>
-                  <Flex className="date-container">
+                  {/* <Flex className="date-container">
                     <p>Breached equity</p>
                     <h3>N/A</h3>
-                  </Flex>
+                  </Flex> */}
                 </Flex>
               </Flex>
 
