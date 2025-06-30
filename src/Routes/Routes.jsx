@@ -1,5 +1,5 @@
 import React from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import PageLayout from "../PageLayout/PageLayout";
 import AccountAnalysis from "../Pages/AccountAnalysisPage/AccountAnalysisPage";
 import TradingViewChart from "../Pages/TradingViewChartPage/TradingViewChartPage";
@@ -19,10 +19,15 @@ import AccountMetrics from "../Pages/AccountMetricsPage/AccountMetrics";
 import AccountMetricsPublicPage from "../Pages/AccountMetricsPage/AccountMetricsPublicPage";
 
 const AppRoutes = () => {
+  const token = localStorage.getItem("token");
+  console.log("Token in UnknownRouteRedirect:", token);
   return (
     <div className="router_Main" style={{ padding: "0px" }}>
       <Routes>
-        <Route path="/public-account-stats/:login_id/*" element={<AccountMetricsPublicPage />}/>
+        <Route
+          path="/public-account-stats/:login_id/*"
+          element={<AccountMetricsPublicPage />}
+        />
         <Route element={<PublicRoutes />}>
           <Route path="/signin" element={<Signin />} />
         </Route>
@@ -125,6 +130,7 @@ const AppRoutes = () => {
             }
           />
         </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>
   );
