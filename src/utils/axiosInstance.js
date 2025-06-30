@@ -3,7 +3,7 @@ import axios from "axios";
 // Environment URLs mapping
 const ENV_URLS = {
   development: "http://3.11.113.147",
-  production: "http://3.11.113.147",
+  production: "https://api.alphaprimemarkets.com",
   uat: "http://3.11.113.147",
   legacy: "http://3.11.113.147", // For reference
 };
@@ -19,7 +19,7 @@ export const API_BASE_URL = (() => {
     hostname === "3.8.8.115"
   ) {
     console.log("Running in local development environment");
-    return ENV_URLS.legacy;
+    return ENV_URLS.production;
   }
 
   // UAT environment

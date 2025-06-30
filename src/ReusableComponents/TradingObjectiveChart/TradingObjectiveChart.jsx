@@ -216,7 +216,8 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
       max: profitMax,
       tickAmount: 7,
       labels: {
-        formatter: (val) => `$${(val / 1000).toFixed(0)}K`,
+        // formatter: (val) => `${(val / 1000).toFixed(2)}K`,
+        formatter: (val) => `${FormatUSD(val)}`,
         style: {
           colors: isDark ? "#ccc" : "#000",
           fontSize: "12px",
@@ -225,8 +226,10 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
     },
     tooltip: {
       y: {
-        formatter: (val) =>
-          `$${val.toLocaleString(undefined, { minimumFractionDigits: 2 })}`,
+        formatter: (val) => {
+          const absVal = FormatUSD(Math.abs(val));
+          return val < 0 ? `-${absVal}` : absVal;
+        },
         title: { formatter: () => "Profit:" },
       },
     },
