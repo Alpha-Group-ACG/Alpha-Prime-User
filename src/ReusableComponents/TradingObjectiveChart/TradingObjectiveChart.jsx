@@ -265,7 +265,8 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
             setSelectedSegment(val);
             localStorage.setItem("tradingObjectiveSegment", val);
           }}
-          innerWidth="1000px"
+          // innerWidth="1000px"
+          breakpoint={200}
           newClassName="round"
           className="lsb-segmented"
         />

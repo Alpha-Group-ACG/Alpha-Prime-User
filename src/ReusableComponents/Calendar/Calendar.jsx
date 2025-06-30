@@ -226,17 +226,17 @@ const Calendar = ({ data, selectedDateValue, setSelectedDateValue }) => {
       const formattedMonth = format(monthStart, "MMMM");
       const formattedMonthKey = format(monthStart, "MMMM-yyyy"); // e.g., January-2025
       const monthData = monthlyStats[formattedMonthKey] || {
-        totalPnL: 0,
-        totalTrades: 0,
+        totalPnL: "",
+        totalTrades: "",
       };
 
       months.push(
         <div
           key={i}
           className={`month-cell cell month ${
-            monthData.totalPnL > 0
+            monthData.totalPnL > ""
               ? "profit-event"
-              : monthData.totalPnL < 0
+              : monthData.totalPnL < ""
               ? "loss-event"
               : ""
           }`}
