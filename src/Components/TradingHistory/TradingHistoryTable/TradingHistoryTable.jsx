@@ -1,13 +1,24 @@
 import CustomTable from "../../../ReusableComponents/CustomTable/CustomTable";
 import MiniGraph from "../../../ReusableComponents/Graph/MiniGraph/MiniGraph";
 import { ReactComponent as DownIcon } from "../../../Assets/Icons/DownArrow.svg";
+import { ReactComponent as AddIcon } from "../../../Assets/Icons/AddIcon.svg";
+import { ReactComponent as WhiteIcon } from "../../../Assets/Icons/whiteAddIcon.svg";
 import { FormatUSD } from "../../../utils/helpers/string";
 import "./TradingHistoryTable.scss";
-import { Flex, Spin } from "antd";
+import { Flex } from "antd";
 import moment from "moment";
+import { useState } from "react";
+import BorderButton from "../../../ReusableComponents/Button/BorderButton/BorderButton";
+import { useTheme } from "../../../Context/ThemeContext";
+import THAddTradeModal from "../THAddTradeModal/THAddTradeModal";
 
 const TradingHistoryTable = ({ trading_history }) => {
   const sampleData = [80, 60, 40, 50, 55, 30];
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalKey, setModalKey] = useState(0);
+  const { darkMode } = useTheme();
+  const isDark = darkMode === "dark-mode";
+  const [selectedTrade, setSelectedTrade] = useState(null);
 
   const columns = [
     {
@@ -183,6 +194,26 @@ const TradingHistoryTable = ({ trading_history }) => {
       width: 130,
       render: (val) => FormatUSD(val),
     },
+    {
+      title: "Action",
+      dataIndex: "action",
+      key: "action",
+      width: 180,
+      render: (_, row) => (
+        <Flex>
+          <BorderButton
+            text="Add Trade"
+            controlHeight={30}
+            leftIcon={isDark ? <WhiteIcon /> : <AddIcon />}
+            onClick={() => {
+              setSelectedTrade(row);
+              setModalKey((prev) => prev + 1);
+              setModalOpen(true);
+            }}
+          />
+        </Flex>
+      ),
+    },
     // {
     //   title: "Graph",
     //   dataIndex: "graph",
@@ -192,20 +223,29 @@ const TradingHistoryTable = ({ trading_history }) => {
     // },
   ];
   return (
-    <Flex className="tradinghistory-table-container">
-      <CustomTable
-        columns={columns}
-        data={trading_history}
-        totalItems={trading_history?.length}
-        serverSide={false}
-        pageSize={10}
-        CurrentPageNo={1}
-        setPageSize={() => {}}
-        triggerChange={() => {}}
-        rowId="key"
-        showTotalRow={false}
+    <>
+      <Flex className="tradinghistory-table-container">
+        <CustomTable
+          columns={columns}
+          data={trading_history}
+          totalItems={trading_history?.length}
+          serverSide={false}
+          pageSize={10}
+          CurrentPageNo={1}
+          setPageSize={() => {}}
+          triggerChange={() => {}}
+          rowId="key"
+          showTotalRow={false}
+        />
+      </Flex>
+
+      <THAddTradeModal
+        key={modalKey}
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        trading_history={selectedTrade}
       />
-    </Flex>
+    </>
   );
 };
 

@@ -11,7 +11,7 @@ import AddTradeModal from "../../../ReusableComponents/TradingObjectiveChart/Mod
 import { getTradeJournal } from "../../../utils/apis/tradeJournal";
 import "./JournalingTable.scss";
 
-const JournalingTable = ({isLoading , setIsLoading}) => {
+const JournalingTable = ({ isLoading, setIsLoading }) => {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalKey, setModalKey] = useState(0);
   const { darkMode } = useTheme();
@@ -21,8 +21,6 @@ const JournalingTable = ({isLoading , setIsLoading}) => {
   const [tradeJournal, setTradeJournal] = useState([]);
 
   const [selectedFilters, setSelectedFilters] = useState([null]);
-
-
 
   const fetchTradeJournal = async () => {
     try {
@@ -288,20 +286,22 @@ const JournalingTable = ({isLoading , setIsLoading}) => {
     { label: "Sell", value: "Sell" },
   ];
 
-  const filteredTradeJournal = tradeJournal&&tradeJournal?.filter((trade) => {
-    // If "All" is selected, show all data
-    if (selectedFilters.includes(null)) return true;
-    if (!selectedFilters.length) return true;
-    let match = false;
-    if (selectedFilters.includes("Profit") && parseFloat(trade.profit) > 0)
-      match = true;
-    if (selectedFilters.includes("Buy") && trade.trade_type === "Buy")
-      match = true;
-    if (selectedFilters.includes("Sell") && trade.trade_type === "Sell")
-      match = true;
+  const filteredTradeJournal =
+    tradeJournal &&
+    tradeJournal?.filter((trade) => {
+      // If "All" is selected, show all data
+      if (selectedFilters.includes(null)) return true;
+      if (!selectedFilters.length) return true;
+      let match = false;
+      if (selectedFilters.includes("Profit") && parseFloat(trade.profit) > 0)
+        match = true;
+      if (selectedFilters.includes("Buy") && trade.trade_type === "Buy")
+        match = true;
+      if (selectedFilters.includes("Sell") && trade.trade_type === "Sell")
+        match = true;
 
-    return match;
-  });
+      return match;
+    });
 
   return (
     <Flex className="journaling-table-container">
@@ -354,6 +354,7 @@ const JournalingTable = ({isLoading , setIsLoading}) => {
         key={modalKey}
         open={modalOpen}
         onClose={() => setModalOpen(false)}
+        onSuccess={fetchTradeJournal}
       />
     </Flex>
   );

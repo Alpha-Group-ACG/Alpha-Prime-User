@@ -12,10 +12,12 @@ import { createTradeJournal } from "../../../../utils/apis/tradeJournal";
 import CustomNotification from "../../../CustomNotification/CustomNotification";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import { useNavigate } from "react-router-dom";
 
-const AddTradeModal = ({ open, onClose }) => {
+const AddTradeModal = ({ open, onClose, onSuccess }) => {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const { idToken } = useSelector((state) => state.auth);
 
@@ -105,7 +107,9 @@ const AddTradeModal = ({ open, onClose }) => {
         const response = await createTradeJournal(idToken, values);
         CustomNotification.show(response?.data.message, response?.status);
         resetForm();
+        if (onSuccess) onSuccess(); 
         onClose();
+        navigate("/journaling");
       } catch (error) {
         CustomNotification.show(
           "Failed to create trade journal.",
