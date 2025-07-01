@@ -218,13 +218,13 @@ const CalendarComponent = ({ selectedDateValue, setSelectedDateValue }) => {
         </span>
       ),
     },
-    {
-      title: "Graph",
-      dataIndex: "graph",
-      key: "graph",
-      width: 110,
-      render: () => <MiniGraph data={sampleData} />,
-    },
+    // {
+    //   title: "Graph",
+    //   dataIndex: "graph",
+    //   key: "graph",
+    //   width: 110,
+    //   render: () => <MiniGraph data={sampleData} />,
+    // },
   ];
   const dataInfo = [
     {
@@ -280,7 +280,11 @@ const CalendarComponent = ({ selectedDateValue, setSelectedDateValue }) => {
             <p>{moment(selectedDateValue[0].date).format("dddd MMMM YYYY")}</p>
             <RightArrow />
           </Flex>
-          <p onClick={() => setSelectedDateValue(null)} className="backButton"> <LeftArrow />Back</p>
+          <p onClick={() => setSelectedDateValue(null)} className="backButton">
+            {" "}
+            <LeftArrow />
+            Back
+          </p>
         </Flex>
         <NormalButton text="View Note" controlHeight={30} />
       </Flex>
@@ -323,8 +327,8 @@ const CalendarComponent = ({ selectedDateValue, setSelectedDateValue }) => {
           pageSize={10}
           totalItems={data?.length}
           CurrentPageNo={1}
-          setPageSize={() => { }}
-          triggerChange={() => { }}
+          setPageSize={() => {}}
+          triggerChange={() => {}}
           rowId="id"
           showTotalRow={false}
         />
