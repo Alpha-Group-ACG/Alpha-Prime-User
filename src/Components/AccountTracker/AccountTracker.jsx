@@ -79,7 +79,7 @@ const AccountTracker = () => {
     try {
       const data = await getLotsPnL(idToken, cleanObject(params));
       setLotsPnL(data?.data);
-    } catch (e) { 
+    } catch (e) {
       setLotsPnL(null);
     } finally {
       setLoadingLots(false);
@@ -188,32 +188,34 @@ const AccountTracker = () => {
       <Flex className="account-tracker-data-container">
         <Flex className="main-container">
           <p>Current AUM</p>
-          <h3>{FormatUSD(fundedAccountStats?.current_aum)}</h3>
+          <h3>{FormatUSD(fundedAccountStats?.current_aum) ?? "-"}</h3>
         </Flex>
         <Flex className="main-container">
           <p>Net P&L</p>
-          <h3>+97.24%</h3>
+          <h3>{FormatUSD(fundedAccountStats?.total_net_pnl) ?? "-"}</h3>
         </Flex>
         <Flex className="main-container">
           <p className="dual-line-data">
             <span>Monthly Average</span> <span>Gain</span>
           </p>
 
-          <h3>{fundedAccountStats?.monthly_average_gain}%</h3>
+          <h3>
+            {`${fundedAccountStats?.monthly_average_gain.toFixed(2)}%` ?? "-"}{" "}
+          </h3>
         </Flex>
         <Flex className="main-container">
           <p className="dual-line-data">
             <span>Total No. Of</span> <span>accounts (Qualified)</span>
           </p>
-          <h3>{fundedAccountStats?.no_qualified_accounts}</h3>
+          <h3>{fundedAccountStats?.no_qualified_accounts ?? "-"}</h3>
         </Flex>
         <Flex className="main-container">
           <p>Sharpe ratio</p>
-          <h3>{fundedAccountStats?.sharpe_ratio}</h3>
+          <h3>{fundedAccountStats?.sharpe_ratio ?? "-"}</h3>
         </Flex>
         <Flex className="main-container">
           <p>Duration</p>
-          <h3>{fundedAccountStats?.duration}</h3>
+          <h3>{fundedAccountStats?.duration ?? "-"}</h3>
         </Flex>
       </Flex>
       <Flex className="instrument-and-statistics">

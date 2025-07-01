@@ -12,8 +12,8 @@ const TradingDaysAnalysis = ({ tradingDayAnalysis, longChart }) => {
     const balances = longChart?.balance ?? [];
 
     const filteredData = balances.map((value, index) => {
-      const isLoss = value <= 0; // Negative or 0 = Win
-      const isWin = value > 0; // Positive = Loss
+      const isLoss = value <= 0;
+      const isWin = value > 0;
 
       if (
         (selectedSegment === "Win" && isWin) ||
@@ -21,7 +21,7 @@ const TradingDaysAnalysis = ({ tradingDayAnalysis, longChart }) => {
       ) {
         return { time: weekdays[index], amount: Number(value) };
       } else {
-        return { time: weekdays[index], amount: 0 }; // Hide the other segment
+        return { time: weekdays[index], amount: 0 };
       }
     });
 
