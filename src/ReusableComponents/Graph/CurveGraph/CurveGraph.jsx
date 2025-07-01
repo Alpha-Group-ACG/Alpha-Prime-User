@@ -107,15 +107,18 @@ const CurveGraph = ({
       y: {
         formatter: (val) => FormatUSD(val),
         title: {
-          formatter: () => {
+          formatter: (_, { series, seriesIndex, dataPointIndex, w }) => {
             if (series[0]?.name === "No. of Trades") {
               return "Trades:";
             }
-            return "Profit:";
+
+            const value = series[seriesIndex][dataPointIndex];
+            return value >= 0 ? "Profit:" : "Loss:";
           },
         },
       },
     },
+
     responsive: [
       {
         breakpoint: 768,

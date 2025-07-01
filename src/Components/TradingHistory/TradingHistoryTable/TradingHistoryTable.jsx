@@ -169,6 +169,20 @@ const TradingHistoryTable = ({ trading_history }) => {
         </span>
       ),
     },
+    {
+      title: "Commission",
+      dataIndex: "commission",
+      key: "commission",
+      width: 140,
+      render: (val) => FormatUSD(val),
+    },
+    {
+      title: "Fees",
+      dataIndex: "fee",
+      key: "fee",
+      width: 130,
+      render: (val) => FormatUSD(val),
+    },
     // {
     //   title: "Graph",
     //   dataIndex: "graph",
