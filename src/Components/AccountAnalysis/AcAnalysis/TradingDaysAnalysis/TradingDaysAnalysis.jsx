@@ -83,8 +83,8 @@ const TradingDaysAnalysis = ({ tradingDayAnalysis, longChart }) => {
         </Flex>
       </Flex>
 
-      <Flex className="trading-analysis-graph">
-        <Flex className="balance-table bb-generic">
+      <Flex className="trading-analysis-graph bb-generic">
+        <Flex className="balance-table ">
           <Flex className="balance-header">
             <h1 className="gs-container-label">Long Balance</h1>
             <SegmentedControl
