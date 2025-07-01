@@ -237,8 +237,11 @@ const AccountTracker = () => {
             <Flex className="instruments-boxes" key={item.name}>
               <p>{item.name}</p>
               <h3>
-                {activeInstrumentTab === "Profit"
+                {/* {activeInstrumentTab === "Profit"
                   ? `${item.value < 0 ? "" : "+"}${item.value}`
+                  : `${item.percent}%`} */}
+                {activeInstrumentTab === "Profit"
+                  ? `${item.value >= 0 ? "+" : ""}${FormatUSD(item.value)}`
                   : `${item.percent}%`}
               </h3>
             </Flex>
@@ -257,7 +260,7 @@ const AccountTracker = () => {
                 <p>Volatility</p>
                 <h3>
                   {typeof accountStatistics?.volatility === "number"
-                    ? accountStatistics.volatility.toFixed(2)
+                    ? accountStatistics?.volatility.toFixed(2)
                     : "--"}
                 </h3>
               </Flex>
@@ -273,7 +276,7 @@ const AccountTracker = () => {
                 </p>
                 <h3>
                   {typeof accountStatistics?.max_drawdown === "number"
-                    ? accountStatistics.max_drawdown.toFixed(2)
+                    ? accountStatistics?.max_drawdown.toFixed(2)
                     : "--"}
                 </h3>
               </Flex>
@@ -288,7 +291,7 @@ const AccountTracker = () => {
                 </p>
                 <h3>
                   {typeof accountStatistics?.abs_return === "number"
-                    ? accountStatistics.abs_return.toFixed(2)
+                    ? accountStatistics?.abs_return.toFixed(2)
                     : "--"}
                 </h3>
               </Flex>
@@ -301,7 +304,7 @@ const AccountTracker = () => {
                 <p>Best Day</p>
                 <h3>
                   {typeof accountStatistics?.best_day_pnl === "number"
-                    ? accountStatistics.best_day_pnl.toFixed(2)
+                    ? accountStatistics?.best_day_pnl.toFixed(2)
                     : "--"}
                 </h3>
               </Flex>
@@ -325,7 +328,7 @@ const AccountTracker = () => {
                 <p>Best Month</p>
                 <h3>
                   {typeof accountStatistics?.best_month_pnl === "number"
-                    ? accountStatistics.best_month_pnl.toFixed(2)
+                    ? accountStatistics?.best_month_pnl.toFixed(2)
                     : "--"}
                 </h3>
               </Flex>
