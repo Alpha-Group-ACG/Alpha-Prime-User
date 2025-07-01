@@ -53,6 +53,7 @@ const AcAnalysis = ({ accountAnalysis }) => {
         return (
           <TradingDaysAnalysis
             tradingDayAnalysis={accountAnalysis?.trading_days_stats || {}}
+            longChart={accountAnalysis?.Long_chart || {}}
           />
         );
       case 5:
