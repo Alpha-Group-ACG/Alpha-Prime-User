@@ -1,14 +1,15 @@
 import { Flex } from "antd";
 import "./ResultByDaysTable.scss";
 import CustomTable from "../../../../../ReusableComponents/CustomTable/CustomTable";
+import { FormatUSD } from "../../../../../utils/helpers/string";
 
 const ResultsByDaysTable = ({ data }) => {
   const tableData = Object.entries(data || {}).map(([day, values], index) => ({
     key: index,
     day,
-    open: values.open,
-    close: values.close,
-    trades: values.trades ?? "-", // fallback if trades is missing
+    open: values?.open ?? "-",
+    close: values?.close ?? "-",
+    no_of_trades: values?.no_of_trades ?? "-",
   }));
 
   const columns = [
@@ -24,8 +25,7 @@ const ResultsByDaysTable = ({ data }) => {
       key: "close",
       width: 160,
       render: (value) => {
-        const formatted = `$${Math.abs(value).toFixed(2)}`;
-        return <span>{value >= 0 ? `+${formatted}` : `-${formatted}`}</span>;
+        return <span>{FormatUSD(value)}</span>;
       },
     },
     {
@@ -34,7 +34,7 @@ const ResultsByDaysTable = ({ data }) => {
       key: "no_of_trades",
       width: 160,
       render: (value) => {
-        return <span>{value || "N/A"}</span>;
+        return <span>{value}</span>;
       },
     },
     {
@@ -43,8 +43,7 @@ const ResultsByDaysTable = ({ data }) => {
       key: "open",
       width: 160,
       render: (value) => {
-        const formatted = `$${Math.abs(value).toFixed(2)}`;
-        return <span>{value >= 0 ? `+${formatted}` : `-${formatted}`}</span>;
+        return <span>{FormatUSD(value)}</span>;
       },
     },
   ];
