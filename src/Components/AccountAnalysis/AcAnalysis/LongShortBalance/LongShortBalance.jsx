@@ -62,6 +62,7 @@ const LongShortBalance = ({ longShortBal = {} }) => {
       },
     ];
   };
+  
 
   const getCategories = () => {
     const chart = viewMode === "Win" ? winChart : lossChart;

@@ -347,6 +347,7 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
                   border-radius: 4px;
                   background: linear-gradient(180deg, #6d2322 0%, #d34443 100%);
                   display: flex;
+                  color: #fff;
                   width: 27px;
                   height: 26px;
                   // padding: 10px;
@@ -796,6 +797,9 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
  .main-calendar{
   .selected-date-container{
     border: 1px solid var(--Stroke, #cfd0cb) !important;
+    .trade-summary-overall {
+      border: 1px solid var(--Stroke, #6E4E02) !important;
+    }
     .trade-summary-header{
       color: var(--Text, #1b1b1b) !important;
     }

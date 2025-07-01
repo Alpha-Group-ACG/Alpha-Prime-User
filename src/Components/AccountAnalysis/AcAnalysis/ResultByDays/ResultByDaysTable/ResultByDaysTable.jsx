@@ -42,12 +42,10 @@ const ResultsByDaysTable = ({ data }) => {
       dataIndex: "open",
       key: "open",
       width: 160,
-      render: (value) =>
-        value !== undefined ? (
-          <span>${parseFloat(value).toFixed(2)}</span>
-        ) : (
-          "-"
-        ),
+      render: (value) => {
+        const formatted = `$${Math.abs(value).toFixed(2)}`;
+        return <span>{value >= 0 ? `+${formatted}` : `-${formatted}`}</span>;
+      },
     },
   ];
 
