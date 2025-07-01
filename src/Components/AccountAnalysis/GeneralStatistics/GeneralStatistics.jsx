@@ -57,7 +57,7 @@ const GeneralStatistics = ({ accountAnalysis, accountMetrics }) => {
     <Flex className="general-statistics-container">
       <Flex className="gs-header-container bb-generic">
         <p className="header-txt">Trading Activity</p>
-        <Flex className="gs-header-btn">
+        {/* <Flex className="gs-header-btn">
           <BorderButton
             text="Add Trade"
             controlHeight={44}
@@ -67,7 +67,7 @@ const GeneralStatistics = ({ accountAnalysis, accountMetrics }) => {
               setModalOpen(true); // This will open the modal
             }}
           />
-        </Flex>
+        </Flex> */}
       </Flex>
 
       <Flex className="gs-table-container">
