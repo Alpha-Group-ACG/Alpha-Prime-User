@@ -107,7 +107,7 @@ const AddTradeModal = ({ open, onClose, onSuccess }) => {
         const response = await createTradeJournal(idToken, values);
         CustomNotification.show(response?.data.message, response?.status);
         resetForm();
-        if (onSuccess) onSuccess(); 
+        if (onSuccess) onSuccess();
         onClose();
         navigate("/journaling");
       } catch (error) {

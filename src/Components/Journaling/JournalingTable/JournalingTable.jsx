@@ -10,6 +10,7 @@ import CustomTable from "../../../ReusableComponents/CustomTable/CustomTable";
 import AddTradeModal from "../../../ReusableComponents/TradingObjectiveChart/Modal/AddTradeModal/AddTradeModal";
 import { getTradeJournal } from "../../../utils/apis/tradeJournal";
 import "./JournalingTable.scss";
+import { FormatUSD } from "../../../utils/helpers/string";
 
 const JournalingTable = ({ isLoading, setIsLoading }) => {
   const [modalOpen, setModalOpen] = useState(false);
@@ -99,14 +100,14 @@ const JournalingTable = ({ isLoading, setIsLoading }) => {
       dataIndex: "order_price",
       key: "order_price",
       width: 140,
-      render: (price) => price ?? "N/A",
+      render: (price) => FormatUSD(price) ?? "N/A",
     },
     {
       title: "Max Stop Price",
       dataIndex: "max_stop_price",
       key: "max_stop_price",
       width: 160,
-      render: (price) => price ?? "N/A",
+      render: (price) => FormatUSD(price) ?? "N/A",
     },
     {
       title: "Size",
@@ -120,7 +121,7 @@ const JournalingTable = ({ isLoading, setIsLoading }) => {
       dataIndex: "max_loss",
       key: "max_loss",
       width: 140,
-      render: (loss) => loss ?? "N/A",
+      render: (loss) => FormatUSD(loss) ?? "N/A",
     },
     {
       title: "Technical Stop",
@@ -157,7 +158,7 @@ const JournalingTable = ({ isLoading, setIsLoading }) => {
       width: 100,
       render: (profit) => (
         <span style={{ color: parseFloat(profit) < 0 ? "#CB2F2E" : "#39912F" }}>
-          {profit ?? "N/A"}
+          {FormatUSD(profit) ?? "N/A"}
         </span>
       ),
     },
@@ -184,25 +185,25 @@ const JournalingTable = ({ isLoading, setIsLoading }) => {
         </Flex>
         <Flex className="row1-all-items">
           <h3>Trigger</h3>
-          <p>{record.trigger ?? "N/A"}</p>
+          <p>{record?.trigger ?? "N/A"}</p>
         </Flex>
         <Flex className="row1-all-items">
           <h3>Supporting Evidence</h3>
-          <p>{record.supporting_evidence ?? "N/A"}</p>
+          <p>{record?.supporting_evidence ?? "N/A"}</p>
         </Flex>
         <Flex className="row1-all-items">
           <h3>Opposing Evidence</h3>
-          <p>{record.opposing_evidence ?? "N/A"}</p>
+          <p>{record?.opposing_evidence ?? "N/A"}</p>
         </Flex>
         <Flex className="row1-all-items">
           <h3>Heads Up</h3>
-          <p>{record.heads_up ?? "N/A"}</p>
+          <p>{record?.heads_up ?? "N/A"}</p>
         </Flex>
         <Flex className="row1-all-items">
           <h3>Alerts Placed</h3>
           <p>
-            {record.alerts_placed !== undefined
-              ? record.alerts_placed
+            {record?.alerts_placed !== undefined
+              ? record?.alerts_placed
                 ? "Yes"
                 : "No"
               : "N/A"}
@@ -210,19 +211,19 @@ const JournalingTable = ({ isLoading, setIsLoading }) => {
         </Flex>
         <Flex className="row1-all-items">
           <h3>System Rules</h3>
-          <p>{record.system_rules ?? "N/A"}</p>
+          <p>{record?.system_rules ?? "N/A"}</p>
         </Flex>
         <Flex className="row1-all-items">
           <h3>Result in Fear</h3>
-          <p>{record.result_in_fear ?? "N/A"}</p>
+          <p>{record?.result_in_fear ?? "N/A"}</p>
         </Flex>
         <Flex className="row1-all-items">
           <h3>Greed or Pride</h3>
-          <p>{record.greed_or_pride ?? "N/A"}</p>
+          <p>{record?.greed_or_pride ?? "N/A"}</p>
         </Flex>
         <Flex className="row1-all-items">
           <h3>User</h3>
-          <p>{record.user ?? "N/A"}</p>
+          <p>{record?.user ?? "N/A"}</p>
         </Flex>
       </Flex>
       <Flex className="row2-main-container">
@@ -233,19 +234,19 @@ const JournalingTable = ({ isLoading, setIsLoading }) => {
           <Flex className="row2-table-content">
             <Flex className="row2-all-items">
               <h3>Entry Order Price</h3>
-              <p>{record.order_price ?? "N/A"}</p>
+              <p>{record?.order_price ?? "N/A"}</p>
             </Flex>
             <Flex className="row2-all-items">
               <h3>Max Stop Price</h3>
-              <p>{record.max_stop_price ?? "N/A"}</p>
+              <p>{record?.max_stop_price ?? "N/A"}</p>
             </Flex>
             <Flex className="row2-all-items">
               <h3>Size</h3>
-              <p>{record.size ?? "N/A"}</p>
+              <p>{record?.size ?? "N/A"}</p>
             </Flex>
             <Flex className="row2-all-items">
               <h3>Max $ Loss</h3>
-              <p>{record.max_loss ?? "N/A"}</p>
+              <p>{record?.max_loss ?? "N/A"}</p>
             </Flex>
           </Flex>
         </Flex>
@@ -256,26 +257,26 @@ const JournalingTable = ({ isLoading, setIsLoading }) => {
           <Flex className="row2-table-content">
             <Flex className="row2-all-items">
               <h3>Technical Stop</h3>
-              <p>{record.technical_stop ?? "N/A"}</p>
+              <p>{record?.technical_stop ?? "N/A"}</p>
             </Flex>
             <Flex className="row2-all-items">
               <h3>Exit Target/Trigger</h3>
-              <p>{record.exit_target ?? "N/A"}</p>
+              <p>{record?.exit_target ?? "N/A"}</p>
             </Flex>
             <Flex className="row2-all-items">
               <h3>Time Stop</h3>
-              <p>{record.time_stop ?? "N/A"}</p>
+              <p>{record?.time_stop ?? "N/A"}</p>
             </Flex>
             <Flex className="row2-all-items">
               <h3>Est. Risk/Reward</h3>
-              <p>{record.risk_or_reward ?? "N/A"}</p>
+              <p>{record?.risk_or_reward ?? "N/A"}</p>
             </Flex>
           </Flex>
         </Flex>
       </Flex>
       <Flex className="row3-table-description">
         <h3>Notes/Insights/Results</h3>
-        <p dangerouslySetInnerHTML={{ __html: record.notes ?? "N/A" }} />
+        <p dangerouslySetInnerHTML={{ __html: record?.notes ?? "N/A" }} />
       </Flex>
     </Flex>
   );
@@ -293,11 +294,11 @@ const JournalingTable = ({ isLoading, setIsLoading }) => {
       if (selectedFilters.includes(null)) return true;
       if (!selectedFilters.length) return true;
       let match = false;
-      if (selectedFilters.includes("Profit") && parseFloat(trade.profit) > 0)
+      if (selectedFilters.includes("Profit") && parseFloat(trade?.profit) > 0)
         match = true;
-      if (selectedFilters.includes("Buy") && trade.trade_type === "Buy")
+      if (selectedFilters.includes("Buy") && trade?.trade_type === "Buy")
         match = true;
-      if (selectedFilters.includes("Sell") && trade.trade_type === "Sell")
+      if (selectedFilters.includes("Sell") && trade?.trade_type === "Sell")
         match = true;
 
       return match;
