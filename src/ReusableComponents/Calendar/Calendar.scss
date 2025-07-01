@@ -756,12 +756,12 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     &.loss-event {
-      // background: rgba(
-      //   200,
-      //   0,
-      //   0,
-      //   0.15
-      // ) !important; // Slightly darker red for light mode
+      background: rgba(
+        200,
+        0,
+        0,
+        0.15
+      ) !important; // Slightly darker red for light mode
     }
 
     .event-title {
@@ -791,4 +791,33 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-size: 10px !important;
     padding: 6px;
   }
+}
+.light-mode{
+ .main-calendar{
+  .selected-date-container{
+    border: 1px solid var(--Stroke, #cfd0cb) !important;
+    .trade-summary-header{
+      color: var(--Text, #1b1b1b) !important;
+    }
+    .trade-summary-details{
+      border: 1px solid var(--Stroke, #cfd0cb) !important;
+      .trade-summary-title{
+        color: var(--Text, #1b1b1b) !important;
+      }
+      ul{
+        li{
+          color: var(--Text, #1b1b1b) !important;
+        }
+      }
+    }
+    .trade-summary-overall{
+      .overall-result-title{
+        color: var(--Text, #1b1b1b) !important;
+      }
+      .overall-result-value{
+        color: var(--Text, #1b1b1b) !important;
+      }
+    }
+  }
+ }
 }
