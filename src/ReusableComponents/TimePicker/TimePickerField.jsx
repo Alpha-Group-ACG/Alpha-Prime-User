@@ -70,17 +70,12 @@ const TimePickerField = ({
 
       <ConfigProvider theme={themeOverrides}>
         <TimePicker
-          value={
-            value && dayjs(value, format).isValid()
-              ? dayjs(value, format)
-              : null
-          }
-          onChange={(t, str) => onChange?.(str)}
+          value={value ? dayjs(value, "HH:mm:ss") : null}
+          onChange={(t, str) => onChange?.(str || null)}
           onBlur={onBlur}
           placeholder={placeholder}
           format={format}
           allowClear={allowClear}
-          needConfirm={needConfirm}
           disabled={disabled}
           className={`input-text ${pickerClassName}`}
           status={error ? "error" : undefined}

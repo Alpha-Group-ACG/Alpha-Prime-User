@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Modal, Form, Radio, Rate, Flex } from "antd";
 import "../../../ReusableComponents/TradingObjectiveChart/Modal/AddTradeModal/AddTradeModal.scss";
 import dayjs from "dayjs";
@@ -13,12 +13,25 @@ import SimpleDropdown from "../../../ReusableComponents/Dropdown/SimpleDropdown/
 import CustomNotification from "../../../ReusableComponents/CustomNotification/CustomNotification";
 import { createTradeJournal } from "../../../utils/apis/tradeJournal";
 import NormalButton from "../../../ReusableComponents/Button/NormalButton/NormalButton";
+import TimePickerField from "../../../ReusableComponents/TimePicker/TimePickerField";
 
 const THAddTradeModal = ({ open, onClose, trading_history }) => {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const { idToken } = useSelector((state) => state.auth);
+
+  const normaliseDuration = (raw) => {
+    if (!raw) return null;
+
+    const m = /(\d+)\s*days?\s+(\d{2}):(\d{2}):(\d{2})/.exec(raw);
+    if (m) {
+      const days = +m[1];
+      const hrs = String(days * 24 + +m[2]).padStart(2, "0");
+      return `${hrs}:${m[3]}:${m[4]}`; // plain string
+    }
+    return null;
+  };
 
   const initialValues = useMemo(
     () => ({
@@ -30,7 +43,8 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
       order_price: trading_history?.open_price ?? "",
       size: trading_history?.volume ?? "",
       max_loss: trading_history?.max_loss ?? "",
-      time_stop: trading_history?.trade_duration?.split(" ")?.[2] ?? "",
+      // time_stop: trading_history?.trade_duration?.split(" ")?.[2] ?? "",
+      time_stop: normaliseDuration(trading_history?.trade_duration) ?? null,
       max_stop_price: trading_history?.sl ?? "",
       technical_stop: trading_history?.sl ?? "",
       exit_target: trading_history?.tp ?? "",
@@ -87,11 +101,13 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
       .typeError("Exit target must be a number")
       .required("Exit target is required"),
     time_stop: Yup.string()
+      .nullable()
       .matches(
         /^\d{2}:\d{2}(:\d{2})?$/,
         "Time stop must be in hh:mm or hh:mm:ss format"
       )
       .required("Time stop is required"),
+
     risk_or_reward: Yup.string().required("Risk/Reward is required"),
     system_rules: Yup.number().min(1).max(5),
     result_in_fear: Yup.number().min(1).max(5),
@@ -350,14 +366,14 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
         </Flex>
 
         <Flex className="addTradeModal-cont3">
-          <InputField
+          <TimePickerField
             label="Time Stop"
-            placeholder="Enter time stop"
-            type="time"
+            placeholder="Select time stop"
             value={formik.values.time_stop}
-            onChange={(e) => formik.setFieldValue("time_stop", e.target.value)}
+            needConfirm={false}
+            onChange={(str) => formik.setFieldValue("time_stop", str || null)}
             onBlur={formik.handleBlur}
-            error={formik.errors.time_stop}
+            error={formik.touched.time_stop && formik.errors.time_stop}
           />
 
           <InputField
