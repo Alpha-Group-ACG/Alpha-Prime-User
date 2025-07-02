@@ -246,7 +246,7 @@ const JournalingTable = ({ isLoading, setIsLoading }) => {
             </Flex>
             <Flex className="row2-all-items">
               <h3>Max $ Loss</h3>
-              <p>{record?.max_loss ?? "N/A"}</p>
+              <p>{FormatUSD(record?.max_loss) ?? "N/A"}</p>
             </Flex>
           </Flex>
         </Flex>
