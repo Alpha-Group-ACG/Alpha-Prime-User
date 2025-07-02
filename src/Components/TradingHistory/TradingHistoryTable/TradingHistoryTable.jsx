@@ -13,18 +13,75 @@ import { useTheme } from "../../../Context/ThemeContext";
 import THAddTradeModal from "../THAddTradeModal/THAddTradeModal";
 
 const TradingHistoryTable = ({ trading_history }) => {
-  const sampleData = [80, 60, 40, 50, 55, 30];
   const [modalOpen, setModalOpen] = useState(false);
   const [modalKey, setModalKey] = useState(0);
+  const [selectedTrade, setSelectedTrade] = useState(null);
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
-  const [selectedTrade, setSelectedTrade] = useState(null);
+
+  const [sortedInfo, setSortedInfo] = useState({ field: null, order: null });
+
+  const handleSortChange = (field, order) => {
+    setSortedInfo({ field, order });
+
+    if (!field || !order) return;
+
+    const sortedData = [...trading_history].sort((a, b) => {
+      const valA = a[field];
+      const valB = b[field];
+
+      if (valA == null) return 1;
+      if (valB == null) return -1;
+
+      if (typeof valA === "string") {
+        return order === "ascend"
+          ? valA.localeCompare(valB)
+          : valB.localeCompare(valA);
+      }
+
+      return order === "ascend" ? valA - valB : valB - valA;
+    });
+
+    setSortedData(sortedData);
+  };
+
+  const [sortedData, setSortedData] = useState(trading_history);
 
   const renderWithFallback = (key, formatFn) => (val, row) => {
     if (!Object.prototype.hasOwnProperty.call(row ?? {}, key)) return "N/A";
     if (val === null || val === undefined || val === "") return "-";
     return formatFn ? formatFn(val, row) : val;
   };
+
+  const buildSortableTitle = (label, dataIndex) => {
+    const isSorted = sortedInfo.field === dataIndex;
+    const isAscend = sortedInfo.order === "ascend";
+
+    return (
+      <div
+        className="icon"
+        onClick={() => {
+          const newOrder = isSorted && isAscend ? "descend" : "ascend";
+          handleSortChange(dataIndex, newOrder);
+        }}
+        style={{
+          cursor: "pointer",
+          display: "flex",
+          alignItems: "center",
+          gap: "6px",
+        }}
+      >
+        {label}
+        <DownIcon
+          style={{
+            transform: isSorted ? (isAscend ? "rotate(180deg)" : "rotate(0deg)") : "none",
+            transition: "transform 0.2s ease",
+          }}
+        />
+      </div>
+    );
+  };
+
   const columns = [
     {
       title: "Id",
@@ -58,22 +115,14 @@ const TradingHistoryTable = ({ trading_history }) => {
       )),
     },
     {
-      title: (
-        <div className="icon">
-          Symbol <DownIcon />
-        </div>
-      ),
+      title: buildSortableTitle("Symbol", "symbol"),
       dataIndex: "symbol",
       key: "symbol",
       width: 150,
       render: renderWithFallback("symbol"),
     },
     {
-      title: (
-        <div className="icon">
-          Action <DownIcon />
-        </div>
-      ),
+      title: buildSortableTitle("Action", "in_action"),
       dataIndex: "in_action",
       key: "in_action",
       width: 150,
@@ -85,11 +134,7 @@ const TradingHistoryTable = ({ trading_history }) => {
         ))(action, row),
     },
     {
-      title: (
-        <div className="icon">
-          Lots <DownIcon />
-        </div>
-      ),
+      title: buildSortableTitle("Lots", "volume"),
       dataIndex: "volume",
       key: "volume",
       width: 110,
@@ -169,39 +214,7 @@ const TradingHistoryTable = ({ trading_history }) => {
         ))(pnl, row),
     },
     {
-      title: "Trade Duration",
-      dataIndex: "trade_duration",
-      key: "trade_duration",
-      width: 158.625,
-      render: (duration, row) =>
-        renderWithFallback("trade_duration", (val) => {
-          const regex = /(\d+)\s+days\s+(\d{2}):(\d{2}):(\d{2})/;
-          const match = val.match(regex);
-          if (!match) return val;
-
-          const [, days, hours, minutes] = match.map(Number);
-
-          if (days > 0) return `${days}d`;
-          if (hours > 0 && minutes > 0) return `${hours}h ${minutes}m`;
-          if (hours > 0) return `${hours}h`;
-          if (minutes > 0) return `${minutes}m`;
-          return "0m";
-        })(duration, row),
-    },
-    {
-      title: "Gain",
-      dataIndex: "pnl",
-      key: "gain",
-      width: 110,
-      render: (gain, row) =>
-        renderWithFallback("pnl", (val) => (
-          <span style={{ color: parseFloat(val) < 0 ? "#CB2F2E" : "#39912F" }}>
-            {FormatUSD(val)}
-          </span>
-        ))(gain, row),
-    },
-    {
-      title: "Commission",
+      title: buildSortableTitle("Commission", "commission"),
       dataIndex: "commission",
       key: "commission",
       width: 140,
@@ -216,7 +229,6 @@ const TradingHistoryTable = ({ trading_history }) => {
     },
     {
       title: "Action",
-      dataIndex: "action",
       key: "action",
       width: 180,
       render: (_, row) => (
@@ -241,8 +253,8 @@ const TradingHistoryTable = ({ trading_history }) => {
       <Flex className="tradinghistory-table-container">
         <CustomTable
           columns={columns}
-          data={trading_history}
-          totalItems={trading_history?.length}
+          data={sortedData}
+          totalItems={sortedData?.length}
           serverSide={false}
           pageSize={10}
           CurrentPageNo={1}
