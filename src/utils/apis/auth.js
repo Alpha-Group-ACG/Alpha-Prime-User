@@ -101,5 +101,18 @@ export const updateProfile = async (idToken, data) => {
   } catch (error) {
     console.error("Error updating profile:", error);
     throw error;
-  }
-};
+  }}
+  export const refreshToken = async (idToken, data) => {
+    try {
+      const config = {
+        headers: {
+          Authorization: `Bearer ${idToken}`,
+        },
+      };
+      const response = await axiosInstance.post("/auth/refresh/", data, config);
+      return response;
+    } catch (error) {
+      console.error("Error refresh token:", error);
+      throw error;
+    }
+  };
