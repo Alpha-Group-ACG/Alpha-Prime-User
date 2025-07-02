@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Modal, Form, Radio, Rate, Flex } from "antd";
+import { useState } from "react";
+import { Modal, Form, Radio, Rate, Flex, TimePicker } from "antd";
 import "./AddTradeModal.scss";
 import dayjs from "dayjs";
 import SimpleDropdown from "../../../Dropdown/SimpleDropdown/SimpleDropdown";
@@ -13,6 +13,7 @@ import CustomNotification from "../../../CustomNotification/CustomNotification";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
+import TimePickerField from "../../../TimePicker/TimePickerField";
 
 const AddTradeModal = ({ open, onClose, onSuccess }) => {
   const [loading, setLoading] = useState(false);
@@ -38,7 +39,8 @@ const AddTradeModal = ({ open, onClose, onSuccess }) => {
     max_loss: "",
     technical_stop: "",
     exit_target: "",
-    time_stop: "",
+    // time_stop: "",
+    time_stop: null,
     risk_or_reward: "",
     system_rules: 3,
     result_in_fear: 1,
@@ -342,14 +344,15 @@ const AddTradeModal = ({ open, onClose, onSuccess }) => {
         </div>
 
         <div className="addTradeModal-cont3 grid-container">
-          <InputField
+          <TimePickerField
             label="Time Stop"
-            placeholder="Enter time stop (hh:mm or hh:mm:ss)"
-            type="time"
+            placeholder="Select time stop"
             value={formik.values.time_stop}
-            onChange={(e) => formik.setFieldValue("time_stop", e.target.value)}
+            onChange={(timeString) =>
+              formik.setFieldValue("time_stop", timeString || "")
+            }
             onBlur={formik.handleBlur}
-            error={formik.errors.time_stop}
+            error={formik.touched.time_stop && formik.errors.time_stop}
           />
 
           <InputField
