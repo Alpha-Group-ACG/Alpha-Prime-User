@@ -164,7 +164,7 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
           </Flex>
           <InputField
             label="Symbol"
-            placeholder="Enter symbol (e.g. ESM5, AAPL, BTCUSD)"
+            placeholder="Enter symbol"
             value={formik.values.symbol}
             onChange={(e) => formik.setFieldValue("symbol", e.target.value)}
             onBlur={formik.handleBlur}
@@ -173,7 +173,7 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
 
           <SimpleDropdown
             label="Trade Type"
-            placeholder="Select trade type (Buy or Sell)"
+            placeholder="Select trade type"
             value={formik.values.trade_type}
             onChange={(value) => formik.setFieldValue("trade_type", value)}
             onBlur={() => formik.setFieldTouched("trade_type", true)}
@@ -210,7 +210,7 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
         <Flex className="addTradeModal-cont3 textArea-addTrade">
           <TextAreaField
             label="Trigger"
-            placeholder="Enter trigger (e.g. Breakout above resistance)"
+            placeholder="Enter trigger"
             minHeight={78}
             value={formik.values.trigger}
             onChange={(e) => formik.setFieldValue("trigger", e.target.value)}
@@ -220,7 +220,7 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
 
           <TextAreaField
             label="Supporting Evidence"
-            placeholder="Enter supporting evidence (e.g. Volume spike)"
+            placeholder="Enter supporting evidence"
             minHeight={78}
             value={formik.values.supporting_evidence}
             onChange={(e) =>
@@ -232,7 +232,7 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
 
           <TextAreaField
             label="Opposing Evidence"
-            placeholder="Enter opposing evidence (e.g. Overbought RSI)"
+            placeholder="Enter opposing evidence"
             minHeight={78}
             value={formik.values.opposing_evidence}
             onChange={(e) =>
@@ -245,7 +245,7 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
 
         <TextAreaField
           label="Heads Up"
-          placeholder="Enter heads up (e.g. Earnings report tomorrow)"
+          placeholder="Enter heads up"
           minHeight={78}
           value={formik.values.heads_up}
           onChange={(e) => formik.setFieldValue("heads_up", e.target.value)}
@@ -256,7 +256,7 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
         <Flex className="addTradeModal-cont3">
           <InputField
             label="Profit"
-            placeholder="Enter profit (e.g. 10.25)"
+            placeholder="Enter profit"
             value={formik.values.profit}
             onChange={(e) =>
               formik.setFieldValue(
@@ -270,7 +270,7 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
 
           <SimpleDropdown
             label="Entry"
-            placeholder="Select entry (In/Out)"
+            placeholder="Select entry"
             value={formik.values.entry}
             onChange={(value) => formik.setFieldValue("entry", value)}
             onBlur={() => formik.setFieldTouched("entry", true)}
@@ -292,7 +292,7 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
         <Flex className="addTradeModal-cont3">
           <InputField
             label="Max Stop Price"
-            placeholder="Enter max stop price (e.g. 183.0)"
+            placeholder="Enter max stop price"
             value={formik.values.max_stop_price}
             onChange={(e) =>
               formik.setFieldValue(
@@ -306,7 +306,7 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
 
           <InputField
             label="Technical Stop"
-            placeholder="Enter technical stop (e.g. 182.0)"
+            placeholder="Enter technical stop "
             value={formik.values.technical_stop}
             onChange={(e) =>
               formik.setFieldValue(
@@ -322,7 +322,7 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
         <Flex className="addTradeModal-cont3">
           <InputField
             label="Exit Target/ Trigger"
-            placeholder="Enter exit target/trigger (e.g. 195.0)"
+            placeholder="Enter exit target/trigger"
             value={formik.values.exit_target}
             onChange={(e) =>
               formik.setFieldValue(
@@ -336,7 +336,7 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
 
           <InputField
             label="Size"
-            placeholder="Enter size (e.g. 100)"
+            placeholder="Enter size "
             value={formik.values.size}
             onChange={(e) =>
               formik.setFieldValue(
@@ -352,7 +352,7 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
         <Flex className="addTradeModal-cont3">
           <InputField
             label="Time Stop"
-            placeholder="Enter time stop (hh:mm or hh:mm:ss)"
+            placeholder="Enter time stop"
             type="time"
             value={formik.values.time_stop}
             onChange={(e) => formik.setFieldValue("time_stop", e.target.value)}
@@ -362,7 +362,7 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
 
           <InputField
             label="Max Loss"
-            placeholder="Enter max loss (e.g. 250.0)"
+            placeholder="Enter max loss"
             value={formik.values.max_loss}
             onChange={(e) =>
               formik.setFieldValue(
@@ -378,7 +378,7 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
         <Flex className="addTradeModal-cont3">
           <InputField
             label="Est Risk/Reward"
-            placeholder="Enter estimated risk/reward (e.g. 1:3)"
+            placeholder="Enter estimated risk/reward"
             value={formik.values.risk_or_reward}
             onChange={(e) =>
               formik.setFieldValue("risk_or_reward", e.target.value)
@@ -389,7 +389,7 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
 
           <InputField
             label="Order Price"
-            placeholder="Enter order price (e.g. 185.5)"
+            placeholder="Enter order price"
             value={formik.values.order_price}
             onChange={(e) =>
               formik.setFieldValue(
