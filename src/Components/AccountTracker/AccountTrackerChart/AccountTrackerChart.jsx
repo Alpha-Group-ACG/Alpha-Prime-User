@@ -122,7 +122,16 @@ const AccountTrackerChart = ({
         },
       },
     },
-    tooltip: { x: { show: true } },
+    tooltip: {
+      x: { show: true },
+      y: {
+        formatter: (val) => {
+          const absVal = Math.abs(val);
+          const formatted = `$${(absVal / 1000).toFixed(0)}K`;
+          return val < 0 ? `-${formatted}` : formatted;
+        },
+      },
+    },
     legend: { show: false },
     grid: {
       borderColor: isDark ? "#17150f" : "#a8a8a8",
