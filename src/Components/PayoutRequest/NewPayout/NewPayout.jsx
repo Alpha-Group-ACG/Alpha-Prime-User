@@ -23,6 +23,11 @@ const NewPayout = ({ onSuccess, CustomBreadcrumbVisible }) => {
     { title: <span className="code-page">Request a New Payout</span> },
   ];
 
+  const payoutMethodOptions = [
+    { label: "Deel", value: "DEEL" },
+    { label: "Wire", value: "WIRE" },
+  ];
+
   const fetchEligibleAccount = async () => {
     try {
       // setIsLoading(true);
@@ -89,7 +94,7 @@ const NewPayout = ({ onSuccess, CustomBreadcrumbVisible }) => {
         initialValues={{
           login_id: "",
           payout_type: "PFS",
-          method: "WISE",
+          method: "DEEL",
           amount: "",
         }}
         validationSchema={validationSchema}
@@ -138,7 +143,7 @@ const NewPayout = ({ onSuccess, CustomBreadcrumbVisible }) => {
                 value={values.method}
                 isSearchable={false}
                 onChange={(val) => setFieldValue("method", val)}
-                options={[{ value: "WISE", label: "WISE" }]}
+                options={payoutMethodOptions}
                 className="simple-dropdown"
                 error={touched.method && errors.method}
               />
