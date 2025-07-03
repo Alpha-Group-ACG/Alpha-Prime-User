@@ -75,6 +75,57 @@
     }
   }
 }
+.ant-drawer-content-wrapper {
+  border: none !important;
+  background: transparent !important;
+  .ant-drawer-content {
+    border: 1px solid var(--Stroke, #2f2820);
+    background: var(--Box-bg, #221907);
+    color: #fff;
+    font-family: "FK Grotesk Neue Trial Light";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 119%; /* 21.42px */
+    @media screen and (max-width: 344px) {
+      font-size: 10px !important;
+    }
+    .generate-link-box {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 15px;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--Stroke, #2f2820);
+      background: var(--Header-Bg, #120e04);
+      border-radius: 12px;
+      p {
+        color: var(--White, #fff);
+        font-family: "TT Norms Pro Regular";
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 119%; /* 21.42px */
+        @media screen and (max-width:402px) {
+          font-size: 12px !important;
+          font-weight: 300 !important;
+        }
+      }
+    }
+  }
+  .changeable-text {
+    margin-bottom: 25px;
+    color: var(--secondary-sb-200-paragraph-text-i-con, #8f8f8f);
+    leading-trim: both;
+    text-edge: cap;
+    font-family: "TT Norms Pro Regular";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 119%; /* 19.04px */
+  }
+}
 .light-mode {
   .share-modal {
     .ant-modal-content {
@@ -89,6 +140,26 @@
     .generate-link-box {
       border: 1px solid var(--Stroke, #cfd0cb) !important;
       background: var(--Header-Bg, #fdfbee) !important;
+    }
   }
+}
+.light-mode {
+  .ant-drawer-content-wrapper {
+    .ant-drawer-content {
+      border: 1px solid var(--Stroke, #cfd0cb);
+      background: var(--Box-bg, #fbfbf9);
+      color: #1b1b1b;
+
+      .generate-link-box {
+        border: 1px solid var(--Stroke, #cfd0cb);
+        background: var(--Header-Bg, #fdfbee);
+        p{
+          color: #1b1b1b !important;
+        }
+      }
+    }
+    .changeable-text {
+      color: var(--secondary-sb-200-paragraph-text-i-con, #1b1b1b);
+    }
   }
 }

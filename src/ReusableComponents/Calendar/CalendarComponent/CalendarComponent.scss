@@ -8,6 +8,11 @@
     align-items: center;
     align-self: stretch;
     border-bottom: 1px solid var(--Stroke, #2f2820);
+    @media screen and (max-width: 482px) {
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
 
     .chose-date {
       border-radius: 6px;
@@ -175,4 +180,14 @@
   cursor: pointer;
   gap: 5px;
   margin-left: 20px;
+}
+.light-mode {
+  .backButton {
+    border: 1px solid var(--Stroke, #cfd0cb) !important;
+    background: var(--Header-Bg, #fdfbee) !important;
+    color: var(--Text, #1b1b1b) !important;
+    svg {
+      filter: brightness(0.1) !important;
+    }
+  }
 }
