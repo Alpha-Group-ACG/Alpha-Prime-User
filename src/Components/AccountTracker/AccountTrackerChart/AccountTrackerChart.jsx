@@ -4,7 +4,6 @@ import "./AccountTrackerChart.scss";
 import { useTheme } from "../../../Context/ThemeContext";
 import SegmentedControl from "../../../ReusableComponents/SegmentedControl/SegmentedControl";
 import { Dropdown, Flex, Spin } from "antd";
-import { ReactComponent as DownArrow } from "../../../Assets/Icons/DownArrow.svg";
 import RangeSelectorCalendar from "../../../ReusableComponents/RangeSelectorCalendar/RangeSelectorCalendar";
 import moment from "moment";
 
@@ -134,8 +133,8 @@ const AccountTrackerChart = ({
       borderColor: isDark ? "#17150f" : "#a8a8a8",
     },
   };
-  const handleDateChange = (start, end) => {
-    console.log(start, end, "handleDateChange");
+
+  const handleDateChange = (start, end, rangeKey) => {
     const formattedStart = start ? moment(start).format("YYYY-MM-DD") : "";
     const formattedEnd = end ? moment(end).format("YYYY-MM-DD") : "";
 
@@ -143,8 +142,10 @@ const AccountTrackerChart = ({
       ...prev,
       to: formattedStart,
       from: formattedEnd,
+      range: rangeKey ?? null,
     }));
   };
+
   console.log(performanceChart?.range, "performanceChart.range");
   return (
     <div
