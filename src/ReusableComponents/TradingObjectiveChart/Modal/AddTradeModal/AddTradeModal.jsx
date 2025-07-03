@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Modal, Form, Radio, Rate, Flex, TimePicker } from "antd";
+import { Modal, Form, Radio, Rate, Flex } from "antd";
 import "./AddTradeModal.scss";
 import dayjs from "dayjs";
 import SimpleDropdown from "../../../Dropdown/SimpleDropdown/SimpleDropdown";
@@ -13,7 +13,7 @@ import CustomNotification from "../../../CustomNotification/CustomNotification";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useNavigate } from "react-router-dom";
-import TimePickerField from "../../../TimePicker/TimePickerField";
+import TimePicker from "../../../TimePicker/TimePicker";
 
 const AddTradeModal = ({ open, onClose, onSuccess }) => {
   const [loading, setLoading] = useState(false);
@@ -343,14 +343,12 @@ const AddTradeModal = ({ open, onClose, onSuccess }) => {
           />
         </div>
 
-        <div className="addTradeModal-cont3 grid-container">
-          <TimePickerField
+        <Flex className="addTradeModal-cont3">
+          <TimePicker
             label="Time Stop"
-            placeholder="Select time stop"
+            placeholder="Enter time stop (hh:mm or hh:mm:ss)"
             value={formik.values.time_stop}
-            onChange={(timeString) =>
-              formik.setFieldValue("time_stop", timeString || "")
-            }
+            onChange={(value) => formik.setFieldValue("time_stop", value)}
             onBlur={formik.handleBlur}
             error={formik.touched.time_stop && formik.errors.time_stop}
           />
@@ -368,7 +366,7 @@ const AddTradeModal = ({ open, onClose, onSuccess }) => {
             onBlur={formik.handleBlur}
             error={formik.errors.max_loss}
           />
-        </div>
+        </Flex>
 
         <div className="addTradeModal-cont3 grid-container">
           <InputField

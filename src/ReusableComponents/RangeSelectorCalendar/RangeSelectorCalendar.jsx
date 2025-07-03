@@ -92,6 +92,7 @@ const RangeSelectorCalendar = ({
               style={{ width: 50, height: 30 }}
             />
           }
+          getPopupContainer={() => document.querySelector('.ant-modal-content')} //
         />
       </ConfigProvider>
     </Flex>

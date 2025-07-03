@@ -14,6 +14,7 @@
   //     background-color: #B38A2B !important;
   //   }
 }
+
 .custom-dark-picker .ant-picker-header {
   color: #fff;
 
@@ -50,10 +51,15 @@
   color: white !important;
   cursor: pointer;
 }
+.ant-picker-suffix {
+  color: var(--picker-suffix-color) !important;
+  cursor: pointer;
+}
 
 .ant-picker-suffix,
 .ant-picker-suffix > * {
   cursor: pointer !important;
+  right: 10px !important;
 }
 
 .ant-picker-suffix {
@@ -101,7 +107,7 @@
 
     &.ant-picker-focused {
       border: 1px solid var(--Brand, #b38a2b) !important;
-      // box-shadow: 0 0 0 2px rgba(179, 138, 43, 0.2);
+      box-shadow: 0 0 0 2px rgba(179, 138, 43, 0.2) !important;
     }
   }
 }
@@ -178,5 +184,43 @@
     &:hover {
       color: var(--Text, #1b1b1b) !important;
     }
+  }
+}
+.ant-picker-clear {
+  right: 10px !important;
+  svg {
+    fill: #fff !important;
+  }
+}
+.light-mode {
+  .ant-picker-clear {
+    svg {
+      fill: #1b1b1b !important;
+    }
+  }
+  .ant-picker-suffix {
+    color: #1b1b1b !important;
+    cursor: pointer;
+  }
+  .ant-picker-suffix {
+    color: #1b1b1b !important;
+    cursor: pointer;
+  
+    svg,
+    span {
+      cursor: pointer !important;
+    }
+  }
+  
+  
+}
+.ant-picker-suffix {
+  color: var(--picker-suffix-color) !important;
+  cursor: pointer;
+
+  svg,
+  span {
+    color: var(--picker-suffix-color) !important;
+    cursor: pointer !important;
   }
 }
