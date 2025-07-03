@@ -1,5 +1,5 @@
-import React, { useState } from "react";
 import "./RangeSelectorCalendar.scss";
+import { useState, useEffect } from "react";
 import { ConfigProvider, DatePicker, Flex } from "antd";
 import Calender from "../../Assets/Icons/Calender.svg";
 import separator from "../../Assets/Icons/Seprater.svg";
@@ -51,6 +51,8 @@ const RangeSelectorCalendar = ({
   borderRadius = "",
   backgroundColor = "transparent",
   onDateChange,
+  value,
+  activeKey,
 }) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
@@ -61,12 +63,21 @@ const RangeSelectorCalendar = ({
   const handleQuickSelect = (index) => {
     setActiveButton(index);
     const selected = quickRanges[index];
-    setSelectedDates(selected.value);
+    setSelectedDates(selected.key === null ? [] : selected.value);
     if (onDateChange) {
       const [start, end] = selected.value;
       onDateChange(start, end, selected.key);
     }
   };
+
+  useEffect(() => {
+    setSelectedDates(value || []);
+  }, [value]);
+
+  useEffect(() => {
+    const idx = quickRanges.findIndex((q) => q.key === activeKey);
+    setActiveButton(idx !== -1 ? idx : null);
+  }, [activeKey]);
 
   return (
     <Flex className="rangeSelectorCalendarContainer">
@@ -87,7 +98,7 @@ const RangeSelectorCalendar = ({
         }}
       >
         <RangePicker
-          value={selectedDates}
+          value={selectedDates.length ? selectedDates : null}
           onChange={(dates) => {
             setSelectedDates(dates);
             setActiveButton(null);
@@ -132,4 +143,3 @@ const RangeSelectorCalendar = ({
 };
 
 export default RangeSelectorCalendar;
-

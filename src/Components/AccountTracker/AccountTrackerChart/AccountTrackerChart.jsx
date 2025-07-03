@@ -1,11 +1,12 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import ReactApexChart from "react-apexcharts";
 import "./AccountTrackerChart.scss";
 import { useTheme } from "../../../Context/ThemeContext";
 import SegmentedControl from "../../../ReusableComponents/SegmentedControl/SegmentedControl";
-import { Dropdown, Flex, Spin } from "antd";
+import { Flex, Spin } from "antd";
 import RangeSelectorCalendar from "../../../ReusableComponents/RangeSelectorCalendar/RangeSelectorCalendar";
 import moment from "moment";
+import dayjs from "dayjs";
 
 const AccountTrackerChart = ({
   performanceChart,
@@ -16,7 +17,8 @@ const AccountTrackerChart = ({
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
-  // ✅ State with localStorage persistence
+  const [calendarValue, setCalendarValue] = useState(null);
+
   const [action, setAction] = useState(() => {
     return localStorage.getItem("account_tracker_benchmark") || "Dow Jones";
   });
@@ -135,6 +137,8 @@ const AccountTrackerChart = ({
   };
 
   const handleDateChange = (start, end, rangeKey) => {
+    setCalendarValue(start && end ? [dayjs(start), dayjs(end)] : null);
+
     const formattedStart = start ? moment(start).format("YYYY-MM-DD") : "";
     const formattedEnd = end ? moment(end).format("YYYY-MM-DD") : "";
 
@@ -155,7 +159,12 @@ const AccountTrackerChart = ({
       <div className="heading">
         <p className="head-line">Performance</p>
         <Flex className="button-and-switch">
-          <RangeSelectorCalendar onDateChange={handleDateChange} />{" "}
+          <RangeSelectorCalendar
+            onDateChange={handleDateChange}
+            value={calendarValue}
+            activeKey={performanceParams?.range}
+          />
+
           {/* <Flex className="switch-container">
             <p>v/s benchmark</p>
             <Switch defaultChecked />
@@ -178,6 +187,16 @@ const AccountTrackerChart = ({
           value={performanceParams?.range}
           onChange={(val) => {
             setPerformanceParams((pre) => ({ ...pre, range: val }));
+
+            if (val) {
+              const num = parseInt(val); // 1, 3, 6, 1, 2, 3, 5
+              const unit = val.endsWith("M") ? "month" : "year";
+              const start = dayjs().subtract(num, unit);
+              const end = dayjs();
+              setCalendarValue([start, end]);
+            } else {
+              setCalendarValue(null); // “All”
+            }
           }}
           breakpoint={470}
           newClassName="round"
