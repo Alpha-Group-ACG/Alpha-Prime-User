@@ -78,7 +78,7 @@ const LineChartWithLegend = ({
         },
       ],
     },
-    
+
     legend: {
       show: false,
     },

@@ -5,6 +5,7 @@ import { Flex } from "antd";
 import SegmentedControl from "../../../../ReusableComponents/SegmentedControl/SegmentedControl";
 import Flag from "react-world-flags";
 import moment from "moment";
+import { FormatUSD } from "../../../../utils/helpers/string";
 
 const TradesbyLots = ({ accountAnalysis }) => {
   const [selectedSegment, setSelectedSegment] = useState(() => {
@@ -32,16 +33,42 @@ const TradesbyLots = ({ accountAnalysis }) => {
   };
 
   const segmentData = {
+    // "Risk per trade":
+    // : [
+    //   {
+    //     name: "Risk($) per trade",
+    //     data: data?.risk_per_trade?.risk,
+    //   },
+    //   {
+    //     name: "Risk(%) per trade",
+    //     data: data?.risk_per_trade?.risk_percent,
+    //   },
+    // ],
+    // [
+    //   {
+    //     name: "Risk($) per trade",
+    //     data: data?.risk_per_trade?.risk,
+    //     yAxisIndex: 0,
+    //   },
+    //   {
+    //     name: "Risk(%) per trade",
+    //     data: data?.risk_per_trade?.risk_percent,
+    //     yAxisIndex: 1,
+    //   },
+    // ],
     "Risk per trade": [
       {
         name: "Risk($) per trade",
         data: data?.risk_per_trade?.risk,
+        yAxisIndex: 0,
       },
       {
         name: "Risk(%) per trade",
         data: data?.risk_per_trade?.risk_percent,
+        yAxisIndex: 1,
       },
     ],
+
     "Concurrent trades & Lots per day": [
       {
         name: "Concurrent trades",
@@ -74,8 +101,8 @@ const TradesbyLots = ({ accountAnalysis }) => {
 
   const segmentUnitFormatters = {
     "Risk per trade": {
-      left: (val) => `$${val.toFixed(2)}`,
-      right: (val) => `${(val * 100).toFixed(2)}%`,
+      left: (val) => `${FormatUSD(val.toFixed(2))}`,
+      right: (val) => `${val.toFixed(2)}%`,
     },
     "Concurrent trades & Lots per day": {
       left: (val) => `${val}`,

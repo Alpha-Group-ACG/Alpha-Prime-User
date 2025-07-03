@@ -1,16 +1,12 @@
 .custom-status-button .ant-btn {
   display: flex;
-  // height: fit-content !important;
-  // width: fit-content !important;
   justify-content: center !important;
   align-items: center !important;
-  // background-color: transparent !important;
   display: flex;
   padding: 6px 10px;
   justify-content: center !important;
   align-items: center !important;
   gap: 10px;
-  // width: 100% !important;
   color: var(--White, #fff);
   font-family: "TT Norms Pro Regular" !important;
   font-size: 13px !important;
@@ -24,12 +20,6 @@
     color: var(--status-clr) !important;
     background-color: inherit !important;
   }
-
-  // background-color: transparent !important;
-
-  //   &:hover {
-  //     color: white !important;
-  //   }
 
   .button-text {
     white-space: pre-line;
