@@ -38,28 +38,28 @@
       font-size: 20px;
     }
   }
+  .user-accountLink {
+    .user-account {
+      display: flex;
+      align-items: center;
+      gap: 10px;
 
-  .user-account {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+      .avatar {
+        background-color: #f0f0f0 !important;
+        color: #000 !important;
+        border: 1px solid #d9d9d9;
+        transition: all 0.3s ease;
+      }
 
-    .avatar {
-      background-color: #f0f0f0 !important;
-      color: #000 !important;
-      border: 1px solid #d9d9d9;
-      transition: all 0.3s ease;
+      .username {
+        color: var(--Text-white, #fff);
+        font-family: "TT Norms Pro Regular";
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: normal;
+      }
     }
-
-    .username {
-      color: var(--Text-white, #fff);
-      font-family: "TT Norms Pro Regular";
-      font-size: 14px;
-      font-style: normal;
-      font-weight: 700;
-      line-height: normal;
-    }
-
     @media only screen and (max-width: 800px) {
       display: none;
     }
@@ -76,8 +76,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    @media screen and (max-width:800px) {
+    @media screen and (max-width: 800px) {
       justify-content: end;
+      width: 30px !important;
     }
     @media (min-width: 768px) {
       gap: 16px;
@@ -149,12 +150,12 @@
   &.open {
     left: 0;
   }
-  .logo-and-button{
+  .logo-and-button {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 30px 30px 15px 32px;
-    img{
+    img {
       width: 70px;
       height: 70px;
     }

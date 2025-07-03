@@ -607,11 +607,6 @@ const AdvancedStatistics = ({ accountAnalysis, metrics }) => {
 
       <Flex className="statistics-second-component">
         <Flex className="statistics-calendar">
-          <Flex className="months">
-            <DownArrow />
-            <p>August 2024</p>
-            <DownArrow />
-          </Flex>
           <SmallCalendar
             data={metrics?.account_metrics}
             selectedDateValue={selectedDateValue}

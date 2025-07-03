@@ -20,7 +20,7 @@
     align-self: stretch;
 
     @media screen and (max-width: 600px) {
-      padding: 20px 0px;
+      padding: 20px;
     }
 
     .new-payout-form-wrapper {
@@ -71,6 +71,9 @@
     align-items: flex-start;
     gap: 10px;
     box-shadow: none !important;
+    @media screen and (max-width: 600px) {
+      padding: 20px !important;
+    }
   }
   .ant-modal-header {
     background: transparent !important;

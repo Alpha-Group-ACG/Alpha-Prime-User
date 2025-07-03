@@ -173,7 +173,7 @@ const AccountTracker = () => {
           loading={loadingLots}
         />
       </Flex>
-      <Spin spinning={loadingFunded || loadingStatistics}>
+      <Spin size="large" spinning={loadingFunded || loadingStatistics}>
         <Flex className="account-tracker-data-container">
           <Flex className="main-container">
             <p>Current AUM</p>

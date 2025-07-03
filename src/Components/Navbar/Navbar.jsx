@@ -44,7 +44,6 @@ const Navbar = ({ headerName }) => {
           {headerName}
         </Title>
         <div className="rightCorner">
-          {/* <SearchBar /> */}
           <Flex
             className="search-icon"
             onClick={openCommandSearch}
@@ -79,9 +78,8 @@ const Navbar = ({ headerName }) => {
             </button>
           </Flex>
 
-          <Link to="/profile/general">
+          <Link to="/profile/general" className="user-accountLink">
             <Flex className="user-account" style={{ cursor: "pointer" }}>
-              {/* <Avatar size="large" src="https://i.pravatar.cc/300" /> */}
               <Avatar size="large" className="avatar" icon={<UserOutlined />} />
               <Text className="username">{currentUser?.fullname}</Text>
             </Flex>

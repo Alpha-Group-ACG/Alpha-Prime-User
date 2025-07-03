@@ -194,29 +194,7 @@ const AccountTrackerChart = ({
               <span className="legend-color balance"></span>
               <span className="legend-label">Your Portfolio</span>
             </div>
-            <div className="line"></div>
-            <div
-              className={`legend-item ${
-                visibleSeries.Equity ? "" : "inactive"
-              }`}
-              onClick={() => toggleSeriesVisibility("Equity")}
-            >
-              <span className="legend-color equity"></span>
-              <span className="legend-label">{action}</span>
-            </div>
           </div>
-
-          <Dropdown
-            menu={{ items, onClick: handleMenuClick }}
-            placement="bottomRight"
-            arrow
-          >
-            <a onClick={(e) => e.preventDefault()}>
-              <Flex className="arrow-box">
-                <DownArrow />
-              </Flex>
-            </a>
-          </Dropdown>
         </div>
       </div>
       {loading ? (
