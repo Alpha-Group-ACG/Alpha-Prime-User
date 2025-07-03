@@ -98,16 +98,18 @@ const StatusButton = ({
   );
 
   const { borderColor, backgroundColor } = STATUS_STYLE_MAP[statusKey] || {
-    borderColor: "#030504",
-    backgroundColor: "rgba(203, 47, 46, 0.10)",
+    borderColor: "#6B7280",
+    backgroundColor: "rgba(107, 114, 128, 0.15)",
   };
 
   const mergedStyle = {
     border: `1px solid ${borderColor}`,
+    "--status-clr": borderColor,
     borderRadius,
     height: controlHeight,
     width: width,
-    color: borderColor,
+    color: "var(--status-clr)",
+    // color: borderColor,
     backgroundColor: backgroundColor,
     ...style,
   };

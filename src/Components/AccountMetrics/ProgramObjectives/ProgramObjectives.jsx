@@ -48,7 +48,13 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
               </Flex>
               <Flex className="date-box">
                 <p className="data">Total Profit</p>
-                <p className="data-status">
+                <p
+                  className={`data-status ${
+                    (accountMetrics?.total_profit ?? 0) < 0
+                      ? "red-txt"
+                      : "green-txt"
+                  }`}
+                >
                   {FormatUSD(accountMetrics?.total_profit || 0)}
                 </p>
               </Flex>

@@ -18,9 +18,11 @@
   font-weight: 400 !important;
   line-height: normal;
 
-  &:hover {
-    // border: none !important;
-    background: transparent !important;
+  &:hover,
+  &:focus {
+    border-color: var(--status-clr) !important;
+    color: var(--status-clr) !important;
+    background-color: inherit !important;
   }
 
   // background-color: transparent !important;

@@ -5,6 +5,10 @@
     font-weight: 500;
     padding: 22px 15px;
     font-family: "FK Grotesk Neue Trial Light";
+
+    @media screen and (max-width: 500px) {
+      font-size: 16px !important;
+    }
   }
 
   .ant-tabs-tab-active {
@@ -73,11 +77,14 @@
   height: 30px;
   padding: 5px 10px !important;
   margin-bottom: 8px;
-  color: #fff !important; // Text color
+  color: #fff !important;
   font-size: 14px !important;
   font-weight: 500 !important;
-  // transition: background 0.2s ease !important; // Transition for hover effect
   border: 1px solid transparent;
+
+  @media screen and (max-width: 500px) {
+    font-size: 16px !important;
+  }
 
   &:hover,
   &:focus {

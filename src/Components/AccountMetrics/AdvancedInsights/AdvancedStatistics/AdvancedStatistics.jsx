@@ -34,7 +34,6 @@ function getCountryCodes(symbol) {
 }
 
 const getAccountInsights = (accountAnalysis, metrics) => {
-  // Try to get from accountAnalysis.account_data_insights first
   const insights = accountAnalysis || {};
   const stats = metrics?.account_metrics || {};
   return {
@@ -58,7 +57,6 @@ const getAccountInsights = (accountAnalysis, metrics) => {
       insights.average_trade_length ?? stats.average_trade_length ?? null,
     loss_ratio: insights.loss_ratio ?? stats.loss_ratio ?? null,
     profit: insights.profit ?? stats.profit ?? null,
-    // Add more fields as needed
   };
 };
 
