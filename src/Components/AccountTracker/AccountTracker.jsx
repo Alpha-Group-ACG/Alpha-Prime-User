@@ -1,7 +1,7 @@
 import React from "react";
 import "./AccountTracker.scss";
 import DonutChart from "../../ReusableComponents/DonutChart/DonutChart";
-import { Flex } from "antd";
+import { Flex, Spin } from "antd";
 import SegmentedControl from "../../ReusableComponents/SegmentedControl/SegmentedControl";
 import { ReactComponent as Volatility } from "../../Assets/Icons/Volatility.svg";
 import { ReactComponent as Drawdown } from "../../Assets/Icons/Drawdown.svg";
@@ -14,7 +14,6 @@ import NormalButton from "../../ReusableComponents/Button/NormalButton/NormalBut
 import AccountTrackerChart from "./AccountTrackerChart/AccountTrackerChart";
 import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
-import { getAccountList } from "../../utils/apis/accountList";
 import { cleanObject, FormatUSD } from "../../utils/helpers/string";
 import {
   getFundedAccountStats,
@@ -23,21 +22,18 @@ import {
   getPerformanceChart,
   getAccountStatistics,
 } from "../../utils/apis/accountTracker";
-import LoaderOverlay from "../../ReusableComponents/LoaderOverlay/LoaderOverlay";
 
 const AccountTracker = () => {
   const [activeInstrumentTab, setActiveInstrumentTab] = useState(() => {});
 
   const { idToken } = useSelector((state) => state.auth);
-  // const [isLoading, setIsLoading] = useState(false);
-  const [accountList, setAccountList] = useState([]);
   const [params, setParams] = useState({
     page: 1,
     page_size: 10,
     search: "",
   });
-  const [PerformanceParamss, setPerformanceParams] = useState({
-    range: "",
+  const [PerformanceParams, setPerformanceParams] = useState({
+    range: null,
     to: "",
     from: "",
   });
@@ -53,14 +49,6 @@ const AccountTracker = () => {
   const [loadingQualified, setLoadingQualified] = useState(false);
   const [loadingPerformance, setLoadingPerformance] = useState(false);
   const [loadingStatistics, setLoadingStatistics] = useState(false);
-
-  // ✅ Computed isLoading state
-  const isLoading =
-    loadingFunded ||
-    loadingLots ||
-    loadingQualified ||
-    loadingPerformance ||
-    loadingStatistics;
 
   const fetchFundedAccountStats = async () => {
     setLoadingFunded(true);
@@ -103,7 +91,7 @@ const AccountTracker = () => {
     try {
       const data = await getPerformanceChart(
         idToken,
-        cleanObject(PerformanceParamss)
+        cleanObject(PerformanceParams)
       );
       setPerformanceChart(data?.data);
     } catch (e) {
@@ -137,7 +125,7 @@ const AccountTracker = () => {
   }, [params]);
   useEffect(() => {
     fetchPerformanceChart();
-  }, [PerformanceParamss]);
+  }, [PerformanceParams]);
   console.log(accountStatistics, "account_statistics");
 
   const getTopInstruments = () => {
@@ -171,11 +159,11 @@ const AccountTracker = () => {
 
   return (
     <Flex className="account-tracker-main">
-      <LoaderOverlay isLoading={isLoading} />
       <Flex className="account-tracker-charts">
         <Flex className="Performance-chart">
           <AccountTrackerChart
             performanceChart={performanceChart}
+            performanceParams={PerformanceParams}
             setPerformanceParams={setPerformanceParams}
             loading={loadingPerformance}
           />
@@ -185,157 +173,156 @@ const AccountTracker = () => {
           loading={loadingLots}
         />
       </Flex>
-      <Flex className="account-tracker-data-container">
-        <Flex className="main-container">
-          <p>Current AUM</p>
-          <h3>{FormatUSD(fundedAccountStats?.current_aum) ?? "-"}</h3>
-        </Flex>
-        <Flex className="main-container">
-          <p>Net P&L</p>
-          <h3>{FormatUSD(fundedAccountStats?.total_net_pnl) ?? "-"}</h3>
-        </Flex>
-        <Flex className="main-container">
-          <p className="dual-line-data">
-            <span>Monthly Average</span> <span>Gain</span>
-          </p>
+      <Spin spinning={loadingFunded || loadingStatistics}>
+        <Flex className="account-tracker-data-container">
+          <Flex className="main-container">
+            <p>Current AUM</p>
+            <h3>{FormatUSD(fundedAccountStats?.current_aum) ?? "-"}</h3>
+          </Flex>
+          <Flex className="main-container">
+            <p>Net P&L</p>
+            <h3>{FormatUSD(fundedAccountStats?.total_net_pnl) ?? "-"}</h3>
+          </Flex>
+          <Flex className="main-container">
+            <p className="dual-line-data">
+              <span>Monthly Average</span> <span>Gain</span>
+            </p>
 
-          <h3>
-            {`${fundedAccountStats?.monthly_average_gain.toFixed(2)}%` ?? "-"}{" "}
-          </h3>
-        </Flex>
-        <Flex className="main-container">
-          <p className="dual-line-data">
-            <span>Total No. Of</span> <span>accounts (Qualified)</span>
-          </p>
-          <h3>{fundedAccountStats?.no_qualified_accounts ?? "-"}</h3>
-        </Flex>
-        <Flex className="main-container">
-          <p>Sharpe ratio</p>
-          <h3>{fundedAccountStats?.sharpe_ratio ?? "-"}</h3>
-        </Flex>
-        <Flex className="main-container">
-          <p>Duration</p>
-          <h3>{fundedAccountStats?.duration ?? "-"}</h3>
-        </Flex>
-      </Flex>
-      <Flex className="instrument-and-statistics">
-        <Flex className="account-tracker-instruments">
-          <Flex className="instruments-boxes-head-container">
-            <p className="heading">Your Top 5 Instruments</p>
-            <div className="segmented">
-              <SegmentedControl
-                options={["Lots", "Profit"]}
-                value={activeInstrumentTab}
-                onChange={(val) => setActiveInstrumentTab(val)}
-                breakpoint={420}
-                newClassName="round"
-                className="ac-analysis-segmented bb-generic"
-              />
-            </div>
+            <h3>
+              {`${fundedAccountStats?.monthly_average_gain.toFixed(2)}%` ?? "-"}{" "}
+            </h3>
           </Flex>
-          {getTopInstruments().map((item, idx) => (
-            <Flex className="instruments-boxes" key={item.name}>
-              <p>{item.name}</p>
-              <h3>
-                {/* {activeInstrumentTab === "Profit"
-                  ? `${item.value < 0 ? "" : "+"}${item.value}`
-                  : `${item.percent}%`} */}
-                {activeInstrumentTab === "Profit"
-                  ? `${item.value >= 0 ? "+" : ""}${FormatUSD(item.value)}`
-                  : `${item.percent}%`}
-              </h3>
-            </Flex>
-          ))}
-        </Flex>
-        <Flex className="advance-statistics">
-          <Flex className="advance-statistics-header">
-            <p>Advance Statistics</p>
+          <Flex className="main-container">
+            <p className="dual-line-data">
+              <span>Total No. Of</span> <span>accounts (Qualified)</span>
+            </p>
+            <h3>{fundedAccountStats?.no_qualified_accounts ?? "-"}</h3>
           </Flex>
-          <Flex className="advance-statistics-main-box">
-            <Flex className="advance-statistics-box">
-              <Flex className="image-box">
-                <Volatility />
-              </Flex>
-              <Flex className="inner-box">
-                <p>Volatility</p>
+          <Flex className="main-container">
+            <p>Sharpe ratio</p>
+            <h3>{fundedAccountStats?.sharpe_ratio ?? "-"}</h3>
+          </Flex>
+          <Flex className="main-container">
+            <p>Duration</p>
+            <h3>{fundedAccountStats?.duration ?? "-"}</h3>
+          </Flex>
+        </Flex>
+        <Flex className="instrument-and-statistics">
+          <Flex className="account-tracker-instruments">
+            <Flex className="instruments-boxes-head-container">
+              <p className="heading">Your Top 5 Instruments</p>
+              <div className="segmented">
+                <SegmentedControl
+                  options={["Lots", "Profit"]}
+                  value={activeInstrumentTab}
+                  onChange={(val) => setActiveInstrumentTab(val)}
+                  breakpoint={420}
+                  newClassName="round"
+                  className="ac-analysis-segmented bb-generic"
+                />
+              </div>
+            </Flex>
+            {getTopInstruments().map((item, idx) => (
+              <Flex className="instruments-boxes" key={item.name}>
+                <p>{item.name}</p>
                 <h3>
-                  {typeof accountStatistics?.volatility === "number"
-                    ? accountStatistics?.volatility.toFixed(2)
-                    : "--"}
+                  {activeInstrumentTab === "Profit"
+                    ? `${item.value >= 0 ? "+" : ""}${FormatUSD(item.value)}`
+                    : `${item.percent}%`}
                 </h3>
               </Flex>
+            ))}
+          </Flex>
+          <Flex className="advance-statistics">
+            <Flex className="advance-statistics-header">
+              <p>Advance Statistics</p>
             </Flex>
-            <Flex className="advance-statistics-box">
-              <Flex className="image-box">
-                <Drawdown />
+            <Flex className="advance-statistics-main-box">
+              <Flex className="advance-statistics-box">
+                <Flex className="image-box">
+                  <Volatility />
+                </Flex>
+                <Flex className="inner-box">
+                  <p>Volatility</p>
+                  <h3>
+                    {typeof accountStatistics?.volatility === "number"
+                      ? accountStatistics?.volatility.toFixed(2)
+                      : "--"}
+                  </h3>
+                </Flex>
               </Flex>
-              <Flex className="inner-box">
-                <p className="dual-line-data">
-                  <span>Max</span>
-                  <span>Drawdown</span>
-                </p>
-                <h3>
-                  {typeof accountStatistics?.max_drawdown === "number"
-                    ? accountStatistics?.max_drawdown.toFixed(2)
-                    : "--"}
-                </h3>
+              <Flex className="advance-statistics-box">
+                <Flex className="image-box">
+                  <Drawdown />
+                </Flex>
+                <Flex className="inner-box">
+                  <p className="dual-line-data">
+                    <span>Max</span>
+                    <span>Drawdown</span>
+                  </p>
+                  <h3>
+                    {typeof accountStatistics?.max_drawdown === "number"
+                      ? accountStatistics?.max_drawdown.toFixed(2)
+                      : "--"}
+                  </h3>
+                </Flex>
               </Flex>
-            </Flex>
-            <Flex className="advance-statistics-box">
-              <Flex className="image-box">
-                <AbsoluteReturns />
+              <Flex className="advance-statistics-box">
+                <Flex className="image-box">
+                  <AbsoluteReturns />
+                </Flex>
+                <Flex className="inner-box">
+                  <p className="dual-line-data">
+                    <span>Absolute</span> <span>Returns</span>
+                  </p>
+                  <h3>
+                    {typeof accountStatistics?.abs_return === "number"
+                      ? accountStatistics?.abs_return.toFixed(2)
+                      : "--"}
+                  </h3>
+                </Flex>
               </Flex>
-              <Flex className="inner-box">
-                <p className="dual-line-data">
-                  <span>Absolute</span> <span>Returns</span>
-                </p>
-                <h3>
-                  {typeof accountStatistics?.abs_return === "number"
-                    ? accountStatistics?.abs_return.toFixed(2)
-                    : "--"}
-                </h3>
+              <Flex className="advance-statistics-box">
+                <Flex className="image-box">
+                  <BestDay />
+                </Flex>
+                <Flex className="inner-box">
+                  <p>Best Day</p>
+                  <h3>
+                    {typeof accountStatistics?.best_day_pnl === "number"
+                      ? accountStatistics?.best_day_pnl.toFixed(2)
+                      : "--"}
+                  </h3>
+                </Flex>
               </Flex>
-            </Flex>
-            <Flex className="advance-statistics-box">
-              <Flex className="image-box">
-                <BestDay />
+              <Flex className="advance-statistics-box">
+                <Flex className="image-box">
+                  <AnnualizedReturn />
+                </Flex>
+                <Flex className="inner-box">
+                  <p className="dual-line-data">
+                    <span>Annualised</span> <span>Returns</span>
+                  </p>
+                  <h3>{"--"}</h3>
+                </Flex>
               </Flex>
-              <Flex className="inner-box">
-                <p>Best Day</p>
-                <h3>
-                  {typeof accountStatistics?.best_day_pnl === "number"
-                    ? accountStatistics?.best_day_pnl.toFixed(2)
-                    : "--"}
-                </h3>
-              </Flex>
-            </Flex>
-            <Flex className="advance-statistics-box">
-              <Flex className="image-box">
-                <AnnualizedReturn />
-              </Flex>
-              <Flex className="inner-box">
-                <p className="dual-line-data">
-                  <span>Annualised</span> <span>Returns</span>
-                </p>
-                <h3>{"--"}</h3>
-              </Flex>
-            </Flex>
-            <Flex className="advance-statistics-box">
-              <Flex className="image-box">
-                <BestMonth />
-              </Flex>
-              <Flex className="inner-box">
-                <p>Best Month</p>
-                <h3>
-                  {typeof accountStatistics?.best_month_pnl === "number"
-                    ? accountStatistics?.best_month_pnl.toFixed(2)
-                    : "--"}
-                </h3>
+              <Flex className="advance-statistics-box">
+                <Flex className="image-box">
+                  <BestMonth />
+                </Flex>
+                <Flex className="inner-box">
+                  <p>Best Month</p>
+                  <h3>
+                    {typeof accountStatistics?.best_month_pnl === "number"
+                      ? accountStatistics?.best_month_pnl.toFixed(2)
+                      : "--"}
+                  </h3>
+                </Flex>
               </Flex>
             </Flex>
           </Flex>
         </Flex>
-      </Flex>
+      </Spin>
       <Flex className="account-tracker-table">
         <Flex className="headline">
           <p>Account List</p>
