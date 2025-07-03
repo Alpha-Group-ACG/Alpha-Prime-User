@@ -18,10 +18,13 @@ const JournalingTable = ({ isLoading, setIsLoading }) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
   const { idToken } = useSelector((state) => state.auth);
-  // const [isLoading, setIsLoading] = useState(false);
   const [tradeJournal, setTradeJournal] = useState([]);
 
-  const [selectedFilters, setSelectedFilters] = useState([null]);
+  const [selectedFilters, setSelectedFilters] = useState([
+    "Profit",
+    "Buy",
+    "Sell",
+  ]);
 
   const fetchTradeJournal = async () => {
     try {
