@@ -2,6 +2,7 @@ import { Flex } from "antd";
 import "./ResultsByOpenHour.scss";
 import CustomTable from "../../../../ReusableComponents/CustomTable/CustomTable";
 import CandleGraph from "../../../../ReusableComponents/Graph/CandleGraph/CandleGraph";
+import { FormatUSD } from "../../../../utils/helpers/string";
 
 const ResultsByOpenHour = ({ resultsOpenHour }) => {
   const chartData = {
@@ -15,26 +16,25 @@ const ResultsByOpenHour = ({ resultsOpenHour }) => {
       dataIndex: "duration",
       key: "duration",
       width: 160,
+      render: (duration) => <span>{duration ?? "-"}</span>,
     },
     {
       title: "No. Of Trades",
       dataIndex: "no_of_trade",
       key: "no_of_trade",
       width: 160,
+      render: (no_of_trade) => <span>{no_of_trade ?? "-"}</span>,
     },
     {
       title: "Result",
       dataIndex: "results",
       key: "results",
       width: 160,
-      render: (value) => {
-        const formatted = `$${Math.abs(value).toFixed(2)}`;
-        return (
-          <span style={{ color: value >= 0 ? "#39912F" : "#CB2F2E" }}>
-            {value >= 0 ? `+${formatted}` : `-${formatted}`}
-          </span>
-        );
-      },
+      render: (value) => (
+        <span style={{ color: value >= 0 ? "#39912F" : "#CB2F2E" }}>
+          {FormatUSD(value) ?? "-"}
+        </span>
+      ),
     },
   ];
 

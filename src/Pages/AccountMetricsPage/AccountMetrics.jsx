@@ -129,7 +129,7 @@ const AccountMetrics = () => {
           items={tabItems}
           activeKey={activeTab}
           onChange={handleTabChange}
-          breakpoint={825}
+          breakpoint={1040}
         />
         <div className="drop-share-container">
           <Dropdown

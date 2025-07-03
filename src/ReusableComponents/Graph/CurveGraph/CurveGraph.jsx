@@ -105,17 +105,40 @@ const CurveGraph = ({
     },
     tooltip: {
       y: {
-        formatter: (val) => FormatUSD(val),
+        formatter: (val) => {
+          const absVal = Math.abs(val).toFixed(2);
+          return val < 0 ? `-$${absVal}` : `${absVal}`;
+        },
         title: {
-          formatter: () => {
-            if (series[0]?.name === "No. of Trades") {
+          formatter: (_, { series, seriesIndex, dataPointIndex, w }) => {
+            const seriesName = w.globals.initialSeries[seriesIndex]?.name;
+            const value = series[seriesIndex][dataPointIndex];
+    
+            if (seriesName === "No. of Trades") {
               return "Trades:";
             }
-            return "Profit:";
+    
+            if (seriesName === "Balance") {
+              return "Balance:";
+            }
+    
+            if (seriesName === "win") {
+              return "Win:";
+            }
+    
+            if (seriesName === "Loss") {
+              return "Loss:";
+            }
+    
+            // Fallback if none of the above matches
+            return value >= 0 ? "Profit:" : "Loss:";
           },
         },
       },
     },
+    
+    
+
     responsive: [
       {
         breakpoint: 768,

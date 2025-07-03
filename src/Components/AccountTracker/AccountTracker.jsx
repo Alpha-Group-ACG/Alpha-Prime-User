@@ -23,12 +23,13 @@ import {
   getPerformanceChart,
   getAccountStatistics,
 } from "../../utils/apis/accountTracker";
+import LoaderOverlay from "../../ReusableComponents/LoaderOverlay/LoaderOverlay";
 
 const AccountTracker = () => {
   const [activeInstrumentTab, setActiveInstrumentTab] = useState(() => {});
 
   const { idToken } = useSelector((state) => state.auth);
-  const [isLoading, setIsLoading] = useState(false);
+  // const [isLoading, setIsLoading] = useState(false);
   const [accountList, setAccountList] = useState([]);
   const [params, setParams] = useState({
     page: 1,
@@ -52,6 +53,14 @@ const AccountTracker = () => {
   const [loadingQualified, setLoadingQualified] = useState(false);
   const [loadingPerformance, setLoadingPerformance] = useState(false);
   const [loadingStatistics, setLoadingStatistics] = useState(false);
+
+  // ✅ Computed isLoading state
+  const isLoading =
+    loadingFunded ||
+    loadingLots ||
+    loadingQualified ||
+    loadingPerformance ||
+    loadingStatistics;
 
   const fetchFundedAccountStats = async () => {
     setLoadingFunded(true);
@@ -162,6 +171,7 @@ const AccountTracker = () => {
 
   return (
     <Flex className="account-tracker-main">
+      <LoaderOverlay isLoading={isLoading} />
       <Flex className="account-tracker-charts">
         <Flex className="Performance-chart">
           <AccountTrackerChart
@@ -178,32 +188,34 @@ const AccountTracker = () => {
       <Flex className="account-tracker-data-container">
         <Flex className="main-container">
           <p>Current AUM</p>
-          <h3>{FormatUSD(fundedAccountStats?.current_aum)}</h3>
+          <h3>{FormatUSD(fundedAccountStats?.current_aum) ?? "-"}</h3>
         </Flex>
         <Flex className="main-container">
           <p>Net P&L</p>
-          <h3>+97.24%</h3>
+          <h3>{FormatUSD(fundedAccountStats?.total_net_pnl) ?? "-"}</h3>
         </Flex>
         <Flex className="main-container">
           <p className="dual-line-data">
             <span>Monthly Average</span> <span>Gain</span>
           </p>
 
-          <h3>{fundedAccountStats?.monthly_average_gain}%</h3>
+          <h3>
+            {`${fundedAccountStats?.monthly_average_gain.toFixed(2)}%` ?? "-"}{" "}
+          </h3>
         </Flex>
         <Flex className="main-container">
           <p className="dual-line-data">
             <span>Total No. Of</span> <span>accounts (Qualified)</span>
           </p>
-          <h3>{fundedAccountStats?.no_qualified_accounts}</h3>
+          <h3>{fundedAccountStats?.no_qualified_accounts ?? "-"}</h3>
         </Flex>
         <Flex className="main-container">
           <p>Sharpe ratio</p>
-          <h3>{fundedAccountStats?.sharpe_ratio}</h3>
+          <h3>{fundedAccountStats?.sharpe_ratio ?? "-"}</h3>
         </Flex>
         <Flex className="main-container">
           <p>Duration</p>
-          <h3>{fundedAccountStats?.duration}</h3>
+          <h3>{fundedAccountStats?.duration ?? "-"}</h3>
         </Flex>
       </Flex>
       <Flex className="instrument-and-statistics">
@@ -225,8 +237,11 @@ const AccountTracker = () => {
             <Flex className="instruments-boxes" key={item.name}>
               <p>{item.name}</p>
               <h3>
-                {activeInstrumentTab === "Profit"
+                {/* {activeInstrumentTab === "Profit"
                   ? `${item.value < 0 ? "" : "+"}${item.value}`
+                  : `${item.percent}%`} */}
+                {activeInstrumentTab === "Profit"
+                  ? `${item.value >= 0 ? "+" : ""}${FormatUSD(item.value)}`
                   : `${item.percent}%`}
               </h3>
             </Flex>
@@ -245,7 +260,7 @@ const AccountTracker = () => {
                 <p>Volatility</p>
                 <h3>
                   {typeof accountStatistics?.volatility === "number"
-                    ? accountStatistics.volatility.toFixed(2)
+                    ? accountStatistics?.volatility.toFixed(2)
                     : "--"}
                 </h3>
               </Flex>
@@ -261,7 +276,7 @@ const AccountTracker = () => {
                 </p>
                 <h3>
                   {typeof accountStatistics?.max_drawdown === "number"
-                    ? accountStatistics.max_drawdown.toFixed(2)
+                    ? accountStatistics?.max_drawdown.toFixed(2)
                     : "--"}
                 </h3>
               </Flex>
@@ -276,7 +291,7 @@ const AccountTracker = () => {
                 </p>
                 <h3>
                   {typeof accountStatistics?.abs_return === "number"
-                    ? accountStatistics.abs_return.toFixed(2)
+                    ? accountStatistics?.abs_return.toFixed(2)
                     : "--"}
                 </h3>
               </Flex>
@@ -289,7 +304,7 @@ const AccountTracker = () => {
                 <p>Best Day</p>
                 <h3>
                   {typeof accountStatistics?.best_day_pnl === "number"
-                    ? accountStatistics.best_day_pnl.toFixed(2)
+                    ? accountStatistics?.best_day_pnl.toFixed(2)
                     : "--"}
                 </h3>
               </Flex>
@@ -313,7 +328,7 @@ const AccountTracker = () => {
                 <p>Best Month</p>
                 <h3>
                   {typeof accountStatistics?.best_month_pnl === "number"
-                    ? accountStatistics.best_month_pnl.toFixed(2)
+                    ? accountStatistics?.best_month_pnl.toFixed(2)
                     : "--"}
                 </h3>
               </Flex>

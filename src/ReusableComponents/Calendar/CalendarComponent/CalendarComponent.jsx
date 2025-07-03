@@ -41,7 +41,7 @@ const CalendarComponent = ({ selectedDateValue, setSelectedDateValue }) => {
       return grossLosses > 0 ? (grossProfits / grossLosses).toFixed(2) : "-";
     })(),
   };
-  const dummySeries = [
+  const seriesData = [
     {
       name: "Long Balance",
       data: data
@@ -118,7 +118,7 @@ const CalendarComponent = ({ selectedDateValue, setSelectedDateValue }) => {
       width: 150,
       render: (action) => (
         <span style={{ color: action === "BUY" ? "#39912F" : "#CB2F2E" }}>
-          {action}
+          {action ?? "-"}
         </span>
       ),
     },
@@ -151,14 +151,14 @@ const CalendarComponent = ({ selectedDateValue, setSelectedDateValue }) => {
       dataIndex: "open_price",
       key: "open_price",
       width: 130,
-      render: (val) => FormatUSD(val),
+      render: (val) => FormatUSD(val) ?? "-",
     },
     {
       title: "Close Price",
       dataIndex: "close_price",
       key: "close_price",
       width: 130,
-      render: (val) => FormatUSD(val),
+      render: (val) => FormatUSD(val) ?? "-",
     },
     {
       title: "Pips",
@@ -169,10 +169,23 @@ const CalendarComponent = ({ selectedDateValue, setSelectedDateValue }) => {
         const pips = (row.close_price - row.open_price).toFixed(2);
         return (
           <span style={{ color: parseFloat(pips) < 0 ? "#CB2F2E" : "#39912F" }}>
-            {pips}
+            {pips ?? "-"}
           </span>
         );
       },
+    },
+    {
+      title: "Net P&L",
+      dataIndex: "net_pnl",
+      key: "net_pnl",
+      width: 110,
+      render: (net_pnl) => (
+        <span
+          style={{ color: parseFloat(net_pnl) < 0 ? "#CB2F2E" : "#39912F" }}
+        >
+          {FormatUSD(net_pnl) ?? "-"}
+        </span>
+      ),
     },
     {
       title: "Profit",
@@ -181,7 +194,7 @@ const CalendarComponent = ({ selectedDateValue, setSelectedDateValue }) => {
       width: 110,
       render: (pnl) => (
         <span style={{ color: parseFloat(pnl) < 0 ? "#CB2F2E" : "#39912F" }}>
-          {FormatUSD(pnl)}
+          {FormatUSD(pnl) ?? "-"}
         </span>
       ),
     },
@@ -214,17 +227,17 @@ const CalendarComponent = ({ selectedDateValue, setSelectedDateValue }) => {
       width: 110,
       render: (gain) => (
         <span style={{ color: parseFloat(gain) < 0 ? "#CB2F2E" : "#39912F" }}>
-          {gain}
+          {gain ?? "-"}
         </span>
       ),
     },
-    {
-      title: "Graph",
-      dataIndex: "graph",
-      key: "graph",
-      width: 110,
-      render: () => <MiniGraph data={sampleData} />,
-    },
+    // {
+    //   title: "Graph",
+    //   dataIndex: "graph",
+    //   key: "graph",
+    //   width: 110,
+    //   render: () => <MiniGraph data={sampleData} />,
+    // },
   ];
   const dataInfo = [
     {
@@ -280,7 +293,11 @@ const CalendarComponent = ({ selectedDateValue, setSelectedDateValue }) => {
             <p>{moment(selectedDateValue[0].date).format("dddd MMMM YYYY")}</p>
             <RightArrow />
           </Flex>
-          <p onClick={() => setSelectedDateValue(null)} className="backButton"> <LeftArrow />Back</p>
+          <p onClick={() => setSelectedDateValue(null)} className="backButton">
+            {" "}
+            <LeftArrow />
+            Back
+          </p>
         </Flex>
         <NormalButton text="View Note" controlHeight={30} />
       </Flex>
@@ -288,7 +305,7 @@ const CalendarComponent = ({ selectedDateValue, setSelectedDateValue }) => {
         <Flex className="info-graph">
           <p>Net P & L $10,000</p>
           <CurveGraph
-            series={dummySeries}
+            series={seriesData}
             categories={categories}
             graphType="Balance"
             barType="area"
@@ -323,8 +340,8 @@ const CalendarComponent = ({ selectedDateValue, setSelectedDateValue }) => {
           pageSize={10}
           totalItems={data?.length}
           CurrentPageNo={1}
-          setPageSize={() => { }}
-          triggerChange={() => { }}
+          setPageSize={() => {}}
+          triggerChange={() => {}}
           rowId="id"
           showTotalRow={false}
         />

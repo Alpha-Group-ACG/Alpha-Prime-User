@@ -11,7 +11,7 @@ const LineChartWithLegend = ({
   legendPosition = "top",
   legendAlign = "right",
   unitFormatters = {
-    left: (val) => `$${val.toFixed(2)}`,
+    left: (val) => `${val.toFixed(2)}`,
     right: (val) => `${val.toFixed(2)}%`,
   },
 }) => {
@@ -64,10 +64,21 @@ const LineChartWithLegend = ({
       shared: true,
       intersect: false,
       y: [
-        { formatter: unitFormatters.left },
-        { formatter: unitFormatters.right },
+        {
+          formatter: (val) => {
+            const absVal = Math.abs(val).toFixed(2);
+            return val < 0 ? `-$${absVal}` : `$${absVal}`;
+          },
+        },
+        {
+          formatter: (val) => {
+            const absVal = Math.abs(val).toFixed(2);
+            return val < 0 ? `-${absVal}%` : `${absVal}%`;
+          },
+        },
       ],
     },
+    
     legend: {
       show: false,
     },

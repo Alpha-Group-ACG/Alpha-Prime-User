@@ -1,43 +1,35 @@
 import { Flex } from "antd";
+import { useState, useMemo } from "react";
 import "./TradingDaysAnalysis.scss";
 import SegmentedControl from "../../../../ReusableComponents/SegmentedControl/SegmentedControl";
-import CurveGraph from "../../../../ReusableComponents/Graph/CurveGraph/CurveGraph";
+import CandleGraph from "../../../../ReusableComponents/Graph/CandleGraph/CandleGraph";
 
-const TradingDaysAnalysis = ({ tradingDayAnalysis }) => {
-  const dummySeries = [
-    {
-      name: "Long Balance",
-      data: [
-        0, // 0
-        -600, // sharp dip
-        -400,
-        -100,
-        200,
-        500,
-        700,
-        600, // small dip
-        800,
-        1000,
-        1100,
-        1200, // peak
-      ],
-    },
-  ];
+const TradingDaysAnalysis = ({ tradingDayAnalysis, longChart }) => {
+  const [selectedSegment, setSelectedSegment] = useState("Win");
 
-  const dummyCategories = [
-    "0",
-    "3",
-    "6",
-    "9",
-    "12",
-    "15",
-    "18",
-    "21",
-    "24",
-    "27",
-    "30",
-    "33",
-  ];
+  const chartData = useMemo(() => {
+    const weekdays = longChart?.weekday ?? [];
+    const balances = longChart?.balance ?? [];
+
+    const filteredData = balances.map((value, index) => {
+      const isLoss = value <= 0;
+      const isWin = value > 0;
+
+      if (
+        (selectedSegment === "Win" && isWin) ||
+        (selectedSegment === "Loss" && isLoss)
+      ) {
+        return { time: weekdays[index], amount: Number(value) };
+      } else {
+        return { time: weekdays[index], amount: 0 };
+      }
+    });
+
+    return {
+      time: weekdays,
+      data: filteredData,
+    };
+  }, [longChart, selectedSegment]);
 
   const tradingDataRows = [
     [
@@ -75,7 +67,7 @@ const TradingDaysAnalysis = ({ tradingDayAnalysis }) => {
   return (
     <Flex className="tradingdays-analysis-container">
       <Flex className="trading-days-data">
-        <p className="td-header  bb-generic">Trading days analysis</p>
+        <p className="td-header bb-generic">Trading days analysis</p>
 
         <Flex className="td-data-main">
           {tradingDataRows.map((row, index) => (
@@ -91,26 +83,23 @@ const TradingDaysAnalysis = ({ tradingDayAnalysis }) => {
         </Flex>
       </Flex>
 
-      <Flex className="trading-analysis-graph">
-        <Flex className="balance-table bb-generic">
+      <Flex className="trading-analysis-graph bb-generic">
+        <Flex className="balance-table ">
           <Flex className="balance-header">
             <h1 className="gs-container-label">Long Balance</h1>
             <SegmentedControl
               options={["Win", "Loss"]}
               defaultValue="Win"
-              // innerWidth="91"
-              // onChange={handleSegmentChange}
-              // borderRadiusSM={6}
+              onChange={setSelectedSegment}
               newClassName="round"
               className="gs-segmented"
             />
           </Flex>
           <Flex className="trading-day-graph">
-            <CurveGraph
-              series={dummySeries}
-              categories={dummyCategories}
-              graphType="Balance"
-              barType="area"
+            <CandleGraph
+              data={chartData}
+              graphType="Long Balance"
+              dataSymbol="amount"
             />
           </Flex>
         </Flex>

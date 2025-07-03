@@ -35,39 +35,39 @@ const TradesbyLots = ({ accountAnalysis }) => {
     "Risk per trade": [
       {
         name: "Risk($) per trade",
-        data: data.risk_per_trade.risk,
+        data: data?.risk_per_trade?.risk,
       },
       {
         name: "Risk(%) per trade",
-        data: data.risk_per_trade.risk_percent,
+        data: data?.risk_per_trade?.risk_percent,
       },
     ],
     "Concurrent trades & Lots per day": [
       {
         name: "Concurrent trades",
-        data: data.concurrent_trades_lots.trade,
+        data: data?.concurrent_trades_lots?.trade,
       },
       {
         name: "Lots per day",
-        data: data.concurrent_trades_lots.lots,
+        data: data?.concurrent_trades_lots?.lots,
       },
     ],
     "Trade & Lots per trade": [
       {
         name: "Trades",
-        data: Array(data.lots_per_trade.lots.length).fill(
-          data.trades_and_lots_per_day.trade[0]
+        data: Array(data?.lots_per_trade?.lots?.length || 0)?.fill(
+          data?.trades_and_lots_per_day?.trade[0]
         ),
       },
       {
         name: "Lots per trade",
-        data: data.lots_per_trade.lots,
+        data: data?.lots_per_trade?.lots,
       },
     ],
     "Lots per trade": [
       {
         name: "Lots per trade (variant)",
-        data: data.lots_per_trade_extra.lots,
+        data: data?.lots_per_trade_extra?.lots,
       },
     ],
   };

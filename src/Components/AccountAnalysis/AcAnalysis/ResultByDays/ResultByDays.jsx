@@ -29,12 +29,6 @@ const ResultsByDays = ({ data }) => {
       <p className="alpha-prime-header bb-generic">Result by Close</p>
       <Flex className="lsb-table-container">
         <Flex className="results-balance-table">
-          {/* <CandleGraph
-            data={dummyData}
-            graphType="Monthly Performance"
-            dataSymbol="amount" // or "percentage" or any other custom string
-            // title="Monthly Stats"
-          /> */}
           <CandleGraph
             data={dayResultOpen}
             dataSymbol="amount"
@@ -42,11 +36,6 @@ const ResultsByDays = ({ data }) => {
           />
         </Flex>
         <Flex className="results-balance-table">
-          {/* <CandleGraph
-            data={dummyData}
-            graphType="Monthly Performance"
-            dataSymbol="amount"
-          /> */}
 
           <CandleGraph
             data={dayResultClose}

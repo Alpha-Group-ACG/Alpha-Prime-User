@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Modal, Form, Radio, Rate, Flex } from "antd";
+import { useState } from "react";
+import { Modal, Form, Radio, Rate, Flex, TimePicker } from "antd";
 import "./AddTradeModal.scss";
 import dayjs from "dayjs";
 import SimpleDropdown from "../../../Dropdown/SimpleDropdown/SimpleDropdown";
@@ -12,11 +12,12 @@ import { createTradeJournal } from "../../../../utils/apis/tradeJournal";
 import CustomNotification from "../../../CustomNotification/CustomNotification";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import { useNavigate } from "react-router-dom";
+import TimePickerField from "../../../TimePicker/TimePickerField";
 
-const AddTradeModal = ({ open, onClose }) => {
-  const [form] = Form.useForm();
+const AddTradeModal = ({ open, onClose, onSuccess }) => {
   const [loading, setLoading] = useState(false);
-
+  const navigate = useNavigate();
   const { idToken } = useSelector((state) => state.auth);
 
   const initialValues = {
@@ -38,7 +39,8 @@ const AddTradeModal = ({ open, onClose }) => {
     max_loss: "",
     technical_stop: "",
     exit_target: "",
-    time_stop: "",
+    // time_stop: "",
+    time_stop: null,
     risk_or_reward: "",
     system_rules: 3,
     result_in_fear: 1,
@@ -105,7 +107,9 @@ const AddTradeModal = ({ open, onClose }) => {
         const response = await createTradeJournal(idToken, values);
         CustomNotification.show(response?.data.message, response?.status);
         resetForm();
+        if (onSuccess) onSuccess();
         onClose();
+        navigate("/journaling");
       } catch (error) {
         CustomNotification.show(
           "Failed to create trade journal.",
@@ -117,12 +121,6 @@ const AddTradeModal = ({ open, onClose }) => {
     },
   });
 
-  const setSystemRules = (value) => formik.setFieldValue("system_rules", value);
-  const setFearAnxiety = (value) =>
-    formik.setFieldValue("result_in_fear", value);
-  const setGreedPride = (value) =>
-    formik.setFieldValue("greed_or_pride", value);
-  console.log(formik.errors, "formik.errors.symbolformik.errors.symbol");
   return (
     <Modal
       title="Create Trade Journal"
@@ -143,32 +141,33 @@ const AddTradeModal = ({ open, onClose }) => {
         className="antTradeModal-form"
         onFinish={formik.handleSubmit}
       >
-        <Flex className="addTradeModal-cont1">
-          <Flex className="addTrade-date">
+        <div className="addTradeModal-cont1 grid-container">
+          <div className="addTrade-date">
             <label className="addTrade-text"> Date </label>
             <DatePicker
               className="date-addTrade"
               value={formik.values.date ? dayjs(formik.values.date) : null}
-              onChange={(date) => {
-                console.log(date, "datedatedate");
-                formik.setFieldValue("date", date ? date.toISOString() : null);
-              }}
+              onChange={(date) =>
+                formik.setFieldValue("date", date ? date.toISOString() : null)
+              }
             />
             {formik.touched.date && formik.errors.date && (
               <div className="error-message">{formik.errors.date}</div>
             )}
-          </Flex>
+          </div>
+
           <InputField
             label="Symbol"
-            placeholder="Enter symbol (e.g. ESM5, AAPL, BTCUSD)"
+            placeholder="Enter symbol"
             value={formik.values.symbol}
             onChange={(e) => formik.setFieldValue("symbol", e.target.value)}
             onBlur={formik.handleBlur}
             error={formik.errors.symbol}
           />
+
           <SimpleDropdown
             label="Trade Type"
-            placeholder="Select trade type (Buy or Sell)"
+            placeholder="Select trade type"
             value={formik.values.trade_type}
             onChange={(value) => formik.setFieldValue("trade_type", value)}
             onBlur={() => formik.setFieldTouched("trade_type", true)}
@@ -180,9 +179,9 @@ const AddTradeModal = ({ open, onClose }) => {
             className="simple-dropdown"
             error={formik.errors.trade_type}
           />
-        </Flex>
+        </div>
 
-        <Flex className="addTradeModal-cont2">
+        <div className="addTradeModal-cont2 grid-container">
           <label className="addTrade-text">
             Is this a Counter Trend Trade?
           </label>
@@ -200,12 +199,12 @@ const AddTradeModal = ({ open, onClose }) => {
               No
             </Radio>
           </Radio.Group>
-        </Flex>
+        </div>
 
-        <Flex className="addTradeModal-cont3 textArea-addTrade">
+        <div className="addTradeModal-cont3 grid-container">
           <TextAreaField
             label="Trigger"
-            placeholder="Enter trigger (e.g. Breakout above resistance)"
+            placeholder="Enter trigger"
             minHeight={78}
             value={formik.values.trigger}
             onChange={(e) => formik.setFieldValue("trigger", e.target.value)}
@@ -215,7 +214,7 @@ const AddTradeModal = ({ open, onClose }) => {
 
           <TextAreaField
             label="Supporting Evidence"
-            placeholder="Enter supporting evidence (e.g. Volume spike)"
+            placeholder="Enter supporting evidence"
             minHeight={78}
             value={formik.values.supporting_evidence}
             onChange={(e) =>
@@ -227,7 +226,7 @@ const AddTradeModal = ({ open, onClose }) => {
 
           <TextAreaField
             label="Opposing Evidence"
-            placeholder="Enter opposing evidence (e.g. Overbought RSI)"
+            placeholder="Enter opposing evidence"
             minHeight={78}
             value={formik.values.opposing_evidence}
             onChange={(e) =>
@@ -236,11 +235,11 @@ const AddTradeModal = ({ open, onClose }) => {
             onBlur={formik.handleBlur}
             error={formik.errors.opposing_evidence}
           />
-        </Flex>
+        </div>
 
         <TextAreaField
           label="Heads Up"
-          placeholder="Enter heads up (e.g. Earnings report tomorrow)"
+          placeholder="Enter heads up"
           minHeight={78}
           value={formik.values.heads_up}
           onChange={(e) => formik.setFieldValue("heads_up", e.target.value)}
@@ -248,10 +247,10 @@ const AddTradeModal = ({ open, onClose }) => {
           error={formik.errors.heads_up}
         />
 
-        <Flex className="addTradeModal-cont3">
+        <div className="addTradeModal-cont3 grid-container">
           <InputField
             label="Profit"
-            placeholder="Enter profit (e.g. 10.25)"
+            placeholder="Enter profit"
             value={formik.values.profit}
             onChange={(e) =>
               formik.setFieldValue(
@@ -265,7 +264,7 @@ const AddTradeModal = ({ open, onClose }) => {
 
           <SimpleDropdown
             label="Entry"
-            placeholder="Select entry (In/Out)"
+            placeholder="Select entry"
             value={formik.values.entry}
             onChange={(value) => formik.setFieldValue("entry", value)}
             onBlur={() => formik.setFieldTouched("entry", true)}
@@ -277,17 +276,17 @@ const AddTradeModal = ({ open, onClose }) => {
             className="simple-dropdown"
             error={formik.errors.entry}
           />
-        </Flex>
+        </div>
 
-        <Flex className="addTradeModal-cont4">
+        <div className="addTradeModal-cont4 grid-container">
           <p className="addTrade-text">Entry Plan</p>
           <p className="addTrade-text">Exit Plan</p>
-        </Flex>
+        </div>
 
-        <Flex className="addTradeModal-cont3">
+        <div className="addTradeModal-cont3 grid-container">
           <InputField
             label="Max Stop Price"
-            placeholder="Enter max stop price (e.g. 183.0)"
+            placeholder="Enter max stop price"
             value={formik.values.max_stop_price}
             onChange={(e) =>
               formik.setFieldValue(
@@ -301,7 +300,7 @@ const AddTradeModal = ({ open, onClose }) => {
 
           <InputField
             label="Technical Stop"
-            placeholder="Enter technical stop (e.g. 182.0)"
+            placeholder="Enter technical stop"
             value={formik.values.technical_stop}
             onChange={(e) =>
               formik.setFieldValue(
@@ -312,12 +311,12 @@ const AddTradeModal = ({ open, onClose }) => {
             onBlur={formik.handleBlur}
             error={formik.errors.technical_stop}
           />
-        </Flex>
+        </div>
 
-        <Flex className="addTradeModal-cont3">
+        <div className="addTradeModal-cont3 grid-container">
           <InputField
             label="Exit Target/ Trigger"
-            placeholder="Enter exit target/trigger (e.g. 195.0)"
+            placeholder="Enter exit target/trigger"
             value={formik.values.exit_target}
             onChange={(e) =>
               formik.setFieldValue(
@@ -331,7 +330,7 @@ const AddTradeModal = ({ open, onClose }) => {
 
           <InputField
             label="Size"
-            placeholder="Enter size (e.g. 100)"
+            placeholder="Enter size"
             value={formik.values.size}
             onChange={(e) =>
               formik.setFieldValue(
@@ -342,22 +341,23 @@ const AddTradeModal = ({ open, onClose }) => {
             onBlur={formik.handleBlur}
             error={formik.errors.size}
           />
-        </Flex>
+        </div>
 
-        <Flex className="addTradeModal-cont3">
-          <InputField
+        <div className="addTradeModal-cont3 grid-container">
+          <TimePickerField
             label="Time Stop"
-            placeholder="Enter time stop (hh:mm or hh:mm:ss)"
-            type="time"
+            placeholder="Select time stop"
             value={formik.values.time_stop}
-            onChange={(e) => formik.setFieldValue("time_stop", e.target.value)}
+            onChange={(timeString) =>
+              formik.setFieldValue("time_stop", timeString || "")
+            }
             onBlur={formik.handleBlur}
-            error={formik.errors.time_stop}
+            error={formik.touched.time_stop && formik.errors.time_stop}
           />
 
           <InputField
             label="Max Loss"
-            placeholder="Enter max loss (e.g. 250.0)"
+            placeholder="Enter max loss"
             value={formik.values.max_loss}
             onChange={(e) =>
               formik.setFieldValue(
@@ -368,12 +368,12 @@ const AddTradeModal = ({ open, onClose }) => {
             onBlur={formik.handleBlur}
             error={formik.errors.max_loss}
           />
-        </Flex>
+        </div>
 
-        <Flex className="addTradeModal-cont3">
+        <div className="addTradeModal-cont3 grid-container">
           <InputField
             label="Est Risk/Reward"
-            placeholder="Enter estimated risk/reward (e.g. 1:3)"
+            placeholder="Enter estimated risk/reward"
             value={formik.values.risk_or_reward}
             onChange={(e) =>
               formik.setFieldValue("risk_or_reward", e.target.value)
@@ -384,7 +384,7 @@ const AddTradeModal = ({ open, onClose }) => {
 
           <InputField
             label="Order Price"
-            placeholder="Enter order price (e.g. 185.5)"
+            placeholder="Enter order price"
             value={formik.values.order_price}
             onChange={(e) =>
               formik.setFieldValue(
@@ -395,9 +395,9 @@ const AddTradeModal = ({ open, onClose }) => {
             onBlur={formik.handleBlur}
             error={formik.errors.order_price}
           />
-        </Flex>
+        </div>
 
-        <Flex className="addTradeModal-cont2">
+        <div className="addTradeModal-cont2 grid-container">
           <label className="addTrade-text">Orders/Alerts Placed</label>
           <Radio.Group
             className="addTrade-radio"
@@ -413,17 +413,19 @@ const AddTradeModal = ({ open, onClose }) => {
               No
             </Radio>
           </Radio.Group>
-        </Flex>
+        </div>
 
         <Flex className="rate-yourself-wrapper">
           <p className="addTrade-text">Rate Yourself</p>
-          <Flex className="rate-row" gap="large" wrap="wrap">
+          <Flex className="rate-row grid-container" gap="large" wrap="wrap">
             <Flex className="rate-block">
               <p className="addTrade-subtext">Follows system rules?</p>
               <Rate
                 allowHalf
                 value={formik.values.system_rules}
-                onChange={setSystemRules}
+                onChange={(value) =>
+                  formik.setFieldValue("system_rules", value)
+                }
                 className="custom-rate"
               />
             </Flex>
@@ -432,7 +434,9 @@ const AddTradeModal = ({ open, onClose }) => {
               <Rate
                 allowHalf
                 value={formik.values.result_in_fear}
-                onChange={setFearAnxiety}
+                onChange={(value) =>
+                  formik.setFieldValue("result_in_fear", value)
+                }
                 className="custom-rate"
               />
             </Flex>
@@ -441,14 +445,16 @@ const AddTradeModal = ({ open, onClose }) => {
               <Rate
                 allowHalf
                 value={formik.values.greed_or_pride}
-                onChange={setGreedPride}
+                onChange={(value) =>
+                  formik.setFieldValue("greed_or_pride", value)
+                }
                 className="custom-rate"
               />
             </Flex>
           </Flex>
         </Flex>
 
-        <Flex className="addTrade-submit-btn">
+        <div className="addTrade-submit-btn">
           <NormalButton
             text={loading ? "Creating..." : "Create Trade Journal"}
             className="addTrade-btn"
@@ -457,7 +463,7 @@ const AddTradeModal = ({ open, onClose }) => {
             onClick={formik.handleSubmit}
             disabled={loading}
           />
-        </Flex>
+        </div>
       </Form>
     </Modal>
   );

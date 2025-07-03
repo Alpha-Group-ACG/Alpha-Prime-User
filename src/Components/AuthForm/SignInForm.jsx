@@ -25,6 +25,8 @@ const SignInForm = () => {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const location = useLocation();
+  const [rememberMe, setRememberMe] = useState(false); // added state
+
 
   useEffect(() => {
     // Parse URL parameters
@@ -68,7 +70,9 @@ const SignInForm = () => {
       setLoading(true);
       setMessage("");
       try {
-        await dispatch(login({ loginData: values })).unwrap();
+        await dispatch(
+          login({ loginData: values, rememberMe: rememberMe })
+        ).unwrap();
         const ap_device_id = localStorage.getItem("ap-device-id");
         !ap_device_id &&
           localStorage.setItem("ap-device-id", generateRandomId());
@@ -168,15 +172,16 @@ const SignInForm = () => {
                           formik.touched.password && formik.errors.password
                         }
                       />
-                      {/* <Flex className="check-box-component">
-                        <Checkbox>Keep me logged in</Checkbox>
-                        <p
-                          onClick={() => setShowForgot(true)}
-                          style={{ cursor: "pointer" }}
-                        >
-                          Forgot Password
-                        </p>
-                      </Flex> */}
+                      <Flex className="check-box-component">
+                        <Flex className="check-box-component">
+                          <Checkbox
+                            checked={rememberMe}
+                            onChange={(e) => setRememberMe(e.target.checked)}
+                          >
+                            Keep me logged in
+                          </Checkbox>
+                        </Flex>
+                      </Flex>
                     </Flex>
                   </Flex>
                   <Flex className="sign-in-button">
