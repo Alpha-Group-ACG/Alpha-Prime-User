@@ -100,10 +100,11 @@ const RangeSelectorCalendar = ({
         <RangePicker
           value={selectedDates.length ? selectedDates : null}
           onChange={(dates) => {
-            setSelectedDates(dates);
+            const safeDates = dates || [];
+            setSelectedDates(safeDates);
             setActiveButton(null);
             if (onDateChange) {
-              const [start, end] = dates || [];
+              const [start, end] = safeDates;
               onDateChange(start, end, null);
             }
           }}

@@ -6,13 +6,39 @@ import { useTheme } from "../../Context/ThemeContext";
 import BorderButton from "../../ReusableComponents/Button/BorderButton/BorderButton";
 import RangeSelectorCalendar from "../RangeSelectorCalendar/RangeSelectorCalendar";
 import { FormatUSD } from "../../utils/helpers/string";
+import dayjs from "dayjs";
+import isBetween from "dayjs/plugin/isBetween";
+
+dayjs.extend(isBetween);
 
 const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
   const ProfitChart = accountMetrics?.account_metrics?.profit_chart;
 
-  // Use example data if no props provided
+  const [calendarValue, setCalendarValue] = useState(null);
+  const [dateFilter, setDateFilter] = useState({
+    from: null,
+    to: null,
+    range: null,
+  });
+
+  const handleDateChange = (start, end, rangeKey) => {
+    setCalendarValue(start && end ? [dayjs(start), dayjs(end)] : null);
+    setDateFilter({ from: start, to: end, range: rangeKey ?? null });
+  };
+
+
+  const isInRange = (date) => {
+    if (!dateFilter.from || !dateFilter.to) return true;
+    return dayjs(date).isBetween(
+      dayjs(dateFilter.from),
+      dayjs(dateFilter.to),
+      null,
+      "[]"
+    );
+  };
+
   let balanceDataArr = [];
   if (balanceEquity && Array.isArray(balanceEquity)) {
     balanceDataArr = balanceEquity;
@@ -47,6 +73,9 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
       profit: ProfitChart?.profit[i],
     }));
   }
+
+  balanceDataArr = balanceDataArr.filter((d) => isInRange(d.time));
+  profitDataArr = profitDataArr.filter((d) => isInRange(d.time));
 
   const [selectedSegment, setSelectedSegment] = useState(() => {
     return localStorage.getItem("tradingObjectiveSegment") || "Balance";
@@ -181,7 +210,6 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
     },
   };
 
-  // Profit chart options (bar)
   const profitOptions = {
     chart: {
       type: "bar",
@@ -258,7 +286,12 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
     <div className="trading-objective-chart">
       <div className="heading">
         <p className="head-line">Trading Objective</p>
-        <RangeSelectorCalendar onDateChange={() => ""} />
+        {/* <RangeSelectorCalendar onDateChange={() => ""} /> */}
+        <RangeSelectorCalendar
+          onDateChange={handleDateChange}
+          value={calendarValue}
+          activeKey={dateFilter.range}
+        />
       </div>
       <div className="legend-and-segmented">
         <SegmentedControl
