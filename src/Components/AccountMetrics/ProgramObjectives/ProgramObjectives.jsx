@@ -66,11 +66,13 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
               </Flex>
               <Flex className="date-box">
                 <p className="data">Login Id</p>
-                <p className="data-status">{accountMetrics?.login_id} </p>
+                <p className="data-status">
+                  {accountMetrics?.login_id || "-"}{" "}
+                </p>
               </Flex>
               <Flex className="date-box">
                 <p className="data">Status</p>
-                <StatusButton text="N/A" />
+                <StatusButton text={accountMetrics?.status || "N/A"} />
               </Flex>
             </Flex>
           </Flex>
@@ -97,18 +99,18 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
                 <Flex className="description">
                   <p>
                     Max Loss Target:&nbsp;
-                    {FormatUSD(objectiveData?.max_loss_target)}
+                    {FormatUSD(objectiveData?.max_loss_target) ?? "-"}
                   </p>
                   <p>
                     Results:&nbsp;
-                    {FormatUSD(objectiveData?.max_loss)}
+                    {FormatUSD(objectiveData?.max_loss) ?? "-"}
                   </p>
                   <p>
                     Remaining:&nbsp;
-                    {FormatUSD(objectiveData?.remaining_max_loss)}
+                    {FormatUSD(objectiveData?.remaining_max_loss) ?? "-"}
                   </p>
                 </Flex>
-                <StatusButton text={objectiveData?.max_loss_status} />
+                <StatusButton text={objectiveData?.max_loss_status ?? "-"} />
               </Flex>
               <Flex className="objective-description">
                 <Flex className="slider-box">
@@ -116,21 +118,24 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
                     <Flex className="description">
                       <p>
                         Max Daily Loss Target:&nbsp;
-                        {FormatUSD(objectiveData?.max_daily_loss_target)}
+                        {FormatUSD(objectiveData?.max_daily_loss_target) ?? "-"}
                       </p>
                       <p>
                         Results:&nbsp;
-                        {FormatUSD(objectiveData?.max_daily_loss)}
+                        {FormatUSD(objectiveData?.max_daily_loss) ?? "-"}
                       </p>
                       <p>
                         Remaining:&nbsp;
-                        {FormatUSD(objectiveData?.remaining_daily_max_loss)}
+                        {FormatUSD(objectiveData?.remaining_daily_max_loss) ??
+                          "-"}
                       </p>
                     </Flex>
-                    <StatusButton text={objectiveData?.max_daily_loss_status} />
+                    <StatusButton
+                      text={objectiveData?.max_daily_loss_status ?? "-"}
+                    />
                   </Flex>
                   <AccountProgress
-                    current={objectiveData?.max_daily_loss}
+                    current={objectiveData?.max_daily_loss || 0}
                     target={objectiveData?.max_daily_loss_target || 0}
                   />
                 </Flex>
