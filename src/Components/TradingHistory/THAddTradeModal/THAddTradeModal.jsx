@@ -43,7 +43,6 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
       order_price: trading_history?.open_price ?? "",
       size: trading_history?.volume ?? "",
       max_loss: trading_history?.max_loss ?? "",
-      // time_stop: trading_history?.trade_duration?.split(" ")?.[2] ?? "",
       time_stop: normaliseDuration(trading_history?.trade_duration) ?? null,
       max_stop_price: trading_history?.sl ?? "",
       technical_stop: trading_history?.sl ?? "",

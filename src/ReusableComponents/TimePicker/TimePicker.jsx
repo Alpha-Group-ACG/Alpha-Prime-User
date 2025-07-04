@@ -11,7 +11,7 @@ const TimePicker = ({
   onBlur,
   placeholder = "Select time",
   use12Hours = true,
-  format = "hh:mm:ss A", // include seconds
+  format = "hh:mm:ss A", 
   error = "",
   className = "",
   borderRadius = 6,

@@ -22,7 +22,7 @@ const StatisticsData = ({ accountAnalysis, accountMetrics }) => {
               <p className="label">Start Date</p>
               <p className="value">
                 {accountAnalysis?.Basic_info?.start_date
-                  ? moment(accountAnalysis.Basic_info.start_date).format(
+                  ? moment(accountAnalysis?.Basic_info?.start_date).format(
                       "Do MMM YYYY"
                     )
                   : "-"}

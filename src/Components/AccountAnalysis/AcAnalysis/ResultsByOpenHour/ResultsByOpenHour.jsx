@@ -40,7 +40,6 @@ const ResultsByOpenHour = ({ resultsOpenHour }) => {
 
   return (
     <Flex className="open-hour-container">
-      {/* <ResultsByOpenHourGraph /> */}
       <Flex className="candle-graph-main-container bb-generic">
         <p className="graph-container-label">Average profit/ loss</p>
         <Flex className="graph-wrapper">
