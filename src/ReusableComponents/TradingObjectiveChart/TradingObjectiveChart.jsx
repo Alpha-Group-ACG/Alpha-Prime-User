@@ -3,7 +3,6 @@ import ReactApexChart from "react-apexcharts";
 import "./TradingObjectiveChart.scss";
 import SegmentedControl from "../SegmentedControl/SegmentedControl";
 import { useTheme } from "../../Context/ThemeContext";
-import BorderButton from "../../ReusableComponents/Button/BorderButton/BorderButton";
 import RangeSelectorCalendar from "../RangeSelectorCalendar/RangeSelectorCalendar";
 import { FormatUSD } from "../../utils/helpers/string";
 import dayjs from "dayjs";
@@ -30,12 +29,12 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
 
   const isInRange = (date) => {
     if (!dateFilter.from || !dateFilter.to) return true;
-    return dayjs(date).isBetween(
-      dayjs(dateFilter.from),
-      dayjs(dateFilter.to),
-      null,
-      "[]"
-    );
+
+    const targetDate = dayjs(date);
+    const startDate = dayjs(dateFilter.from).startOf("day");
+    const endDate = dayjs(dateFilter.to).endOf("day");
+
+    return targetDate.isBetween(startDate, endDate, null, "[]");
   };
 
   let balanceDataArr = [];
