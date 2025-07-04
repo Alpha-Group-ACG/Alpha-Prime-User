@@ -28,7 +28,6 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
     setDateFilter({ from: start, to: end, range: rangeKey ?? null });
   };
 
-
   const isInRange = (date) => {
     if (!dateFilter.from || !dateFilter.to) return true;
     return dayjs(date).isBetween(
@@ -74,8 +73,8 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
     }));
   }
 
-  balanceDataArr = balanceDataArr.filter((d) => isInRange(d.time));
-  profitDataArr = profitDataArr.filter((d) => isInRange(d.time));
+  balanceDataArr = balanceDataArr?.filter((d) => isInRange(d.time));
+  profitDataArr = profitDataArr?.filter((d) => isInRange(d.time));
 
   const [selectedSegment, setSelectedSegment] = useState(() => {
     return localStorage.getItem("tradingObjectiveSegment") || "Balance";

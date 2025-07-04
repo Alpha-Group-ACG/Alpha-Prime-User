@@ -26,7 +26,7 @@ const ProgramObjectives = ({ accountMetrics, balanceEquity }) => {
     });
   }, [selectedDateValue?.length]);
 
-  console.log("objectiveData", objectiveData, calculateData?.consistency);
+  console.log("objectiveData", objectiveData, calculateData);
 
   return (
     <Flex className="program-objectives">

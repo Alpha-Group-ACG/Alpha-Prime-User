@@ -181,14 +181,34 @@ const AccountTracker = () => {
           </Flex>
           <Flex className="main-container">
             <p>Net P&L</p>
-            <h3>{FormatUSD(fundedAccountStats?.total_net_pnl) ?? "-"}</h3>
+            <h3
+              style={{
+                color:
+                  fundedAccountStats?.total_net_pnl > 0
+                    ? "#28c76f"
+                    : fundedAccountStats?.total_net_pnl < 0
+                    ? "#ea5455"
+                    : "inherit",
+              }}
+            >
+              {FormatUSD(fundedAccountStats?.total_net_pnl) ?? "-"}
+            </h3>
           </Flex>
           <Flex className="main-container">
             <p className="dual-line-data">
               <span>Monthly Average</span> <span>Gain</span>
             </p>
 
-            <h3>
+            <h3
+              style={{
+                color:
+                  fundedAccountStats?.monthly_average_gain > 0
+                    ? "#28c76f"
+                    : fundedAccountStats?.monthly_average_gain < 0
+                    ? "#ea5455"
+                    : "inherit",
+              }}
+            >
               {`${fundedAccountStats?.monthly_average_gain.toFixed(2)}%` ?? "-"}{" "}
             </h3>
           </Flex>

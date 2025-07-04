@@ -137,10 +137,24 @@ const AccountTrackerChart = ({
   };
 
   const handleDateChange = (start, end, rangeKey) => {
-    setCalendarValue(start && end ? [dayjs(start), dayjs(end)] : null);
+    // setCalendarValue(start && end ? [dayjs(start), dayjs(end)] : null);
 
-    const formattedStart = start ? moment(start).format("YYYY-MM-DD") : "";
-    const formattedEnd = end ? moment(end).format("YYYY-MM-DD") : "";
+    setCalendarValue(start && end ? [start, end] : null);
+
+    // const formattedStart = start ? moment(start).format("YYYY-MM-DD") : "";
+    // const formattedEnd = end ? moment(end).format("YYYY-MM-DD") : "";
+
+    const formattedStart = start ? start.format("YYYY-MM-DD") : "";
+    const formattedEnd = end ? end.format("YYYY-MM-DD") : "";
+
+    console.log(
+      "handleDateChange",
+      start,
+      end,
+      setCalendarValue,
+      formattedStart,
+      formattedEnd
+    );
 
     setPerformanceParams((prev) => ({
       ...prev,
