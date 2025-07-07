@@ -56,18 +56,22 @@ const RangeSelectorCalendar = ({
 }) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
-
+  const [open, setOpen] = useState(false);
   const [activeButton, setActiveButton] = useState(null);
   const [selectedDates, setSelectedDates] = useState([]);
 
   const handleQuickSelect = (index) => {
     setActiveButton(index);
     const selected = quickRanges[index];
-    setSelectedDates(selected.key === null ? [] : selected.value);
+    const selectedValue = selected.key === null ? [] : selected.value;
+
+    setSelectedDates(selectedValue);
     if (onDateChange) {
       const [start, end] = selected.value;
       onDateChange(start, end, selected.key);
     }
+
+    setTimeout(() => setOpen(false), 0);
   };
 
   useEffect(() => {
@@ -98,11 +102,14 @@ const RangeSelectorCalendar = ({
         }}
       >
         <RangePicker
+          open={open}
+          onOpenChange={(val) => setOpen(val)}
           value={selectedDates.length ? selectedDates : null}
           onChange={(dates) => {
             const safeDates = dates || [];
             setSelectedDates(safeDates);
             setActiveButton(null);
+            setOpen(false);
             if (onDateChange) {
               const [start, end] = safeDates;
               onDateChange(start, end, null);
@@ -115,7 +122,10 @@ const RangeSelectorCalendar = ({
                 <button
                   key={index}
                   className={activeButton === index ? "active" : ""}
-                  onClick={() => handleQuickSelect(index)}
+                  onClick={() => {
+                    handleQuickSelect(index);
+                    setOpen(false);
+                  }}
                 >
                   {item.label}
                 </button>
@@ -136,7 +146,7 @@ const RangeSelectorCalendar = ({
               style={{ width: 50, height: 30 }}
             />
           }
-          getPopupContainer={() => document.querySelector(".ant-modal-content")} //
+          getPopupContainer={() => document.querySelector(".ant-modal-content")}
         />
       </ConfigProvider>
     </Flex>
