@@ -78,7 +78,7 @@ const DonutChart = ({ getTopInstruments, loading = false }) => {
   return (
     <div
       className="donut-chart-container"
-      style={{ position: "relative", minHeight: 280 }}
+      style={{ position: "relative", minHeight: 300 }}
     >
       <p className="chart-title">Asset Allocation</p>
       {loading ? (
@@ -87,7 +87,7 @@ const DonutChart = ({ getTopInstruments, loading = false }) => {
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-            height: 280,
+            height: 300,
           }}
         >
           <Spin size="large" />

@@ -261,7 +261,7 @@ const AccountTrackerChart = ({
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-            height: 300,
+            height: 315,
           }}
         >
           <Spin size="large" />
