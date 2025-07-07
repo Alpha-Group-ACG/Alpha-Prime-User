@@ -179,7 +179,7 @@ const AccountTrackerChart = ({
       setPerformanceParams({
         from: "",
         to: "",
-        range: "",
+        range: null,
       });
     }
   };
@@ -209,7 +209,7 @@ const AccountTrackerChart = ({
       <div className="legend-and-segmented">
         <SegmentedControl
           options={[
-            { label: "All", value: "" },
+            { label: "All", value: null },
             { label: "1M", value: "1M" },
             { label: "3M", value: "3M" },
             { label: "6M", value: "6M" },
