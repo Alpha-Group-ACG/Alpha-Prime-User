@@ -32,7 +32,7 @@ const LineChartWithLegend = ({
         width: 2,
       },
       markers: {
-        size: 0, // <-- Remove all point markers
+        size: 0,
       },
       xaxis: {
         categories: xCategories,

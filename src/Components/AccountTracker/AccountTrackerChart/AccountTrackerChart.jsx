@@ -77,6 +77,16 @@ const AccountTrackerChart = ({
     },
   ];
 
+  const presets = [
+    { label: "1M", months: 1 },
+    { label: "3M", months: 3 },
+    { label: "6M", months: 6 },
+    { label: "1Y", years: 1 },
+    { label: "2Y", years: 2 },
+    { label: "3Y", years: 3 },
+    { label: "5Y", years: 5 },
+  ];
+
   const balanceSeries = fullSeries.filter((s) => visibleSeries[s.name]);
 
   const balanceOptions = {
@@ -136,32 +146,42 @@ const AccountTrackerChart = ({
     },
   };
 
-  const handleDateChange = (start, end, rangeKey) => {
-    // setCalendarValue(start && end ? [dayjs(start), dayjs(end)] : null);
+  const handleDateChange = (start, end) => {
+    if (start && end && start.isAfter(end)) {
+      [start, end] = [end, start]; // swap if reversed
+    }
 
     setCalendarValue(start && end ? [start, end] : null);
-
-    // const formattedStart = start ? moment(start).format("YYYY-MM-DD") : "";
-    // const formattedEnd = end ? moment(end).format("YYYY-MM-DD") : "";
 
     const formattedStart = start ? start.format("YYYY-MM-DD") : "";
     const formattedEnd = end ? end.format("YYYY-MM-DD") : "";
 
-    console.log(
-      "handleDateChange",
-      start,
-      end,
-      setCalendarValue,
-      formattedStart,
-      formattedEnd
-    );
+    if (start && end) {
+      const diffMonths = end.diff(start, "months", true);
+      const diffYears = end.diff(start, "years", true);
 
-    setPerformanceParams((prev) => ({
-      ...prev,
-      to: formattedStart,
-      from: formattedEnd,
-      range: rangeKey ?? null,
-    }));
+      const matchedPreset = presets.find((p) => {
+        if (p.months) {
+          return Math.abs(diffMonths - p.months) < 0.1;
+        }
+        if (p.years) {
+          return Math.abs(diffYears - p.years) < 0.03;
+        }
+        return false;
+      });
+
+      setPerformanceParams({
+        from: formattedStart,
+        to: formattedEnd,
+        range: matchedPreset ? matchedPreset.label : "",
+      });
+    } else {
+      setPerformanceParams({
+        from: "",
+        to: "",
+        range: "",
+      });
+    }
   };
 
   console.log(performanceChart?.range, "performanceChart.range");
@@ -189,7 +209,7 @@ const AccountTrackerChart = ({
       <div className="legend-and-segmented">
         <SegmentedControl
           options={[
-            { label: "All", value: null },
+            { label: "All", value: "" },
             { label: "1M", value: "1M" },
             { label: "3M", value: "3M" },
             { label: "6M", value: "6M" },
@@ -200,16 +220,20 @@ const AccountTrackerChart = ({
           ]}
           value={performanceParams?.range}
           onChange={(val) => {
-            setPerformanceParams((pre) => ({ ...pre, range: val }));
+            setPerformanceParams({
+              range: val,
+              from: "",
+              to: "",
+            });
 
             if (val) {
-              const num = parseInt(val); // 1, 3, 6, 1, 2, 3, 5
+              const num = parseInt(val);
               const unit = val.endsWith("M") ? "month" : "year";
               const start = dayjs().subtract(num, unit);
               const end = dayjs();
               setCalendarValue([start, end]);
             } else {
-              setCalendarValue(null); // “All”
+              setCalendarValue(null);
             }
           }}
           breakpoint={470}
