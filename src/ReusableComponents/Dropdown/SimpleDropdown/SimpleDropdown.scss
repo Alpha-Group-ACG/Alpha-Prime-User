@@ -20,7 +20,7 @@
 
   .simpledropdown-headline {
     color: var(--Text-white, #fff);
-    font-family: Manrope;
+    font-family:"TT Norms Pro Regular" ;
     font-size: 14px;
     font-style: normal;
     font-weight: 600;
@@ -54,6 +54,7 @@
 
   .ant-select-open .ant-select-selection-item {
     color: white !important; // Customize the color of the selected item
+    font-family: "TT Norms Pro Regular";
   }
 
   .ant-select-selection-placeholder {

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { ConfigProvider, DatePicker as AntDatePicker } from "antd";
 import dayjs from "dayjs";
 import "dayjs/locale/en";
@@ -18,6 +18,10 @@ const customLocale = {
 const DatePicker = (props) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
+  useEffect(() => {
+    const color = darkMode === "dark-mode" ? "#fff" : "#1b1b1b";
+    document.documentElement.style.setProperty("--picker-suffix-color", color);
+  }, [darkMode]);
 
   return (
     <div className="custom-date-picker-wrapper">
@@ -46,6 +50,7 @@ const DatePicker = (props) => {
         <AntDatePicker
           showToday={false}
           locale={customLocale}
+          getPopupContainer={() => document.querySelector(".ant-modal-content")}
           popupClassName="custom-dark-picker"
           style={{
             borderColor: "#333",

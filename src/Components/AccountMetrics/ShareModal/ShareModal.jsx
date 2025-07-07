@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Modal, Flex, message } from "antd";
+import { Modal, Flex, message, Drawer } from "antd";
 import { CloseOutlined } from "@ant-design/icons";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import NormalButton from "../../../ReusableComponents/Button/NormalButton/NormalButton";
@@ -18,11 +18,18 @@ const ShareModal = ({ isModalOpen, setIsModalOpen, onClose }) => {
   const [isPublic, setIsPublic] = useState(is_public || false);
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
 
   // Update state if metrics change
   useEffect(() => {
     setIsPublic(is_public || false);
   }, [is_public]);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const metricsUrl = login_id
     ? `${window.location.origin}/public-account-stats/${login_id}`
@@ -48,7 +55,7 @@ const ShareModal = ({ isModalOpen, setIsModalOpen, onClose }) => {
         is_public: !isPublic,
         public_permissions: !isPublic ? [1] : [],
       });
-      console.log(response,"responseresponse")
+      console.log(response, "responseresponse");
       setIsPublic(response?.is_public || !isPublic);
       CustomNotification.show(
         response?.data?.is_public ? response?.message : "Link disabled.",
@@ -61,23 +68,8 @@ const ShareModal = ({ isModalOpen, setIsModalOpen, onClose }) => {
     }
   };
 
-  return (
-    <Modal
-      open={isModalOpen}
-      footer={null}
-      className="share-modal"
-      closable={false}
-      onCancel={handleCancel}
-      title={
-        <Flex justify="space-between" align="center">
-          <span>Share</span>
-          <CloseOutlined
-            onClick={handleCancel}
-            style={{ fontSize: 18, cursor: "pointer", color: "#999" }}
-          />
-        </Flex>
-      }
-    >
+  const modalContent = (
+    <>
       <p className="changeable-text">
         {!isPublic
           ? "Link not generated before. To share, generate link."
@@ -120,6 +112,47 @@ const ShareModal = ({ isModalOpen, setIsModalOpen, onClose }) => {
           </Flex>
         </>
       )}
+    </>
+  );
+
+  return isMobile ? (
+    <Drawer
+      open={isModalOpen}
+      onClose={handleCancel}
+      title={
+        <Flex justify="space-between" align="center">
+          <span>Share</span>
+          <CloseOutlined
+            onClick={handleCancel}
+            style={{ fontSize: 18, cursor: "pointer", color: "#999" }}
+          />
+        </Flex>
+      }
+      placement="bottom"
+      height="auto"
+      className="share-modal"
+      closable={false}
+    >
+      {modalContent}
+    </Drawer>
+  ) : (
+    <Modal
+      open={isModalOpen}
+      footer={null}
+      className="share-modal"
+      closable={false}
+      onCancel={handleCancel}
+      title={
+        <Flex justify="space-between" align="center">
+          <span>Share</span>
+          <CloseOutlined
+            onClick={handleCancel}
+            style={{ fontSize: 18, cursor: "pointer", color: "#999" }}
+          />
+        </Flex>
+      }
+    >
+      {modalContent}
     </Modal>
   );
 };

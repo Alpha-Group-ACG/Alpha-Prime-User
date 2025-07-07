@@ -9,15 +9,13 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
 // Main calendar container
 .custom-calendar {
-  //   width: 100%;
-  // margin: 0 auto;
   padding: 15px;
-  background: transparent;
   box-shadow: $shadow;
-  border-radius: 8px;
   width: 300px !important;
   font-family: $font-family;
+  border-radius: 10px;
   border: 1px solid var(--Stroke, #2f2820);
+  background: var(--Header-Bg, #120e04);
   @media screen and (max-width: 1050px) {
     width: 100% !important;
     height: 100% !important;
@@ -326,41 +324,76 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     border: 1px solid var(--Stroke, #cfd0cb) !important;
   }
   .custom-calendar__header-left {
-    // border: 1px solid var(--Stroke, #cfd0cb) !important;
     background: #fdfbee;
-
     span {
       color: var(--Text, #1b1b1b) !important;
     }
-
     svg {
       filter: brightness(0.5) !important;
     }
   }
-
-  //   .custom-calendar__header-right .custom-calendar__toggle {
-  //     border: 1px solid var(--Stroke, #cfd0cb) !important;
-  //     background: var(--Header-Bg, #fdfbee) !important;
-  //     color: var(--Text, #1b1b1b) !important;
-
-  //     &.active,
-  //     &:hover {
-  //       background: var(--Brand, #6e4e02) !important;
-  //       color: #fff !important;
-  //     }
-  //   }
-
-  .custom-calendar__cell {
-    // border: 1px solid var(--Stroke, #cfd0cb) !important;
-    color: var(--Text, #1b1b1b) !important;
-
-    &:hover:not(.custom-calendar__cell--disabled) {
-      background-color: #fdfbee !important;
+  .custom-calendar__header-right {
+    .custom-calendar__toggle {
+      border: 1px solid var(--Stroke, #cfd0cb) !important;
+      background: var(--Header-Bg, #fdfbee) !important;
+      color: var(--Text, #1b1b1b) !important;
+      &.active,
+      &:hover {
+        background: var(--Brand, #6e4e02) !important;
+        color: #fff !important;
+        border: 1px solid var(--Brand, #6e4e02) !important;
+      }
     }
   }
-
-  .custom-calendar__day-name {
-    // border: 1px solid var(--Stroke, #cfd0cb) !important;
+  .custom-calendar__cell {
     color: var(--Text, #1b1b1b) !important;
+    background: transparent !important;
+    &:hover:not(.custom-calendar__cell--disabled) {
+      background-color: #f5eecb !important;
+    }
+    &.custom-calendar__cell--selected {
+      background: var(--Brand, #6e4e02) !important;
+      color: #fff !important;
+      .custom-calendar__cell-number {
+        color: #fff !important;
+      }
+    }
+    &.profit-event {
+      background-color: #39912f !important;
+      color: #fff !important;
+    }
+    &.loss-event {
+      background-color: #cb2f2e !important;
+      color: #fff !important;
+    }
+    &.disabled,
+    &.custom-calendar__cell--disabled {
+      background: #e5e7eb !important;
+      color: #b0b0b0 !important;
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+  }
+  .custom-calendar__day-name {
+    color: var(--Text, #1b1b1b) !important;
+  }
+  .custom-calendar__year-view {
+    .custom-calendar__month-cell {
+      background: #fdfbee !important;
+      border: 1px solid var(--Stroke, #cfd0cb) !important;
+      color: var(--Text, #1b1b1b) !important;
+      span {
+        color: var(--Text, #1b1b1b) !important;
+      }
+      &:hover,
+      &.active {
+        background: var(--Brand, #6e4e02) !important;
+        color: #fff !important;
+        border: 1px solid var(--Brand, #6e4e02) !important;
+        span {
+          color: #fff !important;
+        }
+      }
+    }
   }
 }

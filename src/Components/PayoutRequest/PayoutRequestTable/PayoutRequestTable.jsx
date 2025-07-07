@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { getPayoutList } from "../../../utils/apis/payout";
 
-const PayoutRequestTable = ({isLoading , setIsLoading}) => {
+const PayoutRequestTable = ({ isLoading, setIsLoading }) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
@@ -123,7 +123,7 @@ const PayoutRequestTable = ({isLoading , setIsLoading}) => {
       title: "Amount",
       dataIndex: "amount",
       key: "amount",
-      width: 110,
+      width: 130,
       render: (val) => (val != null ? `$${val.toFixed(2)}` : "N/A"),
     },
     {
@@ -142,7 +142,7 @@ const PayoutRequestTable = ({isLoading , setIsLoading}) => {
   ];
 
   return (
-    <Spin spinning={isLoading}> 
+    <Spin spinning={isLoading}>
       <Flex className="payoutrequest-table-container">
         <CustomTable
           columns={columns}

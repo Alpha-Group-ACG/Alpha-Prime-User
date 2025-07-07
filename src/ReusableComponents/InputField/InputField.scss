@@ -183,3 +183,50 @@ input:-webkit-autofill:active {
     }
   }
 }
+
+// Custom styles for time input
+input[type='time'] {
+  // background: transparent;
+  // border: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 14px;
+  height: 44px;
+  width: 100%;
+  outline: none;
+  box-shadow: none;
+  padding: 10px 20px;
+}
+
+input[type='time']::-webkit-input-placeholder {
+  color: #817f7b;
+  opacity: 1;
+}
+input[type='time']::-moz-placeholder {
+  color: #817f7b;
+  opacity: 1;
+}
+input[type='time']:-ms-input-placeholder {
+  color: #817f7b;
+  opacity: 1;
+}
+input[type='time']::placeholder {
+  color: #817f7b;
+  opacity: 1;
+}
+
+input[type='time']::-webkit-calendar-picker-indicator {
+  filter: invert(0.7);
+  cursor: pointer;
+}
+
+.light-mode input[type='time'] {
+  // background: transparent;
+  color: #1b1b1b;
+}
+.light-mode input[type='time']::placeholder {
+  color: #b3b3b3;
+}
+.light-mode input[type='time']::-webkit-calendar-picker-indicator {
+  filter: invert(0.2);
+}

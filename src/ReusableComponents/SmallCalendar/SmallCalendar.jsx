@@ -160,12 +160,11 @@ const SmallCalendar = ({
 
   const renderDays = useMemo(() => {
     const days = [];
-    const startDate = startOfWeek(currentMonth);
-
+    const twoLetterDays = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
     for (let i = 0; i < 7; i++) {
       days.push(
         <div key={i} className="custom-calendar__day-name">
-          {format(addDays(startDate, i), "E").toUpperCase()}
+          {twoLetterDays[i]}
         </div>
       );
     }
@@ -194,7 +193,7 @@ const SmallCalendar = ({
         days.push(
           <div
             className={`custom-calendar__cell ${
-              !isSameMonth(day, monthStart) || isFutureDate ? "disabled" : ""
+              isFutureDate ? "disabled" : ""
             } ${
               selectedDate && isSameDay(day, selectedDate) ? "selected" : ""
             } ${

@@ -13,7 +13,7 @@ import SimpleDropdown from "../../../ReusableComponents/Dropdown/SimpleDropdown/
 import CustomNotification from "../../../ReusableComponents/CustomNotification/CustomNotification";
 import { createTradeJournal } from "../../../utils/apis/tradeJournal";
 import NormalButton from "../../../ReusableComponents/Button/NormalButton/NormalButton";
-import TimePickerField from "../../../ReusableComponents/TimePicker/TimePickerField";
+import TimePicker from "../../../ReusableComponents/TimePicker/TimePicker";
 
 const THAddTradeModal = ({ open, onClose, trading_history }) => {
   const [form] = Form.useForm();
@@ -43,7 +43,6 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
       order_price: trading_history?.open_price ?? "",
       size: trading_history?.volume ?? "",
       max_loss: trading_history?.max_loss ?? "",
-      // time_stop: trading_history?.trade_duration?.split(" ")?.[2] ?? "",
       time_stop: normaliseDuration(trading_history?.trade_duration) ?? null,
       max_stop_price: trading_history?.sl ?? "",
       technical_stop: trading_history?.sl ?? "",
@@ -54,7 +53,6 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
       supporting_evidence: "",
       opposing_evidence: "",
       heads_up: "",
-      notes: "",
       alerts_placed: false,
       system_rules: 3,
       result_in_fear: 1,
@@ -307,8 +305,8 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
 
         <Flex className="addTradeModal-cont3">
           <InputField
-            label="Max Stop Price"
-            placeholder="Enter max stop price"
+            // label="Max Stop Price"
+            placeholder="Enter max stop price (e.g. 183.0)"
             value={formik.values.max_stop_price}
             onChange={(e) =>
               formik.setFieldValue(
@@ -366,14 +364,21 @@ const THAddTradeModal = ({ open, onClose, trading_history }) => {
         </Flex>
 
         <Flex className="addTradeModal-cont3">
-          <TimePickerField
+          <TimePicker
             label="Time Stop"
-            placeholder="Select time stop"
-            value={formik.values.time_stop}
-            needConfirm={false}
-            onChange={(str) => formik.setFieldValue("time_stop", str || null)}
+            use12Hours
+            format="hh:mm:ss A"
+            value={
+              formik.values.time_stop
+                ? dayjs(formik.values.time_stop, ["HH:mm:ss", "hh:mm:ss A"])
+                : null
+            }
+            onChange={(time, timeString) =>
+              formik.setFieldValue("time_stop", timeString)
+            }
             onBlur={formik.handleBlur}
-            error={formik.touched.time_stop && formik.errors.time_stop}
+            placeholder="Select time stop"
+            error={formik.errors.time_stop}
           />
 
           <InputField

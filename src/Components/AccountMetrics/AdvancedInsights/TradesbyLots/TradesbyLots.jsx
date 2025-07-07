@@ -5,15 +5,19 @@ import { Flex } from "antd";
 import SegmentedControl from "../../../../ReusableComponents/SegmentedControl/SegmentedControl";
 import Flag from "react-world-flags";
 import moment from "moment";
+import { FormatUSD } from "../../../../utils/helpers/string";
 
 const TradesbyLots = ({ accountAnalysis }) => {
   const [selectedSegment, setSelectedSegment] = useState(() => {
     return localStorage.getItem("tradesLotsSegment") || "Risk per trade";
   });
+  const [activeIndex, setActiveIndex] = useState(null);
+  const CHART_COLORS = ["#E66933", "#877CED"];
   const data = accountAnalysis?.account_data_insights;
   const handleSegmentChange = (val) => {
     setSelectedSegment(val);
     localStorage.setItem("tradesLotsSegment", val);
+    setActiveIndex(null);
   };
 
   const segmentXAxis = {
@@ -36,12 +40,15 @@ const TradesbyLots = ({ accountAnalysis }) => {
       {
         name: "Risk($) per trade",
         data: data?.risk_per_trade?.risk,
+        yAxisIndex: 0,
       },
       {
         name: "Risk(%) per trade",
         data: data?.risk_per_trade?.risk_percent,
+        yAxisIndex: 1,
       },
     ],
+
     "Concurrent trades & Lots per day": [
       {
         name: "Concurrent trades",
@@ -74,8 +81,8 @@ const TradesbyLots = ({ accountAnalysis }) => {
 
   const segmentUnitFormatters = {
     "Risk per trade": {
-      left: (val) => `$${val.toFixed(2)}`,
-      right: (val) => `${(val * 100).toFixed(2)}%`,
+      left: (val) => `${FormatUSD(val.toFixed(2))}`,
+      right: (val) => `${val.toFixed(2)}%`,
     },
     "Concurrent trades & Lots per day": {
       left: (val) => `${val}`,
@@ -110,6 +117,15 @@ const TradesbyLots = ({ accountAnalysis }) => {
     }
     return [null, null];
   }
+
+  const displaySeries =
+    activeIndex === null
+      ? segmentData[selectedSegment]
+      : [segmentData[selectedSegment][activeIndex]];
+
+  const chartColors = segmentData[selectedSegment]
+    .map((_, idx) => CHART_COLORS[idx])
+    .filter((_, idx) => activeIndex === null || idx === activeIndex);
 
   return (
     <Flex className="trades-by-lots">
@@ -209,7 +225,18 @@ const TradesbyLots = ({ accountAnalysis }) => {
 
           <Flex className="legend">
             {segmentData[selectedSegment].map((item, idx) => (
-              <Flex className="legend-box" key={idx}>
+              <Flex
+                className="legend-box"
+                key={idx}
+                onClick={() =>
+                  setActiveIndex((prev) => (prev === idx ? null : idx))
+                }
+                style={{
+                  cursor: "pointer",
+                  opacity:
+                    activeIndex === null || activeIndex === idx ? 1 : 0.4,
+                }}
+              >
                 <p>{item.name}</p>
                 <p
                   className={idx === 0 ? "orange-circle" : "purple-circle"}
@@ -221,7 +248,8 @@ const TradesbyLots = ({ accountAnalysis }) => {
 
         <LineChartWithLegend
           xCategories={segmentXAxis[selectedSegment]}
-          series={segmentData[selectedSegment]}
+          series={displaySeries}
+          colors={chartColors}
           unitFormatters={segmentUnitFormatters[selectedSegment]}
         />
       </Flex>

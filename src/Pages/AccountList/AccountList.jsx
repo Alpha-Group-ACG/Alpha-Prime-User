@@ -54,13 +54,13 @@ const AccountList = () => {
   ];
 
   const accounts = (accountList?.results || []).map((item) => ({
-    loginId: item.login_id || "-",
-    status: item.status,
+    loginId: item?.login_id || "-",
+    status: item?.status || "N/A",
     accountSize: FormatUSD(item?.challenge_details?.starting_balance) || "-",
     balance: FormatUSD(item?.account_balance_equity?.balance) || "-",
-    pnl: item.pnl || "N/A",
-    purchaseDate: moment(item.created_at).format("D MMM, YYYY") || "-",
-    account_name: item?.account_name,
+    pnl: item?.pnl || "N/A",
+    purchaseDate: moment(item?.created_at).format("D MMM, YYYY") || "-",
+    account_name: item?.account_name || "-",
   }));
 
   return (

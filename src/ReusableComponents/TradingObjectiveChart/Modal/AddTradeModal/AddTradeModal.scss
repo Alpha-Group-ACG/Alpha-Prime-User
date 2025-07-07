@@ -5,7 +5,7 @@
   height: 100%;
   backdrop-filter: blur(1px);
   max-height: 100vh; /* ✅ Add this */
-  overflow-y: auto; 
+  overflow-y: auto;
   top: 50% !important;
   transform: translateY(-50%) !important;
   padding-top: 20px;
@@ -23,6 +23,7 @@
   flex-direction: column;
   gap: 20px;
   width: 940px;
+  overflow: hidden;
   /* ✅ Add this */
   //   height: 634px;
   border-radius: 10px !important;
@@ -73,7 +74,8 @@
     .addTradeModal-cont1 {
       //   border: 1px solid red;
       display: grid;
-      grid-auto-flow: column;
+      // grid-auto-flow: column;
+      grid-template-columns: repeat(3, 1fr);
       align-items: start;
       gap: 20px;
       align-self: stretch;

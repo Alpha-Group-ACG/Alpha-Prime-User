@@ -14,6 +14,9 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   @media screen and (max-width: 1200px) {
     flex-direction: column;
   }
+  @media screen and (max-width:400px) {
+    padding: 0 !important;
+  }
 
   .selected-date-container {
     display: flex;
@@ -684,7 +687,7 @@ $font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 @media (max-width: 480px) {
   .calendar__main_calendar_container_inner .body .row .cell {
     padding: 5px !important;
-    min-height: 50px !important;
+    min-height: 42px !important;
 
     .number {
       width: 18px !important;

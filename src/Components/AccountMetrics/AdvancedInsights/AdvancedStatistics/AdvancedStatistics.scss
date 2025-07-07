@@ -243,7 +243,7 @@
         border-radius: 6px;
         border: 1px solid var(--Stroke, #2f2820);
         background: var(--Header-Bg, #120e04);
-        width: 114px !important;
+        min-width: 114px !important;
         margin-right: 30px;
         p {
           color: var(--Text, #fff);
@@ -419,8 +419,8 @@
           align-items: flex-start;
           flex-shrink: 0;
           @media screen and (max-width: 520px) {
-           flex-direction: column;
-           gap: 10px;
+            flex-direction: column;
+            gap: 10px;
           }
           .inner-box {
             display: flex;
@@ -434,7 +434,7 @@
               justify-content: space-between;
               align-items: flex-start;
               width: 100%;
-             }
+            }
             p {
               color: var(--Secondary-SB-250-White, #f6f6f6);
               font-family: "TT Norms Pro Regular";

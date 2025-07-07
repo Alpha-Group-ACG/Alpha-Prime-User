@@ -125,6 +125,12 @@
   gap: 8px;
   // padding: 8px;
 
+  button.active {
+    background-color: #6e4e02 !important;
+    color: #fff !important;
+    border-radius: 6px !important;
+  }
+
   button {
     border: none;
     color: var(--White, #fff);
@@ -138,7 +144,6 @@
     gap: 10px;
     align-self: stretch;
     cursor: pointer;
-    // border-radius: var(--Box-1-corner-Radius, 16px);
     background: transparent;
     font-size: 14px;
 
