@@ -14,6 +14,7 @@ import {
   verificationPostRequest,
 } from "../../../utils/apis/payout";
 import { useSelector } from "react-redux";
+import SimpleDropdown from "../../../ReusableComponents/Dropdown/SimpleDropdown/SimpleDropdown";
 
 // Define default structures outside the component
 const defaultDeelProfile = {
@@ -169,7 +170,7 @@ const Verification = () => {
             />
           </Flex>
         </Flex>
-        <Flex className="payment-method">
+        {/* <Flex className="payment-method">
           <Flex className="heading">
             <p className="headline">Payment Method</p>
             <BorderButton text="Add new Card" onClick={showModal} />
@@ -188,7 +189,7 @@ const Verification = () => {
               suffixIcon={<EditIcon />}
             />
           </Flex>
-        </Flex>
+        </Flex> */}
       </Flex>
       <Flex className="billing-details">
         <Flex className="headline">Billing Details</Flex>
@@ -205,7 +206,7 @@ const Verification = () => {
           {paymentMode === "wire" && (
             <>
               <Flex className="inputs">
-                {Object.entries(profileDetails)
+                {/* {Object.entries(profileDetails)
                   .filter(
                     ([key, value]) =>
                       !["id", "default", "user", "address"].includes(key)
@@ -219,7 +220,44 @@ const Verification = () => {
                       value={value}
                       onChange={(e) => handleDetailChange(key, e.target.value)}
                     />
-                  ))}
+                  ))} */}
+                {Object.entries(profileDetails)
+                  .filter(
+                    ([key]) =>
+                      !["id", "default", "user", "address"].includes(key)
+                  )
+                  .map(([key, value]) => {
+                    const label = key
+                      .replace(/_/g, " ")
+                      .replace(/\b\w/g, (l) => l.toUpperCase());
+
+                    if (key === "account_type") {
+                      return (
+                        <SimpleDropdown
+                          key={key}
+                          label={label}
+                          value={value}
+                          placeholder="Select account type"
+                          options={[
+                            { label: "SAVINGS", value: "SAVINGS" },
+                            { label: "CURRENT", value: "CURRENT" },
+                          ]}
+                          onChange={(val) => handleDetailChange(key, val)}
+                        />
+                      );
+                    }
+
+                    return (
+                      <InputField
+                        key={key}
+                        label={label}
+                        value={value}
+                        onChange={(e) =>
+                          handleDetailChange(key, e.target.value)
+                        }
+                      />
+                    );
+                  })}
               </Flex>
               {profileDetails.address && (
                 <Flex className="inputs address">
