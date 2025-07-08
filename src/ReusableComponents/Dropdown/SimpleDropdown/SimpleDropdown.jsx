@@ -27,15 +27,14 @@ const SimpleDropdown = ({
         <Typography className="simpledropdown-headline">{label}</Typography>
       )}
       <Select
-        mode={multiple ? "multiple" : "single"} // Toggle between single and multiple modes
-        showSearch={isSearchable} // Use isSearchable prop here
+        mode={multiple ? "multiple" : "single"}
+        showSearch={false}
         placeholder={placeholder}
         optionFilterProp="label"
-        value={multiple ? value || [] : value || undefined} // Handle array for multi-select
+        value={multiple ? value || [] : value || undefined}
         onChange={(value, option) => {
           onChange(value, option);
         }}
-        onSearch={onSearch}
         options={options}
         className="dropdown-selector"
         suffixIcon={isDark ? <DropdownIcon /> : <BlackDropdownIcon />}
