@@ -178,7 +178,7 @@
   // padding: 15px;
   align-items: flex-start;
   // gap: 10px;
-  @media screen and (max-width: 930px) {
+  @media screen and (max-width: 730px) {
     display: flex;
     flex-direction: column;
   }
@@ -202,14 +202,15 @@
 .ant-picker-panel-layout {
   display: inline-flex;
   padding: 15px;
-  flex-direction: column;
+  // flex-direction: column;
+  flex-direction: row;
   align-items: flex-start;
   gap: 10px;
   border-radius: 10px !important;
   border: 1px solid var(--Stroke, #2f2820) !important;
   background: var(--Header-Bg, #120e04) !important;
   border: none;
-  @media screen and (max-width: 930px) {
+  @media screen and (max-width: 500px) {
     display: flex;
     flex-direction: column;
   }
@@ -219,7 +220,7 @@
     flex-direction: row-reverse;
     background: transparent;
     border-radius: var(--Box-1-corner-Radius, 16px);
-    @media screen and (max-width: 930px) {
+    @media screen and (max-width: 500px) {
       display: flex;
       flex-direction: column;
     }

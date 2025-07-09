@@ -10,11 +10,11 @@ const DonutChart = ({ getTopInstruments, loading = false }) => {
   const data =
     typeof getTopInstruments === "function"
       ? getTopInstruments().map((item) => ({
-          value: Number(item.percent),
+          value: Number(Math.abs(item.value)),
           name: item.name,
         }))
       : [];
-
+  console.log(data, "datadata");
   const colors = [
     "#DBAE29",
     "#CB2F2E",
@@ -78,7 +78,7 @@ const DonutChart = ({ getTopInstruments, loading = false }) => {
   return (
     <div
       className="donut-chart-container"
-      style={{ position: "relative", minHeight: 280 }}
+      style={{ position: "relative", minHeight: 300 }}
     >
       <p className="chart-title">Asset Allocation</p>
       {loading ? (
@@ -87,7 +87,7 @@ const DonutChart = ({ getTopInstruments, loading = false }) => {
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
-            height: 280,
+            height: 300,
           }}
         >
           <Spin size="large" />

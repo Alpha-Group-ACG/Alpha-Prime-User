@@ -315,7 +315,7 @@ const TradingObjectiveChart = ({ balanceEquity, accountMetrics }) => {
               <span className="legend-color balance"></span>
               <span className="legend-label">Balance</span>
             </div>
-            <div className="line"></div>
+            {/* <div className="line"></div> */}
             {/* <div
               className={`legend-item ${activeSeries.Equity ? "" : "inactive"}`}
               onClick={() => toggleSeries("Equity")}

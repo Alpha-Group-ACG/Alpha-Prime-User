@@ -248,7 +248,7 @@ const AccountTracker = () => {
                 <h3>
                   {activeInstrumentTab === "Profit"
                     ? `${item.value >= 0 ? "+" : ""}${FormatUSD(item.value)}`
-                    : `${item.percent}%`}
+                    : `${item.value}`}
                 </h3>
               </Flex>
             ))}
@@ -354,13 +354,13 @@ const AccountTracker = () => {
           isLoading={loadingQualified}
         />
       </Flex>
-      <Flex className="account-tracker-last-component">
+      {/* <Flex className="account-tracker-last-component">
         <Flex className="report-section">
           <p>Get Detailed Report</p>
           <h3>Loreum ipsum dolor set ipsum dolor set</h3>
         </Flex>
         <NormalButton text="Download Report" />
-      </Flex>
+      </Flex> */}
     </Flex>
   );
 };
