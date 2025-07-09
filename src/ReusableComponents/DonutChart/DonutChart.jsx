@@ -10,11 +10,11 @@ const DonutChart = ({ getTopInstruments, loading = false }) => {
   const data =
     typeof getTopInstruments === "function"
       ? getTopInstruments().map((item) => ({
-          value: Number(item.percent),
+          value: Number(Math.abs(item.value)),
           name: item.name,
         }))
       : [];
-
+  console.log(data, "datadata");
   const colors = [
     "#DBAE29",
     "#CB2F2E",

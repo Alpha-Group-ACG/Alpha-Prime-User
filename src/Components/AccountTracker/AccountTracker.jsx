@@ -248,7 +248,7 @@ const AccountTracker = () => {
                 <h3>
                   {activeInstrumentTab === "Profit"
                     ? `${item.value >= 0 ? "+" : ""}${FormatUSD(item.value)}`
-                    : `${item.percent}%`}
+                    : `${item.value}`}
                 </h3>
               </Flex>
             ))}
