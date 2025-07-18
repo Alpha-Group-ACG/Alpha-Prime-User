@@ -245,7 +245,15 @@ const AccountTracker = () => {
             {getTopInstruments().map((item, idx) => (
               <Flex className="instruments-boxes" key={item.name}>
                 <p>{item.name}</p>
-                <h3>
+                <h3
+                  className={
+                    activeInstrumentTab === "Profit"
+                      ? item.value < 0
+                        ? "red-txt"
+                        : "green-txt"
+                      : ""
+                  }
+                >
                   {activeInstrumentTab === "Profit"
                     ? `${item.value >= 0 ? "+" : ""}${FormatUSD(item.value)}`
                     : `${item.value}`}
