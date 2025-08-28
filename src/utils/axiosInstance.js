@@ -16,10 +16,11 @@ export const API_BASE_URL = (() => {
   if (
     hostname === "localhost" ||
     hostname === "127.0.0.1" ||
-    hostname === "3.8.8.115"
+    hostname === "3.8.8.115" || 
+    hostname === "13.134.46.50"
   ) {
     console.log("Running in local development environment");
-    return ENV_URLS.production;
+    return ENV_URLS.development;
   }
 
   // UAT environment
