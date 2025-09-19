@@ -17,6 +17,7 @@ import ProfilePage from "../Pages/ProfilePage/ProfilePage";
 import AccountList from "../Pages/AccountList/AccountList";
 import AccountMetrics from "../Pages/AccountMetricsPage/AccountMetrics";
 import AccountMetricsPublicPage from "../Pages/AccountMetricsPage/AccountMetricsPublicPage";
+import TradingPlotChart from "../Components/TradingHistory/TradingPlotingChart/TradingChart";
 
 const AppRoutes = () => {
   const token = localStorage.getItem("token");
@@ -121,6 +122,7 @@ const AppRoutes = () => {
               </PageLayout>
             }
           />
+          <Route path="/trading-details" element={<TradingPlotChart />} />
           <Route
             path="/profile/*"
             element={

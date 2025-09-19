@@ -1,0 +1,277 @@
+.trade-details-modal {
+  .ant-modal-content {
+    background-color: #0e0a00 !important;
+    border: 1px solid var(--Stroke, #2f2820);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+  .ant-modal-header {
+    background-color: #232018 !important;
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+    .ant-modal-title {
+      color: #fff;
+    }
+  }
+  .ant-modal-close {
+    .anticon-close {
+      svg {
+        fill: #fff !important;
+        color: #fff !important;
+      }
+    }
+  }
+}
+
+.trade-card-info {
+  display: flex;
+  padding: 20px;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--Stroke, #2f2820);
+  background: #0e0a00;
+  font-family: "Manrope", sans-serif;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+
+  .trade-summary {
+    border-bottom: 1px solid var(--Stroke, #2f2820);
+    padding-bottom: 12px;
+    width: 100%;
+    font-family: "Manrope", sans-serif;
+    @media screen and (max-width: 768px) {
+      overflow-x: auto;
+    }
+
+    .trade-summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 8px;
+      overflow: hidden;
+
+      th,
+      td {
+        padding: 8px 12px;
+        text-align: left;
+        font-size: 14px;
+        font-family: "Manrope", sans-serif;
+        line-height: 1.4;
+      }
+
+      th {
+        color: var(--Text-Light, #b0b0b0);
+        font-weight: 600;
+        background: #232018;
+        font-family: "Manrope", sans-serif;
+      }
+
+      td {
+        color: #e6e6e6;
+        font-weight: 500;
+        font-family: "Manrope", sans-serif;
+        border-top: 1px solid rgba(47, 40, 32, 0.6);
+      }
+
+      tbody tr:nth-child(even) td {
+        background: rgba(35, 32, 24, 0.6);
+      }
+    }
+  }
+
+  .trade-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    width: 100%;
+    font-family: "Manrope", sans-serif;
+
+    .trade-section {
+      border-radius: 10px;
+      padding: 16px 18px;
+      border: 1px solid var(--Stroke, #2f2820);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease,
+        background-color 0.2s ease;
+
+      h4 {
+        color: var(--Text-Light, #b0b0b0);
+        font-size: 16px;
+        text-align: start;
+        margin-bottom: 10px;
+        font-weight: 700;
+        font-family: "Manrope", sans-serif;
+      }
+
+      p {
+        margin: 0 0 7px 0;
+        font-size: 14px;
+        color: #e6e6e6;
+        display: flex;
+        gap: 10px;
+
+        strong {
+          color: var(--Text-Light, #b0b0b0);
+          font-weight: 500;
+          font-family: "Manrope", sans-serif;
+        }
+
+        span {
+          font-weight: 600;
+          font-family: "Manrope", sans-serif;
+        }
+      }
+    }
+  }
+}
+
+.view-trade-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: "Manrope", sans-serif;
+  padding: 20px;
+  background-color: #0e0a00;
+  height: 100vh;
+  // border-radius: 20px;
+
+  /* Custom dark scrollbars */
+  &::-webkit-scrollbar {
+    height: 10px;
+    width: 10px;
+  }
+  &::-webkit-scrollbar-track {
+    background: #0e0a00;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #2f2820;
+    border-radius: 8px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: #3b3329;
+  }
+}
+
+/* Light mode theme overrides */
+.light-mode {
+  background-color: #f5f6fa;
+}
+.light-mode .trade-card-info {
+  background: #fff;
+  border-color: #d8dadf;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.light-mode .trade-summary {
+  border-bottom: 1px solid #d8dadf;
+}
+.light-mode .trade-summary-table th {
+  color: #444;
+  background: #eaeaf0;
+}
+.light-mode .trade-summary-table td {
+  color: #222;
+}
+
+.light-mode .trade-details {
+  background: #fff;
+}
+
+.light-mode .trade-section {
+  background: #f9fafb;
+  border-radius: 10px;
+  border: 1px solid #e6e8ec;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.light-mode .trade-card-info .trade-details .trade-section h4 {
+  color: #222;
+}
+
+.light-mode .trade-card-info .trade-details .trade-section p,
+.light-mode .trade-card-info .trade-details .trade-section p strong {
+  color: #444;
+}
+.light-mode .trade-section span {
+  color: #222;
+}
+
+.light-mode .view-trade-container {
+  background-color: #f5f6fa;
+  border-radius: 20px;
+  color: #222;
+}
+
+.light-mode .ant-modal-content,
+.light-mode .ant-modal-header {
+  background-color: #fff !important;
+  border-color: #d8dadf !important;
+}
+.light-mode .ant-modal-title {
+  color: #222;
+}
+.light-mode .ant-modal-close .anticon-close svg {
+  fill: #222 !important;
+  color: #222 !important;
+}
+
+/* Chart backgrounds */
+.light-mode .chart-container,
+.light-mode [ref="chartContainerRef"] {
+  background-color: #fff !important;
+}
+
+.light-mode .trade-card-info .trade-summary .trade-summary-table th,
+.light-mode .trade-summary-table td {
+  font-family: "Manrope", sans-serif;
+}
+
+.light-mode .trade-summary-table th {
+  background: #f5f6fa;
+  color: #222;
+  border-bottom: 2px solid #d8dadf;
+}
+
+.light-mode .trade-card-info .trade-summary .trade-summary-table td {
+  color: #222;
+  border-top: 1px solid #eee;
+}
+/* Light mode table striping & hover */
+.light-mode .trade-summary-table tbody tr:nth-child(even) td {
+  background: #fafafa;
+}
+
+/* Themed AntD Select (input) */
+.select-theme.light .ant-select-selector {
+  background-color: #ffffff;
+  border-color: #d8dadf;
+  color: #222222;
+}
+.select-theme.dark .ant-select-selector {
+  background-color: #202127;
+  border-color: #333333;
+  color: #d1d4dc;
+}
+.select-theme .ant-select-selector {
+  height: 32px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+.select-theme.light .ant-select-selector:hover,
+.select-theme.light .ant-select-focused .ant-select-selector {
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.2);
+}
+.select-theme.dark .ant-select-selector:hover,
+.select-theme.dark .ant-select-focused .ant-select-selector {
+  border-color: #5b9bff;
+  box-shadow: 0 0 0 2px rgba(91, 155, 255, 0.2);
+}
+
+.select-theme .ant-select-selection-item,
+.select-theme .ant-select-selection-placeholder {
+  line-height: 30px;
+}
+
+.select-theme.dark .ant-select-arrow {
+  color: white !important;
+}

@@ -1,5 +1,4 @@
 import CustomTable from "../../../ReusableComponents/CustomTable/CustomTable";
-import MiniGraph from "../../../ReusableComponents/Graph/MiniGraph/MiniGraph";
 import { ReactComponent as DownIcon } from "../../../Assets/Icons/DownArrow.svg";
 import { ReactComponent as AddIcon } from "../../../Assets/Icons/AddIcon.svg";
 import { ReactComponent as WhiteIcon } from "../../../Assets/Icons/whiteAddIcon.svg";
@@ -11,8 +10,12 @@ import { useState } from "react";
 import BorderButton from "../../../ReusableComponents/Button/BorderButton/BorderButton";
 import { useTheme } from "../../../Context/ThemeContext";
 import THAddTradeModal from "../THAddTradeModal/THAddTradeModal";
+import { Link } from "react-router-dom";
+import { setTradingDetails } from "../../../utils/redux/reducers/accountMetricsSlice";
+import { useDispatch } from "react-redux";
 
 const TradingHistoryTable = ({ trading_history }) => {
+  const dispatch = useDispatch();
   const [modalOpen, setModalOpen] = useState(false);
   const [modalKey, setModalKey] = useState(0);
   const [selectedTrade, setSelectedTrade] = useState(null);
@@ -74,7 +77,11 @@ const TradingHistoryTable = ({ trading_history }) => {
         {label}
         <DownIcon
           style={{
-            transform: isSorted ? (isAscend ? "rotate(180deg)" : "rotate(0deg)") : "none",
+            transform: isSorted
+              ? isAscend
+                ? "rotate(180deg)"
+                : "rotate(0deg)"
+              : "none",
             transition: "transform 0.2s ease",
           }}
         />
@@ -89,6 +96,21 @@ const TradingHistoryTable = ({ trading_history }) => {
       key: "account_id",
       width: 158.625,
       render: renderWithFallback("account_id"),
+    },
+    {
+      title: "Chart",
+      dataIndex: "close_time",
+      key: "chart",
+      width: 158.625,
+      render: renderWithFallback("close_time", (time, row) => (
+        <Link
+          to={"/trading-details"}
+          onClick={() => dispatch(setTradingDetails(row))}
+          target="_blank"
+        >
+          Chart
+        </Link>
+      )),
     },
     {
       title: "Open Time",

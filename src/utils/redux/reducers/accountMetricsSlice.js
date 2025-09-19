@@ -61,10 +61,14 @@ const accountMetricsSlice = createSlice({
     isLoginIdsError: false,
     loginIdsError: null,
     activeMetricsId: null,
+    tradingDetails: null,
   },
   reducers: {
     setActiveMetricsId: (state, action) => {
       state.activeMetricsId = action.payload;
+    },
+    setTradingDetails: (state, action) => {
+      state.tradingDetails = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -111,5 +115,6 @@ const accountMetricsSlice = createSlice({
   },
 });
 
-export const { setActiveMetricsId } = accountMetricsSlice.actions;
+export const { setActiveMetricsId, setTradingDetails } =
+  accountMetricsSlice.actions;
 export default accountMetricsSlice.reducer;
