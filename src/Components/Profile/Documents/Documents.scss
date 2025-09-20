@@ -1,0 +1,270 @@
+.documents-container {
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+
+  .documents-header {
+    text-align: center;
+    margin-bottom: 10px;
+
+    h2 {
+      color: var(--Text, #fff);
+      font-family: "TT Norms Pro Regular";
+      font-size: 24px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: var(--Secondary-SB-250-White, #f6f6f6);
+      font-family: "TT Norms Pro Regular";
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+    }
+  }
+
+  .upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .form-label {
+    color: var(--Text, #fff);
+    font-family: "TT Norms Pro Regular";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+  }
+
+
+  .file-input-container {
+    position: relative;
+    width: 100%;
+  }
+
+  .file-input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .file-input-display {
+    width: 100%;
+    min-height: 120px;
+    border: 2px dashed var(--Stroke, #2f2820);
+    border-radius: 6px;
+    padding: 20px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.02);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      border-color: var(--Brand, #b38a2b);
+      background: rgba(179, 138, 43, 0.05);
+    }
+  }
+
+  .file-selected {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--Brand, #b38a2b);
+    flex-wrap: wrap;
+
+    .file-icon {
+      font-size: 20px;
+    }
+
+    .file-name {
+      font-family: "TT Norms Pro Regular";
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--Text, #fff);
+    }
+
+    .file-size {
+      color: var(--Secondary-SB-250-White, #f6f6f6);
+      font-family: "TT Norms Pro Regular";
+      font-size: 12px;
+    }
+  }
+
+  .file-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--Secondary-SB-250-White, #f6f6f6);
+    flex-direction: column;
+
+    .upload-icon {
+      font-size: 24px;
+    }
+
+    span {
+      font-family: "TT Norms Pro Regular";
+      font-size: 14px;
+      font-weight: 400;
+    }
+  }
+
+  .file-hint {
+    color: var(--Secondary-SB-250-White, #f6f6f6);
+    font-family: "TT Norms Pro Regular";
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 4px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    height: 44px;
+    background: var(--Brand, #b38a2b);
+    color: var(--Text, #fff);
+    border: none;
+    border-radius: 6px;
+    font-family: "TT Norms Pro Regular";
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    &:hover:not(:disabled) {
+      background: #9a7424;
+      transform: translateY(-1px);
+    }
+
+    &:disabled {
+      background: var(--Stroke, #2f2820);
+      color: var(--Secondary-SB-250-White, #f6f6f6);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    &.uploading {
+      background: var(--Stroke, #2f2820);
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid transparent;
+      border-top: 2px solid var(--Text, #fff);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 768px) {
+    padding: 15px;
+    
+    .file-selected {
+      flex-direction: column;
+      gap: 5px;
+    }
+  }
+}
+
+// Light mode styles
+.light-mode {
+  .documents-container {
+    .documents-header {
+      h2 {
+        color: #1b1b1b !important;
+      }
+
+      p {
+        color: #1b1b1b !important;
+      }
+    }
+
+    .form-label {
+      color: #1b1b1b !important;
+    }
+
+
+    .file-input-display {
+      background: rgba(0, 0, 0, 0.02) !important;
+      border-color: #cfd0cb !important;
+
+      &:hover {
+        border-color: #6e4e02 !important;
+        background: rgba(110, 78, 2, 0.05) !important;
+      }
+    }
+
+    .file-selected {
+      color: #6e4e02 !important;
+
+      .file-name {
+        color: #1b1b1b !important;
+      }
+
+      .file-size {
+        color: #1b1b1b !important;
+      }
+    }
+
+    .file-placeholder {
+      color: #1b1b1b !important;
+    }
+
+    .file-hint {
+      color: #1b1b1b !important;
+    }
+
+    .submit-btn {
+      background: #6e4e02 !important;
+
+      &:hover:not(:disabled) {
+        background: #5a3f01 !important;
+      }
+
+      &:disabled {
+        background: #cfd0cb !important;
+        color: #1b1b1b !important;
+      }
+
+      &.uploading {
+        background: #cfd0cb !important;
+      }
+
+      .spinner {
+        border-top-color: #1b1b1b !important;
+      }
+    }
+  }
+}

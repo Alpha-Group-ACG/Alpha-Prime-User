@@ -12,6 +12,7 @@ import {
   useNavigate,
   Navigate,
 } from "react-router-dom";
+import Documents from "./Documents/Documents";
 
 const Profile = () => {
   const navigate = useNavigate();
@@ -21,6 +22,7 @@ const Profile = () => {
     { label: "General Information", key: "general" },
     { label: "Verification", key: "verification" },
     { label: "Achievements", key: "achievements" },
+    { label: "Documents", key: "documents" },
   ];
 
   const activeTabKey = location.pathname.split("/").pop();
@@ -44,6 +46,7 @@ const Profile = () => {
           <Route path="general" element={<GeneralInformation />} />
           <Route path="verification" element={<Verification />} />
           <Route path="achievements" element={<Achievements />} />
+          <Route path="documents" element={<Documents />} />
         </Routes>
       </div>
     </Flex>
