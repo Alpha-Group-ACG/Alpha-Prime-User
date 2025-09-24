@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import "./NewPayout.scss";
 import { Link } from "react-router-dom";
-import { Flex, message } from "antd";
+import { Flex } from "antd";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import { useSelector } from "react-redux";
@@ -24,11 +24,11 @@ const NewPayout = ({ onSuccess, CustomBreadcrumbVisible }) => {
   ];
 
   const payoutMethodOptions = [
-    { label: "Deel", value: "DEEL" },
+    // { label: "Deel", value: "DEEL" },
     { label: "Wire", value: "WIRE" },
   ];
 
-  const fetchEligibleAccount = async () => {
+  const fetchEligibleAccount = useCallback(async () => {
     try {
       // setIsLoading(true);
       const userData = await getEligibleAccount(idToken);
@@ -45,15 +45,19 @@ const NewPayout = ({ onSuccess, CustomBreadcrumbVisible }) => {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [idToken]);
 
   useEffect(() => {
     if (idToken) fetchEligibleAccount();
-  }, [idToken]);
+  }, [idToken, fetchEligibleAccount]);
 
   const validationSchema = Yup.object().shape({
-    login_id: Yup.string().required("Account is required"),
     payout_type: Yup.string().required("Payout type is required"),
+    login_id: Yup.string().when("payout_type", {
+      is: (val) => val !== "SALARY",
+      then: (schema) => schema.required("Account is required"),
+      otherwise: (schema) => schema.strip(),
+    }),
     method: Yup.string().required("Payout method is required"),
     amount: Yup.number()
       .typeError("Amount must be a number")
@@ -64,7 +68,11 @@ const NewPayout = ({ onSuccess, CustomBreadcrumbVisible }) => {
   const handleSubmit = async (values, { setSubmitting, resetForm }) => {
     try {
       setIsLoading(true);
-      await payoutRequest(idToken, values);
+      const payload = { ...values };
+      if (payload?.payout_type === "SALARY") {
+        delete payload.login_id;
+      }
+      await payoutRequest(idToken, payload);
       CustomNotification.show("success", 200);
       resetForm();
       if (onSuccess) onSuccess();
@@ -94,7 +102,7 @@ const NewPayout = ({ onSuccess, CustomBreadcrumbVisible }) => {
         initialValues={{
           login_id: "",
           payout_type: "PFS",
-          method: "DEEL",
+          method: "WIRE",
           amount: "",
         }}
         validationSchema={validationSchema}
@@ -110,26 +118,33 @@ const NewPayout = ({ onSuccess, CustomBreadcrumbVisible }) => {
         }) => (
           <Form className="new-payout-form">
             <Flex className="new-payout-form-wrapper">
-              <SimpleDropdown
-                label="Account"
-                placeholder="Select Account"
-                value={values.login_id}
-                onChange={(val, option) => {
-                  setFieldValue("login_id", val);
-                  setFieldValue("amount", option?.amount || "");
-                }}
-                isSearchable={false}
-                options={eligibleAccount}
-                className="simple-dropdown"
-                error={touched.login_id && errors.login_id}
-              />
+              {values.payout_type !== "SALARY" && (
+                <SimpleDropdown
+                  label="Account"
+                  placeholder="Select Account"
+                  value={values.login_id}
+                  onChange={(val, option) => {
+                    setFieldValue("login_id", val);
+                    setFieldValue("amount", option?.amount || "");
+                  }}
+                  isSearchable={false}
+                  options={eligibleAccount}
+                  className="simple-dropdown"
+                  error={touched.login_id && errors.login_id}
+                />
+              )}
 
               <SimpleDropdown
                 label="Payout Type"
                 placeholder="Select Payout Type"
                 value={values.payout_type}
-                onChange={(val) => setFieldValue("payout_type", val)}
-                options={[{ value: "PFS", label: "PFS" }]}
+                onChange={(val) => {
+                  setFieldValue("payout_type", val);
+                  if (val === "SALARY") {
+                    setFieldValue("login_id", "");
+                  }
+                }}
+                options={[{ value: "PFS", label: "PFS" }, { value: "SALARY", label: "SALARY" }]}
                 className="simple-dropdown"
                 isSearchable={false}
                 error={touched.payout_type && errors.payout_type}

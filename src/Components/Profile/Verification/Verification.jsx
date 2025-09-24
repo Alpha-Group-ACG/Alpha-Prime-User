@@ -50,7 +50,7 @@ const defaultWireProfile = {
 };
 
 const Verification = () => {
-  const [paymentMode, setPaymentMode] = useState("deel");
+  const [paymentMode, setPaymentMode] = useState("wire");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const showModal = () => {
@@ -150,7 +150,7 @@ const Verification = () => {
         <Flex className="payment-verification" vertical>
           <Flex className="heading">Payment Verification</Flex>
           <Flex className="verification-method" gap={16}>
-            <BorderButton
+            {/* <BorderButton
               text=""
               leftIcon={<DeelIcon />}
               controlHeight={72}
@@ -158,7 +158,7 @@ const Verification = () => {
                 paymentMode === "deel" ? "active" : ""
               }`}
               onClick={() => setPaymentMode("deel")}
-            />
+            /> */}
             <BorderButton
               text=""
               leftIcon={<BankICon />}

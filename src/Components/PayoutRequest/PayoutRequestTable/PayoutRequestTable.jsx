@@ -1,16 +1,15 @@
-import { Button, Flex, Spin, Tag } from "antd";
-import { DownloadOutlined } from "@ant-design/icons";
+import { Flex, Spin } from "antd";
 import CustomTable from "../../../ReusableComponents/CustomTable/CustomTable";
 import { useTheme } from "../../../Context/ThemeContext";
 import "./PayoutRequestTable.scss";
 import { ReactComponent as LightDownload } from "../../../Assets/Icons/LightModeDownload.svg";
 import { ReactComponent as DarkDownload } from "../../../Assets/Icons/DarkModeDownload.svg";
 import StatusButton from "../../../ReusableComponents/Button/StatusButton/StatusButton";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useSelector } from "react-redux";
 import { getPayoutList } from "../../../utils/apis/payout";
 
-const PayoutRequestTable = ({ isLoading, setIsLoading }) => {
+const PayoutRequestTable = ({ isLoading, setIsLoading, payoutType }) => {
   const { darkMode } = useTheme();
   const isDark = darkMode === "dark-mode";
 
@@ -23,9 +22,10 @@ const PayoutRequestTable = ({ isLoading, setIsLoading }) => {
     page_size: 10,
     code: "",
     category: null,
+    payout_type: payoutType,
   });
 
-  const fetchPayoutList = async () => {
+  const fetchPayoutList = useCallback(async () => {
     try {
       setIsLoading(true);
       const userData = await getPayoutList(idToken, {
@@ -34,6 +34,7 @@ const PayoutRequestTable = ({ isLoading, setIsLoading }) => {
         page_size: params.page_size,
         code: params.code || undefined,
         category: params.category || undefined,
+        payout_type: params.payout_type || undefined,
       });
       setPayoutList(userData?.data?.data || { results: [], count: 0 });
     } catch (error) {
@@ -42,13 +43,21 @@ const PayoutRequestTable = ({ isLoading, setIsLoading }) => {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [idToken, params, setIsLoading]);
 
   useEffect(() => {
     if (idToken) {
       fetchPayoutList();
     }
-  }, [idToken, params]);
+  }, [idToken, params, fetchPayoutList]);
+
+  useEffect(() => {
+    setParams((prev) => ({
+      ...prev,
+      payout_type: payoutType ?? null,
+      page: 1,
+    }));
+  }, [payoutType]);
 
   const formatStatus = (str) => {
     if (!str) return "N/A";
