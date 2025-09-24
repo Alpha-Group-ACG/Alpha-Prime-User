@@ -3,6 +3,9 @@ import { Flex } from 'antd'
 import { useTheme } from '../../../Context/ThemeContext'
 import SimpleDropdown from '../../../ReusableComponents/Dropdown/SimpleDropdown/SimpleDropdown'
 import './Documents.scss'
+import { useSelector } from 'react-redux'
+import { uploadUserDocument } from '../../../utils/apis/documents'
+import CustomNotification from '../../../ReusableComponents/CustomNotification/CustomNotification'
 
 const Documents = () => {
   const [selectedDocType, setSelectedDocType] = useState('')
@@ -10,13 +13,15 @@ const Documents = () => {
   const [isUploading, setIsUploading] = useState(false)
   const { darkMode } = useTheme()
   const isDark = darkMode === 'dark-mode'
+  const { idToken } = useSelector((state) => state.auth)
 
   const documentTypes = [
-    { value: 'kyc', label: 'KYC Document' },
-    { value: 'contract', label: 'Contract Document' },
-    { value: 'bank-statement', label: 'Bank Statement' },
-    { value: 'proof-of-address', label: 'Proof of Address' },
-    { value: 'passport-driving', label: 'Passport / Driving License' }
+    { value: 'KYC', label: 'KYC Document' },
+    { value: 'CONTRACT', label: 'Contract Document' },
+    { value: 'BANK_STATEMENT', label: 'Bank Statement' },
+    { value: 'PROOF_OF_ADDRESS', label: 'Proof of Address' },
+    { value: 'PASSPORT', label: 'Passport' },
+    { value: 'DRIVING_LICENSE', label: 'Driving License' }
   ]
 
   const handleDocTypeChange = (value) => {
@@ -33,29 +38,20 @@ const Documents = () => {
     e.preventDefault()
     
     if (!selectedDocType || !selectedFile) {
-      alert('Please select a document type and upload a file')
+      CustomNotification.show('Please select a document type and upload a file', 400)
       return
     }
 
     setIsUploading(true)
     
     try {
-      // Create FormData for file upload
-      const formData = new FormData()
-      formData.append('documentType', selectedDocType)
-      formData.append('file', selectedFile)
-      
-      // Here you would typically make an API call to upload the file
-      console.log('Uploading document:', {
-        type: selectedDocType,
-        file: selectedFile.name,
-        size: selectedFile.size
+      await uploadUserDocument({
+        idToken,
+        docType: selectedDocType,
+        file: selectedFile,
       })
-      
-      // Simulate upload delay
-      await new Promise(resolve => setTimeout(resolve, 2000))
-      
-      alert('Document uploaded successfully!')
+
+      CustomNotification.show('Document uploaded successfully!', 200)
       
       // Reset form
       setSelectedDocType('')
@@ -64,7 +60,8 @@ const Documents = () => {
       
     } catch (error) {
       console.error('Upload error:', error)
-      alert('Failed to upload document. Please try again.')
+      const msg = error?.response?.data?.detail || error?.message || 'Failed to upload document. Please try again.'
+      CustomNotification.show(msg, 400)
     } finally {
       setIsUploading(false)
     }
