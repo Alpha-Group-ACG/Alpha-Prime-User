@@ -89,7 +89,7 @@ const CandleStickChart = ({
 
     axios
       .post(
-        `https://tickdata.alpha-futures.com/api/symbol/${symbol}`,
+        `https://tickdata.alphaprimemarkets.com/api/symbol/${symbol}`,
         requestPayload,
         config
       )
