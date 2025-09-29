@@ -4,7 +4,7 @@ import { formatDateInTimeZone, FormatUSD } from "../../../utils/helpers/string";
 export const getProfitColor = (profit) => {
   return profit >= 0 ? "#4caf50" : "#f44336";
 };
-const TradeDetailsCard = ({ trade }) => {
+const TradeDetailsCard = ({ trade, maeMfedetails }) => {
   const getTradeSideIcon = (side) => {
     return side === "BUY" || side === 1
       ? "↗️ BUY"
@@ -102,30 +102,40 @@ const TradeDetailsCard = ({ trade }) => {
           <h4>📈 Trade Stats ⓘ</h4>
           <p>
             <strong>MAE Pip:</strong>{" "}
-            {trade?.maePip != null ? Number(trade.maePip).toFixed(2) : "-"}
+            {maeMfedetails?.mae_pips != null
+              ? Number(maeMfedetails.mae_pips).toFixed(2)
+              : "-"}
           </p>
           <p>
             <strong>MAE:</strong>{" "}
-            {trade?.maePrice != null ? FormatUSD(trade.maePrice) : "-"}
+            {maeMfedetails?.mae != null ? FormatUSD(maeMfedetails.mae) : "-"}
           </p>
           <p>
             <strong>MAE Time:</strong>{" "}
-            {trade?.maeTime
-              ? formatDateInTimeZone(trade.maeTime, "DD MM YYYY, h:mm:ss a")
+            {maeMfedetails?.mae_time
+              ? formatDateInTimeZone(
+                  maeMfedetails.mae_time,
+                  "DD MM YYYY, h:mm:ss a"
+                )
               : "-"}
           </p>
           <p>
             <strong>MFE Pip:</strong>{" "}
-            {trade?.mfePip != null ? Number(trade.mfePip).toFixed(2) : "-"}
+            {maeMfedetails?.mfe_pips != null
+              ? Number(maeMfedetails.mfe_pips).toFixed(2)
+              : "-"}
           </p>
           <p>
             <strong>MFE:</strong>{" "}
-            {trade?.mfePrice != null ? FormatUSD(trade.mfePrice) : "-"}
+            {maeMfedetails?.mfe != null ? FormatUSD(maeMfedetails?.mfe) : "-"}
           </p>
           <p>
             <strong>MFE Time:</strong>
-            {trade?.mfeTime
-              ? formatDateInTimeZone(trade.mfeTime, "DD MM YYYY, h:mm:ss a")
+            {maeMfedetails?.mfe_time
+              ? formatDateInTimeZone(
+                  maeMfedetails.mfe_time,
+                  "DD MM YYYY, h:mm:ss a"
+                )
               : "-"}
           </p>
         </div>

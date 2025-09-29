@@ -50,7 +50,7 @@ const TradingPlotChart = () => {
         setMaeMfedetails={setMaeMfedetails}
       />
       {/* Optionally, show trade details below the chart */}
-      <TradeDetailsCard trade={tradeData} maeMfedetails={maeMfedetails}/>
+      <TradeDetailsCard trade={tradeData} maeMfedetails={maeMfedetails} />
     </div>
   );
 };
