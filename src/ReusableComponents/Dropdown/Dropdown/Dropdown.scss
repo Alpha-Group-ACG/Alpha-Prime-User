@@ -14,13 +14,14 @@
 }
 .rc-virtual-list-scrollbar-thumb {
   background: #b38a2b !important;
+  margin-left: 5px;
 }
 
 .ant-select-item {
   height: 44px;
   padding: 5px 10px !important;
   //   width: 194px !important;
-  width: 100%;
+  width: 95% !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;

@@ -32,7 +32,7 @@ const TradeDetailsCard = ({ trade, maeMfedetails }) => {
             <tr>
               <td>{getTradeSideIcon(trade?.in_action)}</td>
               <td>
-                {formatDateInTimeZone(trade?.date, "DD MM YYYY, h:mm:ss a")}
+                {formatDateInTimeZone(trade?.date, "DD-MM-YYYY, h:mm:ss a")}
               </td>
               <td>{trade?.volume}</td>
               <td>{trade?.symbol}</td>
@@ -89,11 +89,11 @@ const TradeDetailsCard = ({ trade, maeMfedetails }) => {
           <h4>🕛Time</h4>
           <p>
             <strong>Open:</strong>{" "}
-            {formatDateInTimeZone(trade?.open_time, "DD MM YYYY, h:mm:ss a")}
+            {formatDateInTimeZone(trade?.open_time, "DD-MM-YYYY, h:mm:ss a")}
           </p>
           <p>
             <strong>Closed:</strong>{" "}
-            {formatDateInTimeZone(trade?.close_time, "DD MM YYYY, h:mm:ss a")}
+            {formatDateInTimeZone(trade?.close_time, "DD-MM-YYYY, h:mm:ss a")}
           </p>
         </div>
 
@@ -115,7 +115,7 @@ const TradeDetailsCard = ({ trade, maeMfedetails }) => {
             {maeMfedetails?.mae_time
               ? formatDateInTimeZone(
                   maeMfedetails.mae_time,
-                  "DD MM YYYY, h:mm:ss a"
+                  "DD-MM-YYYY, h:mm:ss a"
                 )
               : "-"}
           </p>
@@ -134,7 +134,7 @@ const TradeDetailsCard = ({ trade, maeMfedetails }) => {
             {maeMfedetails?.mfe_time
               ? formatDateInTimeZone(
                   maeMfedetails.mfe_time,
-                  "DD MM YYYY, h:mm:ss a"
+                  "DD-MM-YYYY, h:mm:ss a"
                 )
               : "-"}
           </p>

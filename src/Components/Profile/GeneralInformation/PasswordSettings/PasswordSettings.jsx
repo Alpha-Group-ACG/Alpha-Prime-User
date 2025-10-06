@@ -44,7 +44,7 @@ const PasswordSettings = () => {
               current_password: values.current_password,
               new_password: values.new_password,
             });
-            CustomNotification.show(response?.data.message,200);
+            CustomNotification.show(response?.data.message, 200);
             resetForm();
           } catch (error) {
             console.error("Error changing password:", error);

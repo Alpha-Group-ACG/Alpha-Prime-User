@@ -2,7 +2,7 @@ import CustomTable from "../../../ReusableComponents/CustomTable/CustomTable";
 import { ReactComponent as DownIcon } from "../../../Assets/Icons/DownArrow.svg";
 import { ReactComponent as AddIcon } from "../../../Assets/Icons/AddIcon.svg";
 import { ReactComponent as WhiteIcon } from "../../../Assets/Icons/whiteAddIcon.svg";
-import { FormatUSD } from "../../../utils/helpers/string";
+import { formatDateInTimeZone, FormatUSD } from "../../../utils/helpers/string";
 import "./TradingHistoryTable.scss";
 import { Flex } from "antd";
 import moment from "moment";
@@ -13,7 +13,7 @@ import THAddTradeModal from "../THAddTradeModal/THAddTradeModal";
 import { Link } from "react-router-dom";
 import { setTradingDetails } from "../../../utils/redux/reducers/accountMetricsSlice";
 import { useDispatch } from "react-redux";
-
+import { ReactComponent as TradingChart } from "../../../Assets/Icons/trading-chart.svg";
 const TradingHistoryTable = ({ trading_history }) => {
   const dispatch = useDispatch();
   const [modalOpen, setModalOpen] = useState(false);
@@ -108,7 +108,7 @@ const TradingHistoryTable = ({ trading_history }) => {
           onClick={() => dispatch(setTradingDetails(row))}
           target="_blank"
         >
-          Chart
+          <TradingChart />
         </Link>
       )),
     },
@@ -118,10 +118,7 @@ const TradingHistoryTable = ({ trading_history }) => {
       key: "open_time",
       width: 158.625,
       render: renderWithFallback("open_time", (time) => (
-        <>
-          <div>{moment(time).format("DD MMM YYYY")}</div>
-          <div>{moment(time).format("HH:mm:ss")}</div>
-        </>
+        <>{formatDateInTimeZone(time, "DD-MM-YYYY, h:mm:ss a")}</>
       )),
     },
     {
@@ -130,10 +127,7 @@ const TradingHistoryTable = ({ trading_history }) => {
       key: "close_time",
       width: 158.625,
       render: renderWithFallback("close_time", (time) => (
-        <>
-          <div>{moment(time).format("DD MMM YYYY")}</div>
-          <div>{moment(time).format("HH:mm:ss")}</div>
-        </>
+        <>{formatDateInTimeZone(time, "DD-MM-YYYY, h:mm:ss a")}</>
       )),
     },
     {

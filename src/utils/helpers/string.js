@@ -1,6 +1,7 @@
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
+import { useEffect, useState } from "react";
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
@@ -134,3 +135,16 @@ export const getClassForValue = (value) => {
   if (value < 0) return "negative_value";
   return ""; // Default class if value is zero or undefined
 };
+
+
+export function useWindowWidth() {
+  const [width, setWidth] = useState(window.innerWidth);
+
+  useEffect(() => {
+    const handleResize = () => setWidth(window.innerWidth);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  return width;
+}

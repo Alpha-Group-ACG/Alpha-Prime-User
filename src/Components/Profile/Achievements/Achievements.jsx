@@ -48,7 +48,9 @@ const Achievements = () => {
         {loading ? (
           <Spin style={{ margin: "auto" }} />
         ) : certificates.length === 0 ? (
-          <p style={{ margin: "auto" }}>No certificates found.</p>
+          <p className="no-certificates" style={{ margin: "auto" }}>
+            No certificates found.
+          </p>
         ) : (
           certificates?.map((cert) => (
             <Flex className="certificates" key={cert.id}>

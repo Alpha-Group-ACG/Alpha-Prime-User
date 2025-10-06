@@ -20,6 +20,7 @@ import { ReactComponent as LeftIcon } from "../../Assets/Icons/LeftArrow.svg";
 import { ReactComponent as RightIcon } from "../../Assets/Icons/RightArrow.svg";
 import { formatDateInTimeZone, FormatUSD } from "../../utils/helpers/string";
 import { Tooltip } from "antd";
+import { useWindowWidth } from "../../utils/helpers/string";
 
 const Calendar = ({ data, selectedDateValue, setSelectedDateValue }) => {
   const [currentMonth, setCurrentMonth] = useState(new Date());
@@ -125,10 +126,12 @@ const Calendar = ({ data, selectedDateValue, setSelectedDateValue }) => {
 
   // Render weekday headers
   const renderDays = () => {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const width = useWindowWidth(); // Get current width from state
     const days = [];
     const startDate = startOfWeek(currentMonth);
-    const isMobile = window.innerWidth <= 600;
-
+    const isMobile = width <= 600;
+  
     for (let i = 0; i < 7; i++) {
       days.push(
         <div key={i} className="day-name">
@@ -136,9 +139,10 @@ const Calendar = ({ data, selectedDateValue, setSelectedDateValue }) => {
         </div>
       );
     }
-
+  
     return <div className="days-row">{days}</div>;
   };
+  
 
   // Render month view cells
   const renderCells = () => {

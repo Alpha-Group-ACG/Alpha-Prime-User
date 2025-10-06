@@ -30,9 +30,20 @@ const Documents = () => {
   }
 
   const handleFileChange = (e) => {
-    const file = e.target.files[0]
-    setSelectedFile(file)
-  }
+    const file = e.target.files[0];
+    if (!file) return;
+  
+    const maxSize = 10 * 1024 * 1024; // 10 MB in bytes
+    if (file.size > maxSize) {
+      CustomNotification.show('File size exceeds 10MB limit. Please choose a smaller file.', 400);
+      setSelectedFile(null);
+      // Reset the input value so user can select again
+      document.getElementById('fileInput').value = '';
+      return;
+    }
+    setSelectedFile(file);
+  };
+  
 
   const handleSubmit = async (e) => {
     e.preventDefault()
