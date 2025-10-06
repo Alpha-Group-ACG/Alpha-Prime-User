@@ -69,9 +69,9 @@ const PasswordSettings = () => {
                   error={touched.current_password && errors.current_password}
                   suffixIcon={
                     showCurrent ? (
-                      <CloseEye onClick={() => setShowCurrent(false)} />
+                      <OpenEye onClick={() => setShowCurrent(!showCurrent)} />
                     ) : (
-                      <OpenEye onClick={() => setShowCurrent(true)} />
+                      <CloseEye onClick={() => setShowCurrent(!showCurrent)} />
                     )
                   }
                 />
@@ -87,9 +87,9 @@ const PasswordSettings = () => {
                   error={touched.new_password && errors.new_password}
                   suffixIcon={
                     showNew ? (
-                      <CloseEye onClick={() => setShowNew(false)} />
+                      <OpenEye onClick={() => setShowNew(!showNew)} />
                     ) : (
-                      <OpenEye onClick={() => setShowNew(true)} />
+                      <CloseEye onClick={() => setShowNew(!showNew)} />
                     )
                   }
                 />
@@ -103,9 +103,9 @@ const PasswordSettings = () => {
                   error={touched.verify_password && errors.verify_password}
                   suffixIcon={
                     showVerify ? (
-                      <CloseEye onClick={() => setShowVerify(false)} />
+                      <OpenEye onClick={() => setShowVerify(!showVerify)} />
                     ) : (
-                      <OpenEye onClick={() => setShowVerify(true)} />
+                      <CloseEye onClick={() => setShowVerify(!showVerify)} />
                     )
                   }
                 />

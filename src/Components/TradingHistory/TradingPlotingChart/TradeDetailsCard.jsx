@@ -1,6 +1,7 @@
 import React from "react";
 import "./TradeDetailsCard.scss";
 import { formatDateInTimeZone, FormatUSD } from "../../../utils/helpers/string";
+import moment from "moment";
 export const getProfitColor = (profit) => {
   return profit >= 0 ? "#4caf50" : "#f44336";
 };
@@ -89,11 +90,15 @@ const TradeDetailsCard = ({ trade, maeMfedetails }) => {
           <h4>🕛Time</h4>
           <p>
             <strong>Open:</strong>{" "}
-            {formatDateInTimeZone(trade?.open_time, "DD-MM-YYYY, h:mm:ss a")}
+            {trade?.open_time
+              ? moment(trade.open_time).format("DD-MM-YYYY, h:mm:ss a")
+              : "-"}
           </p>
           <p>
             <strong>Closed:</strong>{" "}
-            {formatDateInTimeZone(trade?.close_time, "DD-MM-YYYY, h:mm:ss a")}
+            {trade?.close_time
+              ? moment(trade.close_time).format("DD-MM-YYYY, h:mm:ss a")
+              : "-"}
           </p>
         </div>
 

@@ -14,6 +14,7 @@ import { Link } from "react-router-dom";
 import { setTradingDetails } from "../../../utils/redux/reducers/accountMetricsSlice";
 import { useDispatch } from "react-redux";
 import { ReactComponent as TradingChart } from "../../../Assets/Icons/trading-chart.svg";
+
 const TradingHistoryTable = ({ trading_history }) => {
   const dispatch = useDispatch();
   const [modalOpen, setModalOpen] = useState(false);
@@ -112,13 +113,14 @@ const TradingHistoryTable = ({ trading_history }) => {
         </Link>
       )),
     },
+
     {
       title: "Open Time",
       dataIndex: "open_time",
       key: "open_time",
       width: 158.625,
       render: renderWithFallback("open_time", (time) => (
-        <>{formatDateInTimeZone(time, "DD-MM-YYYY, h:mm:ss a")}</>
+        <>{moment.utc(time).format("DD-MM-YYYY, h:mm:ss a")}</>
       )),
     },
     {
@@ -127,9 +129,10 @@ const TradingHistoryTable = ({ trading_history }) => {
       key: "close_time",
       width: 158.625,
       render: renderWithFallback("close_time", (time) => (
-        <>{formatDateInTimeZone(time, "DD-MM-YYYY, h:mm:ss a")}</>
+        <>{moment.utc(time).format("DD-MM-YYYY, h:mm:ss a")}</>
       )),
     },
+
     {
       title: buildSortableTitle("Symbol", "symbol"),
       dataIndex: "symbol",
