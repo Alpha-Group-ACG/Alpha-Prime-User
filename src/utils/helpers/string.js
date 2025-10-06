@@ -127,7 +127,14 @@ export const formatDateInTimeZone = (
     return "N/A"; // Return "N/A" if no date is provided
   }
 
-  return dayjs(date).tz(timeZone).format(format);
+  // Check for valid date
+  const dayjsDate = dayjs(date);
+  if (!dayjsDate.isValid()) {
+    return "Invalid date";
+  }
+
+  // Convert date to the desired timezone and format it
+  return dayjsDate.utc().tz(timeZone).format(format);
 };
 
 export const getClassForValue = (value) => {
