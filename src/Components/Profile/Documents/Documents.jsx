@@ -1,85 +1,95 @@
-import React, { useState } from 'react'
-import { Flex } from 'antd'
-import { useTheme } from '../../../Context/ThemeContext'
-import SimpleDropdown from '../../../ReusableComponents/Dropdown/SimpleDropdown/SimpleDropdown'
-import './Documents.scss'
-import { useSelector } from 'react-redux'
-import { uploadUserDocument } from '../../../utils/apis/documents'
-import CustomNotification from '../../../ReusableComponents/CustomNotification/CustomNotification'
+import React, { useState } from "react";
+import { Flex } from "antd";
+import { useTheme } from "../../../Context/ThemeContext";
+import SimpleDropdown from "../../../ReusableComponents/Dropdown/SimpleDropdown/SimpleDropdown";
+import "./Documents.scss";
+import { useSelector } from "react-redux";
+import { uploadUserDocument } from "../../../utils/apis/documents";
+import CustomNotification from "../../../ReusableComponents/CustomNotification/CustomNotification";
 
 const Documents = () => {
-  const [selectedDocType, setSelectedDocType] = useState('')
-  const [selectedFile, setSelectedFile] = useState(null)
-  const [isUploading, setIsUploading] = useState(false)
-  const { darkMode } = useTheme()
-  const isDark = darkMode === 'dark-mode'
-  const { idToken } = useSelector((state) => state.auth)
+  const [selectedDocType, setSelectedDocType] = useState("");
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const { darkMode } = useTheme();
+  const isDark = darkMode === "dark-mode";
+  const { idToken } = useSelector((state) => state.auth);
 
   const documentTypes = [
-    { value: 'KYC', label: 'KYC Document' },
-    { value: 'CONTRACT', label: 'Contract Document' },
-    { value: 'BANK_STATEMENT', label: 'Bank Statement' },
-    { value: 'PROOF_OF_ADDRESS', label: 'Proof of Address' },
-    { value: 'PASSPORT', label: 'Passport' },
-    { value: 'DRIVING_LICENSE', label: 'Driving License' }
-  ]
+    { value: "KYC", label: "KYC Document" },
+    { value: "CONTRACT", label: "Contract Document" },
+    { value: "BANK_STATEMENT", label: "Bank Statement" },
+    { value: "PROOF_OF_ADDRESS", label: "Proof of Address" },
+    { value: "PASSPORT", label: "Passport" },
+    { value: "DRIVING_LICENSE", label: "Driving License" },
+  ];
 
   const handleDocTypeChange = (value) => {
-    setSelectedDocType(value)
-    setSelectedFile(null) // Reset file when document type changes
-  }
+    setSelectedDocType(value);
+    setSelectedFile(null); // Reset file when document type changes
+  };
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
-  
+
     const maxSize = 10 * 1024 * 1024; // 10 MB in bytes
     if (file.size > maxSize) {
-      CustomNotification.show('File size exceeds 10MB limit. Please choose a smaller file.', 400);
+      CustomNotification.show(
+        "File size exceeds 10MB limit. Please choose a smaller file.",
+        400
+      );
       setSelectedFile(null);
       // Reset the input value so user can select again
-      document.getElementById('fileInput').value = '';
+      document.getElementById("fileInput").value = "";
       return;
     }
     setSelectedFile(file);
   };
-  
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    
+    e.preventDefault();
+
     if (!selectedDocType || !selectedFile) {
-      CustomNotification.show('Please select a document type and upload a file', 400)
-      return
+      CustomNotification.show(
+        "Please select a document type and upload a file",
+        400
+      );
+      return;
     }
 
-    setIsUploading(true)
-    
+    setIsUploading(true);
+
     try {
       await uploadUserDocument({
         idToken,
         docType: selectedDocType,
         file: selectedFile,
-      })
+      });
 
-      CustomNotification.show('Document uploaded successfully!', 200)
-      
+      CustomNotification.show("Document uploaded successfully!", 200);
+
       // Reset form
-      setSelectedDocType('')
-      setSelectedFile(null)
-      document.getElementById('fileInput').value = ''
-      
+      setSelectedDocType("");
+      setSelectedFile(null);
+      document.getElementById("fileInput").value = "";
     } catch (error) {
-      console.error('Upload error:', error)
-      const msg = error?.response?.data?.detail || error?.message || 'Failed to upload document. Please try again.'
-      CustomNotification.show(msg, 400)
+      console.error("Upload error:", error);
+      const msg =
+        error?.response?.data?.detail ||
+        error?.message ||
+        "Failed to upload document. Please try again.";
+      CustomNotification.show(msg, 400);
     } finally {
-      setIsUploading(false)
+      setIsUploading(false);
     }
-  }
+  };
 
   return (
-    <Flex className={`documents-container ${isDark ? 'dark-mode' : 'light-mode'}`} vertical>
+    <Flex
+      className={`documents-container ${isDark ? "dark-mode" : "light-mode"}`}
+      vertical
+    >
       <div className="documents-header">
         <h2>Document Upload</h2>
         <p>Upload your required documents for verification</p>
@@ -133,7 +143,7 @@ const Documents = () => {
 
         <button
           type="submit"
-          className={`submit-btn ${isUploading ? 'uploading' : ''}`}
+          className={`submit-btn ${isUploading ? "uploading" : ""}`}
           disabled={!selectedDocType || !selectedFile || isUploading}
         >
           {isUploading ? (
@@ -142,12 +152,12 @@ const Documents = () => {
               Uploading...
             </>
           ) : (
-            'Upload Document'
+            "Upload Document"
           )}
         </button>
       </form>
     </Flex>
-  )
-}
+  );
+};
 
-export default Documents
+export default Documents;
