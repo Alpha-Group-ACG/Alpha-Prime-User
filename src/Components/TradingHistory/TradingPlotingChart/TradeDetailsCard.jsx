@@ -1,4 +1,3 @@
-import React from "react";
 import "./TradeDetailsCard.scss";
 import { formatDateInTimeZone, FormatUSD } from "../../../utils/helpers/string";
 import moment from "moment";
@@ -33,7 +32,9 @@ const TradeDetailsCard = ({ trade, maeMfedetails }) => {
             <tr>
               <td>{getTradeSideIcon(trade?.in_action)}</td>
               <td>
-                {formatDateInTimeZone(trade?.date, "DD-MM-YYYY, h:mm:ss a")}
+                {trade?.date
+                  ? moment.utc(trade.date).format("DD-MM-YYYY, h:mm:ss a")
+                  : "-"}
               </td>
               <td>{trade?.volume}</td>
               <td>{trade?.symbol}</td>
@@ -91,13 +92,13 @@ const TradeDetailsCard = ({ trade, maeMfedetails }) => {
           <p>
             <strong>Open:</strong>{" "}
             {trade?.open_time
-              ? moment(trade.open_time).format("DD-MM-YYYY, h:mm:ss a")
+              ? moment.utc(trade.open_time).format("DD-MM-YYYY, h:mm:ss a")
               : "-"}
           </p>
           <p>
             <strong>Closed:</strong>{" "}
             {trade?.close_time
-              ? moment(trade.close_time).format("DD-MM-YYYY, h:mm:ss a")
+              ? moment.utc(trade.close_time).format("DD-MM-YYYY, h:mm:ss a")
               : "-"}
           </p>
         </div>
