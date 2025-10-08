@@ -127,14 +127,8 @@ export const formatDateInTimeZone = (
     return "N/A"; // Return "N/A" if no date is provided
   }
 
-  // Check for valid date
-  const dayjsDate = dayjs(date);
-  if (!dayjsDate.isValid()) {
-    return "Invalid date";
-  }
-
-  // Convert date to the desired timezone and format it
-  return dayjsDate.utc().tz(timeZone).format(format);
+  // Convert UTC date to specified timezone (default: America/Chicago)
+  return dayjs.utc(date).tz(timeZone).format(format);
 };
 
 export const getClassForValue = (value) => {
@@ -142,7 +136,6 @@ export const getClassForValue = (value) => {
   if (value < 0) return "negative_value";
   return ""; // Default class if value is zero or undefined
 };
-
 
 export function useWindowWidth() {
   const [width, setWidth] = useState(window.innerWidth);

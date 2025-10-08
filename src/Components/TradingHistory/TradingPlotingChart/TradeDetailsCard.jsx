@@ -92,13 +92,13 @@ const TradeDetailsCard = ({ trade, maeMfedetails }) => {
           <p>
             <strong>Open:</strong>{" "}
             {trade?.open_time
-              ? moment.utc(trade.open_time).format("DD-MM-YYYY, h:mm:ss a")
+              ? formatDateInTimeZone(trade.open_time, "DD/MM/YYYY, h:mm:ss a")
               : "-"}
           </p>
           <p>
             <strong>Closed:</strong>{" "}
             {trade?.close_time
-              ? moment.utc(trade.close_time).format("DD-MM-YYYY, h:mm:ss a")
+              ? formatDateInTimeZone(trade.close_time, "DD/MM/YYYY, h:mm:ss a")
               : "-"}
           </p>
         </div>
@@ -121,7 +121,7 @@ const TradeDetailsCard = ({ trade, maeMfedetails }) => {
             {maeMfedetails?.mae_time
               ? formatDateInTimeZone(
                   maeMfedetails.mae_time,
-                  "DD-MM-YYYY, h:mm:ss a"
+                  "DD/MM/YYYY, h:mm:ss a"
                 )
               : "-"}
           </p>
@@ -140,7 +140,7 @@ const TradeDetailsCard = ({ trade, maeMfedetails }) => {
             {maeMfedetails?.mfe_time
               ? formatDateInTimeZone(
                   maeMfedetails.mfe_time,
-                  "DD-MM-YYYY, h:mm:ss a"
+                  "DD/MM/YYYY, h:mm:ss a"
                 )
               : "-"}
           </p>

@@ -12,6 +12,10 @@ import {
 } from "@ant-design/icons";
 import { FormatUSD, formatDateInTimeZone } from "../../../utils/helpers/string";
 import { getProfitColor } from "./TradeDetailsCard";
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+
+dayjs.extend(utc);
 
 // CandleStickChart component
 const CandleStickChart = ({
@@ -207,7 +211,7 @@ const CandleStickChart = ({
             const date = new Date(param.time * 1000);
             const formattedDate = formatDateInTimeZone(
               date,
-              "M/D/YYYY, h:mm:ss A"
+              "DD/MM/YYYY, h:mm:ss A"
             );
 
             setTooltipData({
@@ -242,16 +246,11 @@ const CandleStickChart = ({
       chart.subscribeClick(handleMouseLeave);
 
       // Trade line and markers
-      const startTime = tradeData?.open_time
-        ? Math.floor(new Date(tradeData.open_time).getTime() / 1000)
-        : tradeData?.enteredAt
-        ? Math.floor(new Date(tradeData.enteredAt).getTime() / 1000)
-        : null;
-      const endTime = tradeData?.close_time
-        ? Math.floor(new Date(tradeData.close_time).getTime() / 1000)
-        : tradeData?.exitedAt
-        ? Math.floor(new Date(tradeData.exitedAt).getTime() / 1000)
-        : null;
+      const toUnixUtc = (value) => (value ? dayjs.utc(value).unix() : null);
+      const startTime =
+        toUnixUtc(tradeData?.open_time) ?? toUnixUtc(tradeData?.enteredAt);
+      const endTime =
+        toUnixUtc(tradeData?.close_time) ?? toUnixUtc(tradeData?.exitedAt);
       const startPrice = tradeData?.open_price;
       const endPrice = tradeData?.close_price;
 
