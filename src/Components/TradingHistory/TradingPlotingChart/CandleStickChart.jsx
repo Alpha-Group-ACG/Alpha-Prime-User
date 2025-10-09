@@ -14,7 +14,13 @@ import { FormatUSD, formatDateInTimeZone } from "../../../utils/helpers/string";
 import { getProfitColor } from "./TradeDetailsCard";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
-
+export const getTradeLongShort = (side) => {
+  return side === "BUY" || side === 1
+    ? "long"
+    : side === "SELL" || side === 2
+    ? "short"
+    : "";
+};
 dayjs.extend(utc);
 
 // CandleStickChart component
@@ -38,13 +44,7 @@ const CandleStickChart = ({
   const [isFullScreen, setFullScreen] = useState(false);
   const [tooltipData, setTooltipData] = useState(null);
   const [tooltipPosition, setTooltipPosition] = useState({ x: 0, y: 0 });
-  const getTradeSideIcon = (side) => {
-    return side === "BUY" || side === 1
-      ? "long"
-      : side === "SELL" || side === 2
-      ? "short"
-      : "";
-  };
+
   // Memoize request payload to avoid re-creating on unrelated renders
   const requestPayload = useMemo(() => {
     const openRaw = tradeData?.open_time || tradeData?.enteredAt || null;
@@ -56,7 +56,7 @@ const CandleStickChart = ({
         typeof closeRaw === "string" ? closeRaw.replace("Z", "") : closeRaw,
       open_price: tradeData?.open_price ?? null,
       close_price: tradeData?.close_price ?? null,
-      direction: getTradeSideIcon(tradeData?.in_action) || "long",
+      direction: getTradeLongShort(tradeData?.in_action) || "long",
       start_date: startDate,
       end_date: endDate,
       timeline: timeFrame,
@@ -547,7 +547,7 @@ const CandleStickChart = ({
         >
           {symbol || "-"}{" "}
           {tradeData?.in_action
-            ? `- ${getTradeSideIcon(tradeData.in_action)}`
+            ? `- ${getTradeLongShort(tradeData.in_action)}`
             : ""}
         </div>
         <div
@@ -561,7 +561,7 @@ const CandleStickChart = ({
           Volume: {tradeData?.volume}, Duration: {tradeData?.trade_duration},
           PnL:{" "}
           <span style={{ color: getProfitColor(tradeData?.pnl) }}>
-            ${tradeData?.pnl}
+            {FormatUSD(tradeData?.pnl)}
           </span>
         </div>
       </div>

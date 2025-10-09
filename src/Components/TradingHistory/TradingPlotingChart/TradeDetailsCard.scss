@@ -276,3 +276,36 @@
 .select-theme.dark .ant-select-arrow {
   color: white !important;
 }
+/* Light theme arrow color */
+.select-theme.light .ant-select-arrow {
+  color: #222 !important;
+}
+
+/* Light theme dropdown popup */
+/* use combined class to beat global .dark-mode/.light-mode dropdown rules */
+.select-dropdown.light.ant-select-dropdown {
+  background-color: #ffffff !important;
+  border: 1px solid #d8dadf !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+  border-radius: 8px !important;
+  & .ant-select-item:hover {
+    background-color: #222 !important;
+    color: #fff !important;
+  }
+}
+.select-dropdown.light .ant-select-item {
+  color: #222 !important;
+  background-color: #eaeaf0 !important;
+}
+.select-dropdown.light .ant-select-item-option-active {
+  background-color: #f5faff !important;
+  color: #222 !important;
+}
+.select-dropdown.light .ant-select-item-option-selected {
+  background-color: #222 !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+.select-dropdown.light .ant-select-item-option-content {
+  font-family: "Manrope", sans-serif !important;
+}

@@ -1,6 +1,7 @@
 import "./TradeDetailsCard.scss";
 import { formatDateInTimeZone, FormatUSD } from "../../../utils/helpers/string";
 import moment from "moment";
+import { getTradeLongShort } from "./CandleStickChart";
 export const getProfitColor = (profit) => {
   return profit >= 0 ? "#4caf50" : "#f44336";
 };
@@ -30,7 +31,11 @@ const TradeDetailsCard = ({ trade, maeMfedetails }) => {
           </thead>
           <tbody>
             <tr>
-              <td>{getTradeSideIcon(trade?.in_action)}</td>
+              <td>
+                {getTradeSideIcon(trade?.in_action) +
+                  " - " +
+                  getTradeLongShort(trade?.in_action)}
+              </td>
               <td>
                 {trade?.date
                   ? moment.utc(trade.date).format("DD-MM-YYYY, h:mm:ss a")
