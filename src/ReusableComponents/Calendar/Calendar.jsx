@@ -28,6 +28,7 @@ const Calendar = ({ data, selectedDateValue, setSelectedDateValue }) => {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [events, setEvents] = useState({});
   const [monthlyStats, setMonthlyStats] = useState({}); // New state for monthly stats
+  const width = useWindowWidth(); // Always call hooks at the top level
 
   // Process data into events and monthly stats
   useEffect(() => {
@@ -126,23 +127,23 @@ const Calendar = ({ data, selectedDateValue, setSelectedDateValue }) => {
 
   // Render weekday headers
   const renderDays = () => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    const width = useWindowWidth(); // Get current width from state
     const days = [];
     const startDate = startOfWeek(currentMonth);
     const isMobile = width <= 600;
-  
+
     for (let i = 0; i < 7; i++) {
       days.push(
         <div key={i} className="day-name">
-          {format(addDays(startDate, i), isMobile ? "EEE" : "EEEE").toUpperCase()}
+          {format(
+            addDays(startDate, i),
+            isMobile ? "EEE" : "EEEE"
+          ).toUpperCase()}
         </div>
       );
     }
-  
+
     return <div className="days-row">{days}</div>;
   };
-  
 
   // Render month view cells
   const renderCells = () => {
@@ -191,17 +192,19 @@ const Calendar = ({ data, selectedDateValue, setSelectedDateValue }) => {
                   </div>
                 }
               >
-                <span className="number">
-                  {format(day, "d")}
-                </span>
+                <span className="number">{format(day, "d")}</span>
               </Tooltip>
             ) : (
               <span className="number">{format(day, "d")}</span>
             )}
             {eventForDay && window.innerWidth > 680 && (
               <div className="event-title">
-                <span className="event-title-text">{FormatUSD(eventForDay[0])} P&L</span>
-                <span className="event-title-text">{eventForDay[1]} Trades</span>
+                <span className="event-title-text">
+                  {FormatUSD(eventForDay[0])} P&L
+                </span>
+                <span className="event-title-text">
+                  {eventForDay[1]} Trades
+                </span>
               </div>
             )}
           </div>
@@ -252,8 +255,12 @@ const Calendar = ({ data, selectedDateValue, setSelectedDateValue }) => {
           <span className="months-label">{formattedMonth}</span>
           {monthData.totalPnL && (
             <div className="event-title">
-              <span className="event-title-text">{FormatUSD(monthData.totalPnL)} P&L</span>
-              <span className="event-title-text">{monthData.totalTrades} Trades</span>
+              <span className="event-title-text">
+                {FormatUSD(monthData.totalPnL)} P&L
+              </span>
+              <span className="event-title-text">
+                {monthData.totalTrades} Trades
+              </span>
             </div>
           )}
         </div>
